@@ -10,8 +10,8 @@ export default function AccountPage() {
       />
       <EmptyState title="Connexion en préparation">
         <p>
-          L'authentification n'est pas encore disponible. Aucune donnée
-          personnelle n'est demandée ou enregistrée dans ce prototype.
+          L’authentification n’est pas encore disponible. Aucune donnée
+          personnelle n’est demandée ou enregistrée dans ce prototype.
         </p>
       </EmptyState>
     </>

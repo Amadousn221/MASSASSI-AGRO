@@ -6,9 +6,9 @@ export default function NotFound() {
       <PageHeading
         eyebrow="Erreur 404"
         title="Page introuvable"
-        description="Cette page n'existe pas ou n'est plus disponible."
+        description="Cette page n’existe pas ou n’est plus disponible."
       />
-      <ActionLink href="/">Revenir à l'accueil</ActionLink>
+      <ActionLink href="/">Revenir à l’accueil</ActionLink>
     </main>
   );
 }

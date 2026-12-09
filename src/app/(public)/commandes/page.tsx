@@ -10,11 +10,11 @@ export default function OrdersPage() {
       <PageHeading
         eyebrow="Espace professionnel"
         title="Mes commandes"
-        description="Aperçu de l'historique et du suivi des commandes."
+        description="Aperçu de l’historique et du suivi des commandes."
       />
       <EmptyState title="Aucune commande">
         <p>
-          L'historique sera disponible après intégration des comptes et du
+          L’historique sera disponible après intégration des comptes et du
           moteur de commande.
         </p>
         <ActionLink href="/catalogue">Voir le catalogue</ActionLink>

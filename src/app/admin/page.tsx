@@ -18,7 +18,7 @@ export default function AdminPreview() {
           MASSASSI<span className="brand-accent">AGRO</span>
         </Link>
         <p className="eyebrow">Administration</p>
-        <span className="admin-current">Vue d'ensemble</span>
+        <span className="admin-current">Vue d’ensemble</span>
         {modules.map((item) => (
           <span key={item}>{item}</span>
         ))}
@@ -30,7 +30,7 @@ export default function AdminPreview() {
         </div>
         <PageHeading
           eyebrow="Pilotage"
-          title="Vue d'ensemble"
+          title="Vue d’ensemble"
           description="Structure indicative du futur back-office opérationnel."
         />
         <div className="kpi-grid">
