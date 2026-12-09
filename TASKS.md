@@ -171,7 +171,9 @@ PO valide DEV-01 avec les réserves documentées et demande une direction minima
 ## DEV-02 — Livraison initiale minimaliste
 - [x] Examiner les composants Grocery Shop et documenter les principes réutilisables.
 - [x] Créer tokens, composants originaux et maquettes navigables (sans importer Ambaz).
-- [ ] Vérifier CI, routes et tests.
+- [x] Vérifier CI, routes et tests (48328057020, commit 24110bf).
 - [ ] Recette visuelle et accessibilité, validation du PO.
 - [ ] Licence Ambaz reportée sur demande PO ; obligatoire avant copie de code/visuels et redistribution.
 Rapport : docs/reports/DEV-02.md ; design : docs/design/DESIGN-SYSTEM-V1.md.
+
+Recette DEV-02 : automatisation navigateur et captures ajoutées ; résultats en attente. Licence reportée, DEV-03 non commencé.
