@@ -1,15 +1,10 @@
-import Link from "next/link";
+import { ActionLink, PageHeading } from "@/components/ui/primitives";
 
 export default function NotFound() {
   return (
-    <main className="shell">
-      <div className="hero">
-        <p className="eyebrow">Erreur 404</p>
-        <h1>Page introuvable.</h1>
-        <p>
-          <Link href="/">Revenir à l’accueil</Link>
-        </p>
-      </div>
+    <main className="standalone">
+      <PageHeading eyebrow="Erreur 404" title="Page introuvable" description="Cette page n'existe pas ou n'est plus disponible." />
+      <ActionLink href="/">Revenir à l'accueil</ActionLink>
     </main>
   );
 }

@@ -1,30 +1,61 @@
 import Link from "next/link";
+import { ActionLink } from "@/components/ui/primitives";
+import { ProductArt } from "@/components/ui/product-art";
+import { products } from "@/features/demo/catalog";
 
 export default function HomePage() {
   return (
-    <div className="shell">
-      <header className="header">
-        <Link className="brand" href="/" aria-label="MASSASSI-AGRO, accueil">
-          MASSASSI<span>AGRO</span>
-        </Link>
-        <span className="status">En développement</span>
-      </header>
-      <main className="hero">
-        <p className="eyebrow">Plateforme professionnelle · Sénégal</p>
-        <h1>La distribution agricole, autrement.</h1>
-        <p className="intro">
-          Un espace de commande et de suivi destiné aux professionnels de la
-          distribution agricole est en préparation.
-        </p>
-        <section className="milestone" aria-labelledby="milestone-title">
-          <h2 id="milestone-title">Socle technique V0.1</h2>
-          <p>
-            Le catalogue, les commandes et le suivi des livraisons ne sont pas
-            encore disponibles.
+    <>
+      <section className="home-hero">
+        <div>
+          <p className="eyebrow">Approvisionnement professionnel</p>
+          <h1>Des produits agricoles pour votre activité.</h1>
+          <p className="hero-description">
+            Un espace pour préparer vos besoins, consulter les produits et
+            organiser vos approvisionnements.
           </p>
-        </section>
-      </main>
-      <footer>MASSASSI-AGRO · Version de développement</footer>
-    </div>
+          <ActionLink href="/catalogue">Explorer le catalogue</ActionLink>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="art-tile art-large">
+            <ProductArt kind="onion" />
+          </div>
+          <div className="art-tile">
+            <ProductArt kind="orange" />
+          </div>
+          <div className="art-tile">
+            <ProductArt kind="tomato" />
+          </div>
+        </div>
+      </section>
+      <section className="section-block">
+        <div className="section-heading">
+          <h2>Explorer les produits</h2>
+          <Link href="/catalogue">Tout le catalogue</Link>
+        </div>
+        <div className="product-grid">
+          {products.slice(0, 4).map((product) => (
+            <Link key={product.sku} className="product-preview" href={"/catalogue/" + product.sku}>
+              <div className="product-image">
+                <ProductArt kind={product.illustration} />
+              </div>
+              <h3>{product.name}</h3>
+              <p className="muted">{product.unit} · Tarif à confirmer</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="section-block process">
+        <div>
+          <p className="eyebrow">Notre fonctionnement envisagé</p>
+          <h2>Un approvisionnement organisé autour de vos besoins.</h2>
+        </div>
+        <ol>
+          <li><strong>01</strong><span>Préparer votre sélection</span></li>
+          <li><strong>02</strong><span>Confirmer les conditions avec notre équipe</span></li>
+          <li><strong>03</strong><span>Planifier le retrait ou la livraison</span></li>
+        </ol>
+      </section>
+    </>
   );
 }

@@ -48,6 +48,13 @@ try {
   assert.equal(home.status, 200);
   assert.match(await home.text(), /MASSASSI-AGRO/);
   assert.equal(home.headers.get("x-content-type-options"), "nosniff");
+  for (const path of ["/catalogue", "/catalogue/DEMO-01", "/panier", "/commandes", "/compte", "/admin"]) {
+    const page = await fetch(base + path);
+    assert.equal(page.status, 200, path);
+    assert.match(await page.text(), /MASSASSI-AGRO|MASSASSI/);
+  }
+  const invalidProduct = await fetch(base + "/catalogue/NOT-FOUND");
+  assert.equal(invalidProduct.status, 404);
   const missing = await fetch(base + "/__smoke_missing__");
   assert.equal(missing.status, 404);
   console.log("Smoke tests: PASS (health, home, security header, 404)");

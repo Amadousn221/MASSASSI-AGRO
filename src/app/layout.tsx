@@ -3,8 +3,8 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MASSASSI-AGRO | En préparation",
-  description: "Socle technique de la plateforme MASSASSI-AGRO.",
+  title: "MASSASSI-AGRO | Approvisionnement professionnel",
+  description: "Prototype de la plateforme professionnelle MASSASSI-AGRO.",
   robots: { index: false, follow: false },
 };
 

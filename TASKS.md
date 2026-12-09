@@ -167,3 +167,11 @@ Résultat DEV-01B : CI SUCCESS (53f813a) ; 2 tests unitaires et smoke PASS, aucu
 
 ## GO DEV-02 — 2026-12-09
 PO valide DEV-01 avec les réserves documentées et demande une direction minimaliste. Ambaz Grocery Shop est une référence ergonomique ; licence non attestée dans le dépôt, aucun code ou asset importé avant justificatif. Design original, données fictives uniquement, aucun déploiement. Travail sur dev-02-minimal ; DEV-03 non commencé.
+
+## DEV-02 — Livraison initiale minimaliste
+- [x] Examiner les composants Grocery Shop et documenter les principes réutilisables.
+- [x] Créer tokens, composants originaux et maquettes navigables (sans importer Ambaz).
+- [ ] Vérifier CI, routes et tests.
+- [ ] Recette visuelle et accessibilité, validation du PO.
+- [ ] Licence Ambaz reportée sur demande PO ; obligatoire avant copie de code/visuels et redistribution.
+Rapport : docs/reports/DEV-02.md ; design : docs/design/DESIGN-SYSTEM-V1.md.
