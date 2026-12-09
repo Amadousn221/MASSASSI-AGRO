@@ -1,6 +1,6 @@
-export const SITE_NAME = 'Ambaz';
-export const SITE_DESCRIPTION = 'Premium fashion ecommerce store — Shop the latest trends in clothing, accessories, and more.';
-export const SITE_URL = 'https://ambaz-nextjs-project.vercel.app';
+export const SITE_NAME = 'MASSASSI-AGRO';
+export const SITE_DESCRIPTION = 'Plateforme de distribution agricole pour les professionnels — aperçu en développement.';
+export const SITE_URL = 'http://localhost:3000';
 
 export const FREE_SHIPPING_THRESHOLD = 150;
 export const GIFT_WRAP_PRICE = 10;

@@ -10,9 +10,7 @@ import { SearchDrawer } from '@/features/search/components/SearchDrawer';
 import { QuickViewModal } from '@/features/quickview/components/QuickViewModal';
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants';
 import { ScrollToTop } from '@/components/shared/ScrollToTop';
-import { CompareBar } from '@/components/shared/CompareBar';
 import { PageLoader } from '@/components/shared/PageLoader';
-import { NewsletterPopup } from '@/components/shared/NewsletterPopup';
 
 const albertSans = Albert_Sans({
   subsets: ['latin'],
@@ -27,6 +25,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  robots: { index: false, follow: false },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
@@ -41,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" className={albertSans.variable}>
+    <html lang="fr" dir="ltr" className={albertSans.variable}>
       <body className="min-h-screen flex flex-col">
         <PageLoader />
         <Providers>
@@ -54,9 +53,7 @@ export default function RootLayout({
           <CartDrawer />
           <SearchDrawer />
           <QuickViewModal />
-          <CompareBar />
           <ScrollToTop />
-          <NewsletterPopup />
         </Providers>
       </body>
     </html>

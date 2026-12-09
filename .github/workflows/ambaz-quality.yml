@@ -1,0 +1,33 @@
+name: Ambaz template quality
+on:
+  push:
+    branches: [dev-02-ambaz]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 'ambaz-nextjs-v2-[Updated]'
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Install original template dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build original template
+        run: npm run build
+      - name: Lint original template
+        if: always()
+        run: npm run lint
+      - name: Audit original template dependencies
+        if: always()
+        run: npm audit --audit-level=high

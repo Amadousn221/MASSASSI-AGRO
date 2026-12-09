@@ -231,7 +231,7 @@ function useSlider(total: number) {
    GroceryAnnouncementBar
    ────────────────────────────────── */
 
-export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', textColor = '#fff', announcements }: { backgroundColor?: string; textColor?: string; announcements?: string[] } = {}) {
+export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', textColor = '#fff', announcements, professional = false }: { backgroundColor?: string; textColor?: string; announcements?: string[]; professional?: boolean } = {}) {
   const slides = announcements ?? defaultAnnouncements;
   const { current, direction, goNext, goPrev } = useSlider(slides.length);
   const [currencyOpen, setCurrencyOpen] = useState(false);
@@ -265,7 +265,7 @@ export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', t
       >
         {/* ── Column 1: Social Icons ── */}
         <div className="announce-social" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-          {socialLinks.map(({ name, Icon, href }) => (
+          {!professional && socialLinks.map(({ name, Icon, href }) => (
             <a
               key={name}
               href={href}
@@ -283,7 +283,7 @@ export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', t
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           <button
             onClick={goPrev}
-            aria-label="Previous announcement"
+            aria-label="Annonce précédente"
             style={{ background: 'none', border: 'none', color: textColor, cursor: 'pointer', display: 'flex', padding: 0, flexShrink: 0 }}
             onMouseEnter={(e) => { e.currentTarget.style.color = '#F15B41'; }}
             onMouseLeave={(e) => { e.currentTarget.style.color = textColor; }}
@@ -307,7 +307,7 @@ export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', t
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '16px',
+                    fontSize: '14px',
                     fontWeight: 500,
                     whiteSpace: 'nowrap',
                     transition: 'transform 600ms ease, opacity 600ms ease',
@@ -323,7 +323,7 @@ export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', t
 
           <button
             onClick={goNext}
-            aria-label="Next announcement"
+            aria-label="Annonce suivante"
             style={{ background: 'none', border: 'none', color: textColor, cursor: 'pointer', display: 'flex', padding: 0, flexShrink: 0 }}
             onMouseEnter={(e) => { e.currentTarget.style.color = '#F15B41'; }}
             onMouseLeave={(e) => { e.currentTarget.style.color = textColor; }}
@@ -334,6 +334,7 @@ export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', t
 
         {/* ── Column 3: Currency & Language Dropdowns ── */}
         <div className="announce-dropdowns" style={{ display: 'flex', alignItems: 'center', gap: '20px', justifyContent: 'flex-end' }}>
+          {professional ? <span>Sénégal · FCFA</span> : <>
           <Dropdown
             selected={selectedCurrency}
             options={currencies}
@@ -352,6 +353,7 @@ export function GroceryAnnouncementBar({ backgroundColor = 'rgb(27, 128, 87)', t
             onClose={closeLanguage}
             textColor={textColor}
           />
+          </>}
         </div>
       </div>
 

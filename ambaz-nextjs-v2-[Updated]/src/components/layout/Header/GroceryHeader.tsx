@@ -35,14 +35,6 @@ function IconShoppingBag() {
   );
 }
 
-function IconHeadphones({ size = 22 }: { size?: number }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
-      <path d="M22 17.0022C21.999 19.8731 19.9816 22.2726 17.2872 22.8616L16.6492 20.9476C17.8532 20.7511 18.8765 20.0171 19.4649 19H17C15.8954 19 15 18.1046 15 17V13C15 11.8954 15.8954 11 17 11H19.9381C19.446 7.05369 16.0796 4 12 4C7.92038 4 4.55399 7.05369 4.06189 11H7C8.10457 11 9 11.8954 9 13V17C9 18.1046 8.10457 19 7 19H4C2.89543 19 2 18.1046 2 17V12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12V12.9987V13V17V17.0013V17.0022ZM20 17V13H17V17H20ZM4 13V17H7V13H4Z" />
-    </svg>
-  );
-}
-
 function GroceryMobileIcons() {
   const { openSearch } = useUIStore();
   const openCartDrawer = useCartStore((s) => s.openDrawer);
@@ -55,14 +47,14 @@ function GroceryMobileIcons() {
     <div className="gh-mobile-icons">
       <button
         onClick={openSearch}
-        aria-label="Search"
+        aria-label="Rechercher"
         className="gh-mobile-icon-btn"
       >
         <IconSearch />
       </button>
       <button
         onClick={openCartDrawer}
-        aria-label="Open cart"
+        aria-label="Ouvrir le panier"
         className="gh-mobile-icon-btn gh-mobile-cart-btn"
       >
         <IconShoppingBag />
@@ -77,7 +69,7 @@ export function GroceryHeader() {
 
   return (
     <>
-      <GroceryAnnouncementBar />
+      <GroceryAnnouncementBar professional announcements={['Aperçu professionnel', 'Catalogue de démonstration']} />
 
       <header
         className="grocery-main-header"
@@ -97,13 +89,13 @@ export function GroceryHeader() {
             <div className="gh-col-left">
               <button
                 onClick={openMobileMenu}
-                aria-label="Open menu"
+                aria-label="Ouvrir le menu"
                 className="grocery-mobile-menu-btn"
               >
                 <IconMenu />
               </button>
               <span className="gh-desktop-logo">
-                <Logo href="/home/grocery-shop" />
+                <Logo href="/home/grocery-shop" src={null} alt="MASSASSI-AGRO" />
               </span>
             </div>
 
@@ -113,7 +105,7 @@ export function GroceryHeader() {
                 <SearchBar />
               </div>
               <span className="gh-mobile-logo">
-                <Logo href="/home/grocery-shop" />
+                <Logo href="/home/grocery-shop" src={null} alt="MASSASSI-AGRO" />
               </span>
             </div>
 
@@ -136,7 +128,7 @@ export function GroceryHeader() {
               display: 'grid',
               gridTemplateColumns: '20% 60% 20%',
               alignItems: 'center',
-              height: '75px',
+              height: '56px',
             }}
           >
             <div style={{ justifySelf: 'start', alignSelf: 'stretch', display: 'flex', alignItems: 'center' }}>
@@ -147,11 +139,7 @@ export function GroceryHeader() {
               <GroceryDesktopNav />
             </div>
 
-            <a href="tel:+842500888333" className="grocery-callus" style={{ justifySelf: 'end' }}>
-              <span className="grocery-callus-icon"><IconHeadphones size={22} /></span>
-              <span className="grocery-callus-label">Call Us:</span>
-              <span className="grocery-callus-number">+84 2500 888 33</span>
-            </a>
+            <span className="grocery-callus" style={{ justifySelf: 'end', fontSize: '14px' }}>Espace professionnel</span>
           </div>
         </div>
       </header>
@@ -180,7 +168,7 @@ export function GroceryHeader() {
 
         /* ── Desktop top row ── */
         .gh-top-inner {
-          height: 82px;
+          height: 70px;
           display: grid;
           grid-template-columns: 1fr 2fr 1fr;
           align-items: center;
@@ -268,7 +256,7 @@ export function GroceryHeader() {
         /* ── Mobile icons (right side) ── */
         .gh-mobile-icons {
           align-items: center;
-          gap: 18px;
+          gap: 10px;
         }
         .gh-mobile-icon-btn {
           display: flex;
@@ -292,7 +280,7 @@ export function GroceryHeader() {
           height: 18px;
           padding: 0 4px;
           border-radius: 9999px;
-          background-color: #e11d48;
+          background-color: #1B8057;
           color: #fff;
           font-size: 10px;
           font-weight: 700;
