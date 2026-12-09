@@ -23,7 +23,9 @@ export function StoreHeader() {
           <span className="brand-mark" aria-hidden="true">
             M
           </span>
-          <span>MASSASSI<span className="brand-accent">AGRO</span></span>
+          <span>
+            MASSASSI<span className="brand-accent">AGRO</span>
+          </span>
         </Link>
         <nav className="primary-nav" aria-label="Navigation principale">
           {links.map((link) => (
@@ -36,7 +38,11 @@ export function StoreHeader() {
             </Link>
           ))}
         </nav>
-        <Link className="basket-link" href="/panier" aria-label="Voir la sélection">
+        <Link
+          className="basket-link"
+          href="/panier"
+          aria-label="Voir la sélection"
+        >
           Panier <span aria-live="polite">{selectionCount(selection)}</span>
         </Link>
       </div>

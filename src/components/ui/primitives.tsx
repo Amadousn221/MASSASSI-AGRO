@@ -11,7 +11,10 @@ export function ActionLink({
   secondary?: boolean;
 }) {
   return (
-    <Link className={secondary ? "button button-secondary" : "button"} href={href}>
+    <Link
+      className={secondary ? "button button-secondary" : "button"}
+      href={href}
+    >
       {children}
     </Link>
   );

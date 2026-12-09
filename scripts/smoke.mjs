@@ -48,7 +48,14 @@ try {
   assert.equal(home.status, 200);
   assert.match(await home.text(), /MASSASSI-AGRO/);
   assert.equal(home.headers.get("x-content-type-options"), "nosniff");
-  for (const path of ["/catalogue", "/catalogue/DEMO-01", "/panier", "/commandes", "/compte", "/admin"]) {
+  for (const path of [
+    "/catalogue",
+    "/catalogue/DEMO-01",
+    "/panier",
+    "/commandes",
+    "/compte",
+    "/admin",
+  ]) {
     const page = await fetch(base + path);
     assert.equal(page.status, 200, path);
     assert.match(await page.text(), /MASSASSI-AGRO|MASSASSI/);

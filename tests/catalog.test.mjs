@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { changeQuantity, filterProducts, selectionCount } from "../src/features/demo/catalog.ts";
+import {
+  changeQuantity,
+  filterProducts,
+  selectionCount,
+} from "../src/features/demo/catalog.ts";
 
 test("filters by category and case-insensitive query", () => {
   assert.equal(filterProducts(" OIGNON ", "Légumes").length, 1);

@@ -35,7 +35,11 @@ export default function HomePage() {
         </div>
         <div className="product-grid">
           {products.slice(0, 4).map((product) => (
-            <Link key={product.sku} className="product-preview" href={"/catalogue/" + product.sku}>
+            <Link
+              key={product.sku}
+              className="product-preview"
+              href={"/catalogue/" + product.sku}
+            >
               <div className="product-image">
                 <ProductArt kind={product.illustration} />
               </div>
@@ -51,9 +55,18 @@ export default function HomePage() {
           <h2>Un approvisionnement organisé autour de vos besoins.</h2>
         </div>
         <ol>
-          <li><strong>01</strong><span>Préparer votre sélection</span></li>
-          <li><strong>02</strong><span>Confirmer les conditions avec notre équipe</span></li>
-          <li><strong>03</strong><span>Planifier le retrait ou la livraison</span></li>
+          <li>
+            <strong>01</strong>
+            <span>Préparer votre sélection</span>
+          </li>
+          <li>
+            <strong>02</strong>
+            <span>Confirmer les conditions avec notre équipe</span>
+          </li>
+          <li>
+            <strong>03</strong>
+            <span>Planifier le retrait ou la livraison</span>
+          </li>
         </ol>
       </section>
     </>
