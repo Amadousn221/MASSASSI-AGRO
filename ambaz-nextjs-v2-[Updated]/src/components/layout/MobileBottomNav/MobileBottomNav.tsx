@@ -310,44 +310,44 @@ export function MobileBottomNav() {
   const cartCount = cartCountForStorefront(cartItems, storefront);
 
   return (
-    <nav className="mbn-bar" aria-label="Primary mobile navigation">
+    <nav className="mbn-bar" aria-label="Navigation mobile">
       <div className="container-main mbn-inner">
-        <Link href={homeHref} className="mbn-item" aria-label="Home">
+        <Link href={homeHref} className="mbn-item" aria-label="Accueil">
           <IconHome />
-          <span className="mbn-label">Home</span>
+          <span className="mbn-label">Accueil</span>
         </Link>
 
         <button
           type="button"
           className="mbn-item"
           onClick={openSearch}
-          aria-label="Open search"
+          aria-label="Rechercher"
         >
           <IconSearch />
-          <span className="mbn-label">Search</span>
+          <span className="mbn-label">Recherche</span>
         </button>
 
-        <Link href={shopHref} className="mbn-item" aria-label="Shop">
+        <Link href={shopHref} className="mbn-item" aria-label="Catalogue">
           <IconShop />
-          <span className="mbn-label">Shop</span>
+          <span className="mbn-label">Catalogue</span>
         </Link>
 
         <button
           type="button"
           className="mbn-item"
           onClick={openCart}
-          aria-label="Open cart"
+          aria-label="Ouvrir le panier"
         >
           <span className="mbn-icon-wrap">
             <IconCart />
             <span className="mbn-badge">{cartCount}</span>
           </span>
-          <span className="mbn-label">cart</span>
+          <span className="mbn-label">Panier</span>
         </button>
 
-        <Link href={accountHref} className="mbn-item" aria-label="Account">
+        <Link href={accountHref} className="mbn-item" aria-label="Mon compte">
           <IconAccount />
-          <span className="mbn-label">account</span>
+          <span className="mbn-label">Compte</span>
         </Link>
       </div>
 

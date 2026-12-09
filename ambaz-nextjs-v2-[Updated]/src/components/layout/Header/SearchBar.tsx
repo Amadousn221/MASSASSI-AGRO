@@ -31,16 +31,16 @@ export function SearchBar() {
     >
       <input
         type="text"
-        placeholder="What are you looking for..."
+        placeholder="Rechercher un produit…"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         onClick={openSearch}
-        aria-label="Search"
+        aria-label="Rechercher"
         className="hdr-search-input"
       />
       <button
         type="submit"
-        aria-label="Submit search"
+        aria-label="Lancer la recherche"
         className="hdr-search-btn"
       >
         <IconSearch size={22} />

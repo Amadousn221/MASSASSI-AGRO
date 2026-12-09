@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-const ACCENT = '#c96742';
+const ACCENT = '#1B8057';
 const DARK = '#111111';
 
 function EyeIcon() {
@@ -41,7 +41,7 @@ export function LoginPageContent() {
   return (
     <>
       <div className="li-hero">
-        <h1 className="li-hero-title">Log in</h1>
+        <h1 className="li-hero-title">Connexion</h1>
       </div>
 
       <div className="container-main" style={{ paddingTop: '6rem', paddingBottom: '8rem' }}>
@@ -49,11 +49,12 @@ export function LoginPageContent() {
 
           {/* ── Left: Login form ── */}
           <section>
-            <h2 className="li-heading">Log in</h2>
+            <h2 className="li-heading">Connexion</h2>
             <form className="li-form" onSubmit={(e) => e.preventDefault()}>
               <input
                 type="email"
-                placeholder="Email *"
+                placeholder="Adresse e-mail *"
+                disabled
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -62,7 +63,8 @@ export function LoginPageContent() {
               <div className="au-pw-wrap">
                 <input
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Password *"
+                  placeholder="Mot de passe *"
+                  disabled
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -72,7 +74,7 @@ export function LoginPageContent() {
                   type="button"
                   className="au-eye-btn"
                   onClick={() => setShowPassword((s) => !s)}
-                  aria-label="Toggle password"
+                  aria-label="Afficher ou masquer le mot de passe"
                 >
                   {showPassword ? <EyeOffIcon /> : <EyeIcon />}
                 </button>
@@ -80,27 +82,24 @@ export function LoginPageContent() {
 
               <div>
                 <Link href="/reset-password" className="li-forgot">
-                  Forgot your password?
+                  Mot de passe oublié ?
                 </Link>
               </div>
 
               <div>
-                <button type="submit" className="li-submit">Log in</button>
+                <button type="submit" className="li-submit" disabled>Connexion indisponible</button>
               </div>
             </form>
           </section>
 
           {/* ── Right: New user ── */}
           <section>
-            <h2 className="li-heading">I&apos;m new here</h2>
+            <h2 className="li-heading">Nouveau professionnel</h2>
             <p className="li-new-text">
-              Sign up for early{' '}
-              <span style={{ color: ACCENT }}>Sale</span>{' '}
-              access plus tailored new arrivals, trends and promotions. To opt out,
-              click unsubscribe in our emails.
+              Les comptes professionnels seront disponibles après activation de l’authentification.
             </p>
             <Link href="/register" className="li-register-link">
-              Register <ArrowDiag />
+              Inscription <ArrowDiag />
             </Link>
           </section>
 

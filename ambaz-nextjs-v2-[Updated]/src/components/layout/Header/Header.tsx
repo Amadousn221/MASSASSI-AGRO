@@ -69,6 +69,7 @@ export function Header() {
   }
 
   if (
+    pathname === '/' || ['/cart', '/login', '/register', '/reset-password', '/checkout'].includes(pathname ?? '') ||
     pathname?.startsWith('/home/grocery-shop') ||
     pathname?.startsWith('/grocery/')
   ) {

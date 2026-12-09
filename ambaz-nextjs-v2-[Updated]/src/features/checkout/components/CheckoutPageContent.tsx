@@ -262,9 +262,9 @@ export function CheckoutPageContent() {
             {/* Place order */}
             <button
               className="co-place-order"
-              disabled={!agreeTerms}
+              disabled
             >
-              Place order
+              Commande indisponible — démonstration
             </button>
 
           </aside>

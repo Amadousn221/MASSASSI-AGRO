@@ -403,11 +403,11 @@ export function MobileNav() {
               WebkitTapHighlightColor: 'transparent',
             }}
           >
-            Categories
+            {storefront === 'grocery' ? 'Catégories' : 'Categories'}
           </button>
           <button
             onClick={close}
-            aria-label="Close menu"
+            aria-label="Fermer le menu"
             style={{ marginLeft: 'auto', width: '44px', height: '44px', border: 'none', background: 'transparent', color: '#222', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             <IconClose size={26} />
@@ -421,7 +421,7 @@ export function MobileNav() {
           </Link>
           <button
             onClick={close}
-            aria-label="Close menu"
+            aria-label="Fermer le menu"
             style={{ width: '44px', height: '44px', marginRight: '-4px', border: 'none', background: 'transparent', color: accent.text, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             <IconClose size={30} />
@@ -527,7 +527,7 @@ export function MobileNav() {
           </nav>
 
           {/* Wishlist row */}
-          <Link
+          {storefront !== 'grocery' && <Link
             href={wishlistHref}
             onClick={close}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '18px 20px', borderBottom: '1px solid #eee', color: accent.text, textDecoration: 'none', fontSize: '15px', fontWeight: 500 }}
@@ -541,10 +541,10 @@ export function MobileNav() {
               </span>
             </span>
             Wishlist
-          </Link>
+          </Link>}
 
           {/* My account block */}
-          <div style={{ padding: '28px 20px 20px' }}>
+          {storefront !== 'grocery' && <div style={{ padding: '28px 20px 20px' }}>
             <h4 style={{ fontSize: '22px', fontWeight: 700, color: accent.text, margin: '0 0 18px' }}>My account</h4>
             <button
               type="button"
@@ -561,7 +561,7 @@ export function MobileNav() {
             >
               Register
             </button>
-          </div>
+          </div>}
         </>
       )}
 

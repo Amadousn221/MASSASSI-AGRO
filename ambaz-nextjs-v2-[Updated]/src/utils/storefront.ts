@@ -405,6 +405,7 @@ export function isPodProductId(id: string | null | undefined): boolean {
 
 export function getStorefrontFromPath(pathname: string | null | undefined): Storefront {
   if (!pathname) return 'fashion';
+  if (['/', '/cart', '/login', '/register', '/reset-password', '/checkout'].includes(pathname)) return 'grocery';
   if (pathname.startsWith('/nutrition/') || pathname.startsWith('/home/nutrition-shop')) {
     return 'nutrition';
   }
