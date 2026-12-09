@@ -2,8 +2,8 @@
 Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
-- État global : CADRAGE TECHNIQUE — dossier DEV-00 livré à distance ; clôture bloquée.
-- Lot actif : DEV-00 ; autorisé par le PO le 2026-12-09. Mission : docs/missions/DEV-00.md. Dossier documentaire livré par ChatGPT ; audit Windows et validation PO en attente.
+- État global : INITIALISATION TECHNIQUE — DEV-01 autorisé ; réserves DEV-00 conservées.
+- Lot actif : DEV-01 ; GO PO le 2026-12-09. Rapport docs/reports/DEV-01.md. Installation et CI en attente.
 - Lots validés : 0/12. Aucun développement applicatif confirmé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
@@ -16,7 +16,7 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 | ID | Lot | Dépendances | Statut initial |
 |---|---|---|---|
 | DEV-00 | Cadrage MVP et décisions techniques | Aucune | BLOQUÉ |
-| DEV-01 | Socle local et qualité | DEV-00 | À FAIRE |
+| DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | EN COURS |
 | DEV-02 | Design system et interfaces de référence | DEV-01 | À FAIRE |
 | DEV-03 | Données, identité et permissions | DEV-02 | À FAIRE |
 | DEV-04 | Site public | DEV-03 | À FAIRE |
@@ -153,3 +153,6 @@ Les éléments métier nécessaires à un lot sont des prérequis bloquants de c
 - Prochaine action autorisée
 
 Enregistrer le rapport dans docs/reports/DEV-XX.md et reporter son chemin ici. Ne jamais modifier rétroactivement une preuve ni marquer un lot validé sans accord.
+
+## Mise à jour DEV-01 — 2026-12-09
+GO PO pour initialisation ; scaffold livré, lockfile et CI à vérifier. Aucun déploiement, aucun lot artificiellement clôturé.

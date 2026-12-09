@@ -3,4 +3,16 @@
 .env*
 !.env.example
 .DS_Store
-
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+*.pem
+*.key
+*.p12
+*.log
+Thumbs.db
+.vercel/
+.supabase/

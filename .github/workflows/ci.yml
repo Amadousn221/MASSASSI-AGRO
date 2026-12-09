@@ -1,0 +1,42 @@
+name: DEV-01 quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Install pinned pnpm
+        run: npm install --global pnpm@12.23.0
+      - name: Install dependencies
+        run: |
+          if test -f pnpm-lock.yaml; then
+            pnpm install --frozen-lockfile
+          else
+            echo "::warning::Bootstrap only: lockfile not yet committed"
+            pnpm install --no-frozen-lockfile
+          fi
+      - name: Save bootstrap lockfile
+        if: always() && hashFiles('pnpm-lock.yaml') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pnpm-lock
+          path: pnpm-lock.yaml
+      - name: Verify
+        run: pnpm verify
+      - name: Audit dependencies
+        run: pnpm audit --audit-level high
+      - name: Require committed lockfile
+        run: git ls-files --error-unmatch pnpm-lock.yaml
