@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Cairo } from 'next/font/google';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { FOOTER_LINKS } from '@/lib/constants';
+import { getStorefrontFromPath } from '@/utils/storefront';
 
 const cairo = Cairo({
   subsets: ['latin', 'arabic'],
@@ -121,6 +122,7 @@ function PaymentIcons() {
 /* ── Footer Component ── */
 export function Footer() {
   const pathname = usePathname();
+  const professional = getStorefrontFromPath(pathname) === 'grocery';
   const isPizza = pathname?.startsWith('/pizza') || pathname?.startsWith('/home/pizza-shop');
   const isRtlDemo = pathname?.startsWith('/home/rtl-demo-shop');
   const isMegastore = pathname?.startsWith('/megastore') || pathname?.startsWith('/home/megastore-shop');
@@ -150,13 +152,13 @@ export function Footer() {
     >
       {/* ═══ TOP ═══ */}
       <div className="container-main" style={{ paddingTop: isPizza ? '80px' : '30px', paddingBottom: isPizza ? '80px' : '30px' }}>
-        <div className="footer-grid">
-          <FooterColumn id="about" title="About us" expanded={!!openCols.about} onToggle={() => toggleCol('about')} isPizza={isPizza}>
+        <div className="footer-grid" style={professional ? { gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '20px' } : undefined}>
+          <FooterColumn id="about" title={professional ? 'MASSASSI-AGRO' : 'About us'} expanded={!!openCols.about} onToggle={() => toggleCol('about')} isPizza={isPizza}>
             <p style={{ fontSize: '15px', color: fc.text, lineHeight: 1.7, marginBottom: '20px' }}>
-              The exciting contemporary brand Suruchi is known for its attention to detail and premium graphics.
+              {professional ? 'Approvisionnement agricole pour les professionnels. Aperçu en développement.' : 'The exciting contemporary brand Suruchi is known for its attention to detail and premium graphics.'}
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-              {socials.map(({ Icon, label }) => (
+              {!professional && socials.map(({ Icon, label }) => (
                 <a key={label} href="#" aria-label={label} style={{ color: fc.icon, display: 'flex', transition: 'color 200ms ease' }}
                   onMouseEnter={(e) => { e.currentTarget.style.color = fc.linkHover; }}
                   onMouseLeave={(e) => { e.currentTarget.style.color = fc.icon; }}
@@ -165,9 +167,9 @@ export function Footer() {
             </div>
           </FooterColumn>
 
-          <FooterColumn id="quick" title="Quick Links" expanded={!!openCols.quick} onToggle={() => toggleCol('quick')} isPizza={isPizza}>
+          <FooterColumn id="quick" title={professional ? 'Navigation' : 'Quick Links'} expanded={!!openCols.quick} onToggle={() => toggleCol('quick')} isPizza={isPizza}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {FOOTER_LINKS.quickLinks.map((link) => (
+              {(professional ? [{ label: 'Accueil', href: '/home/grocery-shop' }, { label: 'Catalogue', href: '/grocery/shop' }] : FOOTER_LINKS.quickLinks).map((link) => (
                 <Link key={link.label} href={link.href} style={{ fontSize: '15px', color: fc.text, textDecoration: 'none', transition: 'color 200ms ease' }}
                   onMouseEnter={(e) => { e.currentTarget.style.color = fc.linkHover; }}
                   onMouseLeave={(e) => { e.currentTarget.style.color = fc.text; }}
@@ -176,9 +178,9 @@ export function Footer() {
             </div>
           </FooterColumn>
 
-          <FooterColumn id="company" title="Company" expanded={!!openCols.company} onToggle={() => toggleCol('company')} isPizza={isPizza}>
+          <FooterColumn id="company" title={professional ? 'Espace professionnel' : 'Company'} expanded={!!openCols.company} onToggle={() => toggleCol('company')} isPizza={isPizza}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {FOOTER_LINKS.company.map((link) => (
+              {(professional ? [{ label: 'Mon compte', href: '/login' }, { label: 'Panier', href: '/cart' }] : FOOTER_LINKS.company).map((link) => (
                 <Link key={link.label} href={link.href} style={{ fontSize: '15px', color: fc.text, textDecoration: 'none', transition: 'color 200ms ease' }}
                   onMouseEnter={(e) => { e.currentTarget.style.color = fc.linkHover; }}
                   onMouseLeave={(e) => { e.currentTarget.style.color = fc.text; }}
@@ -187,7 +189,7 @@ export function Footer() {
             </div>
           </FooterColumn>
 
-          <FooterColumn id="newsletter" title="Newsletter" expanded={!!openCols.newsletter} onToggle={() => toggleCol('newsletter')} isPizza={isPizza}>
+          {!professional && <FooterColumn id="newsletter" title="Newsletter" expanded={!!openCols.newsletter} onToggle={() => toggleCol('newsletter')} isPizza={isPizza}>
             <p style={{ fontSize: '15px', color: fc.text, lineHeight: 1.7, marginBottom: '20px' }}>
               Write your email first to know about any information.
             </p>
@@ -199,7 +201,7 @@ export function Footer() {
                 onMouseLeave={(e) => { e.currentTarget.style.color = fc.icon; }}
               ><IconArrowRight /></button>
             </div>
-          </FooterColumn>
+          </FooterColumn>}
         </div>
       </div>
 
@@ -210,8 +212,10 @@ export function Footer() {
       <div className="container-main" style={{ paddingTop: isPizza ? '40px' : '24px', paddingBottom: isPizza ? '40px' : '24px' }}>
         <div className="footer-bottom-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', alignItems: 'center' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px', rowGap: '10px' }}>
+            {professional ? <span>Sénégal · FCFA · Français</span> : <>
             <UpwardDropdown selected={currency} options={['Bangladesh USD $', 'Canada USD $', 'Germany USD $', 'Netherlands USD $', 'Norway USD $', 'United Kingdom USD $', 'United States USD $']} onSelect={setCurrency} isRtl={isRtlDemo} textColor={isMegastore ? '#111' : undefined} itemColor={isMegastore ? '#111' : undefined} triggerClassName={isMegastore ? 'mega-footer-dd-trigger' : undefined} itemClassName={isMegastore ? 'mega-footer-dd-item' : undefined} />
             <UpwardDropdown selected={language} options={['English', 'Español', 'Português (brasil)', 'Français']} onSelect={setLanguage} isRtl={isRtlDemo} textColor={isMegastore ? '#111' : undefined} itemColor={isMegastore ? '#111' : undefined} triggerClassName={isMegastore ? 'mega-footer-dd-trigger' : undefined} itemClassName={isMegastore ? 'mega-footer-dd-item' : undefined} />
+            </>}
             {isMegastore && (
               <style>{`
                 /* Defensive override — guarantees #111 even if some future
@@ -238,12 +242,12 @@ export function Footer() {
 
           {/* Center: Copyright */}
           <p style={{ fontSize: '14px', color: fc.text, textAlign: 'center' }}>
-            © 2026, Powered by HookThemes
+            {professional ? "MASSASSI-AGRO · Aperçu" : "© 2026, Powered by HookThemes"}
           </p>
 
           {/* Right: Payment icons */}
           <div style={{ justifySelf: 'end' }}>
-            <PaymentIcons />
+            {!professional && <PaymentIcons />}
           </div>
         </div>
       </div>
@@ -283,7 +287,7 @@ export function Footer() {
              padding — keeps spacing consistent whether a panel is open or
              closed, and avoids margin collapse surprises. */
           .footer-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: 1fr !important;
             gap: 0;
           }
           .ft-col {

@@ -476,6 +476,7 @@ export function ShopPageContent({
 
   const { data, isLoading } = useProducts({
     page: currentPage,
+    q: searchParams.get('q') || undefined,
     limit: PRODUCTS_PER_PAGE,
     sort,
     category: category || undefined,
@@ -518,7 +519,7 @@ export function ShopPageContent({
       <div className="container-main" style={{ paddingTop: '30px' }}>
         <div style={{ backgroundColor: theme.headerBg, borderRadius: '10px', height: '120px', display: 'flex', alignItems: 'center', padding: '0 40px' }}>
           <div>
-            <h1 style={{ fontSize: '36px', fontWeight: 700, color: theme.textColor, marginBottom: '6px' }}>{title}</h1>
+            <h1 style={{ fontSize: 'clamp(22px, 4vw, 36px)', fontWeight: 700, color: theme.textColor, marginBottom: '6px' }}>{title}</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '15px' }}>
               <Link href={homeHref} style={{ color: theme.mutedColor, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{homeLabel}</Link>
               <span style={{ color: '#bbb' }}>/</span>

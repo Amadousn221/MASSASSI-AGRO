@@ -46,8 +46,8 @@ const fashionSuggestionPages = [
 ];
 
 const grocerySuggestionPages = [
-  { label: 'About us', href: '/grocery/about' },
-  { label: 'Store Location', href: '/grocery/store-location' },
+  { label: 'Accueil', href: '/home/grocery-shop' },
+  { label: 'Catalogue', href: '/grocery/shop' },
 ];
 
 const petFoodSuggestionPages = [
@@ -244,7 +244,7 @@ export function SearchDrawer() {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="What are you looking for..."
+              placeholder="Rechercher un produit…"
               autoFocus={searchOpen}
               style={{
                 flex: 1,
@@ -264,7 +264,7 @@ export function SearchDrawer() {
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '12px', color: '#666', lineHeight: 1,
                 }}
-                aria-label="Clear search"
+                aria-label="Effacer la recherche"
               >
                 ×
               </button>
@@ -275,7 +275,7 @@ export function SearchDrawer() {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 background: 'none', border: 'none', cursor: 'pointer', color: '#222',
               }}
-              aria-label="Close search"
+              aria-label="Fermer la recherche"
             >
               <IconClose size={24} />
             </button>
@@ -291,7 +291,7 @@ export function SearchDrawer() {
               {/* Popular searches */}
               <div style={{ paddingTop: '24px', marginBottom: '24px' }}>
                 <h4 style={{ fontSize: '20px', fontWeight: 700, color: '#222', marginBottom: '14px' }}>
-                  Popular searches:
+                  Suggestions de recherche
                 </h4>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
                   {popularTerms.map((term) => (
@@ -314,7 +314,7 @@ export function SearchDrawer() {
 
               {/* Most searched products */}
               <h4 style={{ fontSize: '24px', fontWeight: 700, color: '#222', marginBottom: '16px' }}>
-                Most searched products:
+                Produits de démonstration
               </h4>
 
               <div>
@@ -338,13 +338,13 @@ export function SearchDrawer() {
                         {product.name}
                       </p>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        {product.compareAtPrice && (
+                        {storefront !== 'grocery' && product.compareAtPrice && (
                           <span style={{ fontSize: '14px', color: '#999', textDecoration: 'line-through' }}>
                             {formatPrice(product.compareAtPrice)}
                           </span>
                         )}
                         <span style={{ fontSize: '15px', fontWeight: 600, color: '#222' }}>
-                          {formatPrice(product.price)}
+                          {storefront === 'grocery' ? 'Tarif à confirmer' : formatPrice(product.price)}
                         </span>
                       </div>
                     </div>
@@ -412,7 +412,7 @@ export function SearchDrawer() {
               {/* Products */}
               <div style={{ paddingBottom: '10px', borderBottom: '1px solid #e5e5e5', marginBottom: '12px' }}>
                 <span style={{ fontSize: '12px', fontWeight: 700, color: '#888', letterSpacing: '2px', textTransform: 'uppercase' }}>
-                  PRODUCTS
+                  PRODUITS
                 </span>
               </div>
 
@@ -440,13 +440,13 @@ export function SearchDrawer() {
                         {product.name}
                       </p>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        {product.compareAtPrice && (
+                        {storefront !== 'grocery' && product.compareAtPrice && (
                           <span style={{ fontSize: '14px', color: '#999', textDecoration: 'line-through' }}>
                             {formatPrice(product.compareAtPrice)}
                           </span>
                         )}
                         <span style={{ fontSize: '15px', fontWeight: 600, color: '#222' }}>
-                          {formatPrice(product.price)}
+                          {storefront === 'grocery' ? 'Tarif à confirmer' : formatPrice(product.price)}
                         </span>
                       </div>
                     </div>
@@ -470,7 +470,7 @@ export function SearchDrawer() {
               onClick={closeSearch}
               style={{ fontSize: '14px', color: '#F15B41', textDecoration: 'underline', fontWeight: 500 }}
             >
-              Search for &quot;{query}&quot;
+              Rechercher « {query} »
             </Link>
             <Link
               href={`${shopHref}?q=${encodeURIComponent(query)}`}

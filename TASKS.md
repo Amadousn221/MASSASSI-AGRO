@@ -175,3 +175,9 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [ ] Vérifier build et recette du vrai template avec son environnement et dépendances ; CI racine ne couvre pas Ambaz.
 - [ ] Examiner droits de réutilisation/distribution avant mise en service ; report demandé par PO.
 - [ ] Valider direction visuelle et plan d'intégration au socle ; DEV-03 non commencé.
+
+### DEV-02-AMBAZ — Adaptation navigation
+- [x] Accueil redirigé vers Grocery Shop ; header, logo provisoire via Logo existant, annonce, catégories, navigation mobile, recherche et métadonnées adaptés en place.
+- [x] Footer simplifié ; désactivation de l'envoi de commande et des champs de connexion de démonstration ; retrait des overlays newsletter/comparaison.
+- [ ] Vérifier build et audit du template avec son package-lock npm existant (CI dédiée).
+- [ ] Adapter cartes, filtres, prix, détails produit, panier et autres formulaires ; aucune donnée de démonstration à considérer comme une offre réelle.
