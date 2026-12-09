@@ -10,7 +10,6 @@ import { FeaturedSlider, type FeaturedCardTheme } from '@/features/home/componen
 import { MobileFilterDrawer, IconFilter } from './MobileFilterDrawer';
 import { PriceRangeSlider } from './PriceRangeSlider';
 import { GroceryFeaturedSlider } from '@/features/grocery-shop/components/GroceryFeaturedSlider';
-import { GroceryShopFAQ } from '@/features/grocery-shop/components/GroceryShopFAQ';
 import { SORT_OPTIONS, PRODUCTS_PER_PAGE } from '@/lib/constants';
 import type { FiltersData } from '@/types/common';
 import type { Product } from '@/types/product';
@@ -173,7 +172,8 @@ function FilterTag({ label, onRemove }: { label: string; onRemove: () => void })
 
 /* ── Filter Sidebar ── */
 
-function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, onPriceChange, onRemoveAll }: {
+function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, onPriceChange, onRemoveAll, professional = false }: {
+  professional?: boolean;
   filters: FiltersData | undefined;
   selectedFilters: Record<string, string>;
   onFilterChange: (key: string, value: string) => void;
@@ -199,16 +199,16 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
   if (selectedFilters.brand) activeFilterTags.push({ label: `More filters: ${selectedFilters.brand}`, key: 'brand' });
   if (selectedFilters.color) activeFilterTags.push({ label: `Color: ${selectedFilters.color}`, key: 'color' });
   if (selectedFilters.size) activeFilterTags.push({ label: `Size: ${selectedFilters.size}`, key: 'size' });
-  if (selectedFilters.category) activeFilterTags.push({ label: `Category: ${selectedFilters.category}`, key: 'category' });
+  if (selectedFilters.category) activeFilterTags.push({ label: `${professional ? 'Catégorie' : 'Category'}: ${selectedFilters.category}`, key: 'category' });
 
   return (
     <div style={{ backgroundColor: theme.sidebarBg, borderRadius: '8px', padding: '28px', overflow: 'hidden' }}>
       {/* Header with Remove all */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-        <h3 className="filter-group-title" style={{ fontSize: '20px', fontWeight: 700, color: theme.textColor, margin: 0 }}>Filter:</h3>
+        <h3 className="filter-group-title" style={{ fontSize: '20px', fontWeight: 700, color: theme.textColor, margin: 0 }}>{professional ? 'Filtres' : 'Filter:'}</h3>
         {hasActiveFilters && (
           <button className="filter-remove-all" onClick={onRemoveAll} style={{ fontSize: '14px', color: '#F15B41', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 500 }}>
-            Remove all
+            {professional ? 'Réinitialiser' : 'Remove all'}
           </button>
         )}
       </div>
@@ -229,6 +229,13 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
         </div>
       )}
 
+      {professional ? (
+        <FilterGroup title="Catégories">
+          {filters.categories.map((c) => (
+            <FilterCheckbox key={c.name} label={({ 'Fresh Fruits': 'Fruits', Vegetables: 'Légumes', Grocery: 'Épicerie' } as Record<string, string>)[c.name] ?? c.name} count={c.count} checked={selectedFilters.category === c.name} onChange={() => onFilterChange('category', selectedFilters.category === c.name ? '' : c.name)} />
+          ))}
+        </FilterGroup>
+      ) : (<>
       <FilterGroup title="Availability">
         <FilterCheckbox label="In stock" count={filters.categories.reduce((s, c) => s + c.count, 0)} checked={selectedFilters.availability === 'in-stock'} onChange={() => onFilterChange('availability', selectedFilters.availability === 'in-stock' ? '' : 'in-stock')} />
         <FilterCheckbox label="Out of stock" count={0} checked={selectedFilters.availability === 'out-of-stock'} onChange={() => onFilterChange('availability', selectedFilters.availability === 'out-of-stock' ? '' : 'out-of-stock')} />
@@ -289,6 +296,7 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
           </button>
         )}
       </FilterGroup>
+      </>)}
     </div>
   );
 }
@@ -418,6 +426,8 @@ export function ShopPageContent({
   shopTheme,
   renderCard,
 }: ShopPageContentProps = {}) {
+  const professional = cardVariant === 'grocery';
+  const sortOptions = professional ? [{ label: 'Par défaut', value: 'featured' }, { label: 'Nom : A–Z', value: 'name-asc' }, { label: 'Nom : Z–A', value: 'name-desc' }] : SORT_OPTIONS;
   const theme: ShopPageTheme = { ...DEFAULT_THEME, ...shopTheme };
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -456,14 +466,15 @@ export function ShopPageContent({
   }, [router, searchParams, basePath]);
 
   const currentPage = parseInt(searchParams.get('page') || '1');
-  const sort = searchParams.get('sort') || 'featured';
+  const requestedSort = searchParams.get('sort') || 'featured';
+  const sort = sortOptions.some((option) => option.value === requestedSort) ? requestedSort : 'featured';
   const category = searchParams.get('category') || '';
   const collection = searchParams.get('collection') || '';
-  const brand = searchParams.get('brand') || '';
-  const color = searchParams.get('color') || '';
-  const size = searchParams.get('size') || '';
-  const availability = searchParams.get('availability') || '';
-  const minPrice = searchParams.get('minPrice') ? parseInt(searchParams.get('minPrice')!) : 0;
+  const brand = professional ? '' : searchParams.get('brand') || '';
+  const color = professional ? '' : searchParams.get('color') || '';
+  const size = professional ? '' : searchParams.get('size') || '';
+  const availability = professional ? '' : searchParams.get('availability') || '';
+  const minPrice = !professional && searchParams.get('minPrice') ? parseInt(searchParams.get('minPrice')!) : 0;
   // No hardcoded numeric ceiling here — storefronts' real max prices vary
   // wildly (e.g. $100 for grocery vs $890 for megastore), so a fixed
   // fallback like 550 either clips valid megastore prices or, worse,
@@ -471,7 +482,7 @@ export function ShopPageContent({
   // slider's fill track past 100% on first load. `undefined` means "no
   // user-set ceiling" — the API applies no upper bound, and the slider's
   // displayed value falls back to the real fetched max (see displayMaxPrice).
-  const maxPriceParam = searchParams.get('maxPrice');
+  const maxPriceParam = professional ? null : searchParams.get('maxPrice');
   const maxPrice = maxPriceParam ? parseInt(maxPriceParam) : undefined;
 
   const { data, isLoading } = useProducts({
@@ -563,7 +574,7 @@ export function ShopPageContent({
             aria-label="Open filter and sort"
           >
             <IconFilter size={18} />
-            <span>Filter and sort</span>
+            <span>{professional ? 'Filtrer et trier' : 'Filter and sort'}</span>
           </button>
 
           {/* Right: Sort + count (desktop).
@@ -580,7 +591,7 @@ export function ShopPageContent({
                 }}
               >
                 <IconSort />
-                SORT BY
+                {professional ? 'TRIER PAR' : 'SORT BY'}
               </button>
 
               {sortOpen && (
@@ -593,7 +604,7 @@ export function ShopPageContent({
                     animation: 'slideUp 200ms ease-out',
                   }}
                 >
-                  {SORT_OPTIONS.map((o) => (
+                  {sortOptions.map((o) => (
                     <label
                       key={o.value}
                       className="sort-dropdown-item"
@@ -621,7 +632,7 @@ export function ShopPageContent({
                 <span className="filter-spinner" style={{ width: '18px', height: '18px', borderWidth: '2px' }} />
               ) : (
                 <span style={{ animation: 'filterFadeIn 400ms ease' }}>
-                  {data?.pagination ? `${data.pagination.totalProducts} products` : ''}
+                  {data?.pagination ? `${data.pagination.totalProducts} ${professional ? 'produits' : 'products'}` : ''}
                 </span>
               )}
             </span>
@@ -633,6 +644,7 @@ export function ShopPageContent({
           {/* Sidebar — hidden at <=749px (replaced by mobile drawer) */}
           <div className="shop-sidebar" style={{ width: '290px', flexShrink: 0 }}>
             <FilterSidebar
+              professional={professional}
               filters={data?.filters}
               selectedFilters={{ category, brand, color, size, availability }}
               onFilterChange={handleFilterChange}
@@ -681,6 +693,7 @@ export function ShopPageContent({
               }
             </div>
 
+            {!isLoading && !filterLoading && data?.products.length === 0 && <p role="status" style={{ padding: '32px 0' }}>{professional ? 'Aucun produit ne correspond à votre recherche.' : 'No products found.'}</p>}
             {!filterLoading && data?.pagination && (
               <ShopPagination
                 currentPage={data.pagination.currentPage}
@@ -693,7 +706,7 @@ export function ShopPageContent({
       </div>
 
       {/* You may also like — same as homepage Featured Collection Slider */}
-      <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
+      {!professional && <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
         {cardVariant === 'grocery' ? (
           <GroceryFeaturedSlider />
         ) : (
@@ -705,13 +718,12 @@ export function ShopPageContent({
             count={apiEndpoint === '/api/megastore-products' ? 6 : undefined}
           />
         )}
-      </div>
-
-      {cardVariant === 'grocery' && <GroceryShopFAQ />}
+      </div>}
 
       {/* Mobile Filter & Sort drawer — renders always but slides off-screen
           when closed. Only opened by the mobile toolbar button at <=749px. */}
       <MobileFilterDrawer
+        professional={professional}
         open={mobileFilterOpen}
         onClose={() => setMobileFilterOpen(false)}
         filters={data?.filters}

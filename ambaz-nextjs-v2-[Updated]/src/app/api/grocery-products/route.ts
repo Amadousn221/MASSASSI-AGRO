@@ -50,7 +50,8 @@ export async function GET(request: NextRequest) {
   const availability = searchParams.get('availability');
   const query = searchParams.get('q');
 
-  let filtered = [...groceryProducts];
+  const previewProducts = groceryProducts.filter((product) => ['Fresh Fruits', 'Vegetables', 'Grocery'].includes(product.category));
+  let filtered = [...previewProducts];
 
   if (query) {
     const q = query.toLowerCase();
@@ -76,12 +77,12 @@ export async function GET(request: NextRequest) {
   if (maxPrice !== undefined) filtered = filtered.filter((p) => p.price <= maxPrice);
   if (availability) filtered = filtered.filter((p) => p.availability === availability);
 
-  const categories = buildFilterCounts(groceryProducts, 'category');
-  const brands = buildFilterCounts(groceryProducts, 'brand');
-  const colors = buildColorCounts(groceryProducts);
-  const sizes = buildSizeCounts(groceryProducts);
+  const categories = buildFilterCounts(previewProducts, 'category');
+  const brands = buildFilterCounts(previewProducts, 'brand');
+  const colors = buildColorCounts(previewProducts);
+  const sizes = buildSizeCounts(previewProducts);
 
-  const prices = groceryProducts.map((p) => p.price);
+  const prices = previewProducts.map((p) => p.price);
   const priceRange = {
     min: Math.min(...prices, 0),
     max: Math.max(...prices, 100),

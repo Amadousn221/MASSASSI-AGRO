@@ -121,6 +121,7 @@ export interface MobileFilterApplyPayload {
 }
 
 interface MobileFilterDrawerProps {
+  professional?: boolean;
   open: boolean;
   onClose: () => void;
   filters: FiltersData | undefined;
@@ -143,6 +144,7 @@ interface MobileFilterDrawerProps {
 /* ── Component ── */
 
 export function MobileFilterDrawer({
+  professional = false,
   open,
   onClose,
   filters,
@@ -236,7 +238,7 @@ export function MobileFilterDrawer({
     });
   };
 
-  const rows: { key: SubKey; label: string }[] = [
+  const rows: { key: SubKey; label: string }[] = professional ? [{ key: 'category', label: 'Catégories' }] : [
     { key: 'availability', label: 'Availability' },
     { key: 'price', label: 'Price' },
     { key: 'size', label: 'Size' },
@@ -245,7 +247,8 @@ export function MobileFilterDrawer({
     { key: 'color', label: 'Color' },
   ];
 
-  const activeSortLabel = SORT_OPTIONS.find((o) => o.value === pending.sort)?.label ?? 'Featured';
+  const sortOptions = professional ? [{ label: 'Par défaut', value: 'featured' }, { label: 'Nom : A–Z', value: 'name-asc' }, { label: 'Nom : Z–A', value: 'name-desc' }] : SORT_OPTIONS;
+  const activeSortLabel = sortOptions.find((o) => o.value === pending.sort)?.label ?? sortOptions[0].label;
 
   return (
     <>
@@ -270,7 +273,9 @@ export function MobileFilterDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Filter and sort"
+        aria-label={professional ? "Filtrer et trier" : "Filter and sort"}
+        aria-hidden={!open}
+        inert={!open}
         className="mfd-drawer"
         style={{
           position: 'fixed', top: 0, right: 0, bottom: 0,
@@ -287,8 +292,8 @@ export function MobileFilterDrawer({
       >
         {/* Header */}
         <div style={{ position: 'relative', padding: '14px 20px 12px', borderBottom: '1px solid #eee', textAlign: 'center', flex: '0 0 auto' }}>
-          <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#222' }}>Filter and sort</h2>
-          <p style={{ fontSize: '13px', color: '#666', marginTop: '2px' }}>{productCount} products</p>
+          <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#222' }}>{professional ? 'Filtrer et trier' : 'Filter and sort'}</h2>
+          <p style={{ fontSize: '13px', color: '#666', marginTop: '2px' }}>{productCount} {professional ? 'produits' : 'products'}</p>
           <button
             type="button"
             onClick={onClose}
@@ -340,7 +345,7 @@ export function MobileFilterDrawer({
                 {/* Sort by (inline, accordion-style expand) */}
                 <div style={{ padding: '14px 20px 12px', borderBottom: '1px solid #f0f0f0' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.5px', color: '#222' }}>SORT BY</span>
+                    <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.5px', color: '#222' }}>{professional ? 'TRIER PAR' : 'SORT BY'}</span>
                     <button
                       type="button"
                       onClick={() => setSortOpen((v) => !v)}
@@ -377,7 +382,7 @@ export function MobileFilterDrawer({
                   >
                     <div style={{ overflow: 'hidden', display: 'flex', justifyContent: 'flex-end' }}>
                       <div style={{ width: '240px', maxWidth: '100%', border: '1px solid #222', borderRadius: '2px', backgroundColor: '#fff' }}>
-                        {SORT_OPTIONS.map((o) => {
+                        {sortOptions.map((o) => {
                           const active = pending.sort === o.value;
                           return (
                             <button
@@ -480,7 +485,7 @@ export function MobileFilterDrawer({
                     {filters.categories.map((c) => (
                       <FilterCheckbox
                         key={c.name}
-                        label={c.name}
+                        label={professional ? (({ 'Fresh Fruits': 'Fruits', Vegetables: 'Légumes', Grocery: 'Épicerie' } as Record<string, string>)[c.name] ?? c.name) : c.name}
                         count={c.count}
                         checked={pending.category === c.name}
                         onChange={() => setPending((p) => ({ ...p, category: p.category === c.name ? '' : c.name }))}
