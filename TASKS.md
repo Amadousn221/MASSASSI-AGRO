@@ -3,8 +3,8 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : INITIALISATION TECHNIQUE — DEV-01 autorisé ; réserves DEV-00 conservées.
-- Lot actif : DEV-01 ; GO PO le 2026-12-09. Rapport docs/reports/DEV-01.md. DEV-01B : isolation Ambaz, lockfile et nouvelle CI. Clôture en attente.
-- Lots validés : 0/12. Aucun développement applicatif confirmé.
+- Lot actif : DEV-01 ; GO PO le 2026-12-09. Rapport docs/reports/DEV-01.md. DEV-01B : CI verte sur 53f813a ; EN REVUE, réserves Windows et contrôle exhaustif des secrets. Validation PO en attente.
+- Lots validés : 0/12. Socle applicatif livré et CI verte, non encore validé par le PO.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
 - Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
@@ -16,7 +16,7 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 | ID | Lot | Dépendances | Statut initial |
 |---|---|---|---|
 | DEV-00 | Cadrage MVP et décisions techniques | Aucune | BLOQUÉ |
-| DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | EN COURS |
+| DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | EN REVUE |
 | DEV-02 | Design system et interfaces de référence | DEV-01 | À FAIRE |
 | DEV-03 | Données, identité et permissions | DEV-02 | À FAIRE |
 | DEV-04 | Site public | DEV-03 | À FAIRE |
@@ -42,11 +42,11 @@ Objectif : décider ce qui sera construit et éviter une architecture fondée su
 Acceptation : MVP et architecture approuvés ; questions bloquantes identifiées ; aucun scaffold ni service cloud créé sans accord.
 
 ## DEV-01 — Socle local et qualité
-- [ ] Initialiser le projet selon ADR approuvé ; épingler runtime, gestionnaire et lockfile.
-- [ ] Organiser modules, scripts dev/build/test/lint/typecheck/format/verify ; config stricte.
-- [ ] Ajouter .gitignore, .env.example, README de démarrage Windows, données factices uniquement.
+- [x] Initialiser le projet selon ADR approuvé ; épingler runtime, gestionnaire et lockfile.
+- [x] Organiser modules, scripts dev/build/test/lint/typecheck/format/verify ; config stricte.
+- [x] Ajouter .gitignore, .env.example, README de démarrage Windows, données factices uniquement.
 - [ ] Configurer tests unitaires et intégration, CI sans déploiement production, contrôle des secrets et dépendances.
-- [ ] Vérifier installation propre, build et route minimale.
+- [x] Vérifier installation propre, build et route minimale (CI Linux ; Windows à vérifier séparément).
 Acceptation : démarrage reproductible, commandes qualité vertes, aucun secret suivi, rapport DEV-01.
 
 ## DEV-02 — Design system
@@ -160,5 +160,7 @@ GO PO pour initialisation ; scaffold livré, lockfile et CI à vérifier. Aucun 
 ### DEV-01B — Corrections du socle
 - [x] Délimiter les contrôles au code du socle ; conserver Ambaz comme référence non intégrée.
 - [x] Récupérer le lockfile généré par pnpm dans la CI et le versionner avec les corrections.
-- [ ] Confirmer installation frozen, format, lint, typecheck, tests, build, smoke et audit.
+- [x] Confirmer installation frozen, format, lint, typecheck, tests, build, smoke et audit (CI 48325708162).
 - [ ] Revue finale et validation PO avant DEV-02.
+
+Résultat DEV-01B : CI SUCCESS (53f813a) ; 2 tests unitaires et smoke PASS, aucune vulnérabilité connue rapportée par pnpm audit. La tâche combinée de contrôle des secrets reste ouverte (pas de scan exhaustif). Vérification locale Windows et revue des licences Ambaz à prévoir. GO CONDITIONNEL DEV-02 soumis au PO. Aucun lot suivant lancé.
