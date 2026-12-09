@@ -14,3 +14,9 @@ Rollback : revert des modifications DEV-01. Verdict : NO GO DEV-02 avant preuves
 
 - Artefact original récupéré et inspecté : pnpm-lock.yaml, 137624 octets, SHA-256 7b394fdcedf6ed40178e55fbecd0adb360f28f5bbe70375e8a2406211a89414b. Le fichier n'est pas encore commité ; le transfert direct de l'artefact vers GitHub n'est pas disponible via les actions utilisées.
 - Correctifs de format commis dans 8a014a20764946fa1f01cacee2e8673686a59d4e ; aucun résultat CI de ce commit disponible au dernier contrôle. Ne pas déclarer le format PASS avant nouvelle CI.
+
+## DEV-01B — Corrections autorisées le 2026-12-09
+- CI 48319992418 : installation et format PASS ; ESLint FAIL (44 erreurs et 31 avertissements dans 39 fichiers de la référence Ambaz) ; autres contrôles non exécutés.
+- Isolation du périmètre applicatif ESLint et TypeScript. Aucun fichier Ambaz modifié. Le template n'est pas considéré comme audité ni prêt à intégrer.
+- Lockfile récupéré intégralement depuis l'export base64 du job 148359573435 (commit ce55906223809b2f1389b79f57489d30c97060d1), blob Git 20c44f9964ab8bce0256f55c1959ce4e4fdf39c4. Installation frozen exigée désormais ; suppression de l'export temporaire.
+- CI découpée en étapes pour permettre une lecture précise des résultats. Nouvelle CI requise avant verdict.

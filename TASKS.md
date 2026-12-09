@@ -3,7 +3,7 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : INITIALISATION TECHNIQUE — DEV-01 autorisé ; réserves DEV-00 conservées.
-- Lot actif : DEV-01 ; GO PO le 2026-12-09. Rapport docs/reports/DEV-01.md. Installation et CI en attente.
+- Lot actif : DEV-01 ; GO PO le 2026-12-09. Rapport docs/reports/DEV-01.md. DEV-01B : isolation Ambaz, lockfile et nouvelle CI. Clôture en attente.
 - Lots validés : 0/12. Aucun développement applicatif confirmé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
@@ -156,3 +156,9 @@ Enregistrer le rapport dans docs/reports/DEV-XX.md et reporter son chemin ici. N
 
 ## Mise à jour DEV-01 — 2026-12-09
 GO PO pour initialisation ; scaffold livré, lockfile et CI à vérifier. Aucun déploiement, aucun lot artificiellement clôturé.
+
+### DEV-01B — Corrections du socle
+- [x] Délimiter les contrôles au code du socle ; conserver Ambaz comme référence non intégrée.
+- [x] Récupérer le lockfile généré par pnpm dans la CI et le versionner avec les corrections.
+- [ ] Confirmer installation frozen, format, lint, typecheck, tests, build, smoke et audit.
+- [ ] Revue finale et validation PO avant DEV-02.

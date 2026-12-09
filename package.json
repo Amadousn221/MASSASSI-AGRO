@@ -11,7 +11,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "eslint .",
+    "lint": "eslint src tests scripts next.config.ts eslint.config.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write src tests scripts package.json tsconfig.json next.config.ts eslint.config.mjs",
     "format:check": "prettier --check src tests scripts package.json tsconfig.json next.config.ts eslint.config.mjs",
