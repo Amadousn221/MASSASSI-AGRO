@@ -344,7 +344,6 @@ function DetailAccordion({ title, children, defaultOpen = false }: { title: stri
 
 function ProductInfoAccordion({ items }: { items: { title: string; content: React.ReactNode }[] }) {
   const [openIndex, setOpenIndex] = useState(0); // first open by default
-  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggle = (i: number) => {
     setOpenIndex(openIndex === i ? -1 : i);
@@ -357,6 +356,7 @@ function ProductInfoAccordion({ items }: { items: { title: string; content: Reac
         return (
           <div key={i} style={{ borderTop: i === 0 ? '1px solid #e5e5e5' : 'none', borderBottom: '1px solid #e5e5e5' }}>
             <button
+              aria-expanded={isOpen}
               onClick={() => toggle(i)}
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
@@ -376,11 +376,10 @@ function ProductInfoAccordion({ items }: { items: { title: string; content: Reac
               </span>
             </button>
             <div
-              ref={(el) => { contentRefs.current[i] = el; }}
               style={{
-                maxHeight: isOpen ? `${contentRefs.current[i]?.scrollHeight || 1000}px` : '0',
+                display: isOpen ? 'block' : 'none',
                 overflow: 'hidden',
-                transition: 'max-height 400ms cubic-bezier(0.4, 0, 0.2, 1)',
+                
               }}
             >
               <div style={{ paddingBottom: '22px', fontSize: '15px', color: '#555', lineHeight: 1.7 }}>
@@ -400,7 +399,6 @@ function ProductInfoAccordion({ items }: { items: { title: string; content: Reac
 
 function FaqAccordion({ items }: { items: { question: string; answer: string }[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(3);
-  const faqRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const toggle = (i: number) => {
     setOpenIndex(openIndex === i ? null : i);
@@ -415,6 +413,7 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
         return (
           <div key={i} style={{ borderTop: isFirst ? 'none' : '1px solid #e5e5e5', borderBottom: isLast ? 'none' : undefined }}>
             <button
+              aria-expanded={isOpen}
               onClick={() => toggle(i)}
               className="pdp-faq-q-btn"
             >
@@ -436,12 +435,11 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
               </span>
             </button>
             <div
-              ref={(el) => { faqRefs.current[i] = el; }}
               style={{
-                maxHeight: isOpen ? `${faqRefs.current[i]?.scrollHeight || 500}px` : '0',
+                display: isOpen ? 'block' : 'none',
                 opacity: isOpen ? 1 : 0,
                 overflow: 'hidden',
-                transition: 'max-height 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                
               }}
             >
               <div className="pdp-faq-answer-body">

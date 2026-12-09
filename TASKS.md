@@ -196,3 +196,10 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Borner pagination du catalogue et ajouter smoke HTTP/API dédié au template (résultat à confirmer).
 - [ ] Mettre à jour dépendances sur branche de sécurité séparée, conserver lockfile reproductible, valider build/audit avant intégration.
 - [ ] Recette visuelle et contrôles exhaustifs ; données métier et fonctionnalités réelles restent à compléter ensuite.
+
+### DEV-02-AMBAZ — Dette technique
+- [x] Tester mise à niveau candidate : audit 0 vulnérabilité connue et build/smoke PASS (48370476817), mais lint FAIL.
+- [x] Corriger le workflow d'export du lock candidat (artefact initial absent).
+- [x] Corriger plusieurs défauts React du catalogue et des accordéons existants ; validation CI en attente.
+- [ ] Intégrer manifeste/lock exacts testés, relancer installation reproductible, build, smoke, lint et audit sur branche principale de travail.
+- [ ] Recette navigateur réelle Ambaz et traitement de la dette lint résiduelle. Aucun lot validé sur une CI rouge.

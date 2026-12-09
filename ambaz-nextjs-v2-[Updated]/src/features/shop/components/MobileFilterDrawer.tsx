@@ -174,8 +174,10 @@ export function MobileFilterDrawer({
   // (and wipe the user's in-flight selections) on every parent re-render.
   const selectedRef = useRef(selected);
   const priceRangeRef = useRef(priceRange);
-  selectedRef.current = selected;
-  priceRangeRef.current = priceRange;
+  useEffect(() => {
+    selectedRef.current = selected;
+    priceRangeRef.current = priceRange;
+  }, [selected, priceRange]);
 
   // Seed pending ONLY when the drawer transitions from closed to open —
   // not on any prop change while the drawer is already open.

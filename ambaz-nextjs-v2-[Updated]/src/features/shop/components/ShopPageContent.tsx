@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useEffect, useRef, createContext, useContext } from 'react';
+import { useState, useCallback, createContext, useContext } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { useProducts } from '@/features/products/hooks/useProducts';
@@ -303,8 +303,8 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
 /* ── Pagination ── */
 
 function ShopPagination({ currentPage, totalPages, onPageChange }: { currentPage: number; totalPages: number; onPageChange: (p: number) => void }) {
-  if (totalPages <= 1) return null;
   const theme = useContext(ShopThemeCtx);
+  if (totalPages <= 1) return null;
 
   // Build page numbers: 1, 2, 3, ..., totalPages
   const pages: (number | '...')[] = [];
@@ -431,34 +431,11 @@ export function ShopPageContent({
   const router = useRouter();
   const searchParams = useSearchParams();
   const viewParam = searchParams.get('view');
-  const [savedView, setSavedView] = useState<2 | 3 | 4>(4);
-  useEffect(() => {
-    const stored = localStorage.getItem('shop-view-cols');
-    if (stored === '2' || stored === '3' || stored === '4') setSavedView(Number(stored) as 2 | 3 | 4);
-  }, []);
-  const viewCols: 2 | 3 | 4 = viewParam === '2' ? 2 : viewParam === '3' ? 3 : viewParam === '4' ? 4 : savedView;
+  const viewCols: 2 | 3 | 4 = viewParam === '2' ? 2 : viewParam === '3' ? 3 : 4;
   const [sortOpen, setSortOpen] = useState(false);
-  const [filterLoading, setFilterLoading] = useState(false);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
-  const filterTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
-
-  // Track filter changes to trigger loading state
-  const prevFiltersRef = useRef('');
-  const currentFilterKey = `${searchParams.toString()}`;
-
-  useEffect(() => {
-    if (prevFiltersRef.current && prevFiltersRef.current !== currentFilterKey) {
-      setFilterLoading(true);
-      if (filterTimerRef.current) clearTimeout(filterTimerRef.current);
-      filterTimerRef.current = setTimeout(() => setFilterLoading(false), 1500);
-    }
-    prevFiltersRef.current = currentFilterKey;
-    return () => { if (filterTimerRef.current) clearTimeout(filterTimerRef.current); };
-  }, [currentFilterKey]);
 
   const setViewCols = useCallback((cols: 2 | 3 | 4) => {
-    localStorage.setItem('shop-view-cols', String(cols));
-    setSavedView(cols);
     const params = new URLSearchParams(searchParams.toString());
     params.set('view', String(cols));
     router.push(`${basePath}?${params.toString()}`, { scroll: false });
@@ -484,7 +461,7 @@ export function ShopPageContent({
   const maxPriceParam = professional ? null : searchParams.get('maxPrice');
   const maxPrice = maxPriceParam ? parseInt(maxPriceParam) : undefined;
 
-  const { data, isLoading } = useProducts({
+  const { data, isLoading, isFetching } = useProducts({
     page: currentPage,
     q: searchParams.get('q') || undefined,
     limit: PRODUCTS_PER_PAGE,
@@ -498,6 +475,7 @@ export function ShopPageContent({
     minPrice: minPrice || undefined,
     maxPrice,
   }, { endpoint: apiEndpoint });
+  const filterLoading = isFetching && !isLoading;
 
   // The slider needs a concrete number to display even when the URL has no
   // maxPrice param — fall back to this storefront's actual fetched max
