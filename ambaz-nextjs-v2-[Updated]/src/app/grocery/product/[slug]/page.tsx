@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ProductDetailContent } from '@/features/products/components/ProductDetailContent';
 import { groceryProducts } from '@/data/grocery-products';
 
@@ -12,15 +13,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const product = groceryProducts.find((p) => p.slug === slug);
 
   if (!product) {
-    return { title: 'Product Not Found' };
+    return { title: 'Produit introuvable' };
   }
 
   return {
     title: product.name,
-    description: product.description,
+    robots: { index: false, follow: false },
+    description: 'Référence de démonstration — tarif, disponibilité et conditionnement à confirmer.',
     openGraph: {
       title: product.name,
-      description: product.description,
+      description: 'Référence de démonstration.',
       images: product.images.map((img) => ({ url: img.src })),
       type: 'website',
     },
@@ -36,15 +38,10 @@ export async function generateStaticParams() {
 export default async function GroceryProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
 
+  if (!groceryProducts.some((product) => product.slug === slug)) notFound();
+
   return (
     <>
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getStructuredData(slug)),
-        }}
-      />
       <ProductDetailContent
         slug={slug}
         apiEndpoint="/api/grocery-products"
@@ -55,30 +52,3 @@ export default async function GroceryProductPage({ params }: ProductPageProps) {
   );
 }
 
-function getStructuredData(slug: string) {
-  const product = groceryProducts.find((p) => p.slug === slug);
-  if (!product) return {};
-
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: product.name,
-    image: product.images.map((img) => img.src),
-    description: product.description,
-    brand: { '@type': 'Brand', name: product.vendor },
-    sku: product.sku,
-    offers: {
-      '@type': 'Offer',
-      price: product.price.toFixed(2),
-      priceCurrency: product.currency,
-      availability: product.availability === 'in-stock'
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
-    },
-    aggregateRating: product.reviewCount > 0 ? {
-      '@type': 'AggregateRating',
-      ratingValue: product.rating.toString(),
-      reviewCount: product.reviewCount.toString(),
-    } : undefined,
-  };
-}

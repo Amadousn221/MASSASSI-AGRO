@@ -618,9 +618,10 @@ export function ProductDetailContent({
   }, []);
 
   if (isLoading || !product) {
-    return (<div className="container-main" style={{ padding: '60px 0', textAlign: 'center', fontSize: '16px', color: '#888' }}>Loading product...</div>);
+    return (<div className="container-main" style={{ padding: '60px 0', textAlign: 'center', fontSize: '16px', color: '#888' }}>Chargement du produit…</div>);
   }
 
+  const professionalPreview = cardVariant === 'grocery';
   const activeColor = selectedColor || product.colors[0]?.name || '';
   const activeSize = selectedSize || product.sizes[0] || '';
   const discount = calculateDiscount(product.price, product.compareAtPrice);
@@ -645,6 +646,7 @@ export function ProductDetailContent({
   };
 
   const handleAddToCart = () => {
+    if (professionalPreview) return;
     const variant = product.variants.find(v => v.color === activeColor && v.size === activeSize) || product.variants[0];
     if (!variant) return;
     setAddingToCart(true);
@@ -662,7 +664,7 @@ export function ProductDetailContent({
       {/* ── Breadcrumb ── */}
       <div className="container-main" style={{ paddingBlock: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
-          <Link href="/" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Home</Link>
+          <Link href="/" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{professionalPreview ? 'Accueil' : 'Home'}</Link>
           <span style={{ color: '#bbb', fontSize: '11px' }}>›</span>
           <span style={{ color: '#222' }}>{product.name}</span>
         </div>
@@ -675,7 +677,7 @@ export function ProductDetailContent({
           {/* ═══ LEFT: Gallery (sticky on desktop, dropped ≤991) ═══ */}
           <div className="pdp-product-gallery-col">
             <div className="pdp-gallery-sticky">
-              <ProductGallery images={product.images} onActiveChange={setActiveGalleryIndex} />
+              <ProductGallery images={professionalPreview ? product.images.slice(0, 1) : product.images} onActiveChange={setActiveGalleryIndex} />
             </div>
           </div>
 
@@ -683,27 +685,30 @@ export function ProductDetailContent({
           <div className="pdp-product-info">
             <div>
               {/* Vendor */}
-              <p className="pdp-info-vendor" style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '6px' }}>{product.vendor}</p>
+              <p className="pdp-info-vendor" style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '6px' }}>{professionalPreview ? 'Référence de démonstration' : product.vendor}</p>
 
               {/* Title */}
               <h1 className="pdp-info-title" style={{ fontSize: '32px', fontWeight: 600, color: '#222', marginBottom: '12px' }}>{product.name}</h1>
 
+{!professionalPreview && (<>
               {/* Rating */}
               <div className="pdp-info-rating" style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '16px' }}>
                 {Array.from({ length: 5 }).map((_, i) => (<span key={i} className="pdp-info-star" style={{ fontSize: '16px', color: i < Math.floor(product.rating) ? '#F5C518' : '#ddd' }}>★</span>))}
                 <span className="pdp-info-review-count" style={{ fontSize: '14px', color: '#888' }}>{product.reviewCount} Reviews</span>
               </div>
 
+
+</>)}
               {/* Price */}
               <div className="pdp-info-price-row" style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                {product.compareAtPrice && <span className="pdp-info-compare-at" style={{ fontSize: '18px', color: '#999', textDecoration: 'line-through' }}>{formatPrice(product.compareAtPrice)}</span>}
-                <span className="pdp-info-price" style={{ fontSize: '24px', fontWeight: 700, color: '#222' }}>{formatPrice(product.price)}</span>
-                {product.badge === 'sale' && <span style={{ backgroundColor: '#F15B41', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>Sale</span>}
-                {discount > 0 && <span style={{ backgroundColor: '#222', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>-{discount}%</span>}
+                {!professionalPreview && product.compareAtPrice && <span className="pdp-info-compare-at" style={{ fontSize: '18px', color: '#999', textDecoration: 'line-through' }}>{formatPrice(product.compareAtPrice)}</span>}
+                <span className="pdp-info-price" style={{ fontSize: '24px', fontWeight: 700, color: '#222' }}>{professionalPreview ? 'Tarif à confirmer' : formatPrice(product.price)}</span>
+                {!professionalPreview && product.badge === 'sale' && <span style={{ backgroundColor: '#F15B41', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>Sale</span>}
+                {!professionalPreview && discount > 0 && <span style={{ backgroundColor: '#222', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>-{discount}%</span>}
               </div>
 
               {/* Description */}
-              <p className="pdp-info-description" style={{ fontSize: '15px', color: '#666', lineHeight: 1.7, marginBottom: '24px' }}>{product.description}</p>
+              <p className="pdp-info-description" style={{ fontSize: '15px', color: '#666', lineHeight: 1.7, marginBottom: '24px' }}>{professionalPreview ? 'Conditionnement, disponibilité et prix professionnels à confirmer. Aucune commande réelle ne peut être transmise.' : product.description}</p>
 
               {/* Color */}
               {product.colors.length > 0 && (
@@ -731,20 +736,21 @@ export function ProductDetailContent({
 
               {/* Quantity + Add to Cart */}
               <div ref={addToCartCallbackRef} className="pdp-info-qty-block" style={{ marginBottom: '16px' }}>
-                <p className="pdp-info-field-label" style={{ fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' }}>Quantity</p>
+                <p className="pdp-info-field-label" style={{ fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' }}>{professionalPreview ? 'Quantité indicative' : 'Quantity'}</p>
                 <div className="pdp-info-qty-row" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                   <div className="pdp-qty-stepper" style={{ display: 'inline-flex', border: '1px solid #e5e5e5', borderRadius: '4px' }}>
                     <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>−</button>
                     <span className="pdp-qty-value" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 500, borderLeft: '1px solid #e5e5e5', borderRight: '1px solid #e5e5e5' }}>{quantity}</span>
-                    <button onClick={() => setQuantity(quantity + 1)} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>+</button>
+                    <button onClick={() => setQuantity(Math.min(999, quantity + 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>+</button>
                   </div>
-                  <button onClick={handleAddToCart} disabled={addingToCart} className="pdp-add-to-cart-btn" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '14px 0', backgroundColor: addingToCart ? '#555' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', borderRadius: '0', cursor: addingToCart ? 'wait' : 'pointer', transition: 'background-color 250ms ease', opacity: addingToCart ? 0.8 : 1 }}
+                  <button onClick={handleAddToCart} disabled={addingToCart || professionalPreview} className="pdp-add-to-cart-btn" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '14px 0', backgroundColor: addingToCart ? '#555' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', borderRadius: '0', cursor: addingToCart ? 'wait' : 'pointer', transition: 'background-color 250ms ease', opacity: addingToCart ? 0.8 : 1 }}
                     onMouseEnter={(e) => { if (!addingToCart) e.currentTarget.style.backgroundColor = '#F15B41'; }}
                     onMouseLeave={(e) => { if (!addingToCart) e.currentTarget.style.backgroundColor = '#222'; }}
-                  >{addingToCart ? 'Adding...' : <><IconBag size={18} /> Add to cart</>}</button>
+                  >{professionalPreview ? 'Commande indisponible' : addingToCart ? 'Adding...' : <><IconBag size={18} /> Add to cart</>}</button>
                 </div>
               </div>
 
+{!professionalPreview && (<>
               {/* Buy it now */}
               <button className="pdp-buy-now-btn" style={{ width: '100%', padding: '14px 0', backgroundColor: '#fff', color: '#222', fontSize: '16px', fontWeight: 600, border: '1.5px solid #222', borderRadius: '0', cursor: 'pointer', marginBottom: '20px', transition: 'all 250ms ease' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#222'; e.currentTarget.style.color = '#fff'; }}
@@ -919,9 +925,14 @@ export function ProductDetailContent({
                 </button>
               </div>
 
+
+</>)}
               {/* ── Accordion: Description, Shipping and Returns, Return Policies ── */}
               <div className="pdp-info-accordion-wrap" style={{ marginTop: '16px' }}>
-                <ProductInfoAccordion items={[
+                <ProductInfoAccordion items={professionalPreview ? [
+                  { title: 'Conditionnement', content: <p>À confirmer selon la référence et le fournisseur.</p> },
+                  { title: 'Livraison', content: <p>Zones, créneaux et conditions à confirmer.</p> },
+                ] : [
                   {
                     title: 'Description',
                     content: (
@@ -949,6 +960,7 @@ export function ProductDetailContent({
         </div>
       </div>
 
+{!professionalPreview && (<>
       {/* ── Customer Reviews ── */}
       <div className="container-main pdp-reviews-section">
         <h2 style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', fontWeight: 600, color: '#222', textAlign: 'center', marginBottom: 'clamp(22px, 2.4vw, 30px)' }}>Customer Reviews</h2>
@@ -1044,6 +1056,8 @@ export function ProductDetailContent({
         )}
       </div>
 
+
+</>)}
       {/* ── Ask About This Product Modal ── */}
       {askModalOpen && (
         <div
@@ -1117,6 +1131,7 @@ export function ProductDetailContent({
         </div>
       )}
 
+{!professionalPreview && (<>
       {/* Mobile spacer — prevents the sticky bar from overlapping the last section / footer */}
       <div className="pdp-sticky-spacer" />
 
@@ -1158,7 +1173,7 @@ export function ProductDetailContent({
           </div>
 
           {/* Add to Cart */}
-          <button className="pdp-sticky-atc" onClick={handleAddToCart} disabled={addingToCart} style={{ backgroundColor: addingToCart ? '#555' : '#222', color: '#fff', fontSize: 'clamp(12px, 1.2vw, 14px)', fontWeight: 600, border: 'none', cursor: addingToCart ? 'wait' : 'pointer', transition: 'background-color 200ms ease', whiteSpace: 'nowrap' }}
+          <button className="pdp-sticky-atc" onClick={handleAddToCart} disabled={addingToCart || professionalPreview} style={{ backgroundColor: addingToCart ? '#555' : '#222', color: '#fff', fontSize: 'clamp(12px, 1.2vw, 14px)', fontWeight: 600, border: 'none', cursor: addingToCart ? 'wait' : 'pointer', transition: 'background-color 200ms ease', whiteSpace: 'nowrap' }}
             onMouseEnter={(e) => { if (!addingToCart) e.currentTarget.style.backgroundColor = '#F15B41'; }}
             onMouseLeave={(e) => { if (!addingToCart) e.currentTarget.style.backgroundColor = '#222'; }}
           >{addingToCart ? 'Adding...' : 'Add to cart'}</button>
@@ -1171,6 +1186,8 @@ export function ProductDetailContent({
         </div>
       </div>
 
+
+</>)}
       {/* ── Gallery styles ── */}
       <style>{`
         /* Recently Viewed: 3-up at the 992–1199 breakpoint so each card
