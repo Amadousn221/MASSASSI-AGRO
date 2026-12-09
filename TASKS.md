@@ -2,8 +2,8 @@
 Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
-- État global : CADRAGE TECHNIQUE.
-- Lot actif proposé : DEV-00 ; autorisation d'exécution à confirmer par le PO.
+- État global : CADRAGE TECHNIQUE — DEV-00 autorisé.
+- Lot actif : DEV-00 ; autorisé par le PO le 2026-12-09. Mission : docs/missions/DEV-00.md. Audit local et livrables en attente.
 - Lots validés : 0/12. Aucun développement applicatif confirmé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
@@ -15,7 +15,7 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 ## Roadmap de référence
 | ID | Lot | Dépendances | Statut initial |
 |---|---|---|---|
-| DEV-00 | Cadrage MVP et décisions techniques | Aucune | À FAIRE |
+| DEV-00 | Cadrage MVP et décisions techniques | Aucune | EN COURS |
 | DEV-01 | Socle local et qualité | DEV-00 | À FAIRE |
 | DEV-02 | Design system et interfaces de référence | DEV-01 | À FAIRE |
 | DEV-03 | Données, identité et permissions | DEV-02 | À FAIRE |
@@ -137,6 +137,7 @@ Les éléments métier nécessaires à un lot sont des prérequis bloquants de c
 | Date | Lot | Action | Résultat | Prochain pas |
 |---|---|---|---|---|
 | 2026-12-09 | Gouvernance | Initialisation CLAUDE.md et TASKS.md | Cadre proposé ; aucun lot validé | Autoriser DEV-00 |
+| 2026-12-09 | DEV-00 | GO PO et préparation de docs/missions/DEV-00.md | Mission prête ; exécution locale non vérifiée | Audit et livrables Claude Code |
 
 ## Modèle obligatoire de clôture
 - Lot / date / branche / commit (si disponible)
