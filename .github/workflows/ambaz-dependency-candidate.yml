@@ -30,13 +30,23 @@ jobs:
           result=$?
           set -e
           echo "Audit fix exit: $result (final audit below is mandatory)"
+      - name: Stage candidate manifest and lock
+        run: |
+          mkdir -p "$RUNNER_TEMP/ambaz-candidate"
+          cp package.json package-lock.json "$RUNNER_TEMP/ambaz-candidate/"
+          sha256sum package.json package-lock.json
+          echo MANIFEST_EXPORT_BEGIN
+          base64 -w 120 package.json
+          echo MANIFEST_EXPORT_END
+          echo LOCK_EXPORT_BEGIN
+          base64 -w 120 package-lock.json
+          echo LOCK_EXPORT_END
       - name: Save candidate manifest and lock
         uses: actions/upload-artifact@v4
         with:
           name: ambaz-dependency-candidate
-          path: |
-            ambaz-nextjs-v2-[Updated]/package.json
-            ambaz-nextjs-v2-[Updated]/package-lock.json
+          path: ${{ runner.temp }}/ambaz-candidate/
+          if-no-files-found: error
       - name: Install candidate exactly
         run: npm ci --no-audit --no-fund
       - name: Build candidate
