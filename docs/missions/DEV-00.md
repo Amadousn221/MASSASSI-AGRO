@@ -1,5 +1,5 @@
 # DEV-00 — Cadrage technique et préparation du MVP
-Mission autorisée par le Product Owner le 2026-12-09. Exécution locale par Claude Code. Aucun développement applicatif dans ce lot.
+Mission autorisée par le Product Owner le 2026-12-09. Exécution par ChatGPT via GitHub ; audit local Windows non réalisable à distance sans accès distinct. Aucun développement applicatif dans ce lot.
 
 ## 1. Rôle et objectif
 Agis en Senior Software Architect, Product Engineer et Security Engineer. Lis CLAUDE.md, TASKS.md, README.md et les documents métier présents dans le dossier local. Prépare une décision d'architecture exploitable pour DEV-01, sans transformer les hypothèses en faits. Respecte le périmètre et les règles permanentes.
@@ -38,7 +38,7 @@ Créer uniquement de la documentation Markdown :
 - docs/decisions/ADR-001-stack.md : statut PROPOSÉ, justification, coûts non confirmés, décisions requises ;
 - docs/quality/TEST-PLAN.md : tests, critères d'acceptation et contrôles DEV-01 ;
 - TASKS.md : actualiser uniquement DEV-00, décisions et journal selon preuves réelles.
-Si des équivalents existent, préserver et compléter au lieu de dupliquer. Les documents contenant des informations métier privées restent locaux. Ne pas pousser au dépôt public.
+Si des équivalents existent, préserver et compléter au lieu de dupliquer. Les documents contenant des informations métier privées restent locaux. Ne pas pousser de données sensibles au dépôt public ; documentation générique autorisée par le PO.
 
 ## 7. Conditions de clôture
 Présenter en fin de mission : fichiers créés/modifiés, commandes réellement exécutées et leurs résultats, choix recommandés, points à décider (bloquants ou non), plan de DEV-01, risques et verdict technique. Si des décisions restent bloquantes, ne pas marquer DEV-00 VALIDÉ. Mettre EN REVUE seulement si les livrables sont complets. Validation PO requise avant scaffold.
