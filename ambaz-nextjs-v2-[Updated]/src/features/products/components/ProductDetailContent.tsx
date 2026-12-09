@@ -18,10 +18,8 @@ import { useProducts } from '@/features/products/hooks/useProducts';
 import { formatPrice } from '@/utils/formatPrice';
 import { calculateDiscount } from '@/utils/calculateDiscount';
 import { FeaturedSlider } from '@/features/home/components/FeaturedSlider';
-import { GroceryFeaturedSlider } from '@/features/grocery-shop/components/GroceryFeaturedSlider';
 import { TrustBadges } from '@/components/shared/TrustBadges';
 import { HomeProductCard } from '@/features/home/components/HomeProductCard';
-import { GroceryProductCard } from '@/features/grocery-shop/components/GroceryProductCard';
 import type { Product } from '@/types/product';
 
 /* ══════════════════════════════════
@@ -992,16 +990,12 @@ export function ProductDetailContent({
 
       {/* ── You May Also Like ── */}
       <div className="pdp-related-section">
-        {cardVariant === 'grocery' ? (
-          <GroceryFeaturedSlider />
-        ) : (
           <FeaturedSlider
             apiEndpoint={relatedEndpoint ?? apiEndpoint}
             cardVariant={cardVariant}
             productHrefBase={productHrefBase}
             count={(relatedEndpoint ?? apiEndpoint) === '/api/megastore-products' ? 6 : undefined}
           />
-        )}
       </div>
 
       {/* ── Trust Badges ── */}
@@ -1030,7 +1024,7 @@ export function ProductDetailContent({
           {/* Right — Banner Image */}
           <div className="pdp-faq-right">
             <Image
-              src={cardVariant === 'grocery' ? '/grocery-shop/faq/faq1.webp' : '/fashion/banners/banners9.webp'}
+              src="/fashion/banners/banners9.webp"
               alt="FAQ section"
               fill
               style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -1046,11 +1040,7 @@ export function ProductDetailContent({
         {relatedData && (
           <div className="pdp-recently-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'clamp(14px, 1.8vw, 24px)' }}>
             {relatedData.products.slice(0, 4).map((p, i) => (
-              cardVariant === 'grocery' ? (
-                <GroceryProductCard key={p.id} product={p} index={i} hrefBase={productHrefBase} />
-              ) : (
-                <HomeProductCard key={p.id} product={p} index={i} hrefBase={productHrefBase} />
-              )
+              <HomeProductCard key={p.id} product={p} index={i} hrefBase={productHrefBase} />
             ))}
           </div>
         )}

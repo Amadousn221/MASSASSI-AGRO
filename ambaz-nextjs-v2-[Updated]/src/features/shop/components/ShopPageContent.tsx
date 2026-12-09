@@ -9,7 +9,6 @@ import { GroceryProductCard } from '@/features/grocery-shop/components/GroceryPr
 import { FeaturedSlider, type FeaturedCardTheme } from '@/features/home/components/FeaturedSlider';
 import { MobileFilterDrawer, IconFilter } from './MobileFilterDrawer';
 import { PriceRangeSlider } from './PriceRangeSlider';
-import { GroceryFeaturedSlider } from '@/features/grocery-shop/components/GroceryFeaturedSlider';
 import { SORT_OPTIONS, PRODUCTS_PER_PAGE } from '@/lib/constants';
 import type { FiltersData } from '@/types/common';
 import type { Product } from '@/types/product';
@@ -707,9 +706,6 @@ export function ShopPageContent({
 
       {/* You may also like — same as homepage Featured Collection Slider */}
       {!professional && <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
-        {cardVariant === 'grocery' ? (
-          <GroceryFeaturedSlider />
-        ) : (
           <FeaturedSlider
             apiEndpoint={apiEndpoint}
             cardVariant={cardVariant}
@@ -717,7 +713,6 @@ export function ShopPageContent({
             cardTheme={cardTheme}
             count={apiEndpoint === '/api/megastore-products' ? 6 : undefined}
           />
-        )}
       </div>}
 
       {/* Mobile Filter & Sort drawer — renders always but slides off-screen

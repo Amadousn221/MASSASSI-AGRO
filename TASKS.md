@@ -181,3 +181,11 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Footer simplifié ; désactivation de l'envoi de commande et des champs de connexion de démonstration ; retrait des overlays newsletter/comparaison.
 - [ ] Vérifier build et audit du template avec son package-lock npm existant (CI dédiée).
 - [ ] Adapter cartes, filtres, prix, détails produit, panier et autres formulaires ; aucune donnée de démonstration à considérer comme une offre réelle.
+
+### DEV-02-AMBAZ — Catalogue et fiche produit
+- [x] Adapter GroceryProductCard et ProductDetailContent existants : retirer promotions, compteurs, avis, prix USD visibles et garanties fictives du parcours catalogue ; fiche inconnue renvoie 404 ; données structurées commerciales de démonstration retirées.
+- [x] Adapter FilterSidebar et MobileFilterDrawer existants : familles agricoles, recherche, tri par nom, état vide, masquer filtres non pertinents.
+- [x] Adapter panier et tiroir existants en aperçu non transactionnel. Données et conditionnements non validés, aucune saisie de commande réelle.
+- [x] Corriger configuration ESLint héritée (FlatCompat incompatible) ; vérifier résultat CI, erreurs héritées à traiter.
+- [ ] BLOQUANT avant mise en service : corriger 20 vulnérabilités détectées dans CI Ambaz 48368353042 (2 critiques, 8 hautes, 9 modérées, 1 faible), revue et mise à jour contrôlée package-lock npm, nouveau build et audit. Ne pas utiliser npm audit fix --force sans revue.
+- [ ] Recette navigateur réelle du template ; vérifier formulaires et routes de démonstration résiduelles, identité complète et données commerciales. DEV-03 non commencé.

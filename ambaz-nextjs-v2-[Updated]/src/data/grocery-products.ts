@@ -74,7 +74,7 @@ function buildGallery(productId: string, name: string, primaryIdx: number, secon
   }));
 }
 
-export const groceryProducts: Product[] = [
+const templateGroceryProducts: Product[] = [
   {
     id: 'gp-1',
     slug: 'mangosteen-green-food',
@@ -466,3 +466,6 @@ export const groceryProducts: Product[] = [
     countdownEnd: null,
   },
 ];
+
+// Démonstration : seules les familles agricoles retenues pour la maquette.
+export const groceryProducts = templateGroceryProducts.filter((product) => ['Fresh Fruits', 'Vegetables', 'Grocery'].includes(product.category));

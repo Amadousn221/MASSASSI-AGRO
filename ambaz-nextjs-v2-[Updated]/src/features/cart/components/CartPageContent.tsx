@@ -199,7 +199,7 @@ function AccordionSection({
 
 /* ── Main component ──────────────────────────────────────────── */
 
-export function CartPageContent() {
+export function CartPageContent({ professional = false }: { professional?: boolean } = {}) {
   const { items, removeItem, updateQuantity, getSubtotal, getFreeShippingRemaining } = useCartStore();
   const [promoCode, setPromoCode] = useState('');
   const [country, setCountry] = useState('');
@@ -214,29 +214,30 @@ export function CartPageContent() {
   const shippingPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
 
   /* ── Empty state ─────────────────────────────────── */
-  if (items.length === 0) {
+  if (professional || items.length === 0) {
     return (
       <>
         <div className="container-main" style={{ paddingTop: '3.6rem', paddingBottom: '8rem' }}>
-          <h1 className="cp-page-title">Your Shopping Cart</h1>
+          <h1 className="cp-page-title">{professional ? "Votre panier" : "Your Shopping Cart"}</h1>
 
           <div className="cp-empty-center">
-            <Link href="/shop" className="cp-return-btn">Return to shop</Link>
-            <div className="cp-account-block">
+            {professional && <p className="cp-account-text" style={{ marginBottom: 24 }}>Aperçu du panier professionnel. Les commandes seront activées après validation du catalogue.</p>}
+            <Link href={professional ? "/grocery/shop" : "/shop"} className="cp-return-btn">{professional ? "Voir le catalogue" : "Return to shop"}</Link>
+            {!professional && <div className="cp-account-block">
               <h2 className="cp-account-heading">Have an account?</h2>
               <p className="cp-account-text">
                 <Link href="#" className="cp-login-link">Log in</Link>{' '}to check out faster.
               </p>
-            </div>
+            </div>}
           </div>
 
-          <TrustBadges />
-          <GiftOptions checked={false} onChange={() => {}} />
+          {!professional && <><TrustBadges />
+          <GiftOptions checked={false} onChange={() => {}} /></>}
         </div>
 
-        <div style={{ paddingBottom: '8rem' }}>
+        {!professional && <div style={{ paddingBottom: '8rem' }}>
           <FeaturedSlider title="You may also like" />
-        </div>
+        </div>}
         <style>{cpStyles}</style>
       </>
     );

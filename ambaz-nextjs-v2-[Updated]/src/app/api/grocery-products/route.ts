@@ -50,7 +50,7 @@ export async function GET(request: NextRequest) {
   const availability = searchParams.get('availability');
   const query = searchParams.get('q');
 
-  const previewProducts = groceryProducts.filter((product) => ['Fresh Fruits', 'Vegetables', 'Grocery'].includes(product.category));
+  const previewProducts = groceryProducts;
   let filtered = [...previewProducts];
 
   if (query) {

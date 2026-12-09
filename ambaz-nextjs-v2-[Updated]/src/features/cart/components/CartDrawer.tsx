@@ -121,7 +121,8 @@ export function CartDrawer() {
   const { items: allItems, isDrawerOpen, closeDrawer, removeItem, updateQuantity } = useCartStore();
   const pathname = usePathname();
   const storefront = getStorefrontFromPath(pathname);
-  const items = allItems.filter((i) => getStorefrontOfSlug(i.slug) === storefront);
+  const professional = storefront === 'grocery';
+  const items = professional ? [] : allItems.filter((i) => getStorefrontOfSlug(i.slug) === storefront);
   const productHrefBase = productHrefBaseFor(storefront);
   const shopHref = shopHrefFor(storefront);
   const [activeTab, setActiveTab] = useState<TabType>('none');
@@ -172,7 +173,7 @@ export function CartDrawer() {
         {/* Header — close button always, title only when items exist */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: items.length > 0 ? 'space-between' : 'flex-end', padding: '20px 24px', borderBottom: items.length > 0 ? '1px solid #f0f0f0' : 'none' }}>
           {items.length > 0 && <h3 style={{ fontSize: '20px', fontWeight: 700, color: '#222' }}>Item added to your cart</h3>}
-          <button onClick={closeDrawer} style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#222' }} aria-label="Close cart">
+          <button onClick={closeDrawer} style={{ display: 'flex', background: 'none', border: 'none', cursor: 'pointer', color: '#222' }} aria-label={professional ? "Fermer le panier" : "Close cart"}>
             <IconClose size={22} />
           </button>
         </div>
@@ -197,7 +198,7 @@ export function CartDrawer() {
         <div style={{ flex: 1, overflowY: 'auto', padding: '0 24px' }}>
           {items.length === 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: '60px' }}>
-              <p style={{ fontSize: '18px', fontWeight: 600, color: '#222', marginBottom: '20px' }}>Your cart is currently empty.</p>
+              <p style={{ fontSize: '18px', fontWeight: 600, color: '#222', marginBottom: '20px' }}>{professional ? 'Panier professionnel en préparation.' : 'Your cart is currently empty.'}</p>
               <Link
                 href={shopHref}
                 onClick={closeDrawer}
@@ -209,7 +210,7 @@ export function CartDrawer() {
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#000'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#F15B41'; }}
               >
-                Return to shop
+                {professional ? 'Voir le catalogue' : 'Return to shop'}
               </Link>
             </div>
           ) : (
