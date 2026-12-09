@@ -1,0 +1,4 @@
+# Indicateurs et roadmap
+KPI : clients actifs (au moins une commande livrée sur période), taux de réachat, panier moyen (CA/commandes livrées), CA net des remboursements, marge brute, contribution par tournée, coût de livraison par commande, taux de remplissage véhicule, taux de livraison à temps, taux de service (quantités livrées/confirmées), pertes/coût achat, encaissements et écarts. Suivre les définitions et périodes ; aucune donnée fictive présentée comme réelle.
+## Jalons
+J0 validation du discovery et indépendance commerciale. J1 entretiens et devis transport/fournisseurs. J2 pilote manuel sur une zone et au moins deux cycles, mesurer rentabilité et réachat. J3 audit du template et architecture technique. J4 MVP en recette, tests prix/commande/sécurité. J5 lancement restreint, mesure. J6 extension uniquement si contribution positive, service fiable et demande répétée. Pas d’échéances imposées avant estimation.

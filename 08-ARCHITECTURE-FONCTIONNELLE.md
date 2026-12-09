@@ -1,0 +1,5 @@
+# Architecture fonctionnelle (pas de choix technique définitif)
+Front public : accueil, catalogue, détail SKU, comment commander, zones/livraisons, contact, FAQ, conditions. Espace client : connexion, panier, checkout, commandes, profil, devis. Admin : dashboard, fournisseurs, catalogue, offres/tarifs, clients, achats, commandes, tournées, paiements, incidents, rapports, paramètres.
+## Modèle conceptuel
+Fournisseur 1–N Offre ; Produit 1–N SKU ; SKU 1–N Tarif ; Client 1–N Commande ; Commande 1–N Ligne ; Tournée 1–N Commande ; Achat 1–N Ligne achat ; lignes achats reliées aux allocations clients ; Commande 1–N Paiement ; Livraison et Incident associés aux commandes ; JournalAudit pour actions sensibles.
+Prix et quantité confirmés immuables sauf ajustement explicite audité. XOF en entiers, unités explicites, dates Africa/Dakar. Identifiants uniques, droits serveur, séparation coût interne/prix client, minimisation des données. Phase technique ultérieure : audit repo, choix auth/db, schéma, permissions, stratégie PWA et tests ; aucune infrastructure déployée ici.

@@ -1,0 +1,6 @@
+# Adaptation Ambaz Next.js
+Référence publique : https://ambaz-nextjs-project.vercel.app/home/grocery-shop. La démo Grocery Shop contient recherche, catégories, navigation mobile, cartes produit, Quick Add, panier, compte, blocs promotionnels et stock de démonstration. Fonctionnalité réelle et licence à vérifier sur le code. Ne pas reconstruire la DA de zéro.
+## Mapping
+Header : logo Massassi, recherche produit, panier, compte, téléphone validé. Hero : approvisionnement professionnel + CTA consulter prix. Catégories : fruits, agrumes, légumes, épicerie. Cartes : photo, SKU, prix FCFA, conditionnement, disponibilité, quantité +/−. Countdown : clôture réelle de tournée, pas fausse urgence. Bandeaux : prochaine tournée et livraison groupée. Menu mobile : Accueil, Catalogue, Commandes, Compte. Footer : contacts, conditions, zones. Retirer wishlist/compare si inutiles, promotions fictives, avis factices, textes mode, USD/Bangladesh, catégories non vendues.
+## UX
+Mobile-first, français initial, Wolof à étudier. Palette verte/orange issue des affiches, contrastes à tester. Images optimisées, pas de vidéos lourdes, achat rapide. PWA : installation et reprise du panier ; prix et disponibilité revalidés en ligne. Ne pas modifier le template avant validation discovery. Admin séparé visuellement, composants simples.

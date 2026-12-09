@@ -1,0 +1,3 @@
+# MASSASSI AGRO — Dossier projet v0.1
+Date : 09/12/2026. Statut : cadrage proposé, non validé.
+Lire 01 à 12 dans l’ordre. Le CSV est un référentiel indicatif, jamais un tarif de vente. Les décisions ouvertes sont dans 11. Aucun code applicatif ni déploiement. Sources : deux affiches fournies (7–13 décembre 2026), https://www.semig.sn/ et https://ambaz-nextjs-project.vercel.app/home/grocery-shop. Le site SEMIG a été consulté via résultats indexés ; le template via sa page publique, pas son code. MASSASSI est un distributeur indépendant présumé ; aucun partenariat officiel n’est établi par ces sources.

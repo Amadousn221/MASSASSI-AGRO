@@ -1,0 +1,27 @@
+reference;produit;conditionnement;prix_indicatif_fcfa;debut;fin;prix_achat_confirme;prix_vente
+MA-001;Oignons;Sac 25 kg, 1er choix;12000;2026-12-07;2026-12-13;;
+MA-002;Oignons;Sac 25 kg, 2ème choix;10000;2026-12-07;2026-12-13;;
+MA-003;Pomme de terre;Sac 25 kg;12000;2026-12-07;2026-12-13;;
+MA-004;Clémentine;Carton 11 kg;12500;2026-12-07;2026-12-13;;
+MA-005;Clémentine;Carton 10 kg calibre 1/2/3/4;12000;2026-12-07;2026-12-13;;
+MA-006;Clémentine;Carton 10 kg calibre 5/6;11000;2026-12-07;2026-12-13;;
+MA-007;Clémentine;Caisse 16 kg;11000;2026-12-07;2026-12-13;;
+MA-008;Mandarine;Carton 11 kg;12000;2026-12-07;2026-12-13;;
+MA-009;Orange;Carton 15 kg;12000;2026-12-07;2026-12-13;;
+MA-010;Pomme;Carton 19 kg;23000;2026-12-07;2026-12-13;;
+MA-011;Raisin rouge/vert sans pépins;Carton 11 boîtes;13000;2026-12-07;2026-12-13;;
+MA-012;Raisin rouge;Carton 16 kg;24000;2026-12-07;2026-12-13;;
+MA-013;Kiwi;Carton 6 kg;15000;2026-12-07;2026-12-13;;
+MA-014;Grenade;Caisse 20 kg;22000;2026-12-07;2026-12-13;;
+MA-015;Prune;Carton 10 kg;20000;2026-12-07;2026-12-13;;
+MA-016;Poivron jaune/rouge;Caisse 5 kg;11000;2026-12-07;2026-12-13;;
+MA-017;Carotte;Sac 25 kg;12000;2026-12-07;2026-12-13;;
+MA-018;Gingembre;Carton 10 kg;13000;2026-12-07;2026-12-13;;
+MA-019;Tamarin;Carton 10 kg;13000;2026-12-07;2026-12-13;;
+MA-020;Mil;Sac 50 kg;17000;2026-12-07;2026-12-13;;
+MA-021;Miel;Bouteille 1 L;4000;2026-12-07;2026-12-13;;
+MA-022;Miel;Bouteille 5 L;20000;2026-12-07;2026-12-13;;
+MA-023;Huile d’olive;Bouteille 1 L;6000;2026-12-07;2026-12-13;;
+MA-024;Huile d’olive;Bouteille 5 L;25000;2026-12-07;2026-12-13;;
+MA-025;Touloucouna;Bouteille 1 L;6000;2026-12-07;2026-12-13;;
+MA-026;Touloucouna;Bouteille 5 L;25000;2026-12-07;2026-12-13;;
