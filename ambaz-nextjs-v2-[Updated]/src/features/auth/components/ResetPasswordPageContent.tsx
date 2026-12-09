@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-const ACCENT = '#c96742';
+const ACCENT = '#1B8057';
 const DARK = '#111111';
 
 function ArrowDiag() {
@@ -21,7 +21,7 @@ export function ResetPasswordPageContent() {
   return (
     <>
       <div className="rp-hero">
-        <h1 className="rp-hero-title">Log in</h1>
+        <h1 className="rp-hero-title">Mot de passe oublié</h1>
       </div>
 
       <div className="container-main" style={{ paddingTop: '6rem', paddingBottom: '8rem' }}>
@@ -29,37 +29,34 @@ export function ResetPasswordPageContent() {
 
           {/* ── Left: Reset form ── */}
           <section>
-            <h2 className="rp-heading">Reset your password</h2>
-            <p className="rp-desc">We will send you an email to reset your password</p>
+            <h2 className="rp-heading">Réinitialisation du mot de passe</h2>
+            <p className="rp-desc">Fonction indisponible avant activation des comptes professionnels.</p>
             <form className="rp-form" onSubmit={(e) => e.preventDefault()}>
-              <input
+              <input disabled
                 type="email"
-                placeholder="Email *"
+                placeholder="Adresse e-mail *"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="au-input"
               />
               <div>
-                <Link href="/login" className="rp-cancel">Cancel</Link>
+                <Link href="/login" className="rp-cancel">Retour</Link>
               </div>
               <div>
-                <button type="submit" className="rp-submit">Reset password</button>
+                <button type="submit" className="rp-submit" disabled>Réinitialisation indisponible</button>
               </div>
             </form>
           </section>
 
           {/* ── Right: New user ── */}
           <section>
-            <h2 className="rp-heading">I&apos;m new here</h2>
+            <h2 className="rp-heading">Nouveau professionnel</h2>
             <p className="rp-new-text">
-              Sign up for early{' '}
-              <span style={{ color: ACCENT }}>Sale</span>{' '}
-              access plus tailored new arrivals, trends and promotions. To opt out,
-              click unsubscribe in our emails.
+              Les inscriptions professionnelles seront disponibles ultérieurement.
             </p>
             <Link href="/register" className="rp-register-link">
-              Register <ArrowDiag />
+              Inscription <ArrowDiag />
             </Link>
           </section>
 
@@ -74,7 +71,7 @@ export function ResetPasswordPageContent() {
 const rpStyles = `
   /* ── Hero ── */
   .rp-hero {
-    background: linear-gradient(135deg, #ffffff 0%, #fdf4f0 50%, #fde8df 100%);
+    background: #f3f7f2;
     padding: 5.5rem 0;
     text-align: center;
   }

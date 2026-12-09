@@ -189,3 +189,10 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Corriger configuration ESLint héritée (FlatCompat incompatible) ; vérifier résultat CI, erreurs héritées à traiter.
 - [ ] BLOQUANT avant mise en service : corriger 20 vulnérabilités détectées dans CI Ambaz 48368353042 (2 critiques, 8 hautes, 9 modérées, 1 faible), revue et mise à jour contrôlée package-lock npm, nouveau build et audit. Ne pas utiliser npm audit fix --force sans revue.
 - [ ] Recette navigateur réelle du template ; vérifier formulaires et routes de démonstration résiduelles, identité complète et données commerciales. DEV-03 non commencé.
+
+### DEV-02-AMBAZ — Recette et sécurisation de l’aperçu
+- [x] Build du template PASS sur 78f8218 (CI 48369827658, étape build ; audit/lint distincts).
+- [x] Adapter les formulaires Ambaz d’inscription et réinitialisation, sans saisie ni envoi ; route checkout temporairement redirigée vers panier.
+- [x] Borner pagination du catalogue et ajouter smoke HTTP/API dédié au template (résultat à confirmer).
+- [ ] Mettre à jour dépendances sur branche de sécurité séparée, conserver lockfile reproductible, valider build/audit avant intégration.
+- [ ] Recette visuelle et contrôles exhaustifs ; données métier et fonctionnalités réelles restent à compléter ensuite.

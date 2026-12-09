@@ -37,8 +37,10 @@ function buildSizeCounts(products: Product[]): FilterCounts[] {
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
 
-  const page = parseInt(searchParams.get('page') || '1');
-  const limit = parseInt(searchParams.get('limit') || '12');
+  const rawPage = Number(searchParams.get('page') ?? '1');
+  const page = Number.isSafeInteger(rawPage) && rawPage > 0 ? Math.min(rawPage, 10000) : 1;
+  const rawLimit = Number(searchParams.get('limit') ?? '12');
+  const limit = Number.isSafeInteger(rawLimit) && rawLimit > 0 ? Math.min(rawLimit, 100) : 12;
   const category = searchParams.get('category');
   const collection = searchParams.get('collection');
   const brand = searchParams.get('brand');

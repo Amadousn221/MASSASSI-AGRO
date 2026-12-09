@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 
-const ACCENT = '#c96742';
+const ACCENT = '#1B8057';
 const DARK = '#111111';
 
 function EyeIcon() {
@@ -43,46 +43,43 @@ export function RegisterPageContent() {
   return (
     <>
       <div className="rg-hero">
-        <h1 className="rg-hero-title">Register</h1>
+        <h1 className="rg-hero-title">Inscription professionnelle</h1>
       </div>
 
       <div className="container-main" style={{ paddingTop: '6rem', paddingBottom: '8rem' }}>
         <div className="rg-wrap">
-          <h2 className="rg-heading">Register</h2>
+          <h2 className="rg-heading">Inscription professionnelle</h2>
           <p className="rg-subtitle">
-            Sign up for early{' '}
-            <span style={{ color: ACCENT }}>Sale</span>{' '}
-            access plus tailored new arrivals, trends and promotions. To opt out,
-            click unsubscribe in our emails
+            L’inscription sera activée après mise en place des comptes professionnels. Ne renseignez aucune donnée personnelle.
           </p>
 
           <form className="rg-form" onSubmit={(e) => e.preventDefault()}>
-            <input
+            <input disabled
               type="text"
-              placeholder="First name"
+              placeholder="Prénom"
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               className="au-input"
             />
-            <input
+            <input disabled
               type="text"
-              placeholder="Last name"
+              placeholder="Nom"
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               className="au-input"
             />
-            <input
+            <input disabled
               type="email"
-              placeholder="Email *"
+              placeholder="Adresse e-mail *"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="au-input"
             />
             <div className="au-pw-wrap">
-              <input
+              <input disabled
                 type={showPassword ? 'text' : 'password'}
-                placeholder="Password *"
+                placeholder="Mot de passe *"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -98,12 +95,12 @@ export function RegisterPageContent() {
               </button>
             </div>
 
-            <button type="submit" className="rg-submit">Register</button>
+            <button type="submit" className="rg-submit" disabled>Inscription indisponible</button>
           </form>
 
           <div className="rg-login-row">
             <Link href="/login" className="rg-login-link">
-              Already have an account? Log in here{' '}
+              Déjà un compte ? Se connecter{' '}
               <ArrowDiag />
             </Link>
           </div>
@@ -118,7 +115,7 @@ export function RegisterPageContent() {
 const rgStyles = `
   /* ── Hero ── */
   .rg-hero {
-    background: linear-gradient(135deg, #ffffff 0%, #fdf4f0 50%, #fde8df 100%);
+    background: #f3f7f2;
     padding: 5.5rem 0;
     text-align: center;
   }

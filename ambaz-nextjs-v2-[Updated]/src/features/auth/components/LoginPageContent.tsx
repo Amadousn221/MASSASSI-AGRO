@@ -114,7 +114,7 @@ export function LoginPageContent() {
 const liStyles = `
   /* ── Hero ── */
   .li-hero {
-    background: linear-gradient(135deg, #ffffff 0%, #fdf4f0 50%, #fde8df 100%);
+    background: #f3f7f2;
     padding: 5.5rem 0;
     text-align: center;
   }

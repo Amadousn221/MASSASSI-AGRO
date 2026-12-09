@@ -25,6 +25,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Build original template
         run: npm run build
+      - name: Smoke test adapted template
+        run: node scripts/preview-smoke.mjs
       - name: Lint original template
         if: always()
         run: npm run lint
