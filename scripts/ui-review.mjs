@@ -91,7 +91,9 @@ try {
       .getByRole("link", { name: "Catalogue" })
       .click();
     await page.getByRole("heading", { name: "Les produits" }).waitFor();
-    assert.equal(await page.locator(".product-card").count(), 6);
+    await page.waitForFunction(
+      () => document.querySelectorAll(".product-card").length === 6,
+    );
     await page.getByRole("button", { name: "Fruits", exact: true }).click();
     await page.getByText("2 référence(s) de démonstration").waitFor();
     await page.getByRole("button", { name: "Tous", exact: true }).click();
@@ -106,12 +108,16 @@ try {
     await page.getByRole("heading", { name: "Votre sélection" }).waitFor();
     await page.getByRole("heading", { name: "Oignon", exact: true }).waitFor();
     assert.ok(
-      await page.getByRole("button", { name: "Envoi indisponible" }).isDisabled(),
+      await page
+        .getByRole("button", { name: "Envoi indisponible" })
+        .isDisabled(),
     );
     await page
       .getByRole("button", { name: "Ajouter un conditionnement de Oignon" })
       .click();
-    assert.equal(await page.locator(".basket-row output").textContent(), "2");
+    await page.waitForFunction(
+      () => document.querySelector(".basket-row output")?.textContent === "2",
+    );
     if (width === 390 || width === 1280) {
       await page.screenshot({
         path: output + "/" + width + "-panier-rempli.png",

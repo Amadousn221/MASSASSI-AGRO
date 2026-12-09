@@ -10,3 +10,6 @@ Contrôles CI : en attente de résultats sur le commit de livraison. Recette vis
 
 ## Reprise du 2026-12-09
 CI 48328057020, commit 24110bf4e8d2c08f0f15999f8296b7a59659066c : installation frozen, format, lint, typecheck, tests, build, smoke et audit PASS. Ajout d'une recette navigateur Chromium sur quatre largeurs (360, 390, 768 et 1280 px), sept pages, navigation clavier, filtres et panier, avec captures sur deux largeurs. Playwright 1.64.1 installé uniquement dans le répertoire temporaire de CI ; aucun changement du lockfile applicatif. Référence : https://playwright.dev/docs/ci. Résultats navigateur à vérifier ; ce n'est pas un audit WCAG exhaustif ni une recette sur téléphone réel.
+
+## Recette intermédiaire
+CI 48341436413 : installation frozen, format après correction temporaire, lint, typecheck, 5 tests unitaires, build, smoke et audit PASS. Navigateur : 14 contrôles de viewport réussis (360/390 px), parcours 360 px réussi ; échec de synchronisation présumé au comptage immédiat des cartes à 390 px (0 au lieu de 6). Sept captures 390 px publiées, recette partielle. Correction : attente explicite des six cartes et de la quantité après mutation ; intégration du formatage exact, retour au contrôle Prettier strict sans modification en CI. Nouvelle recette requise.
