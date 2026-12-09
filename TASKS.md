@@ -2,8 +2,8 @@
 Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
-- État global : CADRAGE TECHNIQUE — DEV-00 autorisé.
-- Lot actif : DEV-00 ; autorisé par le PO le 2026-12-09. Mission : docs/missions/DEV-00.md. Audit local et livrables en attente.
+- État global : CADRAGE TECHNIQUE — dossier DEV-00 livré à distance ; clôture bloquée.
+- Lot actif : DEV-00 ; autorisé par le PO le 2026-12-09. Mission : docs/missions/DEV-00.md. Dossier documentaire livré par ChatGPT ; audit Windows et validation PO en attente.
 - Lots validés : 0/12. Aucun développement applicatif confirmé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
@@ -15,7 +15,7 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 ## Roadmap de référence
 | ID | Lot | Dépendances | Statut initial |
 |---|---|---|---|
-| DEV-00 | Cadrage MVP et décisions techniques | Aucune | EN COURS |
+| DEV-00 | Cadrage MVP et décisions techniques | Aucune | BLOQUÉ |
 | DEV-01 | Socle local et qualité | DEV-00 | À FAIRE |
 | DEV-02 | Design system et interfaces de référence | DEV-01 | À FAIRE |
 | DEV-03 | Données, identité et permissions | DEV-02 | À FAIRE |
@@ -38,7 +38,7 @@ Objectif : décider ce qui sera construit et éviter une architecture fondée su
 - [ ] Cartographier rôles et droits, données sensibles et flux principaux.
 - [ ] Comparer et faire approuver stack, versions, hébergement, coûts, UI et stratégie PWA. Candidat : monolithe modulaire Next.js/TypeScript/PostgreSQL/Supabase/pnpm.
 - [ ] Définir modèle conceptuel, transitions, critères non fonctionnels et plan de tests ; documenter les décisions et questions ouvertes.
-- [ ] Écrire docs/reports/DEV-00.md avec verdict et critères de DEV-01.
+- [x] Écrire docs/reports/DEV-00.md avec verdict et critères de DEV-01.
 Acceptation : MVP et architecture approuvés ; questions bloquantes identifiées ; aucun scaffold ni service cloud créé sans accord.
 
 ## DEV-01 — Socle local et qualité
@@ -137,7 +137,8 @@ Les éléments métier nécessaires à un lot sont des prérequis bloquants de c
 | Date | Lot | Action | Résultat | Prochain pas |
 |---|---|---|---|---|
 | 2026-12-09 | Gouvernance | Initialisation CLAUDE.md et TASKS.md | Cadre proposé ; aucun lot validé | Autoriser DEV-00 |
-| 2026-12-09 | DEV-00 | GO PO et préparation de docs/missions/DEV-00.md | Mission prête ; exécution locale non vérifiée | Audit et livrables Claude Code |
+| 2026-12-09 | DEV-00 | GO PO et préparation de docs/missions/DEV-00.md | Mission prête ; exécution locale non vérifiée | Audit et livrables |
+| 2026-12-09 | DEV-00 | ChatGPT reprend le développement et livre six documents | GO CONDITIONNEL ; audit Windows non réalisé | Validation du socle et périmètre par PO |
 
 ## Modèle obligatoire de clôture
 - Lot / date / branche / commit (si disponible)
