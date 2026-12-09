@@ -3,7 +3,7 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-02 ; GO PO 2026-12-09. Branche de travail : dev-02-minimal.
+- Lot actif : DEV-02 ; CI et recette navigateur validées techniquement, revue visuelle PO en attente. Branche : dev-02-minimal.
 - Lots validés : 1/12. DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
@@ -17,7 +17,7 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 |---|---|---|---|
 | DEV-00 | Cadrage MVP et décisions techniques | Aucune | BLOQUÉ |
 | DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | VALIDÉ |
-| DEV-02 | Design system et interfaces de référence | DEV-01 | EN COURS |
+| DEV-02 | Design system et interfaces de référence | DEV-01 | EN REVUE |
 | DEV-03 | Données, identité et permissions | DEV-02 | À FAIRE |
 | DEV-04 | Site public | DEV-03 | À FAIRE |
 | DEV-05 | Catalogue et référentiels | DEV-04 | À FAIRE |
@@ -172,8 +172,15 @@ PO valide DEV-01 avec les réserves documentées et demande une direction minima
 - [x] Examiner les composants Grocery Shop et documenter les principes réutilisables.
 - [x] Créer tokens, composants originaux et maquettes navigables (sans importer Ambaz).
 - [x] Vérifier CI, routes et tests (48328057020, commit 24110bf).
-- [ ] Recette visuelle et accessibilité, validation du PO.
+- [x] Recette Chromium responsive et parcours clavier/interaction (CI 48349282083).
+- [ ] Validation visuelle PO et vérification accessibilité approfondie/appareils réels.
 - [ ] Licence Ambaz reportée sur demande PO ; obligatoire avant copie de code/visuels et redistribution.
 Rapport : docs/reports/DEV-02.md ; design : docs/design/DESIGN-SYSTEM-V1.md.
 
 Recette DEV-02 : automatisation navigateur et captures ajoutées ; résultats en attente. Licence reportée, DEV-03 non commencé.
+
+### DEV-02B — Recette finale
+- [x] Corriger la synchronisation des assertions de navigation.
+- [x] Vérifier CI stricte : 5 tests, 28 contrôles viewport, 4 parcours navigateur, 16 captures, aucun problème pageerror ni vulnérabilité connue signalée (run 48349282083).
+- [ ] Validation visuelle PO ; fusion après accord. DEV-03 non commencé.
+Réserves : licence Ambaz reportée, logo/illustrations provisoires, Windows/téléphone réel, audit accessibilité et secrets exhaustif non exécutés. Rapport docs/reports/DEV-02.md. GO CONDITIONNEL DEV-03.
