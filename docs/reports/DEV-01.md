@@ -11,3 +11,6 @@ Rollback : revert des modifications DEV-01. Verdict : NO GO DEV-02 avant preuves
 - Commit e429b0d4b79e3490baab434109ed5a6a9612b76b, CI run 48319332453 : Node/pnpm et installation des 343 packages PASS ; lockfile généré dans l'artefact 16294215633 ; format FAIL (README module et smoke) ; lint/typecheck/build/smoke/audit non exécutés.
 - Deux tests natifs exécutés sur copies dont les SHA blobs correspondent au dépôt, Node 22.16.0 avec --experimental-strip-types : 2 PASS, 0 FAIL. Cela ne remplace pas la CI Node 24.
 - Correction de formatage et export temporaire du lockfile public pour intégration sans permission d'écriture CI.
+
+- Artefact original récupéré et inspecté : pnpm-lock.yaml, 137624 octets, SHA-256 7b394fdcedf6ed40178e55fbecd0adb360f28f5bbe70375e8a2406211a89414b. Le fichier n'est pas encore commité ; le transfert direct de l'artefact vers GitHub n'est pas disponible via les actions utilisées.
+- Correctifs de format commis dans 8a014a20764946fa1f01cacee2e8673686a59d4e ; aucun résultat CI de ce commit disponible au dernier contrôle. Ne pas déclarer le format PASS avant nouvelle CI.
