@@ -2,9 +2,9 @@
 Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
-- État global : INITIALISATION TECHNIQUE — DEV-01 autorisé ; réserves DEV-00 conservées.
-- Lot actif : DEV-01 ; GO PO le 2026-12-09. Rapport docs/reports/DEV-01.md. DEV-01B : CI verte sur 53f813a ; EN REVUE, réserves Windows et contrôle exhaustif des secrets. Validation PO en attente.
-- Lots validés : 0/12. Socle applicatif livré et CI verte, non encore validé par le PO.
+- État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
+- Lot actif : DEV-02 ; GO PO 2026-12-09. Branche de travail : dev-02-minimal.
+- Lots validés : 1/12. DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
 - Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
@@ -16,8 +16,8 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 | ID | Lot | Dépendances | Statut initial |
 |---|---|---|---|
 | DEV-00 | Cadrage MVP et décisions techniques | Aucune | BLOQUÉ |
-| DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | EN REVUE |
-| DEV-02 | Design system et interfaces de référence | DEV-01 | À FAIRE |
+| DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | VALIDÉ |
+| DEV-02 | Design system et interfaces de référence | DEV-01 | EN COURS |
 | DEV-03 | Données, identité et permissions | DEV-02 | À FAIRE |
 | DEV-04 | Site public | DEV-03 | À FAIRE |
 | DEV-05 | Catalogue et référentiels | DEV-04 | À FAIRE |
@@ -161,6 +161,9 @@ GO PO pour initialisation ; scaffold livré, lockfile et CI à vérifier. Aucun 
 - [x] Délimiter les contrôles au code du socle ; conserver Ambaz comme référence non intégrée.
 - [x] Récupérer le lockfile généré par pnpm dans la CI et le versionner avec les corrections.
 - [x] Confirmer installation frozen, format, lint, typecheck, tests, build, smoke et audit (CI 48325708162).
-- [ ] Revue finale et validation PO avant DEV-02.
+- [x] Revue finale et validation PO avant DEV-02 (GO explicite, réserves acceptées).
 
 Résultat DEV-01B : CI SUCCESS (53f813a) ; 2 tests unitaires et smoke PASS, aucune vulnérabilité connue rapportée par pnpm audit. La tâche combinée de contrôle des secrets reste ouverte (pas de scan exhaustif). Vérification locale Windows et revue des licences Ambaz à prévoir. GO CONDITIONNEL DEV-02 soumis au PO. Aucun lot suivant lancé.
+
+## GO DEV-02 — 2026-12-09
+PO valide DEV-01 avec les réserves documentées et demande une direction minimaliste. Ambaz Grocery Shop est une référence ergonomique ; licence non attestée dans le dépôt, aucun code ou asset importé avant justificatif. Design original, données fictives uniquement, aucun déploiement. Travail sur dev-02-minimal ; DEV-03 non commencé.

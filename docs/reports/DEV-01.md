@@ -1,5 +1,5 @@
 # DEV-01 — Rapport initial
-2026-12-09 | Exécutant : ChatGPT | Statut : EN REVUE, non validé par le PO.
+2026-12-09 | Exécutant : ChatGPT | Statut : VALIDÉ PAR LE PO AVEC RÉSERVES.
 
 GO PO reçu pour DEV-01 ; le socle technique est autorisé. L'audit Windows reste une réserve et DEV-00 n'est pas artificiellement clôturé.
 Scaffold Next.js/TypeScript, page provisoire, route /api/health, scripts qualité et tests natifs Node ; Vitest/Playwright reportés aux tests métier. Aucun service cloud ni secret.
@@ -34,3 +34,6 @@ Rollback : revert des modifications DEV-01. Verdict : NO GO DEV-02 avant preuves
 - Non exécutés : recette sur le PC Windows, analyse exhaustive des secrets et de l'historique Git ; tests métiers et sécurité RLS hors périmètre du socle. Aucun déploiement ni service cloud.
 - Verdict technique : GO CONDITIONNEL pour DEV-02 (validation explicite du PO, accepter les réserves non bloquantes pour le design et traiter les contrôles secrets/licence avant intégration de données sensibles ou du template). DEV-01 EN REVUE. DEV-02 non commencé.
 - Preuve : https://github.com/Amadousn221/MASSASSI-AGRO/actions/runs/48325708162
+
+## Clôture PO — 2026-12-09
+GO explicite : DEV-01 validé avec réserves documentées. DEV-02 autorisé, direction minimaliste. Les réserves Windows, secrets/historique, licence Ambaz et avertissements restent suivies ; pas de clôture implicite de DEV-00. Aucun déploiement.
