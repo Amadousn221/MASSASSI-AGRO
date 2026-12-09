@@ -26,13 +26,10 @@ function IconArrowRightS({ size = 18 }: { size?: number }) {
 }
 
 const categories = [
-  { id: 'drinks', label: 'Drinks & Juice', items: 13, image: '/grocery-shop/categories-slider/categories-slider1.webp', href: '/shop' },
-  { id: 'fruits', label: 'Fresh Fruits', items: 13, image: '/grocery-shop/categories-slider/categories-slider2.webp', href: '/shop' },
-  { id: 'grocery', label: 'Grocery store', items: 13, image: '/grocery-shop/categories-slider/categories-slider3.webp', href: '/shop' },
-  { id: 'vegetables', label: 'Vegetables', items: 13, image: '/grocery-shop/categories-slider/categories-slider4.webp', href: '/shop' },
-  { id: 'seafood', label: 'Seafood', items: 12, image: '/grocery-shop/categories-slider/categories-slider5.webp', href: '/shop' },
-  { id: 'meats', label: 'Meats', items: 9, image: '/grocery-shop/categories-slider/categories-slider1.webp', href: '/shop' },
-  { id: 'dairy', label: 'Milk & Dairies', items: 14, image: '/grocery-shop/categories-slider/categories-slider2.webp', href: '/shop' },
+  { id: 'vegetables', label: 'Légumes', image: '/grocery-shop/categories-slider/categories-slider4.webp', href: '/grocery/shop?category=Vegetables' },
+  { id: 'fruits', label: 'Fruits', image: '/grocery-shop/categories-slider/categories-slider2.webp', href: '/grocery/shop?category=Fresh%20Fruits' },
+  { id: 'grocery', label: 'Épicerie', image: '/grocery-shop/categories-slider/categories-slider3.webp', href: '/grocery/shop?category=Grocery' },
+
 ];
 
 export function GroceryCategories() {
@@ -43,18 +40,18 @@ export function GroceryCategories() {
       <div className="container-main">
         {/* Heading row */}
         <div className="gc-heading-row">
-          <h2 className="gc-heading">Shop by Categories</h2>
+          <h2 className="gc-heading">Catégories de produits</h2>
           <div className="gc-arrows">
             <button
               onClick={() => swiperInstance?.slidePrev()}
-              aria-label="Previous categories"
+              aria-label="Catégories précédentes"
               className="gc-nav-btn"
             >
               <IconArrowLeftS size={18} />
             </button>
             <button
               onClick={() => swiperInstance?.slideNext()}
-              aria-label="Next categories"
+              aria-label="Catégories suivantes"
               className="gc-nav-btn"
             >
               <IconArrowRightS size={18} />
@@ -69,11 +66,11 @@ export function GroceryCategories() {
           slidesPerView={2}
           breakpoints={{
             750: { slidesPerView: 3 },
-            992: { slidesPerView: 4 },
-            1200: { slidesPerView: 5 },
+            992: { slidesPerView: 3 },
+            1200: { slidesPerView: 3 },
           }}
           spaceBetween={16}
-          loop
+          loop={false}
           speed={600}
           style={{ overflow: 'hidden' }}
         >
@@ -91,7 +88,6 @@ export function GroceryCategories() {
                   />
                 </div>
                 <span className="gc-card-label">{cat.label}</span>
-                <span className="gc-card-items">{cat.items} Items</span>
               </Link>
             </SwiperSlide>
           ))}

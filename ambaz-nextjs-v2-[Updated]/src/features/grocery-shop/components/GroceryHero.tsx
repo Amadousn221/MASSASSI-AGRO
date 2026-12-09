@@ -24,26 +24,26 @@ function IconArrowRight({ size = 18 }: { size?: number }) {
 const slides = [
   {
     id: 1,
-    titleLines: ['Best of Organic', 'Farming'],
-    subtitle: 'Get 30% Off Your First Organic Order!',
-    cta: 'Shop now',
-    href: '/shop',
+    titleLines: ['Produits agricoles', 'en gros'],
+    subtitle: 'Préparez vos besoins professionnels.',
+    cta: 'Voir le catalogue',
+    href: '/grocery/shop',
     image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner3.webp',
   },
   {
     id: 2,
-    titleLines: ['Farm Fresh Every', 'Day'],
-    subtitle: 'Nature picked fruits and vegetables delivered straight to your door.',
-    cta: 'Shop now',
-    href: '/shop',
+    titleLines: ['Approvisionnement', 'professionnel'],
+    subtitle: 'Découvrez les familles de produits envisagées.',
+    cta: 'Voir le catalogue',
+    href: '/grocery/shop',
     image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner4.webp',
   },
   {
     id: 3,
-    titleLines: ['Healthy Fresh Premium', 'Groceries'],
-    subtitle: 'From farm to table — premium organic produce every season.',
-    cta: 'Shop now',
-    href: '/shop',
+    titleLines: ['Commandes', 'groupées'],
+    subtitle: 'Organisation des livraisons par zone, à confirmer.',
+    cta: 'Voir le catalogue',
+    href: '/grocery/shop',
     image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner5.webp',
   },
 ];
@@ -51,17 +51,17 @@ const slides = [
 const sideBanners = [
   {
     id: 'banner-1',
-    title: 'Fresh Groceries Delivered Fast',
-    cta: 'SHOP NOW',
-    href: '/shop',
+    title: 'Pour les grossistes',
+    cta: 'Découvrir',
+    href: '/grocery/shop',
     image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner1.webp',
     textColor: '#222',
   },
   {
     id: 'banner-2',
-    title: 'Grocery Shopping Made Easy',
-    cta: 'SHOP NOW',
-    href: '/shop',
+    title: 'Pour les détaillants',
+    cta: 'Découvrir',
+    href: '/grocery/shop',
     image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner2.webp',
     textColor: '#fff',
   },
@@ -134,7 +134,7 @@ export function GroceryHero() {
                 <button
                   key={i}
                   onClick={() => swiperInstance?.slideToLoop(i)}
-                  aria-label={`Go to slide ${i + 1}`}
+                  aria-label={`Aller à la diapositive ${i + 1}`}
                   className={`gh-dot ${activeIndex === i ? 'is-active' : ''}`}
                 >
                   <span />

@@ -3,7 +3,7 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-02 ; GO PO 2026-12-09. Branche de travail : dev-02-minimal.
+- Lot actif : DEV-02 ; GO PO 2026-12-09. Branche de travail : dev-02-ambaz. Prototype indépendant dev-02-minimal archivé, non fusionné.
 - Lots validés : 1/12. DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
@@ -166,4 +166,12 @@ GO PO pour initialisation ; scaffold livré, lockfile et CI à vérifier. Aucun 
 Résultat DEV-01B : CI SUCCESS (53f813a) ; 2 tests unitaires et smoke PASS, aucune vulnérabilité connue rapportée par pnpm audit. La tâche combinée de contrôle des secrets reste ouverte (pas de scan exhaustif). Vérification locale Windows et revue des licences Ambaz à prévoir. GO CONDITIONNEL DEV-02 soumis au PO. Aucun lot suivant lancé.
 
 ## GO DEV-02 — 2026-12-09
-PO valide DEV-01 avec les réserves documentées et demande une direction minimaliste. Ambaz Grocery Shop est une référence ergonomique ; licence non attestée dans le dépôt, aucun code ou asset importé avant justificatif. Design original, données fictives uniquement, aucun déploiement. Travail sur dev-02-minimal ; DEV-03 non commencé.
+PO valide DEV-01 avec les réserves documentées et demande une direction minimaliste. Ambaz Grocery Shop est la base UI obligatoire. Licence à vérifier ultérieurement sur instruction PO ; aucun déploiement ou nouvelle redistribution. Travail sur dev-02-ambaz ; DEV-03 non commencé.
+
+## Réorientation DEV-02 — PO, 2026-12-09
+Le PO demande une adaptation directe du template Ambaz existant, et non des composants recréés. Le prototype indépendant dev-02-minimal est conservé sans fusion et ses tests ne valent pas validation du template. Priorité : modifier les composants existants dans ambaz-nextjs-v2-[Updated]/, conserver structure, styles, icônes, responsive et comportements, simplifier par composition et retirer éléments B2C inutiles. Nouveaux composants visuels interdits si un équivalent existe ; toute exception à faire valider par PO. Le socle technique et les contrôles sécurité restent distincts.
+- [x] Inventaire et première adaptation : page Grocery Shop, hero, catégories, réassurance, navigation desktop.
+- [ ] Adapter header complet, footer, mobile, catalogue, cartes, détails, panier et compte en réutilisant les fichiers existants. Retirer prix/avis/promotions fictifs avant toute mise en service.
+- [ ] Vérifier build et recette du vrai template avec son environnement et dépendances ; CI racine ne couvre pas Ambaz.
+- [ ] Examiner droits de réutilisation/distribution avant mise en service ; report demandé par PO.
+- [ ] Valider direction visuelle et plan d'intégration au socle ; DEV-03 non commencé.

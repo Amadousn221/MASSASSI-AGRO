@@ -96,20 +96,20 @@ const features = [
   {
     id: 'shipping',
     icon: <IconShippingBox size={60} />,
-    title: 'Free Shipping & Return',
-    description: 'Free Shipping for all order over $100',
+    title: 'Livraisons groupées',
+    description: 'Créneaux et zones à confirmer',
   },
   {
     id: 'support',
     icon: <IconHeadphones size={60} />,
-    title: 'Customer Support 24/7',
-    description: 'Instant access to perfect support everyday',
+    title: 'Accompagnement professionnel',
+    description: 'Pour les acheteurs et revendeurs',
   },
   {
     id: 'secure',
     icon: <IconShieldCheck size={60} />,
-    title: '100% Secure Payment',
-    description: 'We ensure secure payment for customers',
+    title: 'Validation des conditions',
+    description: 'Tarifs et disponibilité à confirmer',
   },
 ];
 
