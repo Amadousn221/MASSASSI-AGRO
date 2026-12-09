@@ -105,7 +105,9 @@ try {
     await page.getByRole("link", { name: "Voir la sélection" }).click();
     await page.getByRole("heading", { name: "Votre sélection" }).waitFor();
     await page.getByRole("heading", { name: "Oignon", exact: true }).waitFor();
-    assert.ok(await page.getByRole("button", { name: "Envoi indisponible" }).isDisabled());
+    assert.ok(
+      await page.getByRole("button", { name: "Envoi indisponible" }).isDisabled(),
+    );
     await page
       .getByRole("button", { name: "Ajouter un conditionnement de Oignon" })
       .click();
@@ -117,7 +119,9 @@ try {
       });
     }
     await page.getByRole("button", { name: "Vider la sélection" }).click();
-    await page.getByRole("heading", { name: "Votre sélection est vide" }).waitFor();
+    await page
+      .getByRole("heading", { name: "Votre sélection est vide" })
+      .waitFor();
     console.log("PASS interaction " + width);
     await page.close();
   }
