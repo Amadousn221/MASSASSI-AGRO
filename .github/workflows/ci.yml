@@ -34,6 +34,14 @@ jobs:
         with:
           name: pnpm-lock
           path: pnpm-lock.yaml
+      - name: Export lockfile for review (bootstrap only)
+        if: always() && hashFiles('pnpm-lock.yaml') != ''
+        run: |
+          if ! git ls-files --error-unmatch pnpm-lock.yaml >/dev/null 2>&1; then
+            echo 'LOCKFILE_EXPORT_BEGIN'
+            base64 -w 120 pnpm-lock.yaml
+            echo 'LOCKFILE_EXPORT_END'
+          fi
       - name: Verify
         run: pnpm verify
       - name: Audit dependencies

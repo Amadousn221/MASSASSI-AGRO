@@ -21,7 +21,8 @@ const child = spawn(
 try {
   let ready = false;
   for (let attempt = 0; attempt < 60; attempt += 1) {
-    if (child.exitCode !== null) throw new Error("Next.js stopped unexpectedly");
+    if (child.exitCode !== null)
+      throw new Error("Next.js stopped unexpectedly");
     try {
       const response = await fetch(base + "/api/health", {
         signal: AbortSignal.timeout(1000),
