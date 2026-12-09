@@ -1,0 +1,51 @@
+name: Ambaz dependency candidate
+on:
+  push:
+    branches: [dev-02-ambaz-security]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: 'ambaz-nextjs-v2-[Updated]'
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Generate candidate dependency lock
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact next@16.5.1 react@19.3.1 react-dom@19.3.1
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.5.1
+          set +e
+          npm audit fix --package-lock-only --ignore-scripts
+          result=$?
+          set -e
+          echo "Audit fix exit: $result (final audit below is mandatory)"
+      - name: Save candidate manifest and lock
+        uses: actions/upload-artifact@v4
+        with:
+          name: ambaz-dependency-candidate
+          path: |
+            ambaz-nextjs-v2-[Updated]/package.json
+            ambaz-nextjs-v2-[Updated]/package-lock.json
+      - name: Install candidate exactly
+        run: npm ci --no-audit --no-fund
+      - name: Build candidate
+        run: npm run build
+      - name: Smoke candidate
+        run: node scripts/preview-smoke.mjs
+      - name: Lint candidate
+        if: always()
+        run: npm run lint
+      - name: Audit candidate
+        if: always()
+        run: npm audit --audit-level=high
