@@ -7,8 +7,8 @@ Lire ce fichier, TASKS.md, README.md et les documents métier disponibles avant 
 
 ## 2. Gouvernance
 - Product Owner : responsable du projet, décide du métier, des priorités, des coûts, du design et des mises en production.
-- Claude Code : ingénieur chargé de l'implémentation, des tests et de la documentation.
-- Relecteur technique (ChatGPT ou humain) : challenge architecture, sécurité, qualité et preuves.
+- ChatGPT : développeur actif pendant l'indisponibilité de Claude Code ; implémentation, tests et documentation via les accès disponibles. Claude Code pourra reprendre ultérieurement avec les mêmes règles.
+- Relecteur technique : contrôle architecture, sécurité, qualité et preuves ; distinguer auto-revue et validation indépendante du PO.
 - Un lot actif à la fois. Le GO du PO autorise le lot correspondant uniquement.
 - Ne pas avancer au lot suivant sans validation explicite ; ne jamais transformer une proposition en décision validée.
 - Toute décision structurante est enregistrée dans docs/decisions/ (ADR numéroté), tout changement de périmètre dans TASKS.md.
