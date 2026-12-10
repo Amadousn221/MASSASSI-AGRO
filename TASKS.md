@@ -525,3 +525,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-10A — PWA installable candidate
 - [x] Branche distincte basée sur finance validée fonctionnellement, migration client intégrée ; manifeste, icônes PNG provisoires MA, installation progressive, worker réseau uniquement, fallback neutre et tests navigateur. Aucun cache de données métier ni synchronisation automatique. Régressions DEV03–09 raccordées.
 - [ ] CI et tests physiques Android/iPhone, HTTPS en recette réelle, validation icône finale et revue sécurité avant pilote. Aucun déploiement.
+
+### DEV-10A — Correctif React et validation finance post-intégration
+- [x] DEV09 post-intégration be78fef : CI 48622245654, 48622245702, 48622245632 SUCCESS. DEV10 283c580 : build passé, lint react-hooks/set-state-in-effect bloquant (48622599403 et 48622599320). État navigateur lu avec useSyncExternalStore, SSR neutre, écoute des événements ; aucun lint désactivé, aucune dépendance. Nouvelle CI requise.
