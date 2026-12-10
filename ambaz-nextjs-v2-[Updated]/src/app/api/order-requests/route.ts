@@ -51,6 +51,8 @@ export async function POST(request: Request) {
     const auth = await client.auth.getUser();
     const user = auth.data.user;
     if (auth.error || !user || user.is_anonymous) return response({status:'unauthenticated'},401);
+    const expectedActor = request.headers.get('x-massassi-actor');
+    if (expectedActor && expectedActor !== user.id) return response({status:'forbidden'},403);
     const raw = await request.text();
     if (raw.length > 32768) return response({status:'invalid'},413);
     let body;

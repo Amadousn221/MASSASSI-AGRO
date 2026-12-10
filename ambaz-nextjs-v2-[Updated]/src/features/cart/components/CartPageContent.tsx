@@ -261,7 +261,7 @@ export function CartPageContent({ professional = false, requestsEnabled = false 
       }
       const operation=saved??{actor,payload:{customer_id:customerId,request_key:crypto.randomUUID(),request_items:draft.map(({packaging_id,quantity,expected_amount_xof})=>({packaging_id,quantity,expected_amount_xof}))}};
       savePending(operation);setPending(operation);
-      const res=await fetch('/api/order-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(operation.payload),cache:'no-store',signal:AbortSignal.timeout(15000)});
+      const res=await fetch('/api/order-requests',{method:'POST',headers:{'Content-Type':'application/json','X-Massassi-Actor':operation.actor},body:JSON.stringify(operation.payload),cache:'no-store',signal:AbortSignal.timeout(15000)});
       const data=await res.json();
       if(res.ok&&data.request?.id){
         clearPending();setPending(null);clearDraft();setReceipt(data.request.id);setHistoryVersion(v=>v+1);
@@ -344,7 +344,7 @@ export function CartPageContent({ professional = false, requestsEnabled = false 
           </div>
         </div>
       </div>
-      <style>{cpStyles}</style>
+      <style>{cpStyles + '.cp-checkout-btn:disabled,.cp-item-x:disabled{opacity:.5;cursor:not-allowed}'}</style>
     </>;
   }
 

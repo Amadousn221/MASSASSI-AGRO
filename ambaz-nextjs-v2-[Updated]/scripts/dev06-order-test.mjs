@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 
 assert.equal(process.env.GITHUB_ACTIONS,'true');
 assert.equal(process.env.MASSASSI_DISPOSABLE_LOCAL,'1');
@@ -83,6 +85,49 @@ try{
   const r=await rest(users.a,method,body,method==='POST'?'':'?id=eq.'+created.id);
   assert.ok([400,401,403].includes(r.status),'direct protected write '+method+' '+r.status);
  }
+ // Browser: a genuine server commit whose response is deliberately lost.
+ assert.ok(process.env.MASSASSI_BROWSER_ROOT);
+ const {chromium}=createRequire(resolve(process.env.MASSASSI_BROWSER_ROOT,'package.json'))('playwright');
+ const browser=await chromium.launch();
+ try{
+   const page=await browser.newPage({viewport:{width:390,height:844}});
+   await page.goto(origin+'/login');
+   await page.getByLabel('Adresse e-mail',{exact:true}).fill(users.b.email);
+   await page.getByLabel('Mot de passe',{exact:true}).fill(password);
+   await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+   await page.getByText('DEV06 B',{exact:true}).waitFor({state:'visible'});
+   await page.goto(origin+'/grocery/product/dev05-product');
+   await page.getByRole('button',{name:'Kilogramme test',exact:true}).click();
+   await page.getByRole('button',{name:'Ajouter au panier',exact:true}).click();
+   await page.getByRole('status').filter({hasText:'Ajouté au panier professionnel.'}).getByRole('link',{name:'Voir le panier'}).click();
+   await page.getByRole('heading',{name:'Votre panier',exact:true}).waitFor({state:'visible'});
+   await page.getByRole('button',{name:'Increase quantity',exact:true}).click();
+   const transmit=page.getByRole('button',{name:'Transmettre la demande',exact:true});
+   let committed;
+   await page.route('**/api/order-requests',async route=>{
+     if(route.request().method()!=='POST')return route.continue();
+     const result=await route.fetch();
+     assert.equal(result.status(),201);
+     committed=(await result.json()).request;
+     await route.abort('failed');
+   });
+   await transmit.click();
+   await page.getByRole('alert').filter({hasText:'Transmission non confirmée'}).waitFor({state:'visible'});
+   assert.ok(committed?.id);
+   assert.equal(committed.estimated_subtotal_xof,2468);
+   await page.unroute('**/api/order-requests');
+   await page.reload();
+   await page.getByRole('button',{name:'Réessayer la demande',exact:true}).click();
+   await page.getByText('Demande enregistrée — référence '+committed.id+'. En attente de confirmation.',{exact:true}).waitFor({state:'visible'});
+   await page.getByText(committed.id,{exact:true}).waitFor({state:'visible'});
+   const bh=await call(cookieB,null,200,endpoint+'?customer='+users.b.customer);
+   assert.equal(bh.body.requests.length,1);
+   assert.equal(bh.body.requests[0].id,committed.id);
+   assert.equal(await page.evaluate(()=>sessionStorage.getItem('massassi-pending-request-v1')),null);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+   await page.close();
+   console.log('PASS DEV06 Chromium: login, catalogue, cart, lost response, reload and idempotent retry, own history');
+ }finally{await browser.close()}
  sql(`update public.catalog_prices set published=false where packaging_id='${kg}' and published;
  insert into public.catalog_prices(packaging_id,amount_xof,valid_from,published) values ('${kg}',1400,now(),true);`);
  const replay=await call(cookieA,base,200);

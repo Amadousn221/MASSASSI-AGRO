@@ -99,8 +99,10 @@ jobs:
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev05-catalogue-test.mjs "$RUNNER_TEMP/massassi-status.json"
-      - name: Verify DEV-06 non-binding requests
+      - name: Verify DEV-06 non-binding requests and browser
         if: github.ref_name == 'dev-06-requests'
+        env:
+          MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         working-directory: 'ambaz-nextjs-v2-[Updated]'
         run: node scripts/dev06-order-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Local database advisors
