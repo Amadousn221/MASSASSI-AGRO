@@ -105,7 +105,7 @@ export function PlantGardenHeaderActions({ professional = false }: { professiona
   const totalCartItems = pgCartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '18px', justifySelf: 'end' }}>
+    <div className={professional ? 'pg-professional-actions' : undefined} style={{ display: 'flex', alignItems: 'center', gap: '18px', justifySelf: 'end' }}>
       <button
         onClick={openSearch}
         style={iconBtnStyle}
@@ -117,6 +117,7 @@ export function PlantGardenHeaderActions({ professional = false }: { professiona
       </button>
       <Link
         href="/login"
+        className={professional ? 'pg-professional-account' : undefined}
         style={{ ...iconBtnStyle, textDecoration: 'none' }}
         aria-label={professional ? "Mon compte" : "Account"}
         onMouseEnter={hoverIn}
