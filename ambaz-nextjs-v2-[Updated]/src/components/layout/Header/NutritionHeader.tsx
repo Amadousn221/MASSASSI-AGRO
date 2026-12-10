@@ -67,7 +67,7 @@ export function NutritionHeader({ professional = false }: { professional?: boole
             <div className="nutrition-logo-desktop">
               <Logo href={professional ? "/home/grocery-shop" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
             </div>
-            <div className="nutrition-desktop-nav-wrapper" style={{ marginLeft: '28px' }}>
+            <div className="nutrition-desktop-nav-wrapper" style={{ marginLeft: professional ? '12px' : '28px' }}>
               <NutritionDesktopNav professional={professional} />
             </div>
           </div>
@@ -115,7 +115,7 @@ export function NutritionHeader({ professional = false }: { professional?: boole
           }
         }
         /* Preserve Nutrition layout; switch earlier for the professional wordmark. */
-        @media (max-width: 991px) {
+        @media (max-width: 1199px) {
           .nutrition-professional-header .nutrition-header-inner {
             display: grid !important;
             grid-template-columns: 1fr auto 1fr !important;
