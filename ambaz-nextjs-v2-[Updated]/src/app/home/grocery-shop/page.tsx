@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 
 import { NutritionHero } from '@/features/nutrition/components/NutritionHero';
 import { GroceryIntroduction } from '@/features/grocery-shop/components/GroceryIntroduction';
+import { GroceryProfessionalCTA } from '@/features/grocery-shop/components/GroceryProfessionalCTA';
 const GroceryCategories = dynamic(() => import('@/features/grocery-shop/components/GroceryCategories').then((m) => ({ default: m.GroceryCategories })));
 const GroceryFeatures = dynamic(() => import('@/features/grocery-shop/components/GroceryFeatures').then((m) => ({ default: m.GroceryFeatures })));
 
@@ -26,17 +27,18 @@ export default function GroceryShopPage() {
         <GroceryCategories />
         <GroceryFullBanner />
         <GroceryShopFAQ />
+        <GroceryProfessionalCTA />
 
         <style>{`
           /* Spacing reduced for the professional storefront. */
           .grocery-sections {
             padding-top: 0;
-            padding-bottom: 48px;
+            padding-bottom: 0;
           }
           .grocery-sections > * + * {
             margin-top: 48px;
           }
-          .grocery-sections > .gf-section { margin-top: 0; }
+          .grocery-sections > .gf-section, .grocery-sections > .gpc-section { margin-top: 0; }
         `}</style>
       </div>
     </HomepageEntrance>
