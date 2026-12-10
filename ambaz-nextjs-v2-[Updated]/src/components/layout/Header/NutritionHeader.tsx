@@ -67,7 +67,7 @@ export function NutritionHeader({ professional = false }: { professional?: boole
             <div className="nutrition-logo-desktop">
               <Logo href={professional ? "/home/grocery-shop" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
             </div>
-            <div className="nutrition-desktop-nav-wrapper" style={{ marginLeft: professional ? '12px' : '28px' }}>
+            <div className="nutrition-desktop-nav-wrapper" style={{ marginLeft: professional ? 'clamp(4px, calc(3vw - 25px), 28px)' : '28px' }}>
               <NutritionDesktopNav professional={professional} />
             </div>
           </div>
@@ -114,8 +114,16 @@ export function NutritionHeader({ professional = false }: { professional?: boole
             align-items: center;
           }
         }
-        /* Preserve Nutrition layout; switch earlier for the professional wordmark. */
-        @media (max-width: 1199px) {
+        .nutrition-professional-header .nutrition-logo-desktop a > span {
+          font-size: clamp(16px, 1.6vw, 22px) !important;
+        }
+        .nutrition-professional-header .nutrition-desktop-nav-wrapper { flex-shrink: 0; }
+        .nutrition-professional-header .nutrition-professional-actions { flex-shrink: 0; }
+        @media (min-width: 1000px) and (max-width: 1199px) {
+          .nutrition-professional-header .nutrition-header-inner { gap: 14px !important; }
+        }
+        /* Preserve the original 76px Nutrition header; compact only when necessary. */
+        @media (max-width: 999px) {
           .nutrition-professional-header .nutrition-header-inner {
             display: grid !important;
             grid-template-columns: 1fr auto 1fr !important;
