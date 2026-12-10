@@ -250,3 +250,13 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48505832787 SUCCESS : Auth SSR HTTP réelle, isolation, cookies, CSRF, révocation, logout, build/lint/audit/advisors.
 - [x] Adapter état de chargement du formulaire existant ; ajouter recette Chromium desktop/mobile et guide Windows non destructif.
 - [ ] Confirmer nouvelle CI navigateur ; tester Windows physique, refresh explicite et permissions personnel. Pas de GO production.
+
+### DEV-03 — Contrôles internes candidats
+- [x] CI navigateur 48506452229 SUCCESS : connexion, isolation et révocation en desktop/mobile.
+- [x] Préparer migration et sonde personnel sur dev-03-staff-candidate : rôles distincts, AAL2 en RLS, aucun accès métier ; recette TOTP + refresh explicite.
+- [ ] Valider candidate réelle, intégrer migration générée et code, recetter enrôlement/challenge MFA UI avant activation personnel. Windows et production restent hors validation.
+
+### DEV-03 — Intégration staff
+- [x] CI candidate 48507410322 SUCCESS : STAFF01–04, MFA TOTP réel, refresh explicite, refus croisés, révocation, Chromium/RLS clients.
+- [x] Intégrer migration CLI versionnée et fichiers testés sur dev-03-local sans fusion ; nouvelle CI requise.
+- [ ] Implémenter et tester le parcours personnel MFA dans le formulaire Ambaz existant ; expiration naturelle, Windows et production restent ouverts.

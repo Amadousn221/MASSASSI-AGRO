@@ -38,6 +38,10 @@ jobs:
           assert data['storage']['enabled'] is False
           assert 'private' not in data['api']['schemas']
           PY
+      - name: Require committed staff migration
+        run: |
+          test -f supabase/migrations/20261210084416_staff_access.sql
+          cmp docs/drafts/DEV-03-staff-access.sql supabase/migrations/20261210084416_staff_access.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
