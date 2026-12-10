@@ -1,12 +1,12 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
 function FaqAccordion({ items, defaultOpen = 0 }: { items: { question: string; answer: string }[]; defaultOpen?: number | null }) {
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpen);
-  const faqRefs = useRef<(HTMLDivElement | null)[]>([]);
+  
 
   const toggle = (i: number) => setOpenIndex(openIndex === i ? null : i);
 
@@ -16,7 +16,7 @@ function FaqAccordion({ items, defaultOpen = 0 }: { items: { question: string; a
         const isOpen = openIndex === i;
         return (
           <div key={i} style={{ borderTop: i === 0 ? 'none' : '1px solid #e5e5e5' }}>
-            <button onClick={() => toggle(i)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '22px 0', fontSize: '18px', fontWeight: 600, color: '#222', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', gap: '16px' }}>
+            <button aria-expanded={isOpen} onClick={() => toggle(i)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%', padding: '22px 0', fontSize: '18px', fontWeight: 600, color: '#222', background: 'none', border: 'none', cursor: 'pointer', textAlign: 'left', gap: '16px' }}>
               <span style={{ flex: 1 }}>{item.question}</span>
               <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, width: '24px', height: '24px', position: 'relative' }}>
                 <svg xmlns="http://www.w3.org/2000/svg" focusable="false" fill="none" viewBox="0 0 10 10" width="18" height="18" style={{ position: 'absolute', transition: 'opacity 350ms ease, transform 350ms ease', opacity: isOpen ? 0 : 1, transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)' }}>
@@ -27,7 +27,7 @@ function FaqAccordion({ items, defaultOpen = 0 }: { items: { question: string; a
                 </svg>
               </span>
             </button>
-            <div ref={(el) => { faqRefs.current[i] = el; }} style={{ maxHeight: isOpen ? `${faqRefs.current[i]?.scrollHeight || 500}px` : '0', opacity: isOpen ? 1 : 0, overflow: 'hidden', transition: 'max-height 500ms cubic-bezier(0.25,0.46,0.45,0.94), opacity 400ms cubic-bezier(0.25,0.46,0.45,0.94)' }}>
+            <div  style={{ display: isOpen ? 'block' : 'none', opacity: isOpen ? 1 : 0, overflow: 'hidden', transition: 'max-height 500ms cubic-bezier(0.25,0.46,0.45,0.94), opacity 400ms cubic-bezier(0.25,0.46,0.45,0.94)' }}>
               <div style={{ paddingBottom: '22px', fontSize: '14px', color: '#555', lineHeight: 1.7, whiteSpace: 'pre-line' }}>{item.answer}</div>
             </div>
           </div>

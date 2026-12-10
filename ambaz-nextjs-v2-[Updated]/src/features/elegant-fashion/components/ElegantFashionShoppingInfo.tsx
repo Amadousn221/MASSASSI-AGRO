@@ -1,11 +1,11 @@
 ﻿'use client';
 
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 
 function FaqAccordion({ items, defaultOpen = null }: { items: { question: string; answer: string }[]; defaultOpen?: number | null }) {
   const [openIndex, setOpenIndex] = useState<number | null>(defaultOpen);
-  const faqRefs = useRef<(HTMLDivElement | null)[]>([]);
+  
 
   const toggle = (i: number) => {
     setOpenIndex(openIndex === i ? null : i);
@@ -20,7 +20,7 @@ function FaqAccordion({ items, defaultOpen = null }: { items: { question: string
         return (
           <div key={i} style={{ borderTop: isFirst ? 'none' : '1px solid #e5e5e5', borderBottom: isLast ? 'none' : undefined }}>
             <button
-              onClick={() => toggle(i)}
+              aria-expanded={isOpen} onClick={() => toggle(i)}
               style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                 width: '100%', padding: '22px 0', fontSize: '24px', fontWeight: 600,
@@ -44,9 +44,9 @@ function FaqAccordion({ items, defaultOpen = null }: { items: { question: string
               </span>
             </button>
             <div
-              ref={(el) => { faqRefs.current[i] = el; }}
+              
               style={{
-                maxHeight: isOpen ? `${faqRefs.current[i]?.scrollHeight || 500}px` : '0',
+                display: isOpen ? 'block' : 'none',
                 opacity: isOpen ? 1 : 0,
                 overflow: 'hidden',
                 transition: 'max-height 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
