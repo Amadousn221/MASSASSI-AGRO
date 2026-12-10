@@ -42,6 +42,29 @@ export async function GET(request:Request){
   const a=await auth(cfg);if('error'in a)return a.error;
   const params=new URL(request.url).searchParams;
   const resource=params.get('resource');
+  if(resource==='delivery-summary'){
+   const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
+   const selected=await a.client.from('delivery_run_state').select('id,label,status').eq('id',run).maybeSingle();
+   if(selected.error)return response({status:'unavailable'},503);
+   if(!selected.data||selected.data.status==='brouillon')return response({status:'not_found'},404);
+   const departure=await a.client.from('delivery_departures').select('expected_assignments').eq('run_id',run).maybeSingle();
+   if(departure.error||!departure.data)return response({status:'unavailable'},503);
+   const expected=expectedAssignments(departure.data.expected_assignments);
+   if(!expected)return response({status:'unavailable'},503);
+   const summary:{id:string;order_id:string;line_count:number;delivered_lines:number;incident_count:number;delivery_status:string}[]=[];
+   for(let offset=0;offset<expected.length;offset+=10){
+    const batch=expected.slice(offset,offset+10).map(row=>row.order_id);
+    const lines=await a.client.from('delivery_progress_lines').select('order_id,packaging_id,dispatched_quantity,delivered_quantity,remaining_quantity,incident_count').eq('run_id',run).in('order_id',batch).order('order_id').order('packaging_id').limit(501);
+    if(lines.error||!lines.data||lines.data.length>500)return response({status:'unavailable'},503);
+    for(const id of batch){
+     const items=lines.data.filter(row=>row.order_id===id);
+     if(!items.length||items.length>50||items.some(row=>![row.dispatched_quantity,row.delivered_quantity,row.remaining_quantity,row.incident_count].every(n=>Number.isSafeInteger(n)&&n>=0)||row.dispatched_quantity<1||row.dispatched_quantity-row.delivered_quantity!==row.remaining_quantity))return response({status:'unavailable'},503);
+     const complete=items.filter(row=>row.remaining_quantity===0).length;
+     summary.push({id,order_id:id,line_count:items.length,delivered_lines:complete,incident_count:items.reduce((n,row)=>n+row.incident_count,0),delivery_status:complete===items.length?'Livrée':items.some(row=>row.delivered_quantity>0)?'Partielle':'À livrer'});
+    }
+   }
+   return response({actor_id:a.user.id,run:selected.data,delivery_summary:summary,indicative:true},200);
+  }
   if(resource==='delivery-progress'){
    const run=params.get('run'),order=params.get('order');if(!isId(run)||!isId(order))return response({status:'invalid'},400);
    const selected=await a.client.from('delivery_run_state').select('id,label,status').eq('id',run).maybeSingle();

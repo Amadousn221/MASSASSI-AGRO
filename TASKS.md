@@ -455,3 +455,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08E — Journal livraison candidat
 - [x] SQL append-only par ligne de manifeste : livraison partielle/cumulée, incident sans quantité, plafond sorti, verrou transactionnel partagé, clôture intégrale seulement. API interne et tests concurrence/rejeu/permissions ajoutés.
 - [ ] CI et intégration migration, UI, suivi client et traitement des reliquats non livrés. Clôture avec écarts volontairement interdite tant que traitement/retour distinct non défini. Aucun mouvement stock ni notification.
+
+### DEV-08E — Interface livraisons candidate
+- [x] Synthèse par tournée et commandes (sans addition de conditionnements), livraison ou incident par ligne, journal, clôture explicite et états lecture seule. Parcours navigateur ajouté ; recette moteur et UI à confirmer.
