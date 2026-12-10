@@ -14,3 +14,6 @@ GET balances et events, POST payment-event sous flag local et finance AAL2, Orig
 
 ## Correctif compilation finance
 CI Ambaz 48593323730 et DB 48593323800 échouent avant tests métier sur TS2737. Remplacement des deux littéraux BigInt par constructeur avec chaîne décimale exacte ; plafond inchangé et configuration TypeScript préservée. CI nouvelle requise.
+
+## Correctif navigateur finance
+Build Ambaz 48595864061 SUCCESS, DB 48595864169/job 149328191358 arrêté à la recherche mobile (deux boutons de même nom), après contrôles API finance et régressions DEV08. Libellé spécifique Rechercher la commande, même parcours et assertions. Nouvelle recette requise.

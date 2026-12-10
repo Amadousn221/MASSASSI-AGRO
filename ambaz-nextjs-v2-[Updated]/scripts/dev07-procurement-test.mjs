@@ -723,7 +723,7 @@ try{
     await ctx.addCookies([...finance.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
     const page=await ctx.newPage();await page.goto(origin+'/staff/finance');
     await page.getByLabel('Référence exacte de commande',{exact:true}).fill(order.id);
-    await page.getByRole('button',{name:'Rechercher',exact:true}).click();
+    await page.getByRole('button',{name:'Rechercher la commande',exact:true}).click();
     await page.getByRole('button',{name:'Enregistrer un encaissement',exact:true}).click();
     await page.getByLabel('Montant entier (FCFA)',{exact:true}).fill('100');
     await page.getByLabel('Moyen de règlement',{exact:true}).selectOption('cash');

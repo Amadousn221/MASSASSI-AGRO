@@ -487,3 +487,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-09A — Correctif de compilation API/UI
 - [x] CI 48593323730/job 149318992272 et 48593323800/job 149318990872 FAIL TS2737, littéraux BigInt incompatibles avec cible TypeScript existante. Remplacement par BigInt(chaîne), sans changement global ni approximation. Recette à rejouer.
+
+### DEV-09A — Correctif recette navigateur
+- [x] CI 48595864061 et 48595864297 SUCCESS ; CI DB 48595864169/job 149328191358 FAIL sur locator strict Playwright, bouton Rechercher partagé avec menu mobile. Libellé explicite Rechercher la commande, test adapté sans réduction des assertions. API et régressions DEV08 ont passé les étapes précédentes. Recette complète à rejouer.
