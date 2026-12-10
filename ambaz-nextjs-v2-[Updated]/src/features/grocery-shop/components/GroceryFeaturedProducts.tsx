@@ -41,7 +41,7 @@ export function GroceryFeaturedProducts() {
             : products.length === 0 ? <p className="gfp-empty" role="status">Aucun produit dans cette catégorie pour le moment.</p>
             : products.map(product => (
               <div className="gfp-featured-item" key={product.id}>
-                <GroceryProductCard product={{ ...product, images: product.images.filter(img => !/^\\/grocery-shop\\/products\\/products\\d+\\.webp$/.test(img.src)) }} />
+                <GroceryProductCard product={{ ...product, images: product.images.filter(img => !img.src.startsWith('/grocery-shop/products/products')) }} />
               </div>
             ))}
         </div>
