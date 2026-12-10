@@ -28,8 +28,8 @@ export default function GroceryShopPage() {
         <GroceryFeaturedProducts />
         <GroceryFullBanner />
         <GroceryOrderProcess />
-        <GroceryShopFAQ />
         <GroceryProfessionalCTA />
+        <GroceryShopFAQ />
 
         <style>{`
           /* Spacing reduced for the professional storefront. */
@@ -40,7 +40,7 @@ export default function GroceryShopPage() {
           .grocery-sections > * + * {
             margin-top: 48px;
           }
-          .grocery-sections > .gf-section, .grocery-sections > .gpc-section { margin-top: 0; }
+          .grocery-sections > .gf-section, .grocery-sections > .gsf-section { margin-top: 0; }
         `}</style>
       </div>
     </HomepageEntrance>
