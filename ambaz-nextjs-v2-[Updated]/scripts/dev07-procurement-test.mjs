@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { createHmac, randomBytes, randomUUID } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
@@ -216,6 +218,48 @@ try{
  await call(ops,{...evt,quantity:1,request_key:randomUUID()},409);
  for(const user of [customer,finance,admin]){const hidden=await user.client.from('stock_events').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
  const forgedEvent=await ops.client.from('stock_events').insert({receipt_id:first.id,order_id:order.id,action:'reserve',quantity:1,reason:'Forged sequence',request_key:randomUUID(),lot_seq:100});assert.ok(forgedEvent.error);
+ // Read-only operations UI, real cookies and roles, no privileged browser key.
+ assert.ok(process.env.MASSASSI_BROWSER_ROOT);
+ const {chromium}=createRequire(resolve(process.env.MASSASSI_BROWSER_ROOT,'package.json'))('playwright');
+ const browser=await chromium.launch();
+ try{
+   const open=async(user,width)=>{
+     const context=await browser.newContext({viewport:{width,height:844}});
+     if(user)await context.addCookies([...user.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
+     const page=await context.newPage();
+     await page.goto(origin+'/staff/operations');
+     return {context,page};
+   };
+   for(const user of [null,customer,finance,admin]){
+     const {context,page}=await open(user,390);
+     await page.getByRole('alert').filter({hasText:user?'Accès refusé':'Connexion du personnel requise'}).waitFor();
+     assert.equal(await page.getByRole('table',{name:'Données opérations'}).count(),0);
+     await context.close();
+   }
+   for(const width of [390,1280]){
+     const {context,page}=await open(ops,width);
+     const table=page.getByRole('table',{name:'Données opérations'});
+     await table.getByText('CI_SUPPLIER',{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Achats enregistrés',exact:true}).click();
+     await table.getByText('CI-EXTERNAL-001',{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Voir les réceptions',exact:true}).first().click();
+     await table.getByRole('columnheader',{name:'Accepté',exact:true}).waitFor();
+     await page.getByRole('button',{name:'Stocks',exact:true}).click();
+     await table.getByRole('columnheader',{name:'Disponible interne',exact:true}).waitFor();
+     await table.getByText(lot4.receipt_id,{exact:true}).waitFor();
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+     await context.close();
+   }
+   const revokedView=await open(ops,390);
+   await revokedView.page.getByText('CI_SUPPLIER',{exact:true}).waitFor();
+   sql(`update private.staff_roles set active=false where user_id='${ops.id}' and role='operations';`);
+   await revokedView.page.getByRole('button',{name:'Actualiser',exact:true}).click();
+   await revokedView.page.getByRole('alert').filter({hasText:'Accès refusé'}).waitFor();
+   assert.equal(await revokedView.page.getByText('CI_SUPPLIER',{exact:true}).count(),0);
+   await revokedView.context.close();
+   sql(`update private.staff_roles set active=true where user_id='${ops.id}' and role='operations';`);
+   console.log('DEV07 OPERATIONS UI PASS — real role checks, suppliers, purchases, receipts, stocks, revocation, mobile and desktop');
+ }finally{await browser.close()}
  console.log('DEV07 ALLOCATION PASS — confirmed order only, lot/line concurrency, reserve/release/dispatch, immutable ledger and roles');
  const mutationOffer=await ops.client.from('order_offers').update({terms:'forged'}).eq('id',offer.id);assert.ok(mutationOffer.error);
  const forgedOrder=await customer.client.from('confirmed_orders').insert({offer_id:offer.id,customer_id:company,request_key:randomUUID()});assert.ok(forgedOrder.error);

@@ -6,5 +6,5 @@ export const dynamic = 'force-dynamic';
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ espace?: string }> }) {
   const { espace } = await searchParams;
-  return <LoginPageContent key={espace === 'personnel' ? 'staff' : 'customer'} enabled={Boolean(getLocalAuthConfig())} staff={espace === 'personnel'} />;
+  return <LoginPageContent key={espace === 'personnel' ? 'staff' : 'customer'} enabled={Boolean(getLocalAuthConfig())} staff={espace === 'personnel'} operationsEnabled={process.env.MASSASSI_PROCUREMENT_ENABLED === '1'} />;
 }

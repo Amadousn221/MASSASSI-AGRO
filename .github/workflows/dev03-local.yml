@@ -132,6 +132,8 @@ jobs:
         run: node scripts/dev06-order-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-07 procurement and explicit staff permissions
         if: github.ref_name == 'dev-07-procurement'
+        env:
+          MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         working-directory: 'ambaz-nextjs-v2-[Updated]'
         run: node scripts/dev07-procurement-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Local database advisors

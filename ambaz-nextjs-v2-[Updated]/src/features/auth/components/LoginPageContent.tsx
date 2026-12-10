@@ -36,7 +36,7 @@ function ArrowDiag() {
 
 type Customer = { id: string; business_name: string; segment: string };
 
-export function LoginPageContent({ enabled = false, staff = false }: { enabled?: boolean; staff?: boolean }) {
+export function LoginPageContent({ enabled = false, staff = false, operationsEnabled = false }: { enabled?: boolean; staff?: boolean; operationsEnabled?: boolean }) {
   const endpoint = staff ? '/api/staff/session' : '/api/account/session';
   const [roles, setRoles] = useState<string[]>([]);
   const [mfaPending, setMfaPending] = useState(false);
@@ -111,6 +111,7 @@ export function LoginPageContent({ enabled = false, staff = false }: { enabled?:
                 <p className="li-new-text" role="status">{staff ? "Habilitations du personnel vérifiées." : "Vous êtes connecté à votre espace professionnel."}</p>
                 {roles.map(role => <p key={role} className="li-new-text">{role === "admin" ? "Administration" : role === "finance" ? "Finance" : "Opérations"}</p>)}
                 {customers.map(customer => <p key={customer.id} className="li-new-text">{customer.business_name}</p>)}
+                {staff && operationsEnabled && roles.includes("operations") && <Link href="/staff/operations" className="li-register-link">Ouvrir l’espace opérations</Link>}
                 {!staff && <Link href="/cart" className="li-register-link">Panier et historique des demandes</Link>}
                 <button type="button" className="li-submit" disabled={busy} onClick={signOut}>Se déconnecter</button>
               </div>
@@ -169,7 +170,7 @@ export function LoginPageContent({ enabled = false, staff = false }: { enabled?:
           {/* ── Right: New user ── */}
           {staff ? <section>
             <h2 className="li-heading">Accès interne</h2>
-            <p className="li-new-text">Réservé aux comptes provisionnés avec double authentification. Les opérations de gestion ne sont pas encore disponibles.</p>
+            <p className="li-new-text">Réservé aux comptes provisionnés avec double authentification. {operationsEnabled ? 'Consultation des opérations disponible pour les comptes habilités.' : 'Les opérations de gestion ne sont pas encore disponibles.'}</p>
             <Link href="/login" className="li-register-link">Connexion client <ArrowDiag /></Link>
           </section> : <section>
             <h2 className="li-heading">Nouveau professionnel</h2>

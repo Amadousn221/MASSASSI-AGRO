@@ -50,6 +50,9 @@ try {
     assert.match(await response.text(), /MASSASSI-AGRO/);
     console.log('PASS HTTP ' + route);
   }
+  const operations = await fetch(base + '/staff/operations');
+  assert.equal(operations.status,200);
+  assert.match(await operations.text(),/recette locale non activée/);
   const robots = await fetch(base + '/robots.txt');
   assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Disallow:\s*\//);
@@ -64,7 +67,7 @@ try {
     }
     return routes;
   }
-  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations']);
+  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/staff/operations', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations']);
   const blocked = [...new Set(await inventory('src/app'))].filter(route => !allowed.has(route));
   assert.ok(blocked.length > 100, 'Demo inventory incomplete');
   for (let i=0;i<blocked.length;i+=12) {
