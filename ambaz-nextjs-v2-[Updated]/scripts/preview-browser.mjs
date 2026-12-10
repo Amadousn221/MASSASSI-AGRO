@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { setTimeout as delay } from 'node:timers/promises';
+
+const toolRoot = process.env.MASSASSI_BROWSER_ROOT;
+const output = process.env.MASSASSI_CAPTURE_DIR;
+assert.ok(toolRoot && output, 'Set browser tool and capture directories');
+const { chromium } = createRequire(toolRoot + '/package.json')('playwright');
+const base = 'http://127.0.0.1:4321';
+await mkdir(output, { recursive: true });
+const server = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '4321'], { stdio: 'inherit' });
+let browser;
+try {
+  let ready = false;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    if (server.exitCode !== null) throw new Error('Server exited');
+    try {
+      if ((await fetch(base + '/api/grocery-products', { signal: AbortSignal.timeout(1000) })).ok) { ready = true; break; }
+    } catch { /* Wait for startup. */ }
+    await delay(500);
+  }
+  assert.ok(ready, 'Server did not start');
+  const catalogue = await (await fetch(base + '/api/grocery-products?limit=100')).json();
+  const first = catalogue.products[0];
+  assert.ok(first);
+  const routes = [
+    ['/home/grocery-shop', 'accueil'],
+    ['/grocery/shop', 'catalogue'],
+    ['/grocery/product/' + first.slug, 'produit'],
+    ['/cart', 'panier'],
+    ['/login', 'connexion'],
+    ['/register', 'inscription'],
+    ['/reset-password', 'mot-de-passe'],
+  ];
+  const errors = [];
+  const failures = [];
+  browser = await chromium.launch();
+  for (const width of [360, 390, 768, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: width < 700 ? 844 : 900 }, reducedMotion: 'reduce' });
+    page.on('pageerror', (error) => errors.push(width + ': ' + error.message));
+    for (const [route, name] of routes) {
+      try {
+        const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
+        assert.equal(response.status(), 200, route);
+        await page.locator('main').waitFor({ state: 'visible' });
+        if (name === 'catalogue') await page.locator('.gfp-card').first().waitFor({ state: 'visible' });
+        if (name === 'produit') await page.getByText('Tarif à confirmer', { exact: true }).first().waitFor({ state: 'visible' });
+        await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(600);
+        if ([390, 1280].includes(width)) await page.screenshot({ path: output + '/' + width + '-' + name + '.png', fullPage: true, animations: 'disabled' });
+        const dimensions = await page.evaluate(() => ({ viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth }));
+        assert.ok(dimensions.content <= dimensions.viewport + 2, JSON.stringify(dimensions));
+        console.log('PASS viewport ' + width + ' ' + route);
+      } catch (error) {
+        failures.push(width + ' ' + route + ': ' + error.message);
+        console.error('FAIL viewport ' + width + ' ' + route + ': ' + error.message);
+      }
+    }
+    try {
+      await page.goto(base + '/grocery/shop?q=' + encodeURIComponent(first.name));
+      await page.locator('.gfp-card').first().waitFor({ state: 'visible' });
+      await page.locator('.gfp-card-name').filter({ hasText: first.name }).first().click();
+      await page.getByRole('button', { name: 'Commande indisponible', exact: true }).waitFor({ state: 'visible' });
+      assert.ok(await page.getByRole('button', { name: 'Commande indisponible', exact: true }).isDisabled());
+      await page.goto(base + '/login');
+      assert.ok(await page.getByRole('button', { name: 'Connexion indisponible' }).isDisabled());
+      await page.goto(base + '/register');
+      assert.ok(await page.getByRole('button', { name: 'Inscription indisponible' }).isDisabled());
+      console.log('PASS preview guards ' + width);
+    } catch (error) {
+      failures.push(width + ' interactions: ' + error.message);
+      console.error('FAIL interactions ' + width + ': ' + error.message);
+    }
+    await page.close();
+  }
+  assert.deepEqual({ failures, errors }, { failures: [], errors: [] });
+  console.log('AMBAZ BROWSER PASS: 28 viewport checks, 4 preview guard flows');
+} finally {
+  if (browser) await browser.close();
+  server.kill();
+}

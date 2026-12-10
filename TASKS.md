@@ -203,3 +203,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Corriger plusieurs défauts React du catalogue et des accordéons existants ; validation CI en attente.
 - [ ] Intégrer manifeste/lock exacts testés, relancer installation reproductible, build, smoke, lint et audit sur branche principale de travail.
 - [ ] Recette navigateur réelle Ambaz et traitement de la dette lint résiduelle. Aucun lot validé sur une CI rouge.
+
+### DEV-02-AMBAZ — Intégration de sécurité
+- [x] Intégrer package.json et package-lock.json exacts de la CI candidate 48371596285 (commit c4d919d, audit candidat 0 vulnérabilité connue).
+- [x] Ajouter recette Chromium du véritable template : 7 pages × 4 largeurs, parcours de recherche/fiche et garde-fous, captures 390/1280 px. Résultats à confirmer.
+- [ ] Valider la CI après intégration, examiner captures, corriger anomalies et lint. DEV-03 reste conditionné à cette recette ; aucun environnement distant modifié.
