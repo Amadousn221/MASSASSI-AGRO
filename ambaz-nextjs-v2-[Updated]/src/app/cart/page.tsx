@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function CartPage() {
-  return <CartPageContent professional requestsEnabled={orderRequestsEnabled()} />;
+  return <CartPageContent professional requestsEnabled={orderRequestsEnabled()} confirmationsEnabled={process.env.MASSASSI_CONFIRMATIONS_ENABLED==='1'} />;
 }

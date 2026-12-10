@@ -96,6 +96,21 @@ export async function GET(request:Request){
       const result=await auth.client.from('purchase_receipt_summary').select('*').eq('purchase_id',id).maybeSingle();
       return result.error?response({status:'unavailable'},503):result.data?response({summary:result.data},200):response({status:'not_found'},404);
     }
+    if(resource==='requests'){
+      if(process.env.MASSASSI_CONFIRMATIONS_ENABLED!=='1')return response({status:'unavailable'},503);
+      const result=await auth.client.from('order_requests').select('id,customer_id,estimated_subtotal_xof,created_at').order('created_at',{ascending:false}).order('id').limit(100);
+      if(result.error||!result.data)return response({status:'unavailable'},503);
+      const ids=result.data.map(row=>row.id);
+      const offers=ids.length?await auth.client.from('order_offers').select('id,order_request_id,expires_at').in('order_request_id',ids):{data:[],error:null};
+      const orders=ids.length?await auth.client.from('confirmed_orders').select('id,order_request_id').in('order_request_id',ids):{data:[],error:null};
+      if(offers.error||orders.error||!offers.data||!orders.data)return response({status:'unavailable'},503);
+      const rows=result.data.map(row=>{
+        const offer=offers.data.find(item=>item.order_request_id===row.id);
+        const order=orders.data.find(item=>item.order_request_id===row.id);
+        return {...row,commercial_status:order?'Confirmée':offer?(Date.parse(offer.expires_at)<=Date.now()?'Offre expirée':'Offre proposée'):'Demande reçue'};
+      });
+      return response({actor_id:auth.user.id,requests:rows},200);
+    }
     if(resource==='suppliers'){
       const result=await auth.client.from('suppliers').select(supplierFields).order('code').limit(100);
       return result.error?response({status:'unavailable'},503):response({actor_id:auth.user.id,suppliers:result.data},200);

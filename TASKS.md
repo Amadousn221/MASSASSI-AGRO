@@ -393,3 +393,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Historique des mouvements candidat
 - [x] GET stock-history par lot (100 derniers mouvements, pertes historiques incluses) et consultation dans la page opérations ; contrôles rôles et parcours navigateur ajoutés.
 - [ ] CI combinée à vérifier ; offres/acceptation UI et recette globale restent ouvertes.
+
+### DEV-07 — Offres et confirmation UI candidates
+- [x] Liste interne des demandes, état commercial dérivé, page offre partagée opérateur/client avec contrôle rôle ou appartenance, prix et frais explicites, date Dakar et acceptation volontaire. Liens depuis opérations et historique panier.
+- [ ] CI complète (inclut navigateur opérateur et client), corrections éventuelles, recette DEV-07 globale. Offre unique non révisable, reprise en mémoire, aucun paiement, aucune notification. Pas de cloud.

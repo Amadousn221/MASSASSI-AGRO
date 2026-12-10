@@ -23,13 +23,16 @@ export async function GET(request:Request){
   if(auth.error||!auth.data.user||auth.data.user.is_anonymous)return response({status:'unauthenticated'},401);
   const id=new URL(request.url).searchParams.get('request');
   if(!id||!uuid.test(id))return response({status:'invalid'},400);
-  const original=await client.from('order_requests').select('id').eq('id',id).maybeSingle();
+  const original=await client.from('order_requests').select('id,customer_id,snapshot_items,estimated_subtotal_xof,created_at').eq('id',id).maybeSingle();
   if(original.error)return response({status:'unavailable'},503);
   if(!original.data)return response({status:'not_found'},404);
   const offer=await client.from('order_offers').select(offers).eq('order_request_id',id).maybeSingle();
   const order=await client.from('confirmed_orders').select(orders).eq('order_request_id',id).maybeSingle();
   if(offer.error||order.error)return response({status:'unavailable'},503);
-  return response({offer:offer.data,order:order.data},200);
+  const role=await client.from('staff_access').select('role').eq('role','operations').maybeSingle();
+  const member=await client.from('customers').select('id').eq('id',original.data.customer_id).maybeSingle();
+  if(role.error||member.error)return response({status:'unavailable'},503);
+  return response({actor_id:auth.data.user.id,request:original.data,can_offer:Boolean(role.data),can_accept:Boolean(member.data),offer:offer.data,order:order.data},200);
  }catch{return response({status:'unavailable'},503);}
 }
 export async function POST(request:Request){
@@ -39,6 +42,8 @@ export async function POST(request:Request){
  try{
   const client=await localServerClient(cfg);const auth=await client.auth.getUser();const user=auth.data.user;
   if(auth.error||!user||user.is_anonymous)return response({status:'unauthenticated'},401);
+  const actor=request.headers.get('X-Massassi-Actor');
+  if(actor!==null&&actor!==user.id)return response({status:'actor_changed'},403);
   const raw=await request.text();if(raw.length>32768)return response({status:'invalid'},413);
   let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
   if(!body||typeof body!=='object'||typeof body.request_key!=='string'||!uuid.test(body.request_key))return response({status:'invalid'},400);

@@ -204,7 +204,7 @@ function AccordionSection({
 type Customer = { id: string; business_name: string };
 type HistoryItem = { id: string; created_at: string; estimated_subtotal_xof: number | null; snapshot_items: {name:string; packaging_label:string; quantity:number}[] };
 
-export function CartPageContent({ professional = false, requestsEnabled = false }: { professional?: boolean; requestsEnabled?: boolean } = {}) {
+export function CartPageContent({ professional = false, requestsEnabled = false, confirmationsEnabled = false }: { professional?: boolean; requestsEnabled?: boolean; confirmationsEnabled?: boolean } = {}) {
   const draft = useProfessionalCart(state=>state.items);
   const removeDraft = useProfessionalCart(state=>state.remove);
   const changeDraft = useProfessionalCart(state=>state.setQuantity);
@@ -323,6 +323,7 @@ export function CartPageContent({ professional = false, requestsEnabled = false 
                 <p className="cp-item-attr">{new Date(order.created_at).toLocaleString('fr-SN',{timeZone:'Africa/Dakar'})} · Demande</p>
                 {order.snapshot_items.map((item,index)=><p className="cp-item-attr" key={index}>{item.name} — {item.packaging_label} × {item.quantity}</p>)}
                 <p className="cp-item-price">{order.estimated_subtotal_xof===null?'Tarif à confirmer':formatXof(order.estimated_subtotal_xof)}</p>
+                {confirmationsEnabled&&<Link className="cp-login-link" href={'/order-offer?request='+encodeURIComponent(order.id)}>Consulter l’offre et le statut</Link>}
               </div></div>)}
             </div>
           </div>

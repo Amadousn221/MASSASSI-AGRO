@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { formatXof } from '@/lib/catalogue/presentation';
 
-type Resource = 'suppliers' | 'intentions' | 'purchases' | 'stock-lots' | 'receipts' | 'stock-history';
+type Resource = 'suppliers' | 'intentions' | 'purchases' | 'stock-lots' | 'receipts' | 'stock-history' | 'requests';
 type Row = Record<string, unknown>;
 type Result = { key: string; rows: Row[]; total: number; error: string; actor?: string; suppliers?: Row[]; packagings?: Row[]; orders?: Row[] };
 type Action = 'supplier' | 'intention' | 'purchase' | 'receipt' | 'stock-loss' | 'stock-event';
@@ -21,8 +21,10 @@ const tabs = [
   { id:'intentions', label:'Intentions d’achat' },
   { id:'purchases', label:'Achats enregistrés' },
   { id:'stock-lots', label:'Stocks' },
+  { id:'requests', label:'Demandes clients' },
 ] as const;
 const columns: Record<Resource, Column[]> = {
+  requests: [['id','Demande'],['customer_id','Entreprise (ID)'],['created_at','Date'],['estimated_subtotal_xof','Montant indicatif',true],['commercial_status','État commercial']],
   suppliers: [['code','Code'],['business_name','Fournisseur'],['active','Actif']],
   intentions: [['id','Référence'],['supplier_id','Fournisseur (ID)'],['packaging_id','Conditionnement (ID)'],['quantity','Quantité'],['estimated_cost_xof','Coût estimé',true],['status','État']],
   purchases: [['external_reference','Référence externe'],['packaging_label','Conditionnement'],['quantity','Quantité'],['unit_cost_xof','Coût unitaire',true],['total_cost_xof','Coût total',true]],
@@ -229,9 +231,10 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
         <p role="status" className="mb-[1rem]">{resource==='stock-lots'?current.total+' lots au total':current.rows.length+' résultats affichés (100 maximum)'}</p>
         {current.rows.length===0?<p>Aucune donnée disponible.</p>:<div className="max-w-full overflow-x-auto border border-border rounded-[var(--radius-md)]">
           <table className="w-full text-left text-[1.4rem]" aria-label="Données opérations">
-            <thead className="bg-bg-light text-heading"><tr>{columns[resource].map(([field,label])=><th className="px-[1.2rem] py-[1rem] whitespace-nowrap" scope="col" key={field}>{label}</th>)}{['purchases','intentions','stock-lots'].includes(resource)&&<th scope="col" className="px-[1.2rem] py-[1rem]">Actions</th>}</tr></thead>
+            <thead className="bg-bg-light text-heading"><tr>{columns[resource].map(([field,label])=><th className="px-[1.2rem] py-[1rem] whitespace-nowrap" scope="col" key={field}>{label}</th>)}{['purchases','intentions','stock-lots','requests'].includes(resource)&&<th scope="col" className="px-[1.2rem] py-[1rem]">Actions</th>}</tr></thead>
             <tbody>{current.rows.map((row,index)=><tr key={String(row.id??row.receipt_id??index)} className="border-t border-border">
               {columns[resource].map(([field,,money])=><td className="px-[1.2rem] py-[1rem] align-top break-words min-w-[8rem]" key={field}>{display(row[field],money)}</td>)}
+              {resource==='requests'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&!pending&&<Link className="underline" href={'/order-offer?espace=personnel&request='+encodeURIComponent(row.id)}>Consulter la demande</Link>}</td>}
               {resource==='purchases'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('receipts',String(row.id))}>Voir les réceptions</Button>}</td>}
               {resource==='intentions'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.recorded_purchase_id==='string'?<span>Déjà enregistré</span>:typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('purchase',String(row.id),'Intention '+String(row.id))}>Enregistrer un achat</Button>}</td>}
               {resource==='stock-lots'&&<td className="px-[1.2rem] py-[1rem]"><div className="flex flex-col gap-[0.6rem]">

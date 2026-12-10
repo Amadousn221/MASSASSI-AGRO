@@ -316,8 +316,33 @@ try{
    assert.equal(afterLoss.physical_quantity,1);
    const newRequest=await customer.client.from('order_requests').insert({customer_id:company,request_key:randomUUID(),request_items:[{packaging_id:pkg,quantity:1,expected_amount_xof:current.data.amount_xof}]}).select('id').single();
    assert.ok(!newRequest.error);
-   const newOffer=(await confirm(ops,{...proposal,order_request_id:newRequest.data.id,request_key:randomUUID()},201)).body.offer;
-   const newOrder=(await confirm(customer,{resource:'accept',offer_id:newOffer.id,request_key:randomUUID()},201)).body.order;
+   // Offer and acceptance through genuine browser sessions.
+   const offerView=await open(ops,1280);
+   await offerView.page.getByRole('button',{name:'Demandes clients',exact:true}).click();
+   await offerView.page.getByRole('row').filter({hasText:newRequest.data.id}).getByRole('link',{name:'Consulter la demande'}).click();
+   await offerView.page.getByLabel('Prix unitaire FCFA',{exact:false}).fill('1500');
+   await offerView.page.getByLabel('Frais (FCFA)',{exact:true}).fill('200');
+   await offerView.page.getByLabel('Date limite (heure de Dakar)',{exact:true}).fill(new Date(Date.now()+3600000).toISOString().slice(0,16));
+   await offerView.page.getByLabel('Conditions commerciales',{exact:true}).fill('Fixture offre UI, sans promesse de stock');
+   await offerView.page.getByRole('button',{name:'Enregistrer l’offre',exact:true}).click();
+   await offerView.page.getByText('Offre enregistrée.',{exact:true}).waitFor();
+   await offerView.page.getByRole('heading',{name:'Conditions proposées',exact:true}).waitFor();
+   await offerView.context.close();
+   const clientView=await open(customer,390);
+   await clientView.page.goto(origin+'/order-offer?request='+newRequest.data.id);
+   await clientView.page.getByRole('heading',{name:'Conditions proposées',exact:true}).waitFor();
+   const acceptButton=clientView.page.getByRole('button',{name:'Accepter et confirmer la commande',exact:true});
+   assert.equal(await acceptButton.isEnabled(),false);
+   await clientView.page.getByRole('checkbox').check();
+   await acceptButton.click();
+   await clientView.page.getByText('Commande confirmée.',{exact:true}).waitFor();
+   await clientView.page.getByRole('status').filter({hasText:'Commande confirmée :'}).waitFor();
+   await clientView.context.close();
+   const confirmed=await customer.client.from('confirmed_orders').select('id').eq('order_request_id',newRequest.data.id).single();
+   assert.ok(!confirmed.error);
+   const newOrder=confirmed.data;
+   assert.ok(newOrder.id);
+   console.log('DEV07 COMMERCIAL UI PASS — operator offer, explicit customer agreement and confirmed order');
    await wp.getByRole('button',{name:'Actualiser',exact:true}).click();
    for(const movement of ['reserve','release','reserve','dispatch']){
      await newLot.getByRole('button',{name:'Gérer une réservation ou sortie',exact:true}).click();

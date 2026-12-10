@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 // Exposure guard for the current preview; authorization remains in route handlers and RLS.
 const pages = new Set([
   '/', '/home/grocery-shop', '/grocery/about', '/grocery/contact',
-  '/grocery/shop', '/staff/operations', '/cart', '/checkout', '/login', '/register', '/reset-password',
+  '/grocery/shop', '/staff/operations', '/order-offer', '/cart', '/checkout', '/login', '/register', '/reset-password',
   '/robots.txt', '/favicon.ico',
 ]);
 const apis = new Set([
