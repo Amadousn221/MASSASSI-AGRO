@@ -461,3 +461,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-08E — Migration livraison intégrée
 - [x] CI 48579066158, 48579065761, 48579066364 SUCCESS sur 8e3d50b ; DEV08 DELIVERY UI PASS et DEV08 DELIVERY PASS. Export CLI vérifié octet pour octet, migration 20261210152056_delivery_ledger.sql intégrée. Suivi client et recette post-intégration à réaliser.
+
+### DEV-08F — Suivi client candidat
+- [x] Projection minimale des quantités et dates par commande, RLS membre actif, écriture uniquement par triggers privés après validation des événements. Aucun accès manifeste, motifs, coordonnées, coûts ni autres commandes. GET confirmation et UI existante étendus, tests inter-client, révocation, partiel/complet et navigateur ajoutés.
+- [ ] CI, revue sécurité des deux triggers SECURITY DEFINER privés et intégration migration candidate. Pas de suivi des tournées par les clients ni de notification automatique.

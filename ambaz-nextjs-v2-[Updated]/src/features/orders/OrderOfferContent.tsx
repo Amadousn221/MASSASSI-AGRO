@@ -8,7 +8,8 @@ import { formatXof } from '@/lib/catalogue/presentation';
 
 type Item={packaging_id:string;name:string;packaging_label:string;quantity:number;amount_xof:number|null;line_subtotal_xof:number|null};
 type Offer={id:string;terms:string;expires_at:string;subtotal_xof:number;fulfillment_fee_xof:number;total_xof:number;snapshot_items:Item[]};
-type Data={actor_id:string;can_offer:boolean;can_accept:boolean;request:{id:string;snapshot_items:Item[]};offer:Offer|null;order:{id:string}|null};
+type Tracking={status:'confirmed'|'departed'|'partial'|'delivered';lines:{packaging_id:string;dispatched_quantity:number;delivered_quantity:number;departed_at:string;last_delivery_at:string|null}[]};
+type Data={tracking?:Tracking|null;actor_id:string;can_offer:boolean;can_accept:boolean;request:{id:string;snapshot_items:Item[]};offer:Offer|null;order:{id:string}|null};
 type Payload={resource:'offer';order_request_id:string;proposed_prices:{packaging_id:string;amount_xof:number}[];fulfillment_fee_xof:number;terms:string;expires_at:string;request_key:string}|{resource:'accept';offer_id:string;request_key:string};
 type Pending={actor:string;payload:Payload};
 const endpoint='/api/order-confirmations';
@@ -98,6 +99,16 @@ export function OrderOfferContent({id,staff,enabled}:{id:string;staff:boolean;en
             <p>Valable jusqu’au {new Date(data.offer.expires_at).toLocaleString('fr-SN',{timeZone:'Africa/Dakar'})} (Dakar)</p><p className="whitespace-pre-wrap break-words">{data.offer.terms}</p>
           </div>}
         </div>
+        {!staff&&data.order&&data.tracking&&<section aria-label="Suivi de ma commande" className="border border-border rounded-[var(--radius-md)] p-[2rem] my-[2rem]">
+          <h2 className="text-[2rem] font-semibold text-heading">Suivi de ma commande</h2>
+          <p className="font-semibold my-[1rem]">{({confirmed:'Commande confirmée — départ non enregistré',departed:'En livraison',partial:'Livraison partielle',delivered:'Livraison complète'})[data.tracking.status]}</p>
+          {data.tracking.lines.length>0&&<div className="flex flex-col gap-[1rem]">{data.tracking.lines.map(line=>{
+            const item=data.offer?.snapshot_items.find(row=>row.packaging_id===line.packaging_id);
+            const remaining=line.dispatched_quantity-line.delivered_quantity;
+            return <div key={line.packaging_id} className="border-t border-border pt-[1rem]"><p className="font-semibold">{item?.name??'Produit'} — {item?.packaging_label??'Conditionnement'}</p><p>{line.delivered_quantity} / {line.dispatched_quantity} conditionnement(s) livré(s)</p><p>Reste à livrer : {remaining}</p><p>Départ enregistré le {new Date(line.departed_at).toLocaleString('fr-SN',{timeZone:'Africa/Dakar'})} (Dakar)</p>{line.last_delivery_at&&<p>Dernière livraison enregistrée le {new Date(line.last_delivery_at).toLocaleString('fr-SN',{timeZone:'Africa/Dakar'})} (Dakar)</p>}</div>;
+          })}</div>}
+          <p className="mt-[1rem]">Suivi basé sur les constats enregistrés par les opérations. Aucun horaire de livraison garanti.</p>
+        </section>}
         {staff&&!data.offer&&<form className="flex flex-col gap-[1rem]" onSubmit={propose}>
           <fieldset disabled={busy||Boolean(pending)} className="flex flex-col gap-[1rem] min-w-0">
             <h2 className="text-[2rem] font-semibold text-heading">Établir une offre</h2>

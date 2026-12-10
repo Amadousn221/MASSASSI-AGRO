@@ -624,6 +624,18 @@ try{
      assert.equal((await writeLogistics(user,closure)).status,403);
      assert.equal((await deliveryRead(user)).status,403);
    }
+   const trackingBefore=(await confirm(customer,null,200)).body.tracking;assert.equal(trackingBefore.status,'departed');assert.equal(trackingBefore.lines[0].delivered_quantity,0);
+   assert.equal((await confirm(ops,null,200)).body.tracking,null);
+   const trackingDirect=await customer.client.from('customer_delivery_tracking').select('*').eq('order_id',order.id).single();assert.ok(!trackingDirect.error);assert.equal(trackingDirect.data.dispatched_quantity,2);
+   const forgedTracking=await customer.client.from('customer_delivery_tracking').update({delivered_quantity:2}).eq('order_id',order.id);assert.ok(forgedTracking.error);
+   const forgedOpsTracking=await ops.client.from('customer_delivery_tracking').update({delivered_quantity:2}).eq('order_id',order.id);assert.ok(forgedOpsTracking.error);
+   const stranger=await fixture('tracking-stranger',null);
+   try{
+    const otherCompany=randomUUID();
+    sql(`insert into public.customers(id,business_name,segment,active) values ('${otherCompany}','Tracking isolation fixture','grossiste',true); insert into public.customer_memberships(customer_id,user_id,active) values ('${otherCompany}','${stranger.id}',true);`);
+    await confirm(stranger,null,404);
+    const hidden=await stranger.client.from('customer_delivery_tracking').select('*').eq('order_id',order.id);assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);
+   }finally{await stranger.client.auth.signOut({scope:'local'});}
    const incident={...delivered,action:'incident',quantity:0,reason:'Fixture incident',request_key:randomUUID()};
    assert.equal((await writeLogistics(ops,incident)).status,201);
    const partial=await Promise.all([writeLogistics(ops,delivered),writeLogistics(ops,delivered)]);
@@ -631,6 +643,7 @@ try{
    const progress=await deliveryRead(ops);assert.equal(progress.status,200);
    const progressLine=(await progress.json()).delivery_progress[0];
    assert.equal(progressLine.delivered_quantity,1);assert.equal(progressLine.remaining_quantity,1);assert.equal(progressLine.incident_count,1);
+   const customerPartial=(await confirm(customer,null,200)).body.tracking;assert.equal(customerPartial.status,'partial');assert.equal(customerPartial.lines[0].delivered_quantity,1);assert.deepEqual(Object.keys(customerPartial.lines[0]).sort(),['packaging_id','dispatched_quantity','delivered_quantity','departed_at','last_delivery_at'].sort());
    const partialSummary=await readLogistics(ops,'delivery-summary',winnerRun);assert.equal(partialSummary.status,200);assert.equal(partialSummary.body.delivery_summary[0].delivery_status,'Partielle');
    for(const user of [finance,admin,customer])assert.equal((await readLogistics(user,'delivery-summary',winnerRun)).status,403);
    assert.equal((await writeLogistics(ops,closure)).status,409);
@@ -645,6 +658,21 @@ try{
    const immutableDelivery=await ops.client.from('delivery_events').delete().eq('id',partial[0].body['delivery-event'].id);assert.ok(immutableDelivery.error);
    for(const user of [finance,admin,customer]){const hidden=await user.client.from('delivery_progress_lines').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
    assert.deepEqual(await stock(),beforeStock);
+   const customerFull=(await confirm(customer,null,200)).body.tracking;assert.equal(customerFull.status,'delivered');assert.equal(customerFull.lines[0].delivered_quantity,2);
+   for(const user of [ops,finance,admin]){const hidden=await user.client.from('customer_delivery_tracking').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
+   const customerBrowser=await chromium.launch();
+   try{
+    const ctx=await customerBrowser.newContext({viewport:{width:390,height:844}});
+    await ctx.addCookies([...customer.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
+    const page=await ctx.newPage();await page.goto(origin+'/order-offer?request='+rid);
+    const section=page.getByRole('region',{name:'Suivi de ma commande'});
+    await section.getByText('Livraison complète',{exact:true}).waitFor();
+    await section.getByText('2 / 2 conditionnement(s) livré(s)',{exact:true}).waitFor();
+    assert.equal(await page.getByText('Fixture incident',{exact:true}).count(),0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+    await ctx.close();
+   }finally{await customerBrowser.close();}
+   console.log('DEV08 CUSTOMER TRACKING PASS — owner-only, departed/partial/full, no internal fields, immutable projection and mobile');
    console.log('DEV08 DELIVERY PASS — manifest ceiling, incident, partial/full, concurrent final delivery, closure, replay and unchanged stock');
    console.log('DEV08 DEPARTURE PASS — stale/empty manifest, race with withdrawal, replay, frozen assignments, role isolation and stock unchanged');
    console.log('DEV08 ASSIGNMENT CHANGES PASS — atomic predecessor, move/withdraw, restore, replay, immutable history, no stock mutation');
@@ -655,6 +683,7 @@ try{
  const forgedOrder=await customer.client.from('confirmed_orders').insert({offer_id:offer.id,customer_id:company,request_key:randomUUID()});assert.ok(forgedOrder.error);
  sql(`update public.customer_memberships set active=false where user_id='${customer.id}' and customer_id='${company}';`);
  await confirm(customer,accept,403);await confirm(customer,null,404);
+ if(process.env.MASSASSI_LOGISTICS_ENABLED==='1'){const revokedTracking=await customer.client.from('customer_delivery_tracking').select('*');assert.ok(!revokedTracking.error);assert.deepEqual(revokedTracking.data,[]);}
  console.log('DEV07 CONFIRMATIONS PASS — explicit offer, recalculation, immutable terms, customer acceptance, concurrent retry, isolation and revocation');
  sql(`update public.suppliers set active=false where id='${created.id}';`);
  await call(ops,{...draft,request_key:randomUUID()},403);
