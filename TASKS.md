@@ -228,3 +228,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Ajouter workflow de génération CLI et recette isolée Supabase locale : identité, catalogue et refus d'écriture. Tests non encore vérifiés.
 - [ ] Récupérer config et migration générées et vérifiées ; intégrer avec noms CLI authentiques. Aucun cloud.
 - [ ] Intégrer SDK SSR épinglés, contrôles session/membership, formulaires Ambaz, tests auth applicatifs, advisors et rollback ; pas de production.
+
+### DEV-03 — Migration générée
+- [x] CLI 3.1.0 et génération de la première migration ; SQL appliqué lors du premier reset (CI 48503960091). Redémarrage Storage FAIL (DNS Docker) ; Auth/RLS non testés.
+- [x] Versionner config et migration issues de la génération CLI ; correction de la recette isolée, sans service Storage/Edge/analytics non requis ; contrôler ports loopback.
+- [ ] Vérifier nouvelle CI de reconstruction, JWT, RLS et advisors. Auth SSR Ambaz reste en attente.

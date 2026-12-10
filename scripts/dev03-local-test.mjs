@@ -18,6 +18,7 @@ local(base, ['http:']);
 local(dbUrl, ['postgresql:', 'postgres:']);
 assert.ok(anonKey && serviceKey);
 assert.equal(process.env.MASSASSI_DISPOSABLE_LOCAL, '1', 'Disposable CI only');
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Do not run on a workstation');
 
 const pass = (name) => console.log('PASS ' + name);
 async function req(path, { key = anonKey, token = key, method = 'GET', body, schema } = {}) {

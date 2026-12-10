@@ -1,0 +1,1 @@
+-- No persistent fixtures. CI creates synthetic accounts via local Auth API only.
