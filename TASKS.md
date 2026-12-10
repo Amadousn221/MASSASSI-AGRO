@@ -451,3 +451,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08D — Migration départ intégrée
 - [x] CI 48575122808, 48575122850, 48575122745 SUCCESS sur 1c6802e ; DEV08 DEPARTURE UI PASS et DEV08 DEPARTURE PASS. Export CLI vérifié octet pour octet, migration 20261210150219_delivery_departure.sql intégrée.
 - [ ] Contrôles complémentaires de concurrence et isolation avant GO pilote ; recette post-intégration. Aucun cloud.
+
+### DEV-08E — Journal livraison candidat
+- [x] SQL append-only par ligne de manifeste : livraison partielle/cumulée, incident sans quantité, plafond sorti, verrou transactionnel partagé, clôture intégrale seulement. API interne et tests concurrence/rejeu/permissions ajoutés.
+- [ ] CI et intégration migration, UI, suivi client et traitement des reliquats non livrés. Clôture avec écarts volontairement interdite tant que traitement/retour distinct non défini. Aucun mouvement stock ni notification.

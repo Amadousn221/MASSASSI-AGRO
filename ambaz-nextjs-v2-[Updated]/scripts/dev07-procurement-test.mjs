@@ -587,6 +587,38 @@ try{
    const removeDeparture=await ops.client.from('delivery_departures').delete().eq('id',departureId);assert.ok(removeDeparture.error);
    for(const user of [finance,admin,customer]){assert.equal((await readLogistics(user,'departure',winnerRun)).status,403);const hidden=await user.client.from('delivery_departures').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
    assert.deepEqual(await stock(),beforeStock);
+   const delivered={resource:'delivery-event',run_id:winnerRun,order_id:order.id,packaging_id:pkg,action:'delivered',quantity:1,reason:'Fixture réception client',request_key:randomUUID()};
+   const closure={resource:'delivery-close',run_id:winnerRun,reason:'Fixture clôture',request_key:randomUUID()};
+   const deliveryRead=async(user,run=winnerRun,id=order.id)=>fetch(origin+logistics+'?resource=delivery-progress&run='+run+'&order='+id,{headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):''}});
+   assert.equal((await writeLogistics(ops,closure)).status,409);
+   assert.equal((await writeLogistics(ops,{...delivered,run_id:wrongRun,order_id:unpreparedOrder.id})).status,409);
+   assert.equal((await writeLogistics(ops,{...delivered,packaging_id:randomUUID()})).status,409);
+   assert.equal((await writeLogistics(ops,{...delivered,quantity:3})).status,409);
+   for(const user of [finance,admin,customer]){
+     assert.equal((await writeLogistics(user,delivered)).status,403);
+     assert.equal((await writeLogistics(user,closure)).status,403);
+     assert.equal((await deliveryRead(user)).status,403);
+   }
+   const incident={...delivered,action:'incident',quantity:0,reason:'Fixture incident',request_key:randomUUID()};
+   assert.equal((await writeLogistics(ops,incident)).status,201);
+   const partial=await Promise.all([writeLogistics(ops,delivered),writeLogistics(ops,delivered)]);
+   assert.deepEqual(partial.map(r=>r.status).sort(),[200,201]);
+   const progress=await deliveryRead(ops);assert.equal(progress.status,200);
+   const progressLine=(await progress.json()).delivery_progress[0];
+   assert.equal(progressLine.delivered_quantity,1);assert.equal(progressLine.remaining_quantity,1);assert.equal(progressLine.incident_count,1);
+   assert.equal((await writeLogistics(ops,closure)).status,409);
+   const last=await Promise.all([writeLogistics(ops,{...delivered,request_key:randomUUID()}),writeLogistics(ops,{...delivered,request_key:randomUUID()})]);
+   assert.deepEqual(last.map(r=>r.status).sort(),[201,409]);
+   const closed=await Promise.all([writeLogistics(ops,closure),writeLogistics(ops,closure)]);
+   assert.deepEqual(closed.map(r=>r.status).sort(),[200,201]);
+   const full=await deliveryRead(ops);assert.equal(full.status,200);const fullData=await full.json();
+   assert.equal(fullData.run.status,'cloturee');assert.equal(fullData.delivery_progress[0].remaining_quantity,0);
+   assert.equal((await writeLogistics(ops,{...incident,request_key:randomUUID()})).status,409);
+   assert.equal((await writeLogistics(ops,delivered)).status,200);
+   const immutableDelivery=await ops.client.from('delivery_events').delete().eq('id',partial[0].body['delivery-event'].id);assert.ok(immutableDelivery.error);
+   for(const user of [finance,admin,customer]){const hidden=await user.client.from('delivery_progress_lines').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
+   assert.deepEqual(await stock(),beforeStock);
+   console.log('DEV08 DELIVERY PASS — manifest ceiling, incident, partial/full, concurrent final delivery, closure, replay and unchanged stock');
    console.log('DEV08 DEPARTURE PASS — stale/empty manifest, race with withdrawal, replay, frozen assignments, role isolation and stock unchanged');
    console.log('DEV08 ASSIGNMENT CHANGES PASS — atomic predecessor, move/withdraw, restore, replay, immutable history, no stock mutation');
    console.log('DEV08 LOGISTICS UI PASS — zone, draft run, confirmed order assignment, mobile, role isolation');

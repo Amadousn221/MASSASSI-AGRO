@@ -18,6 +18,8 @@ const resources={
  zone:{table:'delivery_zones',fields:'id,code,label,request_key,created_at',list:'zones'},
  run:{table:'delivery_runs',fields:'id,zone_id,label,starts_at,ends_at,status,request_key,created_at',list:'runs'},
  assignment:{table:'delivery_assignments',fields:'id,run_id,order_id,request_key,created_at',list:'assignments'},
+ 'delivery-event':{table:'delivery_events',fields:'id,run_id,order_id,packaging_id,action,quantity,reason,event_seq,request_key,created_at',list:'delivery_events'},
+ 'delivery-close':{table:'delivery_closures',fields:'id,run_id,reason,request_key,created_at',list:'closures'},
  departure:{table:'delivery_departures',fields:'id,run_id,expected_assignments,reason,request_key,created_at',list:'departures'},
  'assignment-change':{table:'delivery_assignment_changes',fields:'id,order_id,from_run_id,to_run_id,prior_seq,event_seq,reason,request_key,created_at',list:'changes'},
 } as const;
@@ -40,6 +42,18 @@ export async function GET(request:Request){
   const a=await auth(cfg);if('error'in a)return a.error;
   const params=new URL(request.url).searchParams;
   const resource=params.get('resource');
+  if(resource==='delivery-progress'){
+   const run=params.get('run'),order=params.get('order');if(!isId(run)||!isId(order))return response({status:'invalid'},400);
+   const selected=await a.client.from('delivery_run_state').select('id,label,status').eq('id',run).maybeSingle();
+   if(selected.error)return response({status:'unavailable'},503);
+   if(!selected.data||selected.data.status==='brouillon')return response({status:'not_found'},404);
+   const lines=await a.client.from('delivery_progress_lines').select('order_id,packaging_id,product_name,packaging_label,unit_code,pack_quantity,dispatched_quantity,delivered_quantity,remaining_quantity,incident_count').eq('run_id',run).eq('order_id',order).order('packaging_id').limit(51);
+   if(lines.error||!lines.data||lines.data.length>50)return response({status:'unavailable'},503);
+   if(!lines.data.length)return response({status:'not_found'},404);
+   const events=await a.client.from('delivery_events').select('id,packaging_id,action,quantity,reason,event_seq,created_at').eq('run_id',run).eq('order_id',order).order('created_at',{ascending:false}).order('id').limit(100);
+   if(events.error||!events.data)return response({status:'unavailable'},503);
+   return response({actor_id:a.user.id,run:selected.data,delivery_progress:lines.data,delivery_events:events.data},200);
+  }
   if(resource==='departure'){
    const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
    const result=await a.client.from('delivery_departures').select('id,run_id,manifest,expected_assignments,reason,created_at').eq('run_id',run).maybeSingle();
@@ -91,9 +105,9 @@ export async function GET(request:Request){
    if(result.error||!result.data||result.data.length<1||result.data.length>50)return response({status:'unavailable'},503);
    return response({actor_id:a.user.id,preparation:result.data},200);
   }
-  if(!validResource(resource)||resource==='assignment-change')return response({status:'invalid'},400);
+  if(!validResource(resource)||resource==='assignment-change'||resource==='delivery-event'||resource==='delivery-close')return response({status:'invalid'},400);
   const spec=resources[resource];
-  let query=resource==='assignment'?a.client.from('delivery_assignment_state').select(spec.fields+',revision'):resource==='run'?a.client.from('delivery_run_state').select(spec.fields+',departed_at'):a.client.from(spec.table).select(spec.fields);
+  let query=resource==='assignment'?a.client.from('delivery_assignment_state').select(spec.fields+',revision'):resource==='run'?a.client.from('delivery_run_state').select(spec.fields+',departed_at,closed_at'):a.client.from(spec.table).select(spec.fields);
   if(resource==='assignment'){
    const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
    query=query.eq('run_id',run);
@@ -116,10 +130,10 @@ export async function GET(request:Request){
    const used=ids.length?await a.client.from('delivery_assignment_state').select('order_id,run_id,revision').in('order_id',ids):{data:[],error:null};
    if(used.error||!used.data)return response({status:'unavailable'},503);
    const byOrder=new Map(used.data.map(row=>[row.order_id,row]));
-   extra.order_options=run.data.status==='partie'?[]:confirmed.data.filter(row=>!byOrder.get(row.id)?.run_id).map(row=>({...row,revision:byOrder.get(row.id)?.revision??null}));
+   extra.order_options=run.data.status!=='brouillon'?[]:confirmed.data.filter(row=>!byOrder.get(row.id)?.run_id).map(row=>({...row,revision:byOrder.get(row.id)?.revision??null}));
    const targets=await a.client.from('delivery_run_state').select('id,label,status').eq('status','brouillon').neq('id',run.data.id).order('starts_at').order('id').limit(100);
    if(targets.error||!targets.data)return response({status:'unavailable'},503);
-   extra.run_options=run.data.status==='partie'?[]:targets.data;
+   extra.run_options=run.data.status!=='brouillon'?[]:targets.data;
    extra.run=run.data;
   }
   return response({actor_id:a.user.id,[spec.list]:result.data,...extra},200);
@@ -144,6 +158,12 @@ export async function POST(request:Request){
   }else if(resource==='run'){
    if(Object.keys(body).length!==6||!isId(body.zone_id)||!label(body.label)||!stamp(body.starts_at)||!stamp(body.ends_at)||Date.parse(body.starts_at)>=Date.parse(body.ends_at))return response({status:'invalid'},400);
    payload={zone_id:body.zone_id,label:body.label.trim(),starts_at:body.starts_at,ends_at:body.ends_at,request_key:body.request_key};
+  }else if(resource==='delivery-event'){
+   if(Object.keys(body).length!==8||!isId(body.run_id)||!isId(body.order_id)||!isId(body.packaging_id)||!['delivered','incident'].includes(body.action)||!Number.isSafeInteger(body.quantity)||(body.action==='delivered'?(body.quantity<1||body.quantity>999999):body.quantity!==0)||typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300)return response({status:'invalid'},400);
+   payload={run_id:body.run_id,order_id:body.order_id,packaging_id:body.packaging_id,action:body.action,quantity:body.quantity,reason:body.reason.trim(),request_key:body.request_key};
+  }else if(resource==='delivery-close'){
+   if(Object.keys(body).length!==4||!isId(body.run_id)||typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300)return response({status:'invalid'},400);
+   payload={run_id:body.run_id,reason:body.reason.trim(),request_key:body.request_key};
   }else if(resource==='departure'){
    const expected=expectedAssignments(body.expected_assignments);
    if(Object.keys(body).length!==5||!isId(body.run_id)||!expected||typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300)return response({status:'invalid'},400);
