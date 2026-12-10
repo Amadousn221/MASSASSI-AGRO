@@ -1,65 +1,99 @@
-import Image from 'next/image';
 import Link from 'next/link';
 
-// Adaptation of Ambaz Nutrition About image-with-text (nab-hero-grid).
-// Local review only: the photo remains provisional pending a distinct, cleared visual.
-export function GroceryIntroduction({ showLocalPhoto = false }: { showLocalPhoto?: boolean }) {
+// Ambaz Nutrition image-with-text layout, with an original scalable supply-chain diagram.
+function SupplyChainDiagram() {
+  return (
+    <svg className="massassi-intro-diagram" viewBox="0 0 580 410" role="img" aria-labelledby="massassi-chain-title massassi-chain-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="massassi-chain-title">La chaîne d’approvisionnement MASSASSI-AGRO</title>
+      <desc id="massassi-chain-desc">Producteurs et grands fournisseurs, puis MASSASSI-AGRO pour les achats en gros, le regroupement et la préparation, puis la distribution par secteur et enfin les grossistes, revendeurs et détaillants.</desc>
+      <g fill="none" stroke="#d4bb39" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M154 75H335"/>
+        <path d="M425 75H526Q556 75 556 105V234Q556 264 526 264H425"/>
+        <path d="M335 264H154"/>
+        <path d="m318 69 6 6-6 6m127 177-6 6 6 6m-272-12-6 6 6 6"/>
+      </g>
+      <g stroke="#206b49" strokeWidth="1.5">
+        <circle cx="110" cy="75" r="44" fill="#fff"/>
+        <circle cx="380" cy="75" r="44" fill="#206b49"/>
+        <circle cx="380" cy="264" r="44" fill="#fff"/>
+        <circle cx="110" cy="264" r="44" fill="#fff"/>
+      </g>
+      {/* Agricultural suppliers: produce crate and sprout. */}
+      <g transform="translate(82 47)" stroke="#206b49" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7 29h42l-4 20H11L7 29Zm-2 0h46M13 39h30M21 32v14m14-14v14"/>
+        <path d="M28 28V14m0 7C16 21 12 16 12 8c9 0 16 5 16 13Zm0-4C28 8 35 3 45 3c0 9-6 14-17 14Z"/>
+      </g>
+      {/* MASSASSI-AGRO: aggregation / distribution hub. */}
+      <g transform="translate(352 47)" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 22 28 6l24 16M8 21v29h40V21M4 50h48M15 26h26"/>
+        <path d="M14 38h14v12H14zm14 0h14v12H28zm-7-12h14v12H21zm0 16v4m14-4v4m-7-16v4"/>
+      </g>
+      {/* Distribution: delivery vehicle. */}
+      <g transform="translate(352 236)" stroke="#206b49" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 12h32v29H20m15 0h6m-6-23h10l8 10v13h-5M35 28h18M5 20h14M2 26h12M7 32h12"/>
+        <circle cx="14" cy="42" r="6"/><circle cx="44" cy="42" r="6"/>
+      </g>
+      {/* Professional customers: storefront. */}
+      <g transform="translate(82 236)" stroke="#206b49" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M6 23 11 8h34l5 15v4c-3 5-8 5-11 0-3 5-8 5-11 0-3 5-8 5-11 0-3 5-8 5-11 0V23Zm0 0h44M17 23l3-15m8 15V8m11 15-3-15M9 32v18h38V32M5 50h46"/>
+        <path d="M28 50V35h12v15M15 35h8v9h-8z"/>
+      </g>
+      <g textAnchor="middle" fill="#192a20" fontSize="18" fontWeight="700">
+        <text x="110" y="141">Fournisseurs</text>
+        <text x="380" y="141">MASSASSI-AGRO</text>
+        <text x="380" y="330">Distribution</text>
+        <text x="110" y="330">Grossistes et</text>
+        <text x="110" y="351">détaillants</text>
+      </g>
+      <g textAnchor="middle" fill="#536057" fontSize="15" fontWeight="400">
+        <text x="110" y="163">Producteurs et</text>
+        <text x="110" y="182">grands fournisseurs</text>
+        <text x="380" y="163">Achats en gros,</text>
+        <text x="380" y="182">regroupement et préparation</text>
+        <text x="380" y="352">Livraison par</text>
+        <text x="380" y="371">secteur à Dakar</text>
+        <text x="110" y="373">Revendeurs et</text>
+        <text x="110" y="392">commerces de proximité</text>
+      </g>
+    </svg>
+  );
+}
+
+export function GroceryIntroduction() {
   return (
     <section className="massassi-intro" aria-labelledby="massassi-intro-title">
       <div className="container-main massassi-intro-grid">
         <div className="massassi-intro-copy">
-          <p className="massassi-intro-eyebrow">MASSASSI-AGRO</p>
-          <h2 id="massassi-intro-title">Simplifier vos achats de produits agricoles.</h2>
-          <p>Que vous achetiez en gros, approvisionniez un marché ou teniez un commerce de quartier, MASSASSI-AGRO se construit autour de vos besoins.</p>
-          <p>Notre modèle vise à regrouper les demandes, organiser les achats auprès des fournisseurs et préparer des livraisons par secteur à Dakar. Vous pouvez ainsi préparer vos quantités et convenir des conditions avant de vous engager.</p>
+          <p className="massassi-intro-eyebrow">Notre positionnement</p>
+          <h2 id="massassi-intro-title">Un maillon clé de la chaîne d’approvisionnement.</h2>
+          <span className="massassi-intro-rule" aria-hidden="true" />
+          <p>Nous relions les grands fournisseurs agricoles aux marchés de Dakar en organisant les achats en gros, le regroupement des commandes et la distribution vers les grossistes, revendeurs et détaillants.</p>
+          <p>Notre ambition : simplifier l’approvisionnement des professionnels grâce à des livraisons organisées par secteur.</p>
           <Link href="/grocery/about" className="massassi-intro-cta">
             Découvrir MASSASSI-AGRO
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" /></svg>
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg>
           </Link>
         </div>
-        {showLocalPhoto && <div className="massassi-intro-visual">
-          <div className="massassi-intro-media">
-            <Image src="/massassi/heroHomeM.jpg" alt="Commerçante entourée de régimes de bananes sur un marché agricole" fill style={{ objectFit: 'cover', objectPosition: '70% center' }} sizes="(min-width: 992px) 46vw, 100vw" />
-          </div>
-          <div className="massassi-intro-note">
-            <span className="massassi-intro-note-icon" aria-hidden="true">
-              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7h18l-2 13H5L3 7Z"/><path d="m8 7 4-5 4 5M9 11v5m6-5v5"/></svg>
-            </span>
-            <div>
-              <span className="massassi-intro-note-kicker">Notre approche</span>
-              <strong>Des achats regroupés, par secteur.</strong>
-              <span className="massassi-intro-note-description">Fournisseurs · Grossistes · Détaillants</span>
-            </div>
-          </div>
-        </div>}
+        <div className="massassi-intro-visual"><SupplyChainDiagram /></div>
       </div>
       <style>{`
-        .massassi-intro-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+        .massassi-intro { background: #fff; }
+        .massassi-intro-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: center; }
         .massassi-intro-copy { max-width: 650px; min-width: 0; }
-        .massassi-intro-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: #206b49; margin: 0 0 12px; }
-        .massassi-intro-copy h2 { font-size: clamp(28px, 3vw, 44px); font-weight: 700; line-height: 1.17; letter-spacing: -.025em; color: #222; margin: 0 0 24px; }
+        .massassi-intro-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #206b49; margin: 0 0 14px; }
+        .massassi-intro-copy h2 { font-size: clamp(29px, 3.3vw, 46px); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; color: #17392b; margin: 0 0 17px; }
+        .massassi-intro-rule { display: block; width: 54px; height: 3px; background: #d4bb39; margin-bottom: 20px; }
         .massassi-intro-copy > p:not(.massassi-intro-eyebrow) { font-size: 16px; line-height: 1.75; color: #565d57; margin: 0 0 16px; }
         .massassi-intro-cta { display: inline-flex; align-items: center; gap: 9px; background: #206b49; color: white; font-size: 14px; font-weight: 600; padding: 14px 25px; border-radius: 40px; text-decoration: none; margin-top: 10px; }
         .massassi-intro-cta:hover { background: #174d36; }
-        .massassi-intro-visual { position: relative; min-width: 0; padding: 0 0 25px 12px; isolation: isolate; }
-        .massassi-intro-visual::before { content: ''; position: absolute; inset: 20px 18px 8px 0; background: #eef3e9; border-radius: 10px; z-index: -1; }
-        .massassi-intro-media { position: relative; width: 100%; height: clamp(280px, 70vw, 450px); overflow: hidden; background: #e8eee7; border-radius: 10px; }
-        .massassi-intro-note { position: relative; margin: -50px 12px 0 auto; width: fit-content; max-width: calc(100% - 20px); display: flex; align-items: center; gap: 13px; padding: 16px 20px; background: #fff; border: 1px solid #e4e9df; box-shadow: 0 8px 30px #172c1c12; border-radius: 8px; }
-        .massassi-intro-note-icon { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 50%; background: #e8f1e8; color: #206b49; }
-        .massassi-intro-note-kicker { display: block; font-size: 11px; font-weight: 600; color: #206b49; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
-        .massassi-intro-note strong { display: block; font-size: 15px; line-height: 1.35; color: #202420; }
-        .massassi-intro-note-description { display: block; font-size: 12px; color: #565d57; margin-top: 5px; }
-        @media (max-width: 420px) {
-          .massassi-intro-note { padding: 12px; gap: 9px; margin-right: 5px; }
-          .massassi-intro-note-icon { flex-basis: 38px; height: 38px; }
-          .massassi-intro-note strong { font-size: 14px; }
-        }
+        .massassi-intro-cta:focus-visible { outline: 2px solid #206b49; outline-offset: 4px; }
+        .massassi-intro-visual { min-width: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+        .massassi-intro-diagram { display: block; width: 100%; max-width: 640px; height: auto; font-family: var(--font-sans); }
         @media (min-width: 992px) {
-          .massassi-intro-grid:has(.massassi-intro-visual) { grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px); }
-          .massassi-intro-visual { padding: 0 0 28px 28px; }
-          .massassi-intro-visual::before { inset: 30px 28px 10px 0; }
-          .massassi-intro-media { height: 460px; }
-          .massassi-intro-note { margin-right: 20px; margin-top: -58px; padding: 19px 24px; }
+          .massassi-intro-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(36px, 5vw, 72px); }
+        }
+        @media (max-width: 480px) {
+          .massassi-intro-grid { gap: 24px; }
         }
       `}</style>
     </section>
