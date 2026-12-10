@@ -35,3 +35,6 @@ CI 48614582582/job 149395811872, 48614582520, 48614582535 SUCCESS. DEV09 DASHBOA
 
 ## DEV-09D en recette
 Candidat 3947f46 intégré après succès DEV09 DASHBOARD PASS. Migration générée par CLI sur runner jetable, flag customer payment activé en CI uniquement. Projection SELECT du membre actif, montants exacts et net/solde, aucune référence interne ni coût. Tests directs, HTTP et navigateur des états 0/partiel/complet, correction/rejeu, accès inter-entreprises et révocation. CI à confirmer ; backfill peuplé et revue sécurité finale non clos. Aucun paiement ni déploiement.
+
+## DEV-09E — Exports candidats
+Trois rapports CSV UTF-8 BOM, séparateur point-virgule, mêmes agrégats RPC et période inclusive Dakar ; recalcul à la demande (pas le même snapshot si nouvelles écritures). Accès finance AAL2, flag distinct, vérification acteur, no-store et téléchargement explicite. Texte non fiable neutralisé contre formule tableur, valeurs décimales exactes, NULL vide et état inconnu ; recommander import texte pour grandes valeurs. Détail produit >200 refusé, aucun export nominatif ou journal brut. Tests HTTP rôle/acteur/format et navigateur ajoutés. CI à confirmer, revue sécurité et backfill peuplé non clos. Aucun déploiement.

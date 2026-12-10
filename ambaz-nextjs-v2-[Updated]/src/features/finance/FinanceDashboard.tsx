@@ -1,5 +1,5 @@
 'use client';
-import { useEffect,useState,type FormEvent } from 'react';
+import { useEffect,useRef,useState,type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 type Cohort={order_count:string;confirmed_xof:string;goods_xof:string;fees_xof:string;reconciled_xof:string;remaining_xof:string;paid:string;partial:string;unpaid:string};
@@ -14,10 +14,25 @@ function share(v:string,total:string){const t=BigInt(total);return t>zero?Number
 function today(){return new Date().toISOString().slice(0,10);}
 function monthStart(){return today().slice(0,7)+'-01';}
 const shortDate=(v:string)=>v.slice(8)+'/'+v.slice(5,7);
-export function FinanceDashboard({actor}:{actor:string}){
+export function FinanceDashboard({actor,exportEnabled=false}:{actor:string;exportEnabled?:boolean}){
  const [period,setPeriod]=useState(()=>({start:monthStart(),end:today()}));
  const [data,setData]=useState<Dashboard|null>(null),[error,setError]=useState('');
  const [rev,setRev]=useState(0);
+ const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('');
+ const exportController=useRef<AbortController|null>(null);
+ useEffect(()=>()=>exportController.current?.abort(),[]);
+ async function download(kind:'summary'|'flows'|'products'){
+  if(!exportEnabled||exportController.current||!data)return;
+  const controller=new AbortController();exportController.current=controller;setExporting(true);setExportError('');
+  try{
+   const r=await fetch('/api/staff/finance?'+new URLSearchParams({resource:'export',kind,...period}),{cache:'no-store',signal:controller.signal,headers:{'X-Massassi-Actor':actor}});
+   if(!r.ok){if(!controller.signal.aborted)setExportError(r.status===409?'Réduisez la période pour exporter les produits.':'Export indisponible ou accès refusé.');return;}
+   if(!r.headers.get('content-type')?.startsWith('text/csv'))throw Error('invalid response');
+   const blob=await r.blob();if(controller.signal.aborted)return;
+   const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='massassi-finance-'+kind+'-'+period.start+'-'+period.end+'.csv';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }catch{if(!controller.signal.aborted)setExportError('Export indisponible.');}
+  finally{if(exportController.current===controller){exportController.current=null;if(!controller.signal.aborted)setExporting(false);}}
+ }
  useEffect(()=>{
   const controller=new AbortController();
   async function load(){try{
@@ -29,7 +44,7 @@ export function FinanceDashboard({actor}:{actor:string}){
    if(!controller.signal.aborted)setData(body.dashboard as Dashboard);
   }catch{if(!controller.signal.aborted)setError('Indicateurs indisponibles.');}}void load();return()=>controller.abort();
  },[actor,period,rev]);
- function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const start=String(f.get('start')??''),end=String(f.get('end')??'');setData(null);setError('');setPeriod({start,end});setRev(v=>v+1);}
+ function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();if(exporting)return;setExportError('');const f=new FormData(e.currentTarget);const start=String(f.get('start')??''),end=String(f.get('end')??'');setData(null);setError('');setPeriod({start,end});setRev(v=>v+1);}
  const current=data?.start===period.start&&data?.end===period.end?data:null;
  const max=current?.series.reduce((max,row)=>[row.confirmed_xof,row.receipts_xof,row.corrections_xof].reduce((m,v)=>BigInt(v)>m?BigInt(v):m,max),zero)??zero;
  const c=current?.cohort;
@@ -40,10 +55,19 @@ export function FinanceDashboard({actor}:{actor:string}){
   <form onSubmit={submit} className="flex flex-wrap items-end gap-[1rem] mb-[1.5rem]">
    <Input id="dashboard-start" name="start" label="Début de période" type="date" defaultValue={period.start} required/>
    <Input id="dashboard-end" name="end" label="Fin de période" type="date" defaultValue={period.end} required/>
-   <Button type="submit" variant="dark">Appliquer la période</Button>
+   <Button type="submit" variant="dark" disabled={exporting}>Appliquer la période</Button>
   </form>
   <p className="mb-[1rem]">Période inclusive en heure de Dakar. Les soldes et marges de la cohorte des commandes confirmées pendant cette période sont leur état actuel. Les flux d’encaissement sont datés à l’enregistrement, toutes commandes confondues.</p>
   {error?<p role="alert">{error}</p>:!current||!c?<p role="status">Chargement des indicateurs…</p>:<>
+   {exportEnabled&&<div className="mb-[2rem]">
+    <div className="flex flex-wrap gap-[1rem]">
+     <Button type="button" variant="outline" disabled={exporting} onClick={()=>void download('summary')}>Exporter la synthèse CSV</Button>
+     <Button type="button" variant="outline" disabled={exporting} onClick={()=>void download('flows')}>Exporter les flux CSV</Button>
+     <Button type="button" variant="outline" disabled={exporting||current.products===null} onClick={()=>void download('products')}>Exporter les produits CSV</Button>
+    </div>
+    {exportError&&<p role="alert">{exportError}</p>}
+    <p className="mt-[0.5rem]">Les fichiers sont recalculés à la demande. Importer les montants comme texte dans un tableur pour préserver tous les chiffres.</p>
+   </div>}
    <h3 className="font-semibold text-heading mb-[1rem]">Commandes confirmées dans la période</h3>
    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1rem] mb-[2rem]">
     {[{label:'Commandes',value:c.order_count},{label:'Montant commercial confirmé',value:money(c.confirmed_xof)},{label:'Rapproché net à date',value:money(c.reconciled_xof)},{label:'Solde à rapprocher à date',value:money(c.remaining_xof)}].map(x=><div key={x.label} className="border border-border rounded-[var(--radius-md)] p-[1.5rem] min-w-0"><p>{x.label}</p><p className="text-[2.2rem] font-semibold text-heading break-words">{x.value}</p></div>)}

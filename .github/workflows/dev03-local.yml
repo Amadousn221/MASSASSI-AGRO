@@ -188,6 +188,7 @@ jobs:
         if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || github.ref_name == 'dev-09-finance-preparation')
         env:
           MASSASSI_CUSTOMER_PAYMENT_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
+          MASSASSI_FINANCE_EXPORT_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_DASHBOARD_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_COST_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_FINANCE_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}

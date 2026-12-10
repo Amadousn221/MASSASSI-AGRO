@@ -513,3 +513,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09D — Suivi financier client en recette
 - [x] Candidat 3947f46 intégré au runner jetable après succès dashboard ; projection minimale et interface, tests inter-entreprises, rôles, corrections/rejeu et navigateur. Flag activé en CI uniquement.
 - [ ] CI, export migration, backfill peuplé et revue finale des triggers. Aucun paiement ni déploiement.
+
+### DEV-09E — Exports CSV candidats
+- [x] Trois exports finance sous flag local : synthèse, flux et produits par période, même RPC que dashboard, rôle Finance AAL2 et acteur attendu, no-store, champs texte protégés contre les formules CSV. Montants décimaux exacts, détail produits refusé au-delà du plafond. Tests HTTP et téléchargement navigateur ajoutés.
+- [ ] CI et revue finale, test explicite des chaînes adversariales et backfill peuplé avant pilote. Aucun export nominatif, comptable ou bancaire.

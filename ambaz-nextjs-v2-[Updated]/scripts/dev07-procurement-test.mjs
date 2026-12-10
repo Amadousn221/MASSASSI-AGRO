@@ -809,12 +809,30 @@ try{
        assert.equal((await httpFinance(user,null,q)).status,403);
        const denied=await user.client.rpc('finance_dashboard',{p_start:day,p_end:day});assert.equal(denied.error?.code,'42501');
      }
+     if(process.env.MASSASSI_FINANCE_EXPORT_ENABLED==='1'){
+       const exportQuery='?resource=export&start='+day+'&end='+day+'&kind=';
+       const download=async(user,kind,actor=user?.id)=>fetch(origin+'/api/staff/finance'+exportQuery+kind,{headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):'',...(actor?{'X-Massassi-Actor':actor}:{})}});
+       for(const user of [ops,admin,customer])assert.equal((await download(user,'summary')).status,403);
+       assert.equal((await download(null,'summary')).status,401);
+       assert.equal((await download(finance,'summary',customer.id)).status,403);
+       assert.equal((await download(finance,'bad')).status,400);
+       for(const kind of ['summary','flows','products']){
+        const res=await download(finance,kind);assert.equal(res.status,200);assert.match(res.headers.get('content-type'),/text\/csv/);assert.match(res.headers.get('cache-control'),/no-store/);assert.match(res.headers.get('content-disposition'),/attachment/);
+        const body=await res.text();assert.ok(body.startsWith('debut;fin;fuseau;'));assert.ok(!body.includes('CI-RECEIPT-1'));assert.ok(!body.includes(customer.id));
+        if(kind==='summary')assert.ok(body.includes('"net_xof";3200;"XOF";"connu"'));
+       }
+     }
      const chartBrowser=await financeChromium.launch();try{
        const ctx=await chartBrowser.newContext({viewport:{width:390,height:844}});
        await ctx.addCookies([...finance.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
        const page=await ctx.newPage();await page.goto(origin+'/staff/finance');
        const dashboard=page.getByRole('region',{name:'Tableau de bord financier'});
        await dashboard.getByRole('table',{name:'Rentabilité des produits'}).waitFor();
+       if(process.env.MASSASSI_FINANCE_EXPORT_ENABLED==='1'){
+        const [download]=await Promise.all([page.waitForEvent('download'),dashboard.getByRole('button',{name:'Exporter la synthèse CSV',exact:true}).click()]);
+        assert.match(download.suggestedFilename(),/^massassi-finance-summary-/);
+        assert.ok(readFileSync(await download.path(),'utf8').includes('"net_xof";3200;"XOF";"connu"'));
+       }
        await dashboard.getByLabel('Début de période',{exact:true}).fill('2000-01-01');
        await dashboard.getByLabel('Fin de période',{exact:true}).fill('2000-01-02');
        await dashboard.getByRole('button',{name:'Appliquer la période',exact:true}).click();
