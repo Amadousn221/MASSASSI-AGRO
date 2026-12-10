@@ -87,15 +87,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210140403_delivery_preparation.sql
           cmp docs/drafts/DEV-08-delivery-preparation.sql supabase/migrations/20261210140403_delivery_preparation.sql
-      - name: Generate DEV-08 assignment changes candidate
+      - name: Require committed DEV-08 assignment changes migration
         if: github.ref_name == 'dev-08-preparation'
         run: |
-          supabase migration new --help
-          supabase migration new delivery_assignment_changes
-          migration="$(find supabase/migrations -maxdepth 1 -name '*_delivery_assignment_changes.sql' -print)"
-          test -n "$migration" && test -f "$migration"
-          cp docs/drafts/DEV-08-assignment-changes.sql "$migration"
-          echo "DEV08_CHANGES_MIGRATION=$migration" >> "$GITHUB_ENV"
+          test -f supabase/migrations/20261210142912_delivery_assignment_changes.sql
+          cmp docs/drafts/DEV-08-assignment-changes.sql supabase/migrations/20261210142912_delivery_assignment_changes.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -160,15 +156,6 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
-      - name: Export validated DEV-08 assignment changes migration
-        if: github.ref_name == 'dev-08-preparation'
-        run: |
-          cmp docs/drafts/DEV-08-assignment-changes.sql "$DEV08_CHANGES_MIGRATION"
-          echo "DEV08_CHANGES_FILE=$DEV08_CHANGES_MIGRATION"
-          echo DEV08_CHANGES_EXPORT_BEGIN
-          base64 -w0 "$DEV08_CHANGES_MIGRATION"
-          echo
-          echo DEV08_CHANGES_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |

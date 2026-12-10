@@ -438,3 +438,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08C — Correctif de typage
 - [x] CI 48566766430 et 48566766270 FAIL au build TS2538 (resource potentiellement null après élargissement du payload). Définir discriminant WriteResource et request_key string, conserver null exclusivement possible pour champs métier, aucun cast de contournement.
 - [ ] Rejouer CI, vérifier scénario navigateur et exporter migration uniquement après PASS.
+
+### DEV-08C — Validé et migration intégrée
+- [x] CI 48568290074, 48568290112, 48568290097 SUCCESS sur 4ba6748. DEV08 ASSIGNMENT UI PASS et DEV08 ASSIGNMENT CHANGES PASS ; export CLI vérifié octet pour octet, migration 20261210142912_delivery_assignment_changes.sql intégrée. Départ candidat indépendant à raccorder.

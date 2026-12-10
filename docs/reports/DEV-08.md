@@ -23,3 +23,6 @@ Recette navigateur complémentaire : retrait depuis ligne d'affectation, liste v
 
 ## Correctif de compilation DEV-08C
 CI 48566766430/job 149223545520 et 48566766270/job 149223544869 : TS2538 dans LogisticsContent.tsx:86 ; build arrêté avant recette métier. Type Pending désormais Record intersecté avec resource discriminant WriteResource et request_key string. Destinations null restent possibles sans rendre la clé de réponse nullable. Aucune suppression de test ni de contrôle ; nouvelle CI requise.
+
+## Validation DEV-08C
+CI 48568290097/job 149229020913, 48568290112, 48568290074 SUCCESS. Tests navigateurs retrait/restauration et concurrence/rejeu/rôles/historique immuable PASS. Migration CLI exportée, comparée intégralement au brouillon, committée sous 20261210142912_delivery_assignment_changes.sql. Aucun cloud ni données réelles. CI post-intégration requise.
