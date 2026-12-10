@@ -441,3 +441,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-08C — Validé et migration intégrée
 - [x] CI 48568290074, 48568290112, 48568290097 SUCCESS sur 4ba6748. DEV08 ASSIGNMENT UI PASS et DEV08 ASSIGNMENT CHANGES PASS ; export CLI vérifié octet pour octet, migration 20261210142912_delivery_assignment_changes.sql intégrée. Départ candidat indépendant à raccorder.
+
+### DEV-08D — Départ candidat
+- [x] DEV-08C migration intégrée ; moteur SQL invoker, verrou transactionnel logistique, manifeste exact attendu et généré, état partie, affectations gelées. API et formulaire de confirmation depuis synthèse ; recette concurrence départ/retrait, rejet manifeste périmé/vide, rejeu et rôles ajoutés.
+- [ ] CI, navigateur départ et tests d'autres interleavings (insertion initiale, destination, isolation et multi-lignes) obligatoires avant intégration du candidat. Livraisons et suivi restent hors tranche.

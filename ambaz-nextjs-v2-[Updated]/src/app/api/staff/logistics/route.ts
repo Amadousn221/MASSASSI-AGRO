@@ -6,10 +6,19 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const isId=(v:unknown):v is string=>typeof v==='string'&&uuid.test(v);
 const label=(v:unknown):v is string=>typeof v==='string'&&v.trim().length>=1&&v.trim().length<=120;
 const stamp=(v:unknown):v is string=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
+type ExpectedAssignment={order_id:string;revision:number};
+function expectedAssignments(v:unknown):ExpectedAssignment[]|null{
+ if(!Array.isArray(v)||v.length<1||v.length>100)return null;
+ const result:ExpectedAssignment[]=[];
+ for(const row of v){if(!row||typeof row!=='object'||Object.keys(row).length!==2||!isId(row.order_id)||!Number.isSafeInteger(row.revision)||row.revision<0||row.revision>2147483647)return null;result.push({order_id:row.order_id,revision:row.revision});}
+ result.sort((a,b)=>a.order_id<b.order_id?-1:a.order_id>b.order_id?1:0);
+ return new Set(result.map(row=>row.order_id)).size===result.length?result:null;
+}
 const resources={
  zone:{table:'delivery_zones',fields:'id,code,label,request_key,created_at',list:'zones'},
  run:{table:'delivery_runs',fields:'id,zone_id,label,starts_at,ends_at,status,request_key,created_at',list:'runs'},
  assignment:{table:'delivery_assignments',fields:'id,run_id,order_id,request_key,created_at',list:'assignments'},
+ departure:{table:'delivery_departures',fields:'id,run_id,expected_assignments,reason,request_key,created_at',list:'departures'},
  'assignment-change':{table:'delivery_assignment_changes',fields:'id,order_id,from_run_id,to_run_id,prior_seq,event_seq,reason,request_key,created_at',list:'changes'},
 } as const;
 type Resource=keyof typeof resources;
@@ -31,6 +40,13 @@ export async function GET(request:Request){
   const a=await auth(cfg);if('error'in a)return a.error;
   const params=new URL(request.url).searchParams;
   const resource=params.get('resource');
+  if(resource==='departure'){
+   const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
+   const result=await a.client.from('delivery_departures').select('id,run_id,manifest,expected_assignments,reason,created_at').eq('run_id',run).maybeSingle();
+   if(result.error)return response({status:'unavailable'},503);
+   if(!result.data)return response({status:'not_found'},404);
+   return response({actor_id:a.user.id,departure:result.data},200);
+  }
   if(resource==='assignment-history'){
    const order=params.get('order');if(!isId(order))return response({status:'invalid'},400);
    const initial=await a.client.from('delivery_assignments').select('id,run_id,order_id,created_at').eq('order_id',order).maybeSingle();
@@ -42,10 +58,10 @@ export async function GET(request:Request){
   }
   if(resource==='readiness'){
    const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
-   const selected=await a.client.from('delivery_runs').select('id,label').eq('id',run).maybeSingle();
+   const selected=await a.client.from('delivery_run_state').select('id,label,status').eq('id',run).maybeSingle();
    if(selected.error)return response({status:'unavailable'},503);
    if(!selected.data)return response({status:'not_found'},404);
-   const assigned=await a.client.from('delivery_assignment_state').select('order_id').eq('run_id',run).order('order_id').limit(101);
+   const assigned=await a.client.from('delivery_assignment_state').select('order_id,revision').eq('run_id',run).order('order_id').limit(101);
    if(assigned.error||!assigned.data)return response({status:'unavailable'},503);
    if(assigned.data.length>100)return response({status:'readiness_limit'},409);
    const ids=assigned.data.map(row=>row.order_id);
@@ -63,7 +79,7 @@ export async function GET(request:Request){
      summaries.push({id,order_id:id,line_count:items.length,covered_lines:covered,dispatched_lines:dispatched,preparation_status:dispatched===items.length?'Sortie complète':covered===items.length?'Couverture complète':'À préparer'});
     }
    }
-   return response({actor_id:a.user.id,run:selected.data,readiness:summaries,indicative:true},200);
+   return response({actor_id:a.user.id,run:selected.data,readiness:summaries,expected_assignments:assigned.data,indicative:true},200);
   }
   if(resource==='preparation'){
    const run=params.get('run'),order=params.get('order');
@@ -77,7 +93,7 @@ export async function GET(request:Request){
   }
   if(!validResource(resource)||resource==='assignment-change')return response({status:'invalid'},400);
   const spec=resources[resource];
-  let query=resource==='assignment'?a.client.from('delivery_assignment_state').select(spec.fields+',revision'):a.client.from(spec.table).select(spec.fields);
+  let query=resource==='assignment'?a.client.from('delivery_assignment_state').select(spec.fields+',revision'):resource==='run'?a.client.from('delivery_run_state').select(spec.fields+',departed_at'):a.client.from(spec.table).select(spec.fields);
   if(resource==='assignment'){
    const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
    query=query.eq('run_id',run);
@@ -91,7 +107,7 @@ export async function GET(request:Request){
    extra.zone_options=zones.data;
   }
   if(resource==='assignment'){
-   const run=await a.client.from('delivery_runs').select('id,label').eq('id',params.get('run')).maybeSingle();
+   const run=await a.client.from('delivery_run_state').select('id,label,status').eq('id',params.get('run')).maybeSingle();
    if(run.error)return response({status:'unavailable'},503);
    if(!run.data)return response({status:'not_found'},404);
    const confirmed=await a.client.from('confirmed_orders').select('id,accepted_at').order('accepted_at',{ascending:false}).order('id').limit(100);
@@ -100,10 +116,10 @@ export async function GET(request:Request){
    const used=ids.length?await a.client.from('delivery_assignment_state').select('order_id,run_id,revision').in('order_id',ids):{data:[],error:null};
    if(used.error||!used.data)return response({status:'unavailable'},503);
    const byOrder=new Map(used.data.map(row=>[row.order_id,row]));
-   extra.order_options=confirmed.data.filter(row=>!byOrder.get(row.id)?.run_id).map(row=>({...row,revision:byOrder.get(row.id)?.revision??null}));
-   const targets=await a.client.from('delivery_runs').select('id,label').eq('status','brouillon').neq('id',run.data.id).order('starts_at').order('id').limit(100);
+   extra.order_options=run.data.status==='partie'?[]:confirmed.data.filter(row=>!byOrder.get(row.id)?.run_id).map(row=>({...row,revision:byOrder.get(row.id)?.revision??null}));
+   const targets=await a.client.from('delivery_run_state').select('id,label,status').eq('status','brouillon').neq('id',run.data.id).order('starts_at').order('id').limit(100);
    if(targets.error||!targets.data)return response({status:'unavailable'},503);
-   extra.run_options=targets.data;
+   extra.run_options=run.data.status==='partie'?[]:targets.data;
    extra.run=run.data;
   }
   return response({actor_id:a.user.id,[spec.list]:result.data,...extra},200);
@@ -121,13 +137,17 @@ export async function POST(request:Request){
   let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
   if(!body||typeof body!=='object'||!validResource(body.resource)||!isId(body.request_key))return response({status:'invalid'},400);
   const resource=body.resource as Resource,spec=resources[resource];
-  let payload:Record<string,string|number|null>;
+  let payload:Record<string,string|number|null|ExpectedAssignment[]>;
   if(resource==='zone'){
    if(Object.keys(body).length!==4||typeof body.code!=='string'||! /^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(body.code)||!label(body.label))return response({status:'invalid'},400);
    payload={code:body.code,label:body.label.trim(),request_key:body.request_key};
   }else if(resource==='run'){
    if(Object.keys(body).length!==6||!isId(body.zone_id)||!label(body.label)||!stamp(body.starts_at)||!stamp(body.ends_at)||Date.parse(body.starts_at)>=Date.parse(body.ends_at))return response({status:'invalid'},400);
    payload={zone_id:body.zone_id,label:body.label.trim(),starts_at:body.starts_at,ends_at:body.ends_at,request_key:body.request_key};
+  }else if(resource==='departure'){
+   const expected=expectedAssignments(body.expected_assignments);
+   if(Object.keys(body).length!==5||!isId(body.run_id)||!expected||typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300)return response({status:'invalid'},400);
+   payload={run_id:body.run_id,expected_assignments:expected,reason:body.reason.trim(),request_key:body.request_key};
   }else if(resource==='assignment-change'){
    if(Object.keys(body).length!==7||!isId(body.order_id)||!(body.from_run_id===null||isId(body.from_run_id))||!(body.to_run_id===null||isId(body.to_run_id))||body.from_run_id===body.to_run_id||!Number.isSafeInteger(body.prior_seq)||body.prior_seq<0||body.prior_seq>2147483646||typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300)return response({status:'invalid'},400);
    payload={order_id:body.order_id,from_run_id:body.from_run_id,to_run_id:body.to_run_id,prior_seq:body.prior_seq,reason:body.reason.trim(),request_key:body.request_key};
@@ -138,7 +158,7 @@ export async function POST(request:Request){
   const existing=()=>a.client.from(spec.table).select(spec.fields).eq('created_by',a.user.id).eq('request_key',String(payload.request_key)).maybeSingle();
   function replay(row:unknown){
    const data=row as Record<string,unknown>;
-   const same=Object.entries(payload).every(([key,val])=>key==='starts_at'||key==='ends_at'?typeof data[key]==='string'&&Date.parse(data[key] as string)===Date.parse(String(val)):data[key]===val);
+   const same=Object.entries(payload).every(([key,val])=>key==='starts_at'||key==='ends_at'?typeof data[key]==='string'&&Date.parse(data[key] as string)===Date.parse(String(val)):key==='expected_assignments'?JSON.stringify(expectedAssignments(data[key]))===JSON.stringify(val):data[key]===val);
    return same?response({[resource]:row,replayed:true},200):response({status:'idempotency_conflict'},409);
   }
   const before=await existing();if(before.error)return response({status:'unavailable'},503);if(before.data)return replay(before.data);

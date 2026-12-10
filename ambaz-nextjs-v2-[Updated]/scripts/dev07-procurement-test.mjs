@@ -536,6 +536,32 @@ try{
    const immutable=await ops.client.from('delivery_assignment_changes').delete().eq('id',changed.id);assert.ok(immutable.error);
    for(const user of [finance,admin,customer]){const hidden=await user.client.from('delivery_assignment_state').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
    assert.deepEqual(await stock(),beforeStock);
+   const departure={resource:'departure',run_id:winnerRun,expected_assignments:[{order_id:order.id,revision:2}],reason:'Fixture départ',request_key:randomUUID()};
+   assert.equal((await writeLogistics(ops,{...departure,expected_assignments:[{order_id:order.id,revision:1}]})).status,409);
+   assert.equal((await writeLogistics(ops,{...departure,run_id:wrongRun})).status,409);
+   for(const user of [finance,admin,customer])assert.equal((await writeLogistics(user,departure)).status,403);
+   const againstMove={...move,from_run_id:winnerRun,to_run_id:null,prior_seq:2,request_key:randomUUID(),reason:'Fixture concurrence départ'};
+   const departureRace=await Promise.all([writeLogistics(ops,departure),writeLogistics(ops,againstMove)]);
+   assert.deepEqual(departureRace.map(x=>x.status).sort(),[201,409]);
+   let confirmedDeparture=departure;
+   if(departureRace[0].status===409){
+     const again=await writeLogistics(ops,{...move,from_run_id:null,to_run_id:winnerRun,prior_seq:3,request_key:randomUUID()});
+     assert.equal(again.status,201);
+     confirmedDeparture={...departure,expected_assignments:[{order_id:order.id,revision:4}],request_key:randomUUID()};
+     assert.equal((await writeLogistics(ops,confirmedDeparture)).status,201);
+   }
+   const repeat=await writeLogistics(ops,confirmedDeparture);assert.equal(repeat.status,200);
+   const departureId=repeat.body.departure.id;
+   assert.equal((await writeLogistics(ops,{...confirmedDeparture,reason:'Modification'})).status,409);
+   const freeze=await writeLogistics(ops,{...move,from_run_id:winnerRun,to_run_id:wrongRun,prior_seq:confirmedDeparture.expected_assignments[0].revision,request_key:randomUUID()});assert.equal(freeze.status,409);
+   const manifests=await readLogistics(ops,'departure',winnerRun);assert.equal(manifests.status,200);
+   assert.equal(manifests.body.departure.id,departureId);assert.equal(manifests.body.departure.manifest.length,1);assert.equal(manifests.body.departure.manifest[0].dispatched_quantity,2);
+   assert.equal((await readLogistics(ops,'run')).body.runs.find(row=>row.id===winnerRun).status,'partie');
+   const runState=await readLogistics(ops,'assignment',winnerRun);assert.equal(runState.body.run.status,'partie');assert.deepEqual(runState.body.order_options,[]);
+   const removeDeparture=await ops.client.from('delivery_departures').delete().eq('id',departureId);assert.ok(removeDeparture.error);
+   for(const user of [finance,admin,customer]){assert.equal((await readLogistics(user,'departure',winnerRun)).status,403);const hidden=await user.client.from('delivery_departures').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
+   assert.deepEqual(await stock(),beforeStock);
+   console.log('DEV08 DEPARTURE PASS — stale/empty manifest, race with withdrawal, replay, frozen assignments, role isolation and stock unchanged');
    console.log('DEV08 ASSIGNMENT CHANGES PASS — atomic predecessor, move/withdraw, restore, replay, immutable history, no stock mutation');
    console.log('DEV08 LOGISTICS UI PASS — zone, draft run, confirmed order assignment, mobile, role isolation');
    console.log('DEV08 PLANNING PASS — zones, draft windows, confirmed-only assignment, concurrency, retry, role isolation, no stock mutation');

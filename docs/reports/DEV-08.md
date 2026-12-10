@@ -26,3 +26,6 @@ CI 48566766430/job 149223545520 et 48566766270/job 149223544869 : TS2538 dans Lo
 
 ## Validation DEV-08C
 CI 48568290097/job 149229020913, 48568290112, 48568290074 SUCCESS. Tests navigateurs retrait/restauration et concurrence/rejeu/rôles/historique immuable PASS. Migration CLI exportée, comparée intégralement au brouillon, committée sous 20261210142912_delivery_assignment_changes.sql. Aucun cloud ni données réelles. CI post-intégration requise.
+
+## DEV-08D — Départ candidat
+Intégration du brouillon indépendant, état projeté delivery_run_state, événement append-only et manifeste généré côté base. Contrôle du manifeste attendu trié par UUID/révision, départ intégralement sorti uniquement, verrou advisory transactionnel commun aux affectations et changements, lectures VOLATILE READ COMMITTED après verrou. API et UI locale sous flag existant, confirmation explicite et rejeu. Tests API concurrence retrait/départ, manifeste périmé/vide, refus autres rôles, immutabilité, stock inchangé. Documentation PostgreSQL VOLATILE et explicit locking vérifiée ; changelog Supabase .md inaccessible. CI non confirmée, tests navigateur départ, autres courses et isolation à compléter avant intégration migration. Aucun cloud/production.
