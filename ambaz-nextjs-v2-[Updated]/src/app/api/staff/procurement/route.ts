@@ -1,0 +1,68 @@
+import { getLocalAuthConfig } from '@/lib/auth/local-config';
+import { localServerClient, privateResponse as response } from '@/lib/auth/local-server';
+
+export const dynamic='force-dynamic';
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const supplierFields='id,code,business_name,active,created_at';
+const intentionFields='id,supplier_id,packaging_id,quantity,proposed_unit_cost_xof,estimated_cost_xof,currency,status,request_key,created_at';
+function cfg(){return process.env.MASSASSI_PROCUREMENT_ENABLED==='1'?getLocalAuthConfig():null;}
+async function authorize(config:NonNullable<ReturnType<typeof cfg>>){
+  const client=await localServerClient(config);
+  const auth=await client.auth.getUser();
+  if(auth.error||!auth.data.user||auth.data.user.is_anonymous)return {error:response({status:'unauthenticated'},401)} as const;
+  const role=await client.from('staff_access').select('role').eq('role','operations').maybeSingle();
+  if(role.error)return {error:response({status:'unavailable'},503)} as const;
+  if(!role.data)return {error:response({status:'forbidden'},403)} as const;
+  return {client,user:auth.data.user} as const;
+}
+export async function GET(request:Request){
+  const config=cfg();if(!config)return response({status:'unavailable'},503);
+  try{
+    const auth=await authorize(config);if('error' in auth)return auth.error;
+    const resource=new URL(request.url).searchParams.get('resource');
+    if(resource==='suppliers'){
+      const result=await auth.client.from('suppliers').select(supplierFields).order('code').limit(100);
+      return result.error?response({status:'unavailable'},503):response({suppliers:result.data},200);
+    }
+    if(resource==='intentions'){
+      const result=await auth.client.from('purchase_intentions').select(intentionFields).order('created_at',{ascending:false}).order('id').limit(100);
+      return result.error?response({status:'unavailable'},503):response({intentions:result.data},200);
+    }
+    return response({status:'invalid'},400);
+  }catch{return response({status:'unavailable'},503);}
+}
+export async function POST(request:Request){
+  const config=cfg();if(!config)return response({status:'unavailable'},503);
+  if(request.headers.get('origin')!==config.origin)return response({status:'forbidden'},403);
+  if(!request.headers.get('content-type')?.startsWith('application/json'))return response({status:'invalid'},415);
+  try{
+    const auth=await authorize(config);if('error' in auth)return auth.error;
+    const raw=await request.text();if(raw.length>8192)return response({status:'invalid'},413);
+    let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
+    if(!body||typeof body!=='object')return response({status:'invalid'},400);
+    if(body.resource==='supplier'){
+      if(Object.keys(body).length!==3||typeof body.code!=='string'||!/^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(body.code)||
+         typeof body.business_name!=='string'||!body.business_name.trim()||body.business_name.trim().length>160)return response({status:'invalid'},400);
+      const result=await auth.client.from('suppliers').insert({code:body.code,business_name:body.business_name.trim()}).select(supplierFields).single();
+      if(result.error?.code==='23505')return response({status:'duplicate_code'},409);
+      if(result.error?.code==='42501')return response({status:'forbidden'},403);
+      return result.error?response({status:'unavailable'},503):response({supplier:result.data},201);
+    }
+    if(body.resource==='intention'){
+      if(Object.keys(body).length!==6||![body.supplier_id,body.packaging_id,body.request_key].every(x=>typeof x==='string'&&uuid.test(x))||
+         !Number.isSafeInteger(body.quantity)||body.quantity<1||body.quantity>999999||
+         !(body.proposed_unit_cost_xof===null||(Number.isSafeInteger(body.proposed_unit_cost_xof)&&body.proposed_unit_cost_xof>=1&&body.proposed_unit_cost_xof<=1000000000)))return response({status:'invalid'},400);
+      const payload={supplier_id:body.supplier_id,packaging_id:body.packaging_id,quantity:body.quantity,proposed_unit_cost_xof:body.proposed_unit_cost_xof,request_key:body.request_key};
+      const existing=()=>auth.client.from('purchase_intentions').select(intentionFields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle();
+      const replay=(row:Record<string,unknown>)=>Object.entries(payload).every(([k,v])=>row[k]===v)?response({intention:row,replayed:true},200):response({status:'idempotency_conflict'},409);
+      const previous=await existing();if(previous.error)return response({status:'unavailable'},503);if(previous.data)return replay(previous.data);
+      const result=await auth.client.from('purchase_intentions').insert(payload).select(intentionFields).single();
+      if(!result.error&&result.data)return response({intention:result.data,replayed:false},201);
+      const raced=await existing();if(!raced.error&&raced.data)return replay(raced.data);
+      if(result.error?.code==='42501')return response({status:'forbidden'},403);
+      if(result.error?.code==='23503')return response({status:'invalid_reference'},409);
+      return response({status:'unavailable'},503);
+    }
+    return response({status:'invalid'},400);
+  }catch{return response({status:'unavailable'},503);}
+}

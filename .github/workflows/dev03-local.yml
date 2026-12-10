@@ -1,7 +1,7 @@
 name: DEV-03 local database
 on:
   push:
-    branches: [dev-03-local, dev-04-public, dev-05-catalogue, dev-06-requests]
+    branches: [dev-03-local, dev-04-public, dev-05-catalogue, dev-06-requests, dev-07-procurement]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,15 +43,36 @@ jobs:
           test -f supabase/migrations/20261210084416_staff_access.sql
           cmp docs/drafts/DEV-03-staff-access.sql supabase/migrations/20261210084416_staff_access.sql
       - name: Require committed DEV-05 migration
-        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests'
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
         run: |
           test -f supabase/migrations/20261210092130_catalogue_packaging_prices.sql
           cmp docs/drafts/DEV-05-catalogue.sql supabase/migrations/20261210092130_catalogue_packaging_prices.sql
       - name: Require committed DEV-06 migration
-        if: github.ref_name == 'dev-06-requests'
+        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
         run: |
           test -f supabase/migrations/20261210095210_order_requests.sql
           cmp docs/drafts/DEV-06-order-requests.sql supabase/migrations/20261210095210_order_requests.sql
+      - name: Generate DEV-07 procurement migration candidate
+        if: github.ref_name == 'dev-07-procurement'
+        run: |
+          supabase migration new --help
+          supabase migration new procurement
+          migration=$(find supabase/migrations -name '*_procurement.sql')
+          test -n "$migration"
+          cp docs/drafts/DEV-07-procurement.sql "$migration"
+          mkdir -p "$RUNNER_TEMP/massassi-dev07-generated"
+          cp "$migration" "$RUNNER_TEMP/massassi-dev07-generated/"
+          echo "MIGRATION_FILE=$migration"
+          echo DEV07_MIGRATION_EXPORT_BEGIN
+          base64 -w 120 "$migration"
+          echo DEV07_MIGRATION_EXPORT_END
+      - name: Save DEV-07 migration candidate
+        if: github.ref_name == 'dev-07-procurement'
+        uses: actions/upload-artifact@v4
+        with:
+          name: massassi-dev07-migration
+          path: ${{ runner.temp }}/massassi-dev07-generated/
+          if-no-files-found: error
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -95,16 +116,20 @@ jobs:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-05 catalogue SQL, read API and browser
-        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests'
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev05-catalogue-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-06 non-binding requests and browser
-        if: github.ref_name == 'dev-06-requests'
+        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         working-directory: 'ambaz-nextjs-v2-[Updated]'
         run: node scripts/dev06-order-test.mjs "$RUNNER_TEMP/massassi-status.json"
+      - name: Verify DEV-07 procurement and explicit staff permissions
+        if: github.ref_name == 'dev-07-procurement'
+        working-directory: 'ambaz-nextjs-v2-[Updated]'
+        run: node scripts/dev07-procurement-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Local database advisors
         run: |
           supabase db advisors --help

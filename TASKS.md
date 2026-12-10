@@ -3,8 +3,8 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-06 ; GO PO 2026-12-10. Branche de travail : dev-06-requests. Prototype indépendant dev-02-minimal archivé, non fusionné.
-- Lots validés : 5/12 (DEV-01 à DEV-05, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
+- Lot actif : DEV-07 ; poursuite PO 2026-12-10. Branche de travail : dev-07-procurement. Prototype indépendant dev-02-minimal archivé, non fusionné.
+- Lots validés : 6/12 (DEV-01 à DEV-06, périmètres et réserves documentés). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
 - Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
@@ -21,8 +21,8 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 | DEV-03 | Données, identité et permissions | DEV-02 | VALIDÉ |
 | DEV-04 | Site public | DEV-03 | VALIDÉ |
 | DEV-05 | Catalogue et référentiels | DEV-04 | VALIDÉ |
-| DEV-06 | Espace client et commandes | DEV-05 | EN COURS |
-| DEV-07 | Achats, disponibilité et préparation | DEV-06 | À FAIRE |
+| DEV-06 | Espace client et commandes | DEV-05 | VALIDÉ |
+| DEV-07 | Achats, disponibilité et préparation | DEV-06 | EN COURS |
 | DEV-08 | Regroupement, tournées et livraison | DEV-07 | À FAIRE |
 | DEV-09 | Règlements, administration et pilotage | DEV-08 | À FAIRE |
 | DEV-10 | PWA, performance et recette intégrée | DEV-09 | À FAIRE |
@@ -316,3 +316,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-06 — Correction recette
 - [x] Identifier erreur lint 48522396704, corriger chargement asynchrone du pending et ajouter refus acteur divergent.
 - [ ] Confirmer les trois CI et la recette Chromium connectée ; DEV-07 reste non démarré.
+
+### DEV-07 — Première tranche
+- [x] DEV-06 : CI 48523264750, 48523264719 et 48523264726 SUCCESS ; périmètre demandes non engageantes, réserves maintenues. Poursuite métier demandée par PO.
+- [ ] Recette SQL/API du référentiel fournisseurs et intentions internes, ADR-007 proposé ; coût protégé par Operations AAL2 ; aucun achat ferme/stock.
+- [ ] Intégrer migration validée ; concevoir confirmation, réception, mouvements et allocation avec règles métier, puis interface back-office. Ne pas intervenir sur design accueil Astra.

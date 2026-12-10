@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHmac, randomBytes, randomUUID } from 'node:crypto';
+import { execFileSync, spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
+import { createServerClient } from '@supabase/ssr';
+
+assert.equal(process.env.GITHUB_ACTIONS,'true');
+assert.equal(process.env.MASSASSI_DISPOSABLE_LOCAL,'1');
+const cfg=JSON.parse(readFileSync(process.argv[2],'utf8'));
+assert.equal(new URL(cfg.API_URL).origin,'http://127.0.0.1:54321');
+assert.ok(['127.0.0.1','localhost'].includes(new URL(cfg.DB_URL).hostname));
+const sql=input=>execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1',cfg.DB_URL],{input,stdio:['pipe','pipe','pipe']}).toString();
+const password='Local-test-'+randomBytes(20).toString('hex');
+function totp(secret){
+ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits=0,value=0;const bytes=[];
+ for(const c of secret.toUpperCase().replace(/=+$/,'')){const idx=alphabet.indexOf(c);assert.ok(idx>=0);value=(value<<5)|idx;bits+=5;if(bits>=8){bits-=8;bytes.push((value>>bits)&255);}}
+ const counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));
+ const digest=createHmac('sha1',Buffer.from(bytes)).update(counter).digest();const offset=digest[digest.length-1]&15;
+ return String((digest.readUInt32BE(offset)&0x7fffffff)%1000000).padStart(6,'0');
+}
+async function fixture(label,role){
+ const email='dev07-'+label+'@example.invalid';
+ const r=await fetch(cfg.API_URL+'/auth/v1/admin/users',{method:'POST',headers:{apikey:cfg.SERVICE_ROLE_KEY,Authorization:'Bearer '+cfg.SERVICE_ROLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password,email_confirm:true})});
+ assert.ok(r.ok);const data=await r.json();const id=data.id??data.user?.id;assert.match(id,/^[0-9a-f-]{36}$/);
+ sql(`insert into public.profiles(id,display_name,active) values ('${id}','DEV07 synthetic',true);`);
+ if(role)sql(`insert into private.staff_roles(user_id,role,active) values ('${id}','${role}',true);`);
+ const jar=new Map();const client=createServerClient(cfg.API_URL,cfg.PUBLISHABLE_KEY,{cookies:{getAll:()=>[...jar].map(([name,value])=>({name,value})),setAll:values=>{for(const {name,value,options} of values){if(!value||options.maxAge===0)jar.delete(name);else jar.set(name,value);}}}});
+ const signed=await client.auth.signInWithPassword({email,password});assert.ok(!signed.error);
+ return {id,client,jar};
+}
+async function elevate(user){
+ const factor=await user.client.auth.mfa.enroll({factorType:'totp',friendlyName:'CI only'});assert.ok(!factor.error&&factor.data?.totp?.secret);
+ const done=await user.client.auth.mfa.challengeAndVerify({factorId:factor.data.id,code:totp(factor.data.totp.secret)});assert.ok(!done.error);
+}
+const ops=await fixture('ops','operations'),finance=await fixture('finance','finance'),admin=await fixture('admin','admin'),customer=await fixture('customer',null);
+const origin='http://127.0.0.1:4325',endpoint='/api/staff/procurement';
+const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','4325'],{env:{...process.env,SUPABASE_LOCAL_URL:'http://127.0.0.1:54321',SUPABASE_LOCAL_PUBLISHABLE_KEY:cfg.PUBLISHABLE_KEY,MASSASSI_LOCAL_APP_ORIGIN:origin,MASSASSI_PROCUREMENT_ENABLED:'1'},stdio:'inherit'});
+try{
+ let ready=false;for(let i=0;i<80;i++){if(app.exitCode!==null)throw Error('app exited');try{if((await fetch(origin+endpoint+'?resource=suppliers')).status===401){ready=true;break}}catch{}await delay(500)}assert.ok(ready);
+ async function call(user,body,expected,resource='suppliers',site=origin){
+  const r=await fetch(origin+endpoint+'?resource='+resource,{method:body?'POST':'GET',headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):'',Origin:site,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+  if(expected!==null)assert.equal(r.status,expected,resource);assert.match(r.headers.get('cache-control')??'',/no-store/);return {status:r.status,body:await r.json()};
+ }
+ await call(null,null,401);await call(ops,null,403);await call(finance,null,403);
+ await elevate(ops);await elevate(finance);await elevate(admin);await elevate(customer);
+ for(const user of [finance,admin,customer]){await call(user,null,403);await call(user,null,403,'intentions');}
+ const supplier={resource:'supplier',code:'CI_SUPPLIER',business_name:'Fournisseur fictif DEV07'};
+ await call(ops,supplier,403,'suppliers','http://evil.invalid');
+ const created=(await call(ops,supplier,201)).body.supplier;assert.equal(created.code,supplier.code);
+ await call(ops,supplier,409);
+ const pkg='53000000-0000-4000-8000-000000000001';
+ const draft={resource:'intention',supplier_id:created.id,packaging_id:pkg,quantity:10,proposed_unit_cost_xof:700,request_key:randomUUID()};
+ await call(ops,{...draft,quantity:0},400);
+ await call(ops,{...draft,estimated_cost_xof:1},400);
+ const pair=await Promise.all([call(ops,draft,null),call(ops,draft,null)]);
+ assert.deepEqual(pair.map(x=>x.status).sort(),[200,201]);
+ const intention=pair[0].body.intention;assert.equal(pair[1].body.intention.id,intention.id);assert.equal(intention.estimated_cost_xof,7000);assert.equal(intention.status,'brouillon');
+ await call(ops,{...draft,quantity:11},409);
+ const noCost=(await call(ops,{...draft,request_key:randomUUID(),proposed_unit_cost_xof:null},201)).body.intention;
+ assert.equal(noCost.estimated_cost_xof,null);
+ assert.equal((await call(ops,null,200,'intentions')).body.intentions.length,2);
+ for(const user of [finance,admin,customer]){
+   const direct=await user.client.from('purchase_intentions').select('*');assert.ok(!direct.error);assert.deepEqual(direct.data,[]);
+   const suppliers=await user.client.from('suppliers').select('*');assert.ok(!suppliers.error);assert.deepEqual(suppliers.data,[]);
+   const write=await user.client.from('suppliers').insert({code:'FORBIDDEN',business_name:'Forbidden'});assert.ok(write.error);
+ }
+ const forbidden=await ops.client.from('purchase_intentions').update({status:'commandee'}).eq('id',intention.id);assert.ok(forbidden.error);
+ const forged=await ops.client.from('purchase_intentions').insert({supplier_id:created.id,packaging_id:pkg,quantity:1,proposed_unit_cost_xof:1,request_key:randomUUID(),created_by:customer.id});assert.ok(forged.error);
+ sql(`update public.suppliers set active=false where id='${created.id}';`);
+ await call(ops,{...draft,request_key:randomUUID()},403);
+ sql(`update private.staff_roles set active=false where user_id='${ops.id}' and role='operations';`);
+ await call(ops,null,403,'intentions');
+ const revoked=await ops.client.from('purchase_intentions').select('*');assert.ok(!revoked.error);assert.deepEqual(revoked.data,[]);
+ console.log('DEV07 PROCUREMENT PASS — supplier registry, AAL2 role isolation, immutable draft, cost null/calculated, idempotency, revocation');
+}finally{app.kill();for(const user of [ops,finance,admin,customer])await user.client.auth.signOut({scope:'local'});}
