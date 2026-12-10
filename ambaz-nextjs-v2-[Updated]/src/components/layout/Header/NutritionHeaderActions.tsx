@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useProfessionalCart } from '@/store/professionalCartStore';
 import { useCartStore } from '@/store/cartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCompareStore } from '@/store/compareStore';
@@ -82,8 +83,9 @@ const iconBtnStyle: React.CSSProperties = {
 function hoverIn(e: React.MouseEvent<HTMLElement>) { e.currentTarget.style.color = 'rgb(140, 255, 100)'; e.currentTarget.style.transform = 'translateY(-2px)'; }
 function hoverOut(e: React.MouseEvent<HTMLElement>) { e.currentTarget.style.color = '#222'; e.currentTarget.style.transform = 'translateY(0)'; }
 
-export function NutritionHeaderActions() {
+export function NutritionHeaderActions({ professional = false }: { professional?: boolean } = {}) {
   const openCartDrawer = useCartStore((s) => s.openDrawer);
+  const professionalCount = useProfessionalCart((s) => s.items.reduce((sum, item) => sum + item.quantity, 0));
   const openSearchDrawer = useUIStore((s) => s.openSearch);
   const cartItems = useCartStore((s) => s.items);
   const wishlistItems = useWishlistStore((s) => s.items);
@@ -95,25 +97,25 @@ export function NutritionHeaderActions() {
   const totalCartItems = nutCartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '18px', justifySelf: 'end' }}>
-      <button onClick={openSearchDrawer} style={iconBtnStyle} aria-label="Search" onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+    <div className={professional ? 'nutrition-professional-actions' : undefined} style={{ display: 'flex', alignItems: 'center', gap: '18px', justifySelf: 'end' }}>
+      <button onClick={openSearchDrawer} style={iconBtnStyle} aria-label={professional ? "Rechercher" : "Search"} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
         <IconSearch />
       </button>
-      <Link href="/login" style={{ ...iconBtnStyle, textDecoration: 'none' }} aria-label="Account" onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+      <Link href="/login" style={{ ...iconBtnStyle, textDecoration: 'none' }} className={professional ? "nutrition-professional-account" : undefined} aria-label={professional ? "Mon compte" : "Account"} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
         <IconUser />
       </Link>
-      <Link href="/nutrition/wishlist" style={{ ...iconBtnStyle, textDecoration: 'none' }} aria-label="Wishlist" onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+      {!professional && <Link href="/nutrition/wishlist" style={{ ...iconBtnStyle, textDecoration: 'none' }} aria-label="Wishlist" onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
         <IconHeart />
         <CountBadge count={nutWishlistItems.length} />
-      </Link>
-      <button onClick={openCartDrawer} style={iconBtnStyle} aria-label="Open cart" onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
+      </Link>}
+      <button onClick={openCartDrawer} style={iconBtnStyle} aria-label={professional ? "Ouvrir le panier professionnel" : "Open cart"} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
         <IconShoppingBag />
-        <CountBadge count={totalCartItems} />
+        <CountBadge count={professional ? professionalCount : totalCartItems} />
       </button>
       {/* Hidden placeholder to keep compare reachable (not in header per screenshot) */}
-      <Link href="/nutrition/compare" aria-label="Compare" style={{ display: 'none' }}>
+      {!professional && <Link href="/nutrition/compare" aria-label="Compare" style={{ display: 'none' }}>
         {nutCompareItems.length}
-      </Link>
+      </Link>}
     </div>
   );
 }

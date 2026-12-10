@@ -1,6 +1,7 @@
 'use client';
 
 import { AnnouncementBar } from './AnnouncementBar';
+import { GroceryAnnouncementBar } from './GroceryAnnouncementBar';
 import { Logo } from './Logo';
 import { NutritionDesktopNav } from './NutritionDesktopNav';
 import { NutritionHeaderActions } from './NutritionHeaderActions';
@@ -15,16 +16,16 @@ function IconMenu() {
   );
 }
 
-export function NutritionHeader() {
+export function NutritionHeader({ professional = false }: { professional?: boolean } = {}) {
   const { openMobileMenu } = useUIStore();
 
   return (
     <>
       {/* Top announcement bar — #111 per screenshot */}
-      <AnnouncementBar backgroundColor="#111" />
+      {professional ? <GroceryAnnouncementBar backgroundColor="#111" professional announcements={['Approvisionnement professionnel', 'Conditions commerciales à confirmer']} /> : <AnnouncementBar backgroundColor="#111" />}
 
       <header
-        className="nutrition-main-header"
+        className={professional ? "nutrition-main-header nutrition-professional-header" : "nutrition-main-header"}
         style={{
           position: 'sticky',
           top: 0,
@@ -48,7 +49,7 @@ export function NutritionHeader() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <button
               onClick={openMobileMenu}
-              aria-label="Open menu"
+              aria-label={professional ? "Ouvrir le menu" : "Open menu"}
               className="nutrition-mobile-menu-btn"
               style={{
                 display: 'none',
@@ -64,20 +65,20 @@ export function NutritionHeader() {
               <IconMenu />
             </button>
             <div className="nutrition-logo-desktop">
-              <Logo href="/home/nutrition-shop" />
+              <Logo href={professional ? "/grocery/design-home-v2" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
             </div>
             <div className="nutrition-desktop-nav-wrapper" style={{ marginLeft: '28px' }}>
-              <NutritionDesktopNav />
+              <NutritionDesktopNav professional={professional} />
             </div>
           </div>
 
           {/* Mobile-only centered logo */}
           <div className="nutrition-logo-mobile">
-            <Logo href="/home/nutrition-shop" />
+            <Logo href={professional ? "/grocery/design-home-v2" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
           </div>
 
           {/* Right cluster: Action icons */}
-          <NutritionHeaderActions />
+          <NutritionHeaderActions professional={professional} />
         </div>
       </header>
 
@@ -112,6 +113,26 @@ export function NutritionHeader() {
             justify-content: center;
             align-items: center;
           }
+        }
+        /* Preserve Nutrition layout; switch earlier for the professional wordmark. */
+        @media (max-width: 991px) {
+          .nutrition-professional-header .nutrition-header-inner {
+            display: grid !important;
+            grid-template-columns: 1fr auto 1fr !important;
+            gap: 0 !important;
+          }
+          .nutrition-professional-header .nutrition-mobile-menu-btn { display: flex !important; }
+          .nutrition-professional-header .nutrition-desktop-nav-wrapper,
+          .nutrition-professional-header .nutrition-logo-desktop { display: none !important; }
+          .nutrition-professional-header .nutrition-logo-mobile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+          }
+        }
+        @media (max-width: 520px) {
+          .nutrition-professional-header .nutrition-professional-actions { gap: 12px !important; }
+          .nutrition-professional-header .nutrition-professional-account { display: none !important; }
         }
       `}</style>
     </>

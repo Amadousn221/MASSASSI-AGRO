@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { MegaMenu, type SliderProduct } from './MegaMenu';
 import { DropdownMenu } from './DropdownMenu';
 import navigationData from '@/data/navigation-nutrition.json';
+import professionalNavigation from '@/data/navigation-grocery.json';
 import type { NavigationItem } from '@/types/common';
 
 function IconChevronDown() {
@@ -24,10 +25,12 @@ const nutritionSliderProducts: SliderProduct[] = [
   { id: 'nt-6', slug: 'glossy-protein-jar', name: 'Glossy Protein Jar', price: 25, images: [{ src: '/nutrition/products/products4.webp' }] },
 ];
 
-export function NutritionDesktopNav() {
+export function NutritionDesktopNav({ professional = false }: { professional?: boolean } = {}) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-  const navItems = navigationData as NavigationItem[];
+  const navItems = professional
+    ? (professionalNavigation as NavigationItem[]).filter(item => !['nav-cart', 'nav-account'].includes(item.id)).map(item => item.id === 'nav-home' ? { ...item, href: '/grocery/design-home-v2' } : item)
+    : navigationData as NavigationItem[];
 
   const handleMouseEnter = (id: string) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -39,7 +42,7 @@ export function NutritionDesktopNav() {
   };
 
   return (
-    <nav style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
+    <nav aria-label={professional ? 'Navigation principale' : undefined} style={{ display: 'flex', alignItems: 'center', gap: '32px' }}>
       {navItems.map((item) => (
         <div
           key={item.id}

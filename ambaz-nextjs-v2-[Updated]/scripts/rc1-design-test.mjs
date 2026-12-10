@@ -21,6 +21,8 @@ try{
   const ctx=await browser.newContext({viewport:{width,height:width<700?844:900},reducedMotion:'reduce',serviceWorkers:'block'});
   const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(30000);
   const response=await page.goto(origin+route,{waitUntil:'load',timeout:90000});assert.equal(response?.status(),200);assert.match(response.headers()['cache-control']??'',/no-store/);
+  await page.locator('header.nutrition-professional-header').waitFor({state:'visible'});
+  assert.equal(await page.locator('header.plant-garden-main-header').count(),0);
   const hero=page.locator('.massassi-hero-v2');await hero.waitFor({state:'visible'});
   assert.match(await hero.innerText(),/Des produits frais/);
   assert.equal(await hero.getByRole('button',{name:'Previous slide',exact:true}).count(),0);assert.equal(await hero.getByRole('button',{name:'Next slide',exact:true}).count(),0);

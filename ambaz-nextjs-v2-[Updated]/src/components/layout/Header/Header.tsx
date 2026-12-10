@@ -55,7 +55,7 @@ export function Header() {
   const { openMobileMenu } = useUIStore();
 
   if (pathname === '/grocery/design-home-v2') {
-    return <PlantGardenHeader professional />;
+    return <NutritionHeader professional />;
   }
 
   if (

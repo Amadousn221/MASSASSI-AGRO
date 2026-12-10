@@ -29,3 +29,6 @@ Compilation, lint, contrôle production 404, contrôles visuels 360/390/768/1280
 - Flèches latérales retirées uniquement pour la variante professionnelle ; points et gestes tactiles conservés. Les autres démonstrations Ambaz gardent leurs flèches.
 - Sur petit mobile, l'action compte du header est masquée afin de dégager le logo ; l'accès compte reste disponible dans la navigation basse et mène à `/login` pour l'aperçu V2.
 - Les visuels des diapositives 2 et 3 restent provisoires et attendent une sélection avec le PO.
+
+## Sélection révisée par le PO — Nutrition
+Le PO sélectionne directement le header et le hero de la page Nutrition Ambaz. La route d'aperçu utilise maintenant NutritionHeader professional et NutritionHero professional. Le header PlantGarden n'est plus utilisé pour cet aperçu. Composition, styles et actions Nutrition conservés ; menu professionnel issu du référentiel Grocery existant, annonce noire et devise FCFA, logo texte existant, recherche/compte/panier réel. Pas de favoris/comparateur non implémentés ni liens de démonstration. Photo agricole et textes existants, pas de nouvelle image ni modification du hero. Ancien accueil et page Nutrition d'origine inchangés. CI à confirmer.
