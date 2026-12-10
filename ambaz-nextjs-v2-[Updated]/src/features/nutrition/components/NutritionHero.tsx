@@ -64,12 +64,12 @@ const professionalSlides = [
   {
     id: 1,
     eyebrow: 'MASSASSI-AGRO',
-    titleLinesA: ['Votre approvisionnement'],
-    titleLinesB: ['mieux', 'organisé'],
-    subtitle: 'Préparez vos besoins en produits agricoles depuis un seul catalogue.',
+    titleLinesA: ['Des produits frais'],
+    titleLinesB: ['de', 'qualité'],
+    subtitle: 'Pour vos achats professionnels, nous recherchons le bon équilibre entre qualité et prix, avec une sélection adaptée à vos besoins.'
     cta: 'VOIR LE CATALOGUE',
     href: '/grocery/shop',
-    image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner3.webp',
+    image: '/massassi/heroHomeM.jpg',
   },
   {
     id: 2,
@@ -119,10 +119,10 @@ export function NutritionHero({ professional = false }: { professional?: boolean
           {displayedSlides.map((slide, i) => (
             <SwiperSlide key={slide.id}>
               <div className="nh-slide">
-                <div className="nh-slide-image">
+                <div className={professional && i === 0 ? 'nh-slide-image massassi-photo' : 'nh-slide-image'}>
                   <Image
                     src={slide.image}
-                    alt={professional ? '' : [...slide.titleLinesA, ...slide.titleLinesB].join(' ')}
+                    alt={professional && i === 0 ? 'Commerçante parmi des régimes de bananes' : professional ? '' : [...slide.titleLinesA, ...slide.titleLinesB].join(' ')}
                     fill
                     style={{ objectFit: 'cover', objectPosition: 'center right' }}
                     sizes="100vw"
@@ -157,8 +157,8 @@ export function NutritionHero({ professional = false }: { professional?: boolean
           ))}
         </Swiper>
 
-        {/* Side arrows */}
-        <button
+        {/* The selected professional hero uses dots and touch gestures without side arrows. */}
+        {!professional && <><button
           type="button"
           aria-label="Previous slide"
           className="nh-arrow nh-arrow-prev"
@@ -173,7 +173,7 @@ export function NutritionHero({ professional = false }: { professional?: boolean
           onClick={() => swiperInstance?.slideNext()}
         >
           <IconArrowRight size={24} />
-        </button>
+        </button></>}
 
         {/* Dot pagination */}
         <div className="nh-pagination">
@@ -367,7 +367,23 @@ export function NutritionHero({ professional = false }: { professional?: boolean
         .nh-dot.is-active { border-color: rgb(140, 255, 100); }
         .nh-dot.is-active span { background: rgb(140, 255, 100); transform: scale(0.85); }
 
+        .massassi-hero-v2 .massassi-photo::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          background: linear-gradient(90deg, rgba(0, 0, 0, .56), rgba(0, 0, 0, .08) 72%);
+          pointer-events: none;
+        }
+        .massassi-hero-v2 .nh-title-accent { color: #e0f0de; }
+        .massassi-hero-v2 .nh-cta { background: #206b49; color: #fff; box-shadow: none; }
+        .massassi-hero-v2 .nh-cta:hover { background: #174d36; color: #fff; }
+        .massassi-hero-v2 .nh-dot.is-active { border-color: #206b49; }
+        .massassi-hero-v2 .nh-dot.is-active span { background: #206b49; }
+
         @media (max-width: 749px) {
+          .massassi-hero-v2 .massassi-photo::after { display: none; }
+          .massassi-hero-v2 .nh-title-accent { color: #206b49; }
           .nh-hero-wrap {
             height: calc(clamp(280px, 58vw, 420px) + 280px);
             overflow: visible;
