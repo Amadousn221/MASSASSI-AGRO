@@ -1,14 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { formatXof } from '@/lib/catalogue/presentation';
 
 type Resource = 'suppliers' | 'intentions' | 'purchases' | 'stock-lots' | 'receipts';
 type Row = Record<string, unknown>;
-type Result = { key: string; rows: Row[]; total: number; error: string };
+type Result = { key: string; rows: Row[]; total: number; error: string; actor?: string };
+type Action = 'supplier' | 'purchase' | 'receipt' | 'stock-loss';
+type Selection = { action: Action; target: string; label: string; actor: string };
+type Pending = { actor: string; payload: Record<string, string | number | null> };
+const actionLabels: Record<Action,string> = {supplier:'Créer un fournisseur',purchase:'Enregistrer un achat',receipt:'Enregistrer une réception','stock-loss':'Déclarer une perte'};
 type Column = [string, string, boolean?];
 const tabs = [
   { id:'suppliers', label:'Fournisseurs' },
@@ -40,7 +45,18 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
   const [revision,setRevision] = useState(0);
   const [visible,setVisible] = useState(true);
   const [result,setResult] = useState<Result|null>(null);
+  const [selection,setSelection] = useState<Selection|null>(null);
+  const [pending,setPending] = useState<Pending|null>(null);
+  const [busy,setBusy] = useState(false);
+  const [feedback,setFeedback] = useState<{text:string;error:boolean;actor:string}|null>(null);
+  const writing=useRef(false);
   const key = [resource,purchase,page,revision].join(':');
+  useEffect(()=>{
+    if(!pending)return;
+    function guard(event:BeforeUnloadEvent){event.preventDefault();event.returnValue='';}
+    window.addEventListener('beforeunload',guard);
+    return ()=>window.removeEventListener('beforeunload',guard);
+  },[pending]);
   useEffect(() => {
     function invalidate() {
       setVisible(!document.hidden);
@@ -77,7 +93,8 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
         if(!Array.isArray(rows)||!rows.every(isRow))throw Error('invalid rows');
         const total=resource==='stock-lots'&&isRow(data.pagination)?data.pagination.total:rows.length;
         if(typeof total!=='number'||!Number.isSafeInteger(total)||total<0)throw Error('invalid count');
-        setResult({key,rows,total,error:''});
+        if(typeof data.actor_id!=='string'||!data.actor_id)throw Error('invalid actor');
+        setResult({key,rows,total,error:'',actor:data.actor_id});
       }catch{if(!controller.signal.aborted)setResult({key,rows:[],total:0,error:'Service indisponible. Réessayez.'});}
     }
     void read();
@@ -85,39 +102,117 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
   },[enabled,visible,key,resource,page,purchase]);
   const current=visible&&result?.key===key?result:null;
   function navigate(next:Resource,id=''){
-    setResult(null);setResource(next);setPurchase(id);setPage(1);setRevision(value=>value+1);
+    if(pending||writing.current)return;
+    setSelection(null);setFeedback(null);setResult(null);setResource(next);setPurchase(id);setPage(1);setRevision(value=>value+1);
   }
   function refresh(){setResult(null);setRevision(value=>value+1);}
+  function choose(action:Action,target='',label=''){
+    if(!current?.actor||pending||writing.current)return;
+    setFeedback(null);setSelection({action,target,label,actor:current.actor});
+  }
+  async function send(operation:Pending){
+    if(writing.current||current?.actor!==operation.actor)return;
+    writing.current=true;setBusy(true);setPending(operation);setFeedback(null);
+    const notify=(text:string,error:boolean)=>setFeedback({text,error,actor:operation.actor});
+    try{
+      const response=await fetch('/api/staff/procurement',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-Massassi-Actor':operation.actor},body:JSON.stringify(operation.payload)});
+      if(response.status===200||response.status===201){
+        const data:unknown=await response.json();
+        const field=operation.payload.resource==='stock-loss'?'loss':String(operation.payload.resource);
+        if(!isRow(data)||!isRow(data[field])||typeof data[field].id!=='string')throw Error('unconfirmed response');
+        setPending(null);setSelection(null);notify('Opération enregistrée.',false);refresh();
+      }else if([400,409,413,415].includes(response.status)){
+        setPending(null);setSelection(null);
+        notify(response.status===409?'Conflit ou référence déjà utilisée. Vérifiez les données actualisées avant toute nouvelle saisie.':'Données refusées. Vérifiez les champs avant une nouvelle saisie.',true);refresh();
+      }else if(response.status===401||response.status===403){
+        notify('Accès refusé. Ne soumettez pas cette opération depuis un autre compte.',true);refresh();
+      }else{
+        notify('Enregistrement non confirmé. Réessayez la même opération sans modifier les données.',true);
+      }
+    }catch{notify('Enregistrement non confirmé. Réessayez la même opération sans modifier les données.',true);}
+    finally{writing.current=false;setBusy(false);}
+  }
+  function submit(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(!selection||pending||writing.current||current?.actor!==selection.actor)return;
+    const form=new FormData(event.currentTarget);
+    const value=(name:string)=>String(form.get(name)??'').trim();
+    const amount=(name:string)=>Number(value(name));
+    const action=selection.action;
+    let payload:Pending['payload'];
+    if(action==='supplier')payload={resource:action,code:value('code').toUpperCase(),business_name:value('business_name')};
+    else if(action==='purchase')payload={resource:action,intention_id:selection.target,unit_cost_xof:amount('unit_cost_xof'),external_reference:value('external_reference'),request_key:crypto.randomUUID()};
+    else if(action==='receipt'){
+      const accepted=amount('accepted_quantity'),rejected=amount('rejected_quantity');
+      if(accepted+rejected<1||(rejected>0&&!value('reason'))){setFeedback({text:'Indiquez une quantité positive et un motif si des marchandises sont rejetées.',error:true,actor:selection.actor});return;}
+      payload={resource:action,purchase_id:selection.target,accepted_quantity:accepted,rejected_quantity:rejected,rejection_reason:rejected>0?value('reason'):null,request_key:crypto.randomUUID()};
+    }else payload={resource:action,receipt_id:selection.target,quantity:amount('quantity'),reason:value('reason'),request_key:crypto.randomUUID()};
+    void send({actor:selection.actor,payload});
+  }
   return <section className="container-main py-[4rem] min-w-0">
     <div className="flex flex-wrap items-center justify-between gap-[1.5rem] mb-[2rem]">
-      <div><p>MASSASSI-AGRO / Espace interne</p><h1 className="text-[2.8rem] font-semibold text-heading">Espace opérations</h1><p>Consultation locale uniquement. Aucun mouvement ni achat transmis depuis cette interface.</p></div>
+      <div><p>MASSASSI-AGRO / Espace interne</p><h1 className="text-[2.8rem] font-semibold text-heading">Espace opérations</h1><p>Gestion locale : les achats enregistrés ne sont pas transmis aux fournisseurs.</p></div>
       <Link href="/login?espace=personnel" className="underline">Connexion du personnel</Link>
     </div>
     {!enabled?<p role="status">Espace opérations indisponible : recette locale non activée.</p>:<>
       <nav aria-label="Rubriques opérations" className="flex flex-wrap gap-[0.8rem] mb-[2rem]">
-        {tabs.map(tab=><Button key={tab.id} type="button" size="sm" variant={resource===tab.id?'dark':'outline'} aria-pressed={resource===tab.id} onClick={()=>navigate(tab.id)}>{tab.label}</Button>)}
+        {tabs.map(tab=><Button key={tab.id} type="button" size="sm" variant={resource===tab.id?'dark':'outline'} aria-pressed={resource===tab.id} disabled={Boolean(pending)||busy} onClick={()=>navigate(tab.id)}>{tab.label}</Button>)}
       </nav>
       <div className="flex flex-wrap items-center justify-between gap-[1rem] mb-[1.5rem]">
         <h2 className="text-[2rem] font-semibold text-heading">{resource==='receipts'?'Réceptions de l’achat':tabs.find(tab=>tab.id===resource)?.label}</h2>
         <div className="flex flex-wrap gap-[0.8rem]">
-          {resource==='receipts'&&<Button type="button" size="sm" variant="outline" onClick={()=>navigate('purchases')}>Retour aux achats</Button>}
+          {resource==='receipts'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('purchases')}>Retour aux achats</Button>}
+          {current?.actor&&resource==='suppliers'&&<Button type="button" size="sm" variant="dark" disabled={Boolean(pending)||busy} onClick={()=>choose('supplier')}>Créer un fournisseur</Button>}
+          {current?.actor&&resource==='receipts'&&<Button type="button" size="sm" variant="dark" disabled={Boolean(pending)||busy} onClick={()=>choose('receipt',purchase,purchase)}>Enregistrer une réception</Button>}
           <Button type="button" size="sm" variant="outline" onClick={refresh}>Actualiser</Button>
         </div>
       </div>
       {resource==='receipts'&&<p className="break-all mb-[1rem]">Achat : {purchase}</p>}
       {resource==='stock-lots'&&<p className="mb-[1rem]">Disponible interne, non garanti à la vente. Quantités en conditionnements, sans addition entre unités incompatibles.</p>}
+      {feedback&&current?.actor===feedback.actor&&<p className="mb-[1rem]" role={feedback.error?'alert':'status'}>{feedback.text}</p>}
+      {pending&&current?.actor!==pending.actor&&<p role="alert">Une opération reste non confirmée. Revenez au compte initial et vérifiez son état avant une nouvelle saisie.</p>}
+      {selection&&current?.actor===selection.actor&&<div className="border border-border rounded-[var(--radius-md)] p-[2rem] mb-[2rem]">
+        <h3 className="text-[1.8rem] font-semibold text-heading mb-[1rem]">{actionLabels[selection.action]}</h3>
+        {selection.label&&<p className="break-all mb-[1rem]">{selection.label}</p>}
+        <form key={selection.action+selection.target} onSubmit={submit} className="flex flex-col gap-[1rem] max-w-[50rem]">
+          <fieldset disabled={Boolean(pending)||busy} className="flex flex-col gap-[1rem] min-w-0">
+            {selection.action==='supplier'&&<>
+              <Input id="op-code" name="code" label="Code fournisseur" required maxLength={32} pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,31}"/>
+              <Input id="op-name" name="business_name" label="Nom du fournisseur" required maxLength={160}/>
+            </>}
+            {selection.action==='purchase'&&<>
+              <Input id="op-cost" name="unit_cost_xof" label="Coût unitaire (FCFA)" type="number" required min={1} max={1000000000} step={1}/>
+              <Input id="op-reference" name="external_reference" label="Référence externe" required maxLength={120}/>
+            </>}
+            {selection.action==='receipt'&&<>
+              <Input id="op-accepted" name="accepted_quantity" label="Quantité acceptée" type="number" required min={0} max={999999} step={1} defaultValue={0}/>
+              <Input id="op-rejected" name="rejected_quantity" label="Quantité rejetée" type="number" required min={0} max={999999} step={1} defaultValue={0}/>
+              <Input id="op-reason" name="reason" label="Motif du rejet (si applicable)" maxLength={300}/>
+            </>}
+            {selection.action==='stock-loss'&&<>
+              <Input id="op-loss" name="quantity" label="Quantité perdue (conditionnements)" type="number" required min={1} max={999999} step={1}/>
+              <Input id="op-reason" name="reason" label="Motif de la perte" required maxLength={300}/>
+            </>}
+            <p>Vérifiez les quantités et références. L’enregistrement est définitif et contrôlé par le serveur.</p>
+            {!pending&&<Button type="submit" variant="dark" disabled={busy}>Confirmer l’enregistrement</Button>}
+          </fieldset>
+          {pending?<><p>Ne quittez pas cette page tant que l’état de l’opération n’est pas vérifié.</p><Button type="button" variant="dark" disabled={busy} onClick={()=>void send(pending)}>Réessayer la même opération</Button></>:<Button type="button" variant="outline" disabled={busy} onClick={()=>setSelection(null)}>Annuler la saisie</Button>}
+        </form>
+      </div>}
       {!current?<p role="status">Chargement…</p>:current.error?<p role="alert">{current.error}</p>:<>
         <p role="status" className="mb-[1rem]">{resource==='stock-lots'?current.total+' lots au total':current.rows.length+' résultats affichés (100 maximum)'}</p>
         {current.rows.length===0?<p>Aucune donnée disponible.</p>:<div className="max-w-full overflow-x-auto border border-border rounded-[var(--radius-md)]">
           <table className="w-full text-left text-[1.4rem]" aria-label="Données opérations">
-            <thead className="bg-bg-light text-heading"><tr>{columns[resource].map(([field,label])=><th className="px-[1.2rem] py-[1rem] whitespace-nowrap" scope="col" key={field}>{label}</th>)}{resource==='purchases'&&<th scope="col" className="px-[1.2rem] py-[1rem]">Réceptions</th>}</tr></thead>
+            <thead className="bg-bg-light text-heading"><tr>{columns[resource].map(([field,label])=><th className="px-[1.2rem] py-[1rem] whitespace-nowrap" scope="col" key={field}>{label}</th>)}{['purchases','intentions','stock-lots'].includes(resource)&&<th scope="col" className="px-[1.2rem] py-[1rem]">Actions</th>}</tr></thead>
             <tbody>{current.rows.map((row,index)=><tr key={String(row.id??row.receipt_id??index)} className="border-t border-border">
               {columns[resource].map(([field,,money])=><td className="px-[1.2rem] py-[1rem] align-top break-words min-w-[8rem]" key={field}>{display(row[field],money)}</td>)}
-              {resource==='purchases'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" onClick={()=>navigate('receipts',String(row.id))}>Voir les réceptions</Button>}</td>}
+              {resource==='purchases'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('receipts',String(row.id))}>Voir les réceptions</Button>}</td>}
+              {resource==='intentions'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('purchase',String(row.id),'Intention '+String(row.id))}>Enregistrer un achat</Button>}</td>}
+              {resource==='stock-lots'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.receipt_id==='string'&&typeof row.available_quantity==='number'&&row.available_quantity>0&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('stock-loss',String(row.receipt_id),'Lot '+String(row.receipt_id))}>Déclarer une perte</Button>}</td>}
             </tr>)}</tbody>
           </table>
         </div>}
-        {resource==='stock-lots'&&<Pagination className="mt-[2rem]" currentPage={page} totalPages={Math.min(10000,Math.max(1,Math.ceil(current.total/25)))} onPageChange={next=>{setResult(null);setPage(next);}}/>}
+        {resource==='stock-lots'&&!pending&&<Pagination className="mt-[2rem]" currentPage={page} totalPages={Math.min(10000,Math.max(1,Math.ceil(current.total/25)))} onPageChange={next=>{setResult(null);setPage(next);}}/>}
       </>}
     </>}
   </section>;

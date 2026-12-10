@@ -33,7 +33,7 @@ export async function GET(request:Request){
       let query=auth.client.from('stock_lot_balances').select('receipt_id,purchase_id,packaging_id,packaging_label,unit_code,pack_quantity,accepted_quantity,lost_quantity,physical_quantity,created_at,reserved_quantity,available_quantity,dispatched_quantity',{count:'exact'});
       if(packaging)query=query.eq('packaging_id',packaging);
       const result=await query.order('created_at',{ascending:false}).order('receipt_id').range((page-1)*limit,page*limit-1);
-      return result.error||!result.data||result.count===null?response({status:'unavailable'},503):response({source:'inventory_ledger',stock_lots:result.data,pagination:{page,limit,total:result.count}},200);
+      return result.error||!result.data||result.count===null?response({status:'unavailable'},503):response({actor_id:auth.user.id,source:'inventory_ledger',stock_lots:result.data,pagination:{page,limit,total:result.count}},200);
     }
     if(resource==='received-lots'){
       // Read-only receipt origins; NOT physical or available inventory.
@@ -55,25 +55,25 @@ export async function GET(request:Request){
     }
     if(resource==='purchases'){
       const result=await auth.client.from('recorded_purchases').select(purchaseFields).order('created_at',{ascending:false}).order('id').limit(100);
-      return result.error?response({status:'unavailable'},503):response({purchases:result.data},200);
+      return result.error?response({status:'unavailable'},503):response({actor_id:auth.user.id,purchases:result.data},200);
     }
     if(resource==='receipts'||resource==='receipt-summary'){
       const id=new URL(request.url).searchParams.get('purchase');
       if(!id||!uuid.test(id))return response({status:'invalid'},400);
       if(resource==='receipts'){
         const result=await auth.client.from('purchase_receipts').select(receiptFields).eq('purchase_id',id).order('receipt_seq',{ascending:false}).limit(100);
-        return result.error?response({status:'unavailable'},503):response({receipts:result.data},200);
+        return result.error?response({status:'unavailable'},503):response({actor_id:auth.user.id,receipts:result.data},200);
       }
       const result=await auth.client.from('purchase_receipt_summary').select('*').eq('purchase_id',id).maybeSingle();
       return result.error?response({status:'unavailable'},503):result.data?response({summary:result.data},200):response({status:'not_found'},404);
     }
     if(resource==='suppliers'){
       const result=await auth.client.from('suppliers').select(supplierFields).order('code').limit(100);
-      return result.error?response({status:'unavailable'},503):response({suppliers:result.data},200);
+      return result.error?response({status:'unavailable'},503):response({actor_id:auth.user.id,suppliers:result.data},200);
     }
     if(resource==='intentions'){
       const result=await auth.client.from('purchase_intentions').select(intentionFields).order('created_at',{ascending:false}).order('id').limit(100);
-      return result.error?response({status:'unavailable'},503):response({intentions:result.data},200);
+      return result.error?response({status:'unavailable'},503):response({actor_id:auth.user.id,intentions:result.data},200);
     }
     return response({status:'invalid'},400);
   }catch{return response({status:'unavailable'},503);}
@@ -84,6 +84,8 @@ export async function POST(request:Request){
   if(!request.headers.get('content-type')?.startsWith('application/json'))return response({status:'invalid'},415);
   try{
     const auth=await authorize(config);if('error' in auth)return auth.error;
+    const expectedActor=request.headers.get('X-Massassi-Actor');
+    if(expectedActor!==null&&expectedActor!==auth.user.id)return response({status:'actor_changed'},403);
     const raw=await request.text();if(raw.length>8192)return response({status:'invalid'},413);
     let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
     if(!body||typeof body!=='object')return response({status:'invalid'},400);

@@ -375,3 +375,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Espace opérations candidat
 - [x] Composition de page /staff/operations en lecture seule avec Button/Pagination Ambaz, tables fournisseurs/intentions/achats/réceptions/stocks, flag local et refus API ; lien personnel Opérations uniquement.
 - [ ] Confirmer CI post-intégration et recette Chromium réelle des rôles, révocation, mobile/desktop. Ajouter mutations et confirmation client après validation ; aucune nouvelle règle commerciale.
+
+### DEV-07 — Premières écritures opérateur candidates
+- [x] CI 48539302774, 48539302804, 48539302868 SUCCESS ; interface de consultation validée.
+- [x] Formulaires fournisseur, achat depuis intention existante, réception, perte. Réutilisation Input/Button, liaison acteur vérifié, tentative identique en mémoire si résultat incertain, aucune relance automatique.
+- [ ] Confirmer nouvelle CI, tester reprise inter-session (non disponible), puis saisie intentions, allocation, libération, sorties et confirmation client. Pas de DEV-08.
