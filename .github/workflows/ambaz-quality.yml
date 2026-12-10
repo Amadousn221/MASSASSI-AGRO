@@ -46,6 +46,12 @@ jobs:
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/pwa-test.mjs
+      - name: Verify integrated local homepage preview
+        if: github.ref_name == 'rc1-design-integration'
+        env:
+          MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
+          MASSASSI_CAPTURE_DIR: ${{ runner.temp }}/massassi-ambaz-captures
+        run: node scripts/rc1-design-test.mjs
       - name: Upload browser review captures
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdir} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {setTimeout as delay} from 'node:timers/promises';
+const root=process.env.MASSASSI_BROWSER_ROOT,output=process.env.MASSASSI_CAPTURE_DIR;
+assert.ok(root&&output);
+assert.equal(process.env.GITHUB_ACTIONS,'true');
+const {chromium}=createRequire(root+'/package.json')('playwright');
+const origin='http://127.0.0.1:4335',route='/grocery/design-home-v2';
+await mkdir(output,{recursive:true});
+const server=spawn(process.execPath,['node_modules/next/dist/bin/next','dev','-H','127.0.0.1','-p','4335'],{stdio:'inherit',env:{...process.env,MASSASSI_CATALOGUE_MODE:'demo',SUPABASE_LOCAL_URL:'',SUPABASE_LOCAL_PUBLISHABLE_KEY:''}});
+let browser;
+try{
+ let ready=false;
+ for(let i=0;i<120;i++){if(server.exitCode!==null)throw Error('dev server exited');try{if((await fetch(origin+route,{signal:AbortSignal.timeout(10000)})).ok){ready=true;break;}}catch{}await delay(500);}
+ assert.ok(ready,'preview did not start');
+ const photo=await fetch(origin+'/massassi/heroHomeM.jpg');assert.equal(photo.status,200);assert.match(photo.headers.get('content-type')??'',/image\/jpeg/);
+ browser=await chromium.launch();
+ for(const width of [360,390,768,1280]){
+  const ctx=await browser.newContext({viewport:{width,height:width<700?844:900},reducedMotion:'reduce',serviceWorkers:'block'});
+  const page=await ctx.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(30000);
+  const response=await page.goto(origin+route,{waitUntil:'load',timeout:90000});assert.equal(response?.status(),200);assert.match(response.headers()['cache-control']??'',/no-store/);
+  const hero=page.locator('.massassi-hero-v2');await hero.waitFor({state:'visible'});
+  assert.match(await hero.innerText(),/Des produits frais/);
+  assert.equal(await hero.getByRole('button',{name:'Previous slide',exact:true}).count(),0);assert.equal(await hero.getByRole('button',{name:'Next slide',exact:true}).count(),0);
+  const image=hero.locator('img[alt="Commerçante parmi des régimes de bananes"]');
+  await image.waitFor({state:'attached'});await page.waitForFunction(()=>{const i=document.querySelector('img[alt="Commerçante parmi des régimes de bananes"]');return i instanceof HTMLImageElement&&i.complete&&i.naturalWidth>0;});
+  assert.equal(await hero.locator('a[href="/grocery/shop"]').count(),1);
+  await page.evaluate(()=>document.fonts.ready);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+  if([390,1280].includes(width))await page.screenshot({path:output+'/rc1-design-'+width+'.png',fullPage:true,animations:'disabled'});
+  await page.locator('header').getByRole('button',{name:'Rechercher',exact:true}).click();
+  await page.getByPlaceholder('Rechercher un produit…').waitFor({state:'visible'});
+  await page.getByRole('button',{name:'Fermer la recherche',exact:true}).click();
+  await page.locator('header').getByRole('button',{name:'Ouvrir le panier professionnel',exact:true}).click();
+  await page.getByRole('dialog',{name:'Panier professionnel',exact:true}).waitFor({state:'visible'});
+  await page.getByRole('button',{name:'Fermer le panier',exact:true}).click();
+  if(width<=520){await page.getByRole('navigation',{name:'Navigation mobile'}).getByRole('link',{name:'Mon compte',exact:true}).click();}
+  else{await page.locator('header').getByRole('link',{name:'Mon compte',exact:true}).click();}
+  await page.waitForURL('**/login');
+  assert.deepEqual(errors,[]);
+  await ctx.close();
+  console.log('RC1 DESIGN PASS viewport '+width);
+ }
+}finally{if(browser)await browser.close();server.kill();}
