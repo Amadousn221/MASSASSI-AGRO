@@ -37,7 +37,10 @@ export async function GET(request:Request){
    const result=await client.from('customer_delivery_tracking').select('packaging_id,dispatched_quantity,delivered_quantity,departed_at,last_delivery_at').eq('order_id',order.data.id).order('packaging_id').limit(51);
    if(result.error||!result.data||result.data.length>50)return response({status:'unavailable'},503);
    const lines=result.data;
-   if(lines.length&&(!offer.data||!Array.isArray(offer.data.snapshot_items)||offer.data.snapshot_items.length!==lines.length||lines.some(row=>!offer.data.snapshot_items.some((item:{packaging_id:string;quantity:number})=>item.packaging_id===row.packaging_id&&item.quantity===row.dispatched_quantity)||!Number.isSafeInteger(row.delivered_quantity)||row.delivered_quantity<0||row.delivered_quantity>row.dispatched_quantity)))return response({status:'unavailable'},503);
+   const snapshot:unknown=offer.data?.snapshot_items;
+   if(lines.length){
+    if(!Array.isArray(snapshot)||snapshot.length!==lines.length||lines.some(row=>!snapshot.some(item=>item&&typeof item==='object'&&item.packaging_id===row.packaging_id&&item.quantity===row.dispatched_quantity)||!Number.isSafeInteger(row.delivered_quantity)||row.delivered_quantity<0||row.delivered_quantity>row.dispatched_quantity))return response({status:'unavailable'},503);
+   }
    tracking={status:!lines.length?'confirmed':lines.every(row=>row.delivered_quantity===row.dispatched_quantity)?'delivered':lines.some(row=>row.delivered_quantity>0)?'partial':'departed',lines};
   }
   return response({actor_id:auth.data.user.id,request:original.data,can_offer:Boolean(role.data),can_accept:Boolean(member.data),offer:offer.data,order:order.data,tracking},200);

@@ -465,3 +465,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08F — Suivi client candidat
 - [x] Projection minimale des quantités et dates par commande, RLS membre actif, écriture uniquement par triggers privés après validation des événements. Aucun accès manifeste, motifs, coordonnées, coûts ni autres commandes. GET confirmation et UI existante étendus, tests inter-client, révocation, partiel/complet et navigateur ajoutés.
 - [ ] CI, revue sécurité des deux triggers SECURITY DEFINER privés et intégration migration candidate. Pas de suivi des tournées par les clients ni de notification automatique.
+
+### DEV-08F — Correctif de compilation
+- [x] CI Ambaz 48585819152/job 149291817756 FAIL TS18047 : offer.data nullable dans callback. Projection snapshot locale unknown et narrowing Array.isArray, contrôle de correspondance maintenu. Nouvelle recette requise.

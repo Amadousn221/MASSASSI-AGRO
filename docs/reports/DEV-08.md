@@ -46,3 +46,6 @@ CI 48579066364/job 149267458028, 48579065761, 48579066158 SUCCESS. Tests navigat
 
 ## DEV-08F — Suivi client candidat
 Projection customer_delivery_tracking avec RLS sur appartenance active au client de la commande, uniquement SELECT authentifié, aucun grant écriture même Ops. Deux triggers SECURITY DEFINER en private (search_path vide, EXECUTE révoqué, auth.uid et AAL2 + rôle/profil actifs explicitement vérifiés), nécessaires à la projection transactionnelle sans exposer les sources ni conférer de droits écriture aux API roles. Backfill sous verrou sur sources ; événement incident ne change pas le suivi. Données uniquement quantités sorties/livrées et dates de départ/dernière livraison, pas de manifeste ni motif ni frais internes. API GET confirmation sous flag logistique et membre, UI existante, tests navigateur et isolation active entre entreprises, révocation, fraude, partiel/complet. Changelog .md inaccessible, documentation RLS officielle consultée. CI et revue sécurité à confirmer ; aucun déploiement ni notification.
+
+## Correctif DEV-08F
+CI Ambaz 48585819152/job 149291817756 : TS18047 dans le contrôle de correspondance du manifeste à l'offre (offre potentiellement null dans callback). Correction par variable locale unknown, garde Array.isArray et correspondance des lignes maintenue, aucun cast non-null ni suppression de contrôle. CI à rejouer.
