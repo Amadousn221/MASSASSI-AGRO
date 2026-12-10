@@ -517,3 +517,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09E — Exports CSV candidats
 - [x] Trois exports finance sous flag local : synthèse, flux et produits par période, même RPC que dashboard, rôle Finance AAL2 et acteur attendu, no-store, champs texte protégés contre les formules CSV. Montants décimaux exacts, détail produits refusé au-delà du plafond. Tests HTTP et téléchargement navigateur ajoutés.
 - [ ] CI et revue finale, test explicite des chaînes adversariales et backfill peuplé avant pilote. Aucun export nominatif, comptable ou bancaire.
+
+### DEV-09D/E — Recette intégrée réussie
+- [x] CI 48620067915, 48620067572, 48620068119 SUCCESS sur 3651baf. DEV09 CUSTOMER PAYMENT PASS et contrôles HTTP/Playwright exports dans DEV09 DASHBOARD PASS. Migration 20261210184617_customer_payment_balance.sql exportée par CLI, comparée octet par octet et intégrée.
+- [ ] CI post-intégration et revue finale sécurité, test de backfill peuplé et test dédié des cellules CSV adversariales restent requis avant pilote. GO préparation DEV-10 uniquement ; aucun GO production ni déploiement.

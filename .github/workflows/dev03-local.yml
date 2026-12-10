@@ -122,15 +122,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210181835_finance_dashboard.sql
           cmp docs/drafts/DEV-09C-finance-dashboard.sql supabase/migrations/20261210181835_finance_dashboard.sql
-      - name: Generate DEV-09 customer payment migration candidate
+      - name: Require committed DEV-09 customer payment migration
         if: github.ref_name == 'dev-09-finance-preparation'
         run: |
-          supabase migration new --help
-          supabase migration new customer_payment_balance
-          migration="$(find supabase/migrations -maxdepth 1 -name '*_customer_payment_balance.sql' -print)"
-          test -n "$migration" && test -f "$migration"
-          cp docs/drafts/DEV-09D-customer-payment.sql "$migration"
-          echo "DEV09_CUSTOMER_PAYMENT_MIGRATION=$migration" >> "$GITHUB_ENV"
+          test -f supabase/migrations/20261210184617_customer_payment_balance.sql
+          cmp docs/drafts/DEV-09D-customer-payment.sql supabase/migrations/20261210184617_customer_payment_balance.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -200,15 +196,6 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
-      - name: Export validated DEV-09 customer payment migration
-        if: github.ref_name == 'dev-09-finance-preparation'
-        run: |
-          cmp docs/drafts/DEV-09D-customer-payment.sql "$DEV09_CUSTOMER_PAYMENT_MIGRATION"
-          echo "DEV09_CUSTOMER_PAYMENT_FILE=$DEV09_CUSTOMER_PAYMENT_MIGRATION"
-          echo DEV09_CUSTOMER_PAYMENT_EXPORT_BEGIN
-          base64 -w0 "$DEV09_CUSTOMER_PAYMENT_MIGRATION"
-          echo
-          echo DEV09_CUSTOMER_PAYMENT_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |

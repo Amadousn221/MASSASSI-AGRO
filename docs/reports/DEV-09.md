@@ -38,3 +38,6 @@ Candidat 3947f46 intégré après succès DEV09 DASHBOARD PASS. Migration géné
 
 ## DEV-09E — Exports candidats
 Trois rapports CSV UTF-8 BOM, séparateur point-virgule, mêmes agrégats RPC et période inclusive Dakar ; recalcul à la demande (pas le même snapshot si nouvelles écritures). Accès finance AAL2, flag distinct, vérification acteur, no-store et téléchargement explicite. Texte non fiable neutralisé contre formule tableur, valeurs décimales exactes, NULL vide et état inconnu ; recommander import texte pour grandes valeurs. Détail produit >200 refusé, aucun export nominatif ou journal brut. Tests HTTP rôle/acteur/format et navigateur ajoutés. CI à confirmer, revue sécurité et backfill peuplé non clos. Aucun déploiement.
+
+## Validation DEV-09D/E
+CI 48620067572/job 149415586216, 48620067915, 48620068119 SUCCESS. DEV09 CUSTOMER PAYMENT PASS ; contrôles HTTP exports et téléchargement navigateur exécutés dans DEV09 DASHBOARD PASS. Export CLI customer payment comparé octet par octet ; migration 20261210184617_customer_payment_balance.sql intégrée. Recette post-intégration, backfill peuplé et revue sécurité finale, test dédié CSV adversarial à compléter. GO préparation PWA uniquement, aucun GO pilote/production ni déploiement.
