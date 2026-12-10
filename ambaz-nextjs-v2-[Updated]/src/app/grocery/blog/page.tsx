@@ -1,61 +1,28 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { groceryBlogPosts } from '@/data/grocery-blog';
 
-export const metadata: Metadata = { title: 'Blog — Fresh Market' };
+export const metadata: Metadata = { title: "Actus", robots: { index: false, follow: false } };
 
-function formatDate(dateStr: string) {
-  const [year, month, day] = dateStr.split('-').map(Number);
-  return new Date(year, month - 1, day)
-    .toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-}
-
-export default function GroceryBlogPage() {
+export default function Page() {
   return (
     <>
-      <div style={{ backgroundColor: 'rgb(240, 248, 244)', padding: '40px 0', textAlign: 'center' }}>
-        <div className="container-main">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '14px', marginBottom: '12px' }}>
-            <Link href="/home/grocery-shop" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Home</Link>
-            <span style={{ color: '#bbb' }}>/</span>
-            <span style={{ color: '#222' }}>Blog</span>
-          </div>
-          <h1 style={{ fontSize: 'clamp(24px, 3.5vw, 40px)', fontWeight: 700, color: '#111' }}>Our Blog</h1>
+      <section style={{ background: '#f0f7f2', padding: 'clamp(36px, 6vw, 72px) 0' }}>
+        <div className="container-main" style={{ textAlign: 'center' }}>
+          <nav aria-label="Fil d’Ariane" style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '14px', marginBottom: '16px' }}>
+            <Link href="/home/grocery-shop" style={{ color: '#59695e', textDecoration: 'underline' }}>Accueil</Link>
+            <span aria-hidden="true">/</span><span aria-current="page">Actus</span>
+          </nav>
+          <h1 style={{ fontSize: 'clamp(30px, 4vw, 46px)', fontWeight: 700, color: '#17392b', marginBottom: '14px' }}>Actus</h1>
+          <p style={{ maxWidth: '680px', margin: '0 auto', color: '#536057', fontSize: '17px', lineHeight: 1.65 }}>Suivez le développement de MASSASSI-AGRO et les prochaines étapes de notre projet.</p>
         </div>
-      </div>
-
-      <div className="container-main" style={{ paddingTop: '5rem', paddingBottom: '7rem' }}>
-        <div className="gbl-grid">
-          {groceryBlogPosts.map((post) => (
-            <article key={post.id} className="gbl-card">
-              <Link href={`/grocery/blog/${post.slug}`} className="gbl-img-link">
-                <Image src={post.image} alt={post.title} fill className="gbl-img" style={{ objectFit: 'cover', transition: 'transform 500ms ease' }} sizes="(max-width: 749px) 100vw, 33vw" />
-              </Link>
-              <div style={{ padding: '20px 20px 24px' }}>
-                <p style={{ fontSize: '1.2rem', color: '#999', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{formatDate(post.date)}</p>
-                <Link href={`/grocery/blog/${post.slug}`} style={{ display: 'block', fontSize: '1.8rem', fontWeight: 600, color: '#222', textDecoration: 'none', lineHeight: 1.4, marginBottom: '10px' }}>
-                  {post.title}
-                </Link>
-                <p style={{ fontSize: '1.4rem', color: '#777', lineHeight: 1.7, marginBottom: '14px' }}>{post.excerpt.slice(0, 100)}…</p>
-                <Link href={`/grocery/blog/${post.slug}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '14px', fontWeight: 500, color: 'rgb(27, 128, 87)', textDecoration: 'none' }}>
-                  Read more
-                  <svg viewBox="0 0 24 24" fill="currentColor" width={14} height={14}><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" /></svg>
-                </Link>
-              </div>
-            </article>
-          ))}
+      </section>
+      <section className="container-main" style={{ paddingBlock: 'clamp(48px, 7vw, 90px)' }}>
+        <div style={{ maxWidth: '760px', margin: '0 auto', border: '1px solid #dfe8df', borderRadius: '14px', padding: 'clamp(24px, 5vw, 48px)' }}>
+          <h2 style={{ color: '#17392b', fontSize: 'clamp(24px, 3vw, 34px)', fontWeight: 700, marginBottom: '16px' }}>Nos prochaines actualités</h2>
+          <p style={{ color: '#536057', fontSize: '16px', lineHeight: 1.7, marginBottom: '24px' }}>Les actualités vérifiées du projet seront publiées ici. Aucun article n’est encore disponible.</p>
+          <Link href="/grocery/about" style={{ display: 'inline-flex', alignItems: 'center', minHeight: '48px', padding: '12px 22px', background: '#17392b', color: '#fff', borderRadius: '8px', fontSize: '15px', fontWeight: 600, textDecoration: 'none' }}>Découvrir le projet</Link>
         </div>
-      </div>
-
-      <style>{`
-        .gbl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; }
-        .gbl-card { border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
-        .gbl-img-link { display: block; position: relative; aspect-ratio: 3/2; overflow: hidden; background: #e5e5e5; flex-shrink: 0; }
-        .gbl-card:hover .gbl-img { transform: scale(1.05); }
-        @media (max-width: 749px) { .gbl-grid { grid-template-columns: 1fr; } }
-        @media (min-width: 750px) and (max-width: 991px) { .gbl-grid { grid-template-columns: repeat(2, 1fr); } }
-      `}</style>
+      </section>
     </>
   );
 }
