@@ -18,21 +18,9 @@
     "type": "link"
   },
   {
-    "id": "nav-partners",
-    "label": "Nos partenaires",
-    "href": "/grocery/partners",
-    "type": "link"
-  },
-  {
     "id": "nav-news",
     "label": "Actus",
     "href": "/grocery/blog",
-    "type": "link"
-  },
-  {
-    "id": "nav-careers",
-    "label": "Recrutement",
-    "href": "/grocery/recruitment",
     "type": "link"
   },
   {
