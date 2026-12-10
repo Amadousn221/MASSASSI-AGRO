@@ -290,3 +290,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48513649986 : SQL/RLS, prix datés, API catalogue Supabase et régression Auth PASS.
 - [x] Intégrer migration générée par CLI, verrouiller sa présence dans CI.
 - [ ] Corriger format du script DEV-05 (socle 48513649990), connecter UI et valider CI complète.
+
+### DEV-05 — Raccordement UI
+- [x] Implémenter lecture Supabase sur les 3 API Ambaz et affichage conditionnements/prix dans les composants d'origine ; migration déjà intégrée.
+- [ ] Vérifier build, tests navigateur connecté, absence de fallback et format socle ; données commerciales à valider. Aucun DEV-06 sans GO.

@@ -69,7 +69,7 @@ export function GroceryHeader() {
 
   return (
     <>
-      <GroceryAnnouncementBar professional announcements={['Aperçu professionnel', 'Catalogue de démonstration']} />
+      <GroceryAnnouncementBar professional announcements={['Aperçu professionnel', 'Conditions commerciales à confirmer']} />
 
       <header
         className="grocery-main-header"

@@ -461,7 +461,7 @@ export function ShopPageContent({
   const maxPriceParam = professional ? null : searchParams.get('maxPrice');
   const maxPrice = maxPriceParam ? parseInt(maxPriceParam) : undefined;
 
-  const { data, isLoading, isFetching } = useProducts({
+  const { data, isLoading, isFetching, isError } = useProducts({
     page: currentPage,
     q: searchParams.get('q') || undefined,
     limit: PRODUCTS_PER_PAGE,
@@ -670,7 +670,8 @@ export function ShopPageContent({
               }
             </div>
 
-            {!isLoading && !filterLoading && data?.products.length === 0 && <p role="status" style={{ padding: '32px 0' }}>{professional ? 'Aucun produit ne correspond à votre recherche.' : 'No products found.'}</p>}
+            {isError && <p role="alert" style={{padding:'32px 0'}}>Catalogue indisponible. Réessayez ultérieurement.</p>}
+             {!isLoading && !filterLoading && data?.products.length === 0 && <p role="status" style={{ padding: '32px 0' }}>{professional ? 'Aucun produit ne correspond à votre recherche.' : 'No products found.'}</p>}
             {!filterLoading && data?.pagination && (
               <ShopPagination
                 currentPage={data.pagination.currentPage}

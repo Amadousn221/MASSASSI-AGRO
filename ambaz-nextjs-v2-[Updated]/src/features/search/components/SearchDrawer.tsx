@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { cataloguePriceLabel } from '@/lib/catalogue/presentation';
 import { usePathname } from 'next/navigation';
 import { useUIStore } from '@/store/uiStore';
 import { useSearch } from '@/features/products/hooks/useSearch';
@@ -331,7 +332,7 @@ export function SearchDrawer() {
                     }}
                   >
                     <div style={{ width: '60px', height: '70px', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#f5f5f5', flexShrink: 0, position: 'relative' }}>
-                      <Image src={product.images[0]?.src || ''} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" />
+                      {product.images[0]?.src ? <Image src={product.images[0].src} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" /> : <span style={{fontSize:'10px',color:'#777'}}>Photo à venir</span>}
                     </div>
                     <div>
                       <p style={{ fontSize: '16px', fontWeight: 600, color: '#222', marginBottom: '5px' }}>
@@ -344,7 +345,7 @@ export function SearchDrawer() {
                           </span>
                         )}
                         <span style={{ fontSize: '15px', fontWeight: 600, color: '#222' }}>
-                          {storefront === 'grocery' ? 'Tarif à confirmer' : formatPrice(product.price)}
+                          {storefront === 'grocery' ? cataloguePriceLabel(product) : formatPrice(product.price)}
                         </span>
                       </div>
                     </div>
@@ -430,7 +431,7 @@ export function SearchDrawer() {
                     }}
                   >
                     <div style={{ width: '60px', height: '70px', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#f5f5f5', flexShrink: 0, position: 'relative' }}>
-                      <Image src={product.images[0]?.src || ''} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" />
+                      {product.images[0]?.src ? <Image src={product.images[0].src} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" /> : <span style={{fontSize:'10px',color:'#777'}}>Photo à venir</span>}
                     </div>
                     <div>
                       <p style={{ fontSize: '12px', fontWeight: 600, color: '#888', letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: '4px' }}>
@@ -446,7 +447,7 @@ export function SearchDrawer() {
                           </span>
                         )}
                         <span style={{ fontSize: '15px', fontWeight: 600, color: '#222' }}>
-                          {storefront === 'grocery' ? 'Tarif à confirmer' : formatPrice(product.price)}
+                          {storefront === 'grocery' ? cataloguePriceLabel(product) : formatPrice(product.price)}
                         </span>
                       </div>
                     </div>

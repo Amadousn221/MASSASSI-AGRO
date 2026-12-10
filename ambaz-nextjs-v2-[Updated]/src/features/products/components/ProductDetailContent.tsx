@@ -14,6 +14,7 @@ import { useUIStore } from '@/store/uiStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCompareStore } from '@/store/compareStore';
 import { useProduct } from '@/features/products/hooks/useProduct';
+import { formatXof } from '@/lib/catalogue/presentation';
 import { useProducts } from '@/features/products/hooks/useProducts';
 import { formatPrice } from '@/utils/formatPrice';
 import { calculateDiscount } from '@/utils/calculateDiscount';
@@ -557,7 +558,7 @@ export function ProductDetailContent({
   productHrefBase = '/products',
   cardVariant = 'home',
 }: ProductDetailContentProps) {
-  const { data, isLoading } = useProduct(slug, { endpoint: apiEndpoint });
+  const { data, isLoading, isError } = useProduct(slug, { endpoint: apiEndpoint });
   const { data: relatedData } = useProducts({ limit: 10 }, { endpoint: relatedEndpoint ?? apiEndpoint });
   const { addItem } = useCartStore();
   const { toggleItem: toggleWishlist, isInWishlist } = useWishlistStore();
@@ -619,6 +620,7 @@ export function ProductDetailContent({
     }
   }, []);
 
+  if (isError || (!isLoading && !product)) return <div className="container-main" role="alert" style={{padding:'60px 0'}}>Produit indisponible. Réessayez ou revenez au catalogue.</div>;
   if (isLoading || !product) {
     return (<div className="container-main" style={{ padding: '60px 0', textAlign: 'center', fontSize: '16px', color: '#888' }}>Chargement du produit…</div>);
   }
@@ -626,6 +628,8 @@ export function ProductDetailContent({
   const professionalPreview = cardVariant === 'grocery';
   const activeColor = product.colors.some((color) => color.name === selectedColor) ? selectedColor : product.colors[0]?.name || '';
   const activeSize = product.sizes.includes(selectedSize) ? selectedSize : product.sizes[0] || '';
+  const packs = product.catalogue?.packagings ?? [];
+  const selectedPack = packs.find(pack=>pack.id===selectedSize) ?? packs[0];
   const discount = calculateDiscount(product.price, product.compareAtPrice);
   const inWishlist = isInWishlist(product.id);
   const inCompare = isInCompare(product.id);
@@ -679,7 +683,7 @@ export function ProductDetailContent({
           {/* ═══ LEFT: Gallery (sticky on desktop, dropped ≤991) ═══ */}
           <div className="pdp-product-gallery-col">
             <div className="pdp-gallery-sticky">
-              <ProductGallery images={professionalPreview ? product.images.slice(0, 1) : product.images} onActiveChange={setActiveGalleryIndex} />
+              {product.images.length ? <ProductGallery images={professionalPreview ? product.images.slice(0, 1) : product.images} onActiveChange={setActiveGalleryIndex} /> : <div style={{display:'grid',placeItems:'center',minHeight:'280px',background:'#f7f7f7',color:'#777'}}>Photo à venir</div>}
             </div>
           </div>
 
@@ -687,7 +691,7 @@ export function ProductDetailContent({
           <div className="pdp-product-info">
             <div>
               {/* Vendor */}
-              <p className="pdp-info-vendor" style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '6px' }}>{professionalPreview ? 'Référence de démonstration' : product.vendor}</p>
+              <p className="pdp-info-vendor" style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '6px' }}>{professionalPreview ? (product.catalogue ? 'Référence professionnelle' : 'Référence de démonstration') : product.vendor}</p>
 
               {/* Title */}
               <h1 className="pdp-info-title" style={{ fontSize: '32px', fontWeight: 600, color: '#222', marginBottom: '12px' }}>{product.name}</h1>
@@ -704,13 +708,13 @@ export function ProductDetailContent({
               {/* Price */}
               <div className="pdp-info-price-row" style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
                 {!professionalPreview && product.compareAtPrice && <span className="pdp-info-compare-at" style={{ fontSize: '18px', color: '#999', textDecoration: 'line-through' }}>{formatPrice(product.compareAtPrice)}</span>}
-                <span className="pdp-info-price" style={{ fontSize: '24px', fontWeight: 700, color: '#222' }}>{professionalPreview ? 'Tarif à confirmer' : formatPrice(product.price)}</span>
+                <span className="pdp-info-price" style={{ fontSize: '24px', fontWeight: 700, color: '#222' }}>{professionalPreview ? (selectedPack?.amountXof != null ? formatXof(selectedPack.amountXof) : 'Tarif à confirmer') : formatPrice(product.price)}</span>
                 {!professionalPreview && product.badge === 'sale' && <span style={{ backgroundColor: '#F15B41', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>Sale</span>}
                 {!professionalPreview && discount > 0 && <span style={{ backgroundColor: '#222', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>-{discount}%</span>}
               </div>
 
               {/* Description */}
-              <p className="pdp-info-description" style={{ fontSize: '15px', color: '#666', lineHeight: 1.7, marginBottom: '24px' }}>{professionalPreview ? 'Conditionnement, disponibilité et prix professionnels à confirmer. Aucune commande réelle ne peut être transmise.' : product.description}</p>
+              <p className="pdp-info-description" style={{ fontSize: '15px', color: '#666', lineHeight: 1.7, marginBottom: '24px' }}>{professionalPreview ? (product.catalogue ? product.description || 'Référence agricole professionnelle.' : 'Conditionnement, disponibilité et prix professionnels à confirmer. Aucune commande réelle ne peut être transmise.') : product.description}</p>
 
               {/* Color */}
               {product.colors.length > 0 && (
@@ -724,6 +728,16 @@ export function ProductDetailContent({
                 </div>
               )}
 
+              {/* Existing Ambaz size selector adapted to packaging. */}
+              {professionalPreview && product.catalogue && (
+                <div className="pdp-info-size" style={{ marginBottom: '20px' }}>
+                  <p className="pdp-info-field-label" style={{fontSize:'15px',fontWeight:600,marginBottom:'10px'}}>Conditionnement</p>
+                  <div style={{display:'flex',gap:'8px',flexWrap:'wrap'}}>
+                    {packs.map(pack => <button key={pack.id} type="button" aria-pressed={selectedPack?.id===pack.id} onClick={()=>setSelectedSize(pack.id)} className="pdp-info-size-btn" style={{minHeight:'44px',padding:'8px 14px',border:selectedPack?.id===pack.id?'2px solid #222':'1px solid #e0e0e0',backgroundColor:selectedPack?.id===pack.id?'#222':'#fff',color:selectedPack?.id===pack.id?'#fff':'#222',borderRadius:'4px'}}>{pack.label}</button>)}
+                  </div>
+                  <p style={{marginTop:'10px',fontSize:'14px',color:'#555'}}>{selectedPack ? selectedPack.quantity+' '+selectedPack.unit+' par conditionnement · '+(selectedPack.availability==='indisponible'?'Indisponible':'Disponibilité à confirmer') : 'Conditionnement à confirmer'}</p>
+                </div>
+              )}
               {/* Size */}
               {product.sizes.length > 0 && (
                 <div className="pdp-info-size" style={{ marginBottom: '20px' }}>
@@ -738,7 +752,7 @@ export function ProductDetailContent({
 
               {/* Quantity + Add to Cart */}
               <div ref={addToCartCallbackRef} className="pdp-info-qty-block" style={{ marginBottom: '16px' }}>
-                <p className="pdp-info-field-label" style={{ fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' }}>{professionalPreview ? 'Quantité indicative' : 'Quantity'}</p>
+                <p className="pdp-info-field-label" style={{ fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' }}>{professionalPreview ? 'Nombre de conditionnements (indicatif)' : 'Quantity'}</p>
                 <div className="pdp-info-qty-row" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                   <div className="pdp-qty-stepper" style={{ display: 'inline-flex', border: '1px solid #e5e5e5', borderRadius: '4px' }}>
                     <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>−</button>
@@ -932,7 +946,7 @@ export function ProductDetailContent({
               {/* ── Accordion: Description, Shipping and Returns, Return Policies ── */}
               <div className="pdp-info-accordion-wrap" style={{ marginTop: '16px' }}>
                 <ProductInfoAccordion items={professionalPreview ? [
-                  { title: 'Conditionnement', content: <p>À confirmer selon la référence et le fournisseur.</p> },
+                  { title: 'Conditionnement', content: <p>{selectedPack ? selectedPack.label + ' — ' + selectedPack.quantity + ' ' + selectedPack.unit : 'À confirmer selon la référence et le fournisseur.'}</p> },
                   { title: 'Livraison', content: <p>Zones, créneaux et conditions à confirmer.</p> },
                 ] : [
                   {
