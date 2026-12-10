@@ -35,7 +35,11 @@ function ArrowDiag() {
 
 type Customer = { id: string; business_name: string; segment: string };
 
-export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
+export function LoginPageContent({ enabled = false, staff = false }: { enabled?: boolean; staff?: boolean }) {
+  const endpoint = staff ? '/api/staff/session' : '/api/account/session';
+  const [roles, setRoles] = useState<string[]>([]);
+  const [mfaPending, setMfaPending] = useState(false);
+  const [code, setCode] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -47,34 +51,43 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
   useEffect(() => {
     if (!enabled) return;
     const controller = new AbortController();
-    fetch('/api/account/session', { cache: 'no-store', signal: controller.signal })
-      .then(async (res) => { if (res.ok) { const data = await res.json(); setCustomers(data.customers); } })
+    fetch(endpoint, { cache: 'no-store', signal: controller.signal })
+      .then(async (res) => {
+        if (res.status === 202 && staff) { setMfaPending(true); return; }
+        if (res.status === 200) { const data = await res.json(); if (staff) setRoles(data.roles); else setCustomers(data.customers); }
+      })
       .catch(() => {})
       .finally(() => { if (!controller.signal.aborted) setChecking(false); });
     return () => controller.abort();
-  }, [enabled]);
+  }, [enabled, endpoint, staff]);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!enabled || busy || checking) return;
     setBusy(true); setMessage('');
     try {
-      const res = await fetch('/api/account/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }), cache: 'no-store' });
-      if (!res.ok) { setMessage('Connexion impossible. Vérifiez vos identifiants et votre accès professionnel.'); return; }
+      const body = staff ? (mfaPending ? { action: 'totp', code } : { action: 'password', email, password }) : { email, password };
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' });
+      if (res.status === 202 && staff) { setMfaPending(true); setEmail(''); return; }
+      if (!res.ok) {
+        setMessage(mfaPending ? 'Code incorrect ou accès refusé. Réessayez ou annulez.' : 'Connexion impossible. Vérifiez vos identifiants et votre accès professionnel.');
+        if (res.status === 403) setMfaPending(false);
+        return;
+      }
       const data = await res.json();
-      setCustomers(data.customers);
+      if (staff) { setRoles(data.roles); setMfaPending(false); } else setCustomers(data.customers);
       setEmail('');
     } catch { setMessage('Connexion indisponible.'); }
-    finally { setPassword(''); setBusy(false); }
+    finally { setPassword(''); setCode(''); setBusy(false); }
   }
 
   async function signOut() {
     if (busy) return;
     setBusy(true); setMessage('');
     try {
-      const res = await fetch('/api/account/session', { method: 'DELETE', cache: 'no-store' });
+      const res = await fetch(endpoint, { method: 'DELETE', cache: 'no-store' });
       if (!res.ok) { setMessage('Déconnexion impossible. Réessayez.'); return; }
-      setCustomers([]);
+      setCustomers([]); setRoles([]); setMfaPending(false); setCode('');
     } catch { setMessage('Déconnexion impossible. Réessayez.'); }
     finally { setBusy(false); }
   }
@@ -82,7 +95,7 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
   return (
     <>
       <div className="li-hero">
-        <h1 className="li-hero-title">Connexion</h1>
+        <h1 className="li-hero-title">{staff ? "Connexion du personnel" : "Connexion"}</h1>
       </div>
 
       <div className="container-main" style={{ paddingTop: '6rem', paddingBottom: '8rem' }}>
@@ -91,13 +104,19 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
           {/* ── Left: Login form ── */}
           <section>
             <h2 className="li-heading">Connexion</h2>
-            {customers.length > 0 ? (
+            {customers.length > 0 || roles.length > 0 ? (
               <div className="li-form">
-                <p className="li-new-text" role="status">Vous êtes connecté à votre espace professionnel.</p>
+                <p className="li-new-text" role="status">{staff ? "Habilitations du personnel vérifiées." : "Vous êtes connecté à votre espace professionnel."}</p>
+                {roles.map(role => <p key={role} className="li-new-text">{role === "admin" ? "Administration" : role === "finance" ? "Finance" : "Opérations"}</p>)}
                 {customers.map(customer => <p key={customer.id} className="li-new-text">{customer.business_name}</p>)}
                 <button type="button" className="li-submit" disabled={busy} onClick={signOut}>Se déconnecter</button>
               </div>
-            ) : <form className="li-form" onSubmit={signIn}>
+            ) : mfaPending ? <form className="li-form" onSubmit={signIn}>
+              <p className="li-new-text">Saisissez le code de votre application d’authentification.</p>
+              <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required aria-label="Code de vérification" className="au-input" value={code} disabled={busy} onChange={e => setCode(e.target.value.replace(/[^0-9]/g, ""))} />
+              <button type="submit" className="li-submit" disabled={busy || code.length !== 6}>Vérifier le code</button>
+              <button type="button" className="li-submit" disabled={busy} onClick={signOut}>Annuler</button>
+            </form> : <form className="li-form" onSubmit={signIn}>
               <input
                 type="email"
                 placeholder="Adresse e-mail *"
@@ -145,7 +164,11 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
           </section>
 
           {/* ── Right: New user ── */}
-          <section>
+          {staff ? <section>
+            <h2 className="li-heading">Accès interne</h2>
+            <p className="li-new-text">Réservé aux comptes provisionnés avec double authentification. Les opérations de gestion ne sont pas encore disponibles.</p>
+            <Link href="/login" className="li-register-link">Connexion client <ArrowDiag /></Link>
+          </section> : <section>
             <h2 className="li-heading">Nouveau professionnel</h2>
             <p className="li-new-text">
               Les comptes professionnels sont ouverts sur invitation uniquement. L’inscription publique reste indisponible.
@@ -153,7 +176,7 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
             <Link href="/register" className="li-register-link">
               Inscription <ArrowDiag />
             </Link>
-          </section>
+          </section>}
 
         </div>
       </div>

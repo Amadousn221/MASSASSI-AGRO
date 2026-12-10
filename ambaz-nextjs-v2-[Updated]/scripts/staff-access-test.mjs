@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 import { createServerClient } from '@supabase/ssr';
 
 // RFC 6238 TOTP, only to verify the disposable runner's synthetic accounts.
@@ -73,6 +76,7 @@ export async function runStaffTests({ status, users, password, sql, appOrigin })
     assert.ok(!session.error && session.data.session, 'MFA session');
     const payload = JSON.parse(Buffer.from(session.data.session.access_token.split('.')[1],'base64url').toString());
     assert.equal(payload.aal,'aal2');
+    return enrolled.data.totp.secret;
   }
   await access(new Map(),'admin',401);
   const staff = await signIn('staff');
@@ -86,7 +90,7 @@ export async function runStaffTests({ status, users, password, sql, appOrigin })
   console.log('PASS STAFF01 AAL1 and unauthenticated access denied');
 
   // Real Auth MFA, not forged JWTs; this is a synthetic account on an isolated stack.
-  await mfa(staff);
+  const staffSecret = await mfa(staff);
   const roles = await staff.client.from('staff_access').select('role');
   assert.ok(!roles.error);
   assert.deepEqual(roles.data,[{role:'admin'}]);
@@ -103,6 +107,35 @@ export async function runStaffTests({ status, users, password, sql, appOrigin })
   const privateRead = await staff.client.schema('private').from('staff_roles').select('role');
   assert.ok(privateRead.error,'private schema is not exposed');
   console.log('PASS STAFF03 direct role writes and private schema access denied');
+
+  // Real Chromium login with the existing Ambaz form; no enrollment secrets persisted.
+  assert.ok(process.env.MASSASSI_BROWSER_ROOT);
+  const { chromium } = createRequire(resolve(process.env.MASSASSI_BROWSER_ROOT, 'package.json'))('playwright');
+  const browser = await chromium.launch({headless:true});
+  try {
+    const page = await browser.newPage({viewport:{width:390,height:844}});
+    await page.goto(appOrigin+'/login?espace=personnel');
+    await page.getByLabel('Adresse e-mail',{exact:true}).fill('massassi-staff@example.invalid');
+    await page.getByLabel('Mot de passe',{exact:true}).fill(password);
+    await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+    const input = page.getByLabel('Code de vérification',{exact:true});
+    await input.waitFor({state:'visible'});
+    assert.equal(await page.evaluate(async()=> (await fetch('/api/staff/access?area=admin')).status),403);
+    // Use the next TOTP interval to avoid reusing the enrollment code.
+    await delay(30000 - Date.now()%30000 + 1000);
+    await input.fill(totp(staffSecret));
+    await page.getByRole('button',{name:'Vérifier le code',exact:true}).click();
+    await page.getByText('Habilitations du personnel vérifiées.',{exact:true}).waitFor({state:'visible',timeout:15000});
+    await page.getByText('Administration',{exact:true}).waitFor({state:'visible'});
+    assert.equal(await page.evaluate(async()=> (await fetch('/api/staff/access?area=admin')).status),200);
+    assert.equal(await page.evaluate(async()=> (await fetch('/api/staff/access?area=finance')).status),403);
+    await page.reload();
+    await page.getByText('Habilitations du personnel vérifiées.',{exact:true}).waitFor({state:'visible'});
+    await page.getByRole('button',{name:'Se déconnecter',exact:true}).click();
+    await page.getByRole('button',{name:'Se connecter',exact:true}).waitFor({state:'visible'});
+    assert.equal(await page.evaluate(async()=> (await fetch('/api/staff/access?area=admin')).status),401);
+    console.log('PASS STAFF05 Chromium staff login, TOTP, denied cross-role, reload and logout');
+  } finally { await browser.close(); }
 
   // An explicit refresh checks a real refresh-token rotation without waiting for expiry.
   const refreshed = await staff.client.auth.refreshSession();

@@ -4,6 +4,7 @@ import { getLocalAuthConfig } from '@/lib/auth/local-config';
 export const metadata = { title: 'Connexion professionnelle' };
 export const dynamic = 'force-dynamic';
 
-export default function LoginPage() {
-  return <LoginPageContent enabled={Boolean(getLocalAuthConfig())} />;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ espace?: string }> }) {
+  const { espace } = await searchParams;
+  return <LoginPageContent key={espace === 'personnel' ? 'staff' : 'customer'} enabled={Boolean(getLocalAuthConfig())} staff={espace === 'personnel'} />;
 }

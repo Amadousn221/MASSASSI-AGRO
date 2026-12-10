@@ -260,3 +260,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI candidate 48507410322 SUCCESS : STAFF01–04, MFA TOTP réel, refresh explicite, refus croisés, révocation, Chromium/RLS clients.
 - [x] Intégrer migration CLI versionnée et fichiers testés sur dev-03-local sans fusion ; nouvelle CI requise.
 - [ ] Implémenter et tester le parcours personnel MFA dans le formulaire Ambaz existant ; expiration naturelle, Windows et production restent ouverts.
+
+### DEV-03 — Parcours personnel
+- [x] Migration staff générée intégrée (7d214ab), CI candidate 48507410322 verte.
+- [x] Mode personnel dans le formulaire Ambaz existant avec challenge TOTP pré-enrôlé ; test STAFF05 ajouté.
+- [ ] Confirmer CI intégrée, documenter enrôlement/récupération contrôlés et limites ; pas de back-office ni de production.

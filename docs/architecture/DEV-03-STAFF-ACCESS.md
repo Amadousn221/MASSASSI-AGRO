@@ -10,3 +10,6 @@ Tests : anon, client et staff AAL1 refusés ; personnel AAL2 autorisé pour son 
 Sources : https://supabase.com/docs/guides/auth/auth-mfa ; https://supabase.com/docs/guides/database/postgres/row-level-security. Changelog Markdown inaccessible ; ne pas changer les versions déjà verrouillées.
 
 Migration générée par CLI : 20261210084416_staff_access.sql. Les contrôles STAFF01–04 ont passé la recette. L'interface de connexion personnel reste à développer ; aucune opération métier autorisée.
+
+## Parcours personnel local
+URL /login?espace=personnel. Réutilisation de LoginPageContent et des classes du formulaire Ambaz pour les deux étapes ; aucun nouveau composant visuel. GET/POST/DELETE /api/staff/session, origin vérifié pour mutations, no-store et cookies serveur. Compte actif et un seul facteur TOTP déjà vérifié requis ; aucun secret d'enrôlement renvoyé. AAL1 renvoie seulement mfa_required, sans rôle ; AAL2 exige ensuite une habilitation active sous RLS. Les clients ne peuvent pas devenir personnel par MFA. L'enrôlement initial et récupération sont hors périmètre, à organiser avec une procédure contrôlée avant pilote. Le personnel ne dispose encore d'aucune action métier. Nouvelle recette Chromium STAFF05 en cours, sans enregistrer les secrets ni les codes.
