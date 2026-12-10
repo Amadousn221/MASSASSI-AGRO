@@ -3,8 +3,8 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-04 ; GO PO 2026-12-10. Branche de travail : dev-04-public. Prototype indépendant dev-02-minimal archivé, non fusionné.
-- Lots validés : 3/12 (DEV-01, DEV-02 et DEV-03, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
+- Lot actif : DEV-05 ; GO PO 2026-12-10. Branche de travail : dev-05-catalogue. Prototype indépendant dev-02-minimal archivé, non fusionné.
+- Lots validés : 4/12 (DEV-01 à DEV-04, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
 - Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
@@ -19,8 +19,8 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 | DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | VALIDÉ |
 | DEV-02 | Design system et interfaces de référence | DEV-01 | VALIDÉ |
 | DEV-03 | Données, identité et permissions | DEV-02 | VALIDÉ |
-| DEV-04 | Site public | DEV-03 | EN COURS |
-| DEV-05 | Catalogue et référentiels | DEV-04 | À FAIRE |
+| DEV-04 | Site public | DEV-03 | VALIDÉ |
+| DEV-05 | Catalogue et référentiels | DEV-04 | EN COURS |
 | DEV-06 | Espace client et commandes | DEV-05 | À FAIRE |
 | DEV-07 | Achats, disponibilité et préparation | DEV-06 | À FAIRE |
 | DEV-08 | Regroupement, tournées et livraison | DEV-07 | À FAIRE |
@@ -280,3 +280,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48511566481 : 36/36 responsive, 8/8 parcours, 18 captures ; CI Auth et socle vertes.
 - [x] Implémenter isolation des routes démo et améliorer lanceur local avec cache contrôlé. Tests ajoutés, résultats en attente.
 - [ ] Vérifier CI, finitions visuelles, performance, canal contact et licence. DEV-05 non démarré.
+
+### DEV-05 — GO PO
+- DEV-04 : GO pour poursuite après CI publique 48511566481 et socle/Auth verts ; dernière CI durcissement 48513047323 (build, cache lanceur et smoke PASS, reste en attente lors de la reprise), réserves visuelles, contact, licence et Windows. Pas de GO production.
+- Implémenter brouillon SQL conditionnements, prix datés XOF, visibilité en cascade RLS et API réelle en lecture seule ; recette jetable via CLI. À valider avant intégration définitive de la migration.
+- Catalogue Ambaz encore démonstration : remplacer ses trois endpoints et la fiche après validation de la source de données, sans valeur fictive ni fallback silencieux en mode connecté. Aucun DEV-06 avant GO.

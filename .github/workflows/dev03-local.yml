@@ -1,7 +1,7 @@
 name: DEV-03 local database
 on:
   push:
-    branches: [dev-03-local, dev-04-public]
+    branches: [dev-03-local, dev-04-public, dev-05-catalogue]
   workflow_dispatch:
 permissions:
   contents: read
@@ -42,6 +42,31 @@ jobs:
         run: |
           test -f supabase/migrations/20261210084416_staff_access.sql
           cmp docs/drafts/DEV-03-staff-access.sql supabase/migrations/20261210084416_staff_access.sql
+      - name: Generate DEV-05 catalogue migration candidate
+        if: github.ref_name == 'dev-05-catalogue'
+        run: |
+          supabase migration new --help
+          if ! find supabase/migrations -name '*_catalogue_packaging_prices.sql' | grep -q .; then
+            supabase migration new catalogue_packaging_prices
+            migration=$(find supabase/migrations -name '*_catalogue_packaging_prices.sql')
+            test -n "$migration"
+            cp docs/drafts/DEV-05-catalogue.sql "$migration"
+          fi
+          migration=$(find supabase/migrations -name '*_catalogue_packaging_prices.sql')
+          cmp docs/drafts/DEV-05-catalogue.sql "$migration"
+          mkdir -p "$RUNNER_TEMP/massassi-dev05-generated"
+          cp "$migration" "$RUNNER_TEMP/massassi-dev05-generated/"
+          echo "MIGRATION_FILE=$migration"
+          echo DEV05_MIGRATION_EXPORT_BEGIN
+          base64 -w 120 "$migration"
+          echo DEV05_MIGRATION_EXPORT_END
+      - name: Save DEV-05 migration candidate
+        if: github.ref_name == 'dev-05-catalogue'
+        uses: actions/upload-artifact@v4
+        with:
+          name: massassi-dev05-migration
+          path: ${{ runner.temp }}/massassi-dev05-generated/
+          if-no-files-found: error
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -84,6 +109,9 @@ jobs:
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
+      - name: Verify DEV-05 catalogue SQL and read API
+        if: github.ref_name == 'dev-05-catalogue'
+        run: node scripts/dev05-catalogue-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Local database advisors
         run: |
           supabase db advisors --help

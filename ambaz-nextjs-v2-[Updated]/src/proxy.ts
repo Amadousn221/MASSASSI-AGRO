@@ -8,7 +8,7 @@ const pages = new Set([
 ]);
 const apis = new Set([
   '/api/grocery-products', '/api/grocery-search', '/api/account/session',
-  '/api/staff/access', '/api/staff/session',
+  '/api/staff/access', '/api/staff/session', '/api/catalogue',
 ]);
 const assetDirectories = new Set([
   'active-wear','backpack','basketball','boutique-fashion','car-accessories','coffee',
