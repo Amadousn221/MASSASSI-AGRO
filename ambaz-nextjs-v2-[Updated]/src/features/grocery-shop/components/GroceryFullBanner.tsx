@@ -88,13 +88,13 @@ export function GroceryFullBanner() {
         .gfb-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
         .gfb-card { background: #faf9f5; padding: clamp(23px, 3.4vw, 42px); border-radius: 15px; min-width: 0; color: #1f3326; }
         .gfb-card-eyebrow { color: #206b49; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; font-weight: 700; margin: 0 0 9px; }
-        .gfb-card h3 { color: #17392b; font-size: clamp(23px, 2.5vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 22px; }
+        .gfb-card h3 { color: #000000; font-size: clamp(23px, 2.5vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 22px; }
         .gfb-profiles { list-style: none; padding: 0; margin: 0; }
         .gfb-profiles li { display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: start; gap: 15px; padding: 19px 0; border-top: 1px solid #dce3d8; }
         .gfb-profile-icon { width: 48px; height: 48px; border-radius: 50%; background: #e9f1e5; color: #206b49; display: grid; place-items: center; }
-        .gfb-profiles h4 { color: #17392b; font-size: 18px; line-height: 1.25; font-weight: 700; margin: 0 0 5px; }
-        .gfb-profiles p { color: #536057; font-size: 14px; line-height: 1.6; margin: 0; }
-        .gfb-note { color: #536057; font-size: 12px; line-height: 1.55; border-top: 1px solid #dce3d8; padding-top: 16px; margin: 0; }
+        .gfb-profiles h4 { color: #000000; font-size: 18px; line-height: 1.25; font-weight: 700; margin: 0 0 5px; }
+        .gfb-profiles p { color: #000000; font-size: 14px; line-height: 1.6; margin: 0; }
+        .gfb-note { color: #000000; font-size: 12px; line-height: 1.55; border-top: 1px solid #dce3d8; padding-top: 16px; margin: 0; }
         @media (min-width: 992px) { .gfb-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(38px, 5vw, 76px); } }
         @media (max-width: 480px) { .gfb-profiles li { grid-template-columns: 40px minmax(0,1fr); gap: 12px; } .gfb-profile-icon { width: 40px; height: 40px; } .gfb-profile-icon svg { width: 23px; height: 23px; } }
       `}</style>
