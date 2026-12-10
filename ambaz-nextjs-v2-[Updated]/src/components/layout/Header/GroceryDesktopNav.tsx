@@ -39,7 +39,7 @@ export function GroceryDesktopNav() {
   };
 
   return (
-    <nav style={{ display: 'flex', alignItems: 'center', gap: '38px' }}>
+    <nav style={{ display: 'flex', alignItems: 'center', gap: 'clamp(10px, 1.3vw, 22px)' }}>
       {navItems.map((item) => (
         <div
           key={item.id}
@@ -53,7 +53,7 @@ export function GroceryDesktopNav() {
               display: 'flex',
               alignItems: 'center',
               gap: '5px',
-              fontSize: '17px',
+              fontSize: '14px',
               fontWeight: 500,
               color: activeMenu === item.id ? '#1E7A3C' : '#222',
               textDecoration: 'none',
