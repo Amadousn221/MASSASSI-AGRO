@@ -362,3 +362,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Confirmation validée
 - [x] CI 48536074438, 48536074496, 48536074398 SUCCESS ; intégrer migration CLI confirmée.
 - [ ] Journal unifié stock et allocation ; interface et recette post-intégration.
+
+### DEV-07 — Allocation candidate
+- [x] Implémenter journal unifié SQL/API pour réservations, libérations et sorties, avec protections lot/ligne et tests ; migration candidat uniquement.
+- [ ] Valider et intégrer migration CLI après CI verte ; vérifier historique des pertes, puis interface opérateur/client et recette globale. DEV-08 non démarré.

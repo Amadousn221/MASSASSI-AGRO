@@ -134,9 +134,10 @@ try{
  const balances=await stock();
  assert.equal(balances.find(x=>x.receipt_id===first.id).physical_quantity,1);
  assert.equal(balances.reduce((sum,x)=>sum+x.physical_quantity,0),6);
- assert.ok(balances.every(x=>x.available_quantity===undefined&&x.unit_cost_xof===undefined));
+ assert.ok(balances.every(x=>x.available_quantity===x.physical_quantity&&x.reserved_quantity===0&&x.unit_cost_xof===undefined));
  await call(ops,{...loss,quantity:2,request_key:randomUUID()},409);
- const alter=await ops.client.from('stock_losses').update({quantity:0}).eq('id',lossPair[0].body.loss.id);assert.ok(alter.error);
+ const alter=await ops.client.from('stock_events').update({quantity:0}).eq('id',lossPair[0].body.loss.id);assert.ok(alter.error);
+ const oldWrite=await ops.client.from('stock_losses').insert({receipt_id:first.id,quantity:1,reason:'Forbidden old path',request_key:randomUUID()});assert.ok(oldWrite.error);
  for(const user of [finance,admin,customer]){
    await call(user,null,403,'stock-lots');await call(user,loss,403);
    const rows=await user.client.from('stock_lot_balances').select('*');assert.ok(!rows.error);assert.deepEqual(rows.data,[]);
@@ -173,6 +174,7 @@ try{
  assert.equal((await confirm(ops,proposal,200)).body.offer.id,offer.id);
  assert.equal((await confirm(customer,null,200)).body.order,null);
  const accept={resource:'accept',offer_id:offer.id,request_key:randomUUID()};
+ await call(ops,{resource:'stock-event',receipt_id:first.id,order_id:rid,action:'reserve',quantity:1,reason:'Not confirmed',request_key:randomUUID()},409);
  await confirm(ops,accept,403);await confirm(finance,accept,403);
  const concurrent=await Promise.all([confirm(customer,accept,null),confirm(customer,accept,null)]);
  assert.deepEqual(concurrent.map(x=>x.status).sort(),[200,201]);
@@ -180,6 +182,41 @@ try{
  assert.equal(concurrent[1].body.order.id,order.id);
  assert.equal((await confirm(customer,null,200)).body.order.id,order.id);
  await confirm(customer,{...accept,request_key:randomUUID()},409);
+ // Lot and confirmed-line ceilings, across distinct lots.
+ const lot4=balances.find(x=>x.receipt_id!==first.id&&x.physical_quantity===4);
+ assert.ok(lot4);
+ const evt={resource:'stock-event',receipt_id:lot4.receipt_id,order_id:order.id,action:'reserve',quantity:2,reason:'Fixture préparation',request_key:randomUUID()};
+ const other={...evt,receipt_id:first.id,quantity:1,request_key:randomUUID()};
+ await call(customer,evt,403);await call(finance,evt,403);
+ const allocationRace=await Promise.all([call(ops,evt,null),call(ops,other,null)]);
+ assert.deepEqual(allocationRace.map(r=>r.status).sort(),[201,409]);
+ const winner=allocationRace[0].status===201?evt:other;
+ const win=(await call(ops,winner,200)).body.event;
+ assert.equal(win.quantity,winner.quantity);
+ const cancel={...winner,action:'release',quantity:winner.quantity,request_key:randomUUID()};
+ await call(ops,cancel,201);
+ const pairReserve=await Promise.all([call(ops,{...evt,request_key:randomUUID()},null),call(ops,{...evt,request_key:randomUUID()},null)]);
+ assert.deepEqual(pairReserve.map(r=>r.status).sort(),[201,409]);
+ const reserved=await stock();
+ assert.equal(reserved.find(x=>x.receipt_id===lot4.receipt_id).reserved_quantity,2);
+ assert.equal(reserved.find(x=>x.receipt_id===lot4.receipt_id).available_quantity,2);
+ await call(ops,{...loss,receipt_id:lot4.receipt_id,quantity:3,request_key:randomUUID()},409);
+ await call(ops,{...evt,action:'release',quantity:3,request_key:randomUUID()},409);
+ const dispatch={...evt,action:'dispatch',quantity:1,request_key:randomUUID()};
+ const dispatchPair=await Promise.all([call(ops,dispatch,null),call(ops,dispatch,null)]);
+ assert.deepEqual(dispatchPair.map(r=>r.status).sort(),[200,201]);
+ const shipped=(await stock()).find(x=>x.receipt_id===lot4.receipt_id);
+ assert.equal(shipped.physical_quantity,3);assert.equal(shipped.reserved_quantity,1);assert.equal(shipped.available_quantity,2);assert.equal(shipped.dispatched_quantity,1);
+ await call(ops,{...evt,quantity:1,request_key:randomUUID()},409);
+ await call(ops,{...evt,action:'release',quantity:1,request_key:randomUUID()},201);
+ await call(ops,{...evt,quantity:1,request_key:randomUUID()},201);
+ await call(ops,{...evt,action:'dispatch',quantity:1,request_key:randomUUID()},201);
+ const done=(await stock()).find(x=>x.receipt_id===lot4.receipt_id);
+ assert.equal(done.physical_quantity,2);assert.equal(done.reserved_quantity,0);assert.equal(done.dispatched_quantity,2);
+ await call(ops,{...evt,quantity:1,request_key:randomUUID()},409);
+ for(const user of [customer,finance,admin]){const hidden=await user.client.from('stock_events').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
+ const forgedEvent=await ops.client.from('stock_events').insert({receipt_id:first.id,order_id:order.id,action:'reserve',quantity:1,reason:'Forged sequence',request_key:randomUUID(),lot_seq:100});assert.ok(forgedEvent.error);
+ console.log('DEV07 ALLOCATION PASS — confirmed order only, lot/line concurrency, reserve/release/dispatch, immutable ledger and roles');
  const mutationOffer=await ops.client.from('order_offers').update({terms:'forged'}).eq('id',offer.id);assert.ok(mutationOffer.error);
  const forgedOrder=await customer.client.from('confirmed_orders').insert({offer_id:offer.id,customer_id:company,request_key:randomUUID()});assert.ok(forgedOrder.error);
  sql(`update public.customer_memberships set active=false where user_id='${customer.id}' and customer_id='${company}';`);

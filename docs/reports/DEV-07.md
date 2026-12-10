@@ -28,3 +28,6 @@ ADR-010 : offre opérateur sur demande, prix par conditionnement explicite, frai
 
 ## Confirmation validée
 CI 48536074438/job 149115661373 SUCCESS : offre, calcul, acceptation explicite, rejeu concurrent, révocation et régressions. CI 48536074496 et 48536074398 SUCCESS. Migration CLI supabase/migrations/20261210113046_order_confirmations.sql intégrée, SHA blob identique au brouillon. Nouvelle CI post-intégration requise. Pas d'interface de confirmation ni de réservation validée.
+
+## Allocation candidate
+Confirmation validée et migration intégrée au commit da17d791. Nouveau candidat stock_allocation : journal unique et immuable pour pertes, réserve, libération, sortie ; anciennes pertes conservées et plus modifiables par API. Unicité des séquences lot et ligne confirmée, plafonds croisés, motif, retry et RLS opérations AAL2. Projection stock-lots enrichie physique/réservé/disponible interne/sorti. API stock-event, pas d'interface ni disponibilité publique. Tests de concurrence lot/ligne, même clé, refus perte sur réserve, sortie partielle et plafond après sortie, rôle et immutabilité. Recette en attente, aucune migration candidat intégrée avant PASS. Limite : allocation manuelle, sans annulation/retour ni règles FEFO. Aucun fichier accueil modifié.

@@ -72,6 +72,27 @@ jobs:
         run: |
           test -f supabase/migrations/20261210113046_order_confirmations.sql
           cmp docs/drafts/DEV-07-order-confirmations.sql supabase/migrations/20261210113046_order_confirmations.sql
+      - name: Generate DEV-07 allocation migration candidate
+        if: github.ref_name == 'dev-07-procurement'
+        run: |
+          supabase migration new --help
+          supabase migration new stock_allocation
+          migration=$(find supabase/migrations -name '*_stock_allocation.sql')
+          test -n "$migration"
+          cp docs/drafts/DEV-07-stock-allocation.sql "$migration"
+          mkdir -p "$RUNNER_TEMP/massassi-dev07-allocation"
+          cp "$migration" "$RUNNER_TEMP/massassi-dev07-allocation/"
+          echo "MIGRATION_FILE=$migration"
+          echo DEV07_ALLOCATION_EXPORT_BEGIN
+          base64 -w 120 "$migration"
+          echo DEV07_ALLOCATION_EXPORT_END
+      - name: Save DEV-07 allocation migration candidate
+        if: github.ref_name == 'dev-07-procurement'
+        uses: actions/upload-artifact@v4
+        with:
+          name: massassi-dev07-allocation
+          path: ${{ runner.temp }}/massassi-dev07-allocation/
+          if-no-files-found: error
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci

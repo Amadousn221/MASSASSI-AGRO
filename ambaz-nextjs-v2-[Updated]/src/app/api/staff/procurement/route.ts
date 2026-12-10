@@ -5,6 +5,7 @@ export const dynamic='force-dynamic';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const supplierFields='id,code,business_name,active,created_at';
 const lossFields='id,receipt_id,quantity,reason,loss_seq,cumulative_loss,request_key,created_at';
+const eventFields='id,receipt_id,order_id,packaging_id,action,quantity,reason,lot_seq,line_seq,request_key,created_at';
 const purchaseFields='id,intention_id,supplier_id,packaging_id,packaging_label,unit_code,pack_quantity,quantity,unit_cost_xof,total_cost_xof,external_reference,request_key,created_at';
 const receiptFields='id,purchase_id,accepted_quantity,rejected_quantity,rejection_reason,receipt_seq,cumulative_accounted,request_key,created_at';
 const intentionFields='id,supplier_id,packaging_id,quantity,proposed_unit_cost_xof,estimated_cost_xof,currency,status,request_key,created_at';
@@ -29,10 +30,10 @@ export async function GET(request:Request){
       if(!/^[1-9][0-9]{0,4}$/.test(rawPage)||! /^[1-9][0-9]{0,2}$/.test(rawLimit))return response({status:'invalid'},400);
       const page=Number(rawPage),limit=Number(rawLimit),packaging=params.get('packaging');
       if(page>10000||limit>100||(packaging!==null&&!uuid.test(packaging)))return response({status:'invalid'},400);
-      let query=auth.client.from('stock_lot_balances').select('receipt_id,purchase_id,packaging_id,packaging_label,unit_code,pack_quantity,accepted_quantity,lost_quantity,physical_quantity,created_at',{count:'exact'});
+      let query=auth.client.from('stock_lot_balances').select('receipt_id,purchase_id,packaging_id,packaging_label,unit_code,pack_quantity,accepted_quantity,lost_quantity,physical_quantity,created_at,reserved_quantity,available_quantity,dispatched_quantity',{count:'exact'});
       if(packaging)query=query.eq('packaging_id',packaging);
       const result=await query.order('created_at',{ascending:false}).order('receipt_id').range((page-1)*limit,page*limit-1);
-      return result.error||!result.data||result.count===null?response({status:'unavailable'},503):response({source:'receipts_minus_losses',stock_lots:result.data,pagination:{page,limit,total:result.count}},200);
+      return result.error||!result.data||result.count===null?response({status:'unavailable'},503):response({source:'inventory_ledger',stock_lots:result.data,pagination:{page,limit,total:result.count}},200);
     }
     if(resource==='received-lots'){
       // Read-only receipt origins; NOT physical or available inventory.
@@ -86,16 +87,27 @@ export async function POST(request:Request){
     const raw=await request.text();if(raw.length>8192)return response({status:'invalid'},413);
     let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
     if(!body||typeof body!=='object')return response({status:'invalid'},400);
-    if(body.resource==='stock-loss'){
-      if(Object.keys(body).length!==5||![body.receipt_id,body.request_key].every(x=>typeof x==='string'&&uuid.test(x))||
+    if(body.resource==='stock-loss'||body.resource==='stock-event'){
+      const loss=body.resource==='stock-loss';
+      if(Object.keys(body).length!==(loss?5:7)||![body.receipt_id,body.request_key].every(x=>typeof x==='string'&&uuid.test(x))||
         !Number.isSafeInteger(body.quantity)||body.quantity<1||body.quantity>999999||
-        typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300)return response({status:'invalid'},400);
-      const payload={receipt_id:body.receipt_id,quantity:body.quantity,reason:body.reason.trim(),request_key:body.request_key};
-      const existing=()=>auth.client.from('stock_losses').select(lossFields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle();
-      const replay=(row:Record<string,unknown>)=>Object.entries(payload).every(([k,v])=>row[k]===v)?response({loss:row,replayed:true},200):response({status:'idempotency_conflict'},409);
+        typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300||
+        (!loss&&(typeof body.order_id!=='string'||!uuid.test(body.order_id)||!['reserve','release','dispatch'].includes(body.action))))return response({status:'invalid'},400);
+      const payload={receipt_id:body.receipt_id,order_id:loss?null:body.order_id,action:loss?'loss':body.action,quantity:body.quantity,reason:body.reason.trim(),request_key:body.request_key};
+      const key=loss?'loss':'event';
+      // A pre-migration key must never create a second loss or a different event.
+      const historical=await auth.client.from('stock_losses').select(lossFields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle();
+      if(historical.error)return response({status:'unavailable'},503);
+      if(historical.data){
+        const old=historical.data;
+        return loss&&old.receipt_id===payload.receipt_id&&old.quantity===payload.quantity&&old.reason===payload.reason
+          ?response({loss:old,replayed:true},200):response({status:'idempotency_conflict'},409);
+      }
+      const existing=()=>auth.client.from('stock_events').select(eventFields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle();
+      const replay=(row:Record<string,unknown>)=>Object.entries(payload).every(([k,v])=>row[k]===v)?response({[key]:row,replayed:true},200):response({status:'idempotency_conflict'},409);
       const previous=await existing();if(previous.error)return response({status:'unavailable'},503);if(previous.data)return replay(previous.data);
-      const result=await auth.client.from('stock_losses').insert(payload).select(lossFields).single();
-      if(!result.error&&result.data)return response({loss:result.data,replayed:false},201);
+      const result=await auth.client.from('stock_events').insert(payload).select(eventFields).single();
+      if(!result.error&&result.data)return response({[key]:result.data,replayed:false},201);
       const raced=await existing();if(!raced.error&&raced.data)return replay(raced.data);
       if(result.error?.code==='42501')return response({status:'forbidden'},403);
       if(['22023','23505','23503','23514'].includes(result.error?.code??''))return response({status:'stock_conflict'},409);
