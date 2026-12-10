@@ -26,10 +26,10 @@ export default function GroceryShopPage() {
         <NutritionHero professional showLocalPhoto={process.env.NODE_ENV === 'development'} />
         <GroceryFeatures />
         <GroceryIntroduction />
-        <GroceryValuePromise />
         <GroceryFeaturedProducts />
         <GroceryFullBanner />
         <GroceryOrderProcess />
+        <GroceryValuePromise />
         <GroceryProfessionalCTA />
         <GroceryShopFAQ />
 
