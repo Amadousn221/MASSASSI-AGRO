@@ -1,0 +1,92 @@
+name: DEV-03 local database
+on:
+  push:
+    branches: [dev-03-local]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MASSASSI_DISPOSABLE_LOCAL: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Install isolated Supabase CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/massassi-cli" --no-save --package-lock=false supabase@3.1.0
+          echo "$RUNNER_TEMP/massassi-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Check CLI and generate local files
+        run: |
+          supabase --version
+          supabase init --help
+          supabase migration new --help
+          supabase start --help
+          supabase db reset --help
+          test ! -e supabase/.temp/project-ref
+          if [ ! -f supabase/config.toml ]; then
+            supabase init
+            supabase migration new identity_catalogue
+            migration=$(find supabase/migrations -maxdepth 1 -name '*_identity_catalogue.sql')
+            test -n "$migration"
+            sed '/^-- DRAFT ONLY/d' docs/drafts/DEV-03-identity.sql > "$migration"
+            python3 - <<'PY'
+          import pathlib,re,tomllib
+          p=pathlib.Path('supabase/config.toml')
+          s=p.read_text()
+          s,n=re.subn(r'(?m)^enable_signup\s*=\s*true\s*$', 'enable_signup = false',s)
+          s=re.sub(r'(?m)^enable_anonymous_sign_ins\s*=\s*true\s*$', 'enable_anonymous_sign_ins = false',s)
+          data=tomllib.loads(s)
+          assert data['auth']['enable_signup'] is False
+          assert data['auth']['enable_anonymous_sign_ins'] is False
+          p.write_text(s)
+          PY
+          fi
+          test -f supabase/config.toml
+          test -n "$(find supabase/migrations -name '*_identity_catalogue.sql')"
+          mkdir -p "$RUNNER_TEMP/massassi-generated"
+          cp supabase/config.toml "$RUNNER_TEMP/massassi-generated/"
+          cp supabase/migrations/*_identity_catalogue.sql "$RUNNER_TEMP/massassi-generated/"
+          echo CONFIG_EXPORT_BEGIN
+          base64 -w 120 supabase/config.toml
+          echo CONFIG_EXPORT_END
+          migration=$(find supabase/migrations -name '*_identity_catalogue.sql')
+          echo "MIGRATION_FILE=$migration"
+          echo MIGRATION_EXPORT_BEGIN
+          base64 -w 120 "$migration"
+          echo MIGRATION_EXPORT_END
+      - name: Save generated local configuration
+        uses: actions/upload-artifact@v4
+        with:
+          name: massassi-dev03-generated
+          path: ${{ runner.temp }}/massassi-generated/
+          if-no-files-found: error
+      - name: Start disposable loopback-only Supabase
+        run: |
+          docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
+          supabase start --network-id massassi-ci > "$RUNNER_TEMP/massassi-start.log" 2>&1
+          supabase status -o json > "$RUNNER_TEMP/massassi-status.json"
+          chmod 600 "$RUNNER_TEMP/massassi-status.json"
+      - name: Reset fresh local database and verify migration list
+        run: |
+          supabase db reset --local
+          supabase migration list --local
+      - name: Verify real Auth and Data API isolation
+        run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
+      - name: Local database advisors
+        run: |
+          supabase db advisors --help
+          supabase db advisors --local
+      - name: Stop disposable stack
+        if: always()
+        run: |
+          if command -v supabase >/dev/null && test -f supabase/config.toml; then supabase stop --no-backup; fi
+          docker network rm massassi-ci 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/massassi-status.json" "$RUNNER_TEMP/massassi-start.log"

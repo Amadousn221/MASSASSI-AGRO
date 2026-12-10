@@ -1,0 +1,127 @@
+// Only for a disposable local Supabase stack. No cloud credentials.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+
+const status = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const base = status.API_URL;
+const dbUrl = status.DB_URL;
+const anonKey = status.ANON_KEY;
+const serviceKey = status.SERVICE_ROLE_KEY;
+function local(value, protocol) {
+  const url = new URL(value);
+  assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname));
+  assert.ok(protocol.includes(url.protocol));
+}
+local(base, ['http:']);
+local(dbUrl, ['postgresql:', 'postgres:']);
+assert.ok(anonKey && serviceKey);
+assert.equal(process.env.MASSASSI_DISPOSABLE_LOCAL, '1', 'Disposable CI only');
+
+const pass = (name) => console.log('PASS ' + name);
+async function req(path, { key = anonKey, token = key, method = 'GET', body, schema } = {}) {
+  const res = await fetch(base + path, {
+    method,
+    headers: { apikey: key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', ...(schema ? { 'Accept-Profile': schema, 'Content-Profile': schema } : {}) },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const text = await res.text();
+  let data;
+  try { data = JSON.parse(text); } catch { data = null; }
+  return { code: res.status, data };
+}
+const success = (r, name) => { assert.ok(r.code >= 200 && r.code < 300, name + ': HTTP ' + r.code); return r.data; };
+const deny = (r, name) => assert.ok([400,401,403,404,406].includes(r.code), name + ': HTTP ' + r.code);
+const select = async (table, token, query = 'select=*') => success(await req('/rest/v1/' + table + '?' + query, { token }), table);
+const sql = (text) => execFileSync('psql', ['-X','-q','-v','ON_ERROR_STOP=1',dbUrl], { input: text, stdio: ['pipe','pipe','pipe'] }).toString();
+const uuid = (id) => { assert.match(id, /^[0-9a-f-]{36}$/i); return id; };
+const password = 'Local-test-' + randomBytes(20).toString('hex');
+const users = {};
+for (const label of ['a','b','none','staff']) {
+  const email = 'massassi-' + label + '@example.invalid';
+  const result = success(await req('/auth/v1/admin/users', {key:serviceKey,method:'POST',body:{email,password,email_confirm:true,user_metadata:{role:'admin'}}}), 'create synthetic ' + label);
+  const id = uuid(result.id ?? result.user?.id);
+  const session = success(await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}}), 'sign in ' + label);
+  assert.ok(session.access_token);
+  users[label] = {id,token:session.access_token};
+}
+const A='10000000-0000-4000-8000-000000000001', B='10000000-0000-4000-8000-000000000002';
+const C='20000000-0000-4000-8000-000000000001', H='20000000-0000-4000-8000-000000000002';
+sql(`begin;
+insert into public.profiles(id,display_name,active) values ('${users.a.id}','Test A',true),('${users.b.id}','Test B',true),('${users.staff.id}','Test staff',true);
+insert into public.customers(id,business_name,segment,active) values ('${A}','Test A','grossiste',true),('${B}','Test B','revendeur_detaillant',true);
+insert into public.customer_memberships(customer_id,user_id,active) values ('${A}','${users.a.id}',true),('${B}','${users.b.id}',true);
+insert into private.staff_roles(user_id,role,active) values ('${users.staff.id}','admin',true);
+insert into public.catalog_categories(id,slug,name,published) values ('${C}','test-public','Public',true),('${H}','test-hidden','Masqué',false);
+insert into public.catalog_products(category_id,sku,slug,name,published) values ('${C}','TEST-1','test-public','Public',true),('${C}','TEST-2','test-draft','Brouillon',false),('${H}','TEST-3','test-parent-hidden','Parent masqué',true);
+commit;`);
+const a=users.a.token,b=users.b.token;
+const ids = (rows) => rows.map(r=>r.id).sort();
+for (const token of [anonKey,a,b]) {
+  assert.deepEqual((await select('catalog_categories',token)).map(r=>r.slug),['test-public']);
+  assert.deepEqual((await select('catalog_products',token)).map(r=>r.sku),['TEST-1']);
+}
+pass('RLS01/12 published catalogue including hidden parent');
+for (const table of ['profiles','customers','customer_memberships']) deny(await req('/rest/v1/'+table),'anonymous '+table);
+pass('RLS02 anonymous private data denied');
+assert.deepEqual(ids(await select('profiles',a)),[users.a.id]);
+assert.deepEqual(ids(await select('customers',a)),[A]);
+assert.deepEqual(await select('customers',a,'select=*&id=eq.'+B),[]);
+assert.deepEqual(await select('profiles',a,'select=*&id=eq.'+users.b.id),[]);
+assert.deepEqual(await select('customer_memberships',a,'select=*&user_id=eq.'+users.b.id),[]);
+pass('RLS03/04 customer A isolation');
+assert.deepEqual(ids(await select('customers',b)),[B]);
+assert.deepEqual(await select('customers',b,'select=*&id=eq.'+A),[]);
+pass('RLS05 customer B isolation');
+assert.deepEqual(await select('customers',users.none.token),[]);
+assert.deepEqual(await select('profiles',users.none.token),[]);
+pass('RLS06 unprovisioned account');
+for (const [table,method,body,filter] of [
+  ['customers','PATCH',{segment:'grand_acheteur'},'id=eq.'+A],
+  ['profiles','PATCH',{active:false},'id=eq.'+users.a.id],
+  ['customer_memberships','POST',{customer_id:B,user_id:users.a.id,active:true},''],
+  ['customer_memberships','PATCH',{active:true},'user_id=eq.'+users.a.id],
+  ['profiles','DELETE',undefined,'id=eq.'+users.a.id],
+]) deny(await req('/rest/v1/'+table+'?'+filter,{token:a,method,body}),'direct write '+table);
+for(const token of [anonKey,a,users.staff.token]) deny(await req('/rest/v1/catalog_categories',{token,method:'POST',body:{slug:'forbidden',name:'Denied',published:true}}),'catalogue write');
+pass('RLS09/10/11 writes denied');
+assert.deepEqual(await select('customers',users.staff.token),[]);
+assert.deepEqual(await select('customers',a,'select=*&id=eq.'+B),[]);
+pass('RLS13/14 staff and self-declared admin metadata do not bypass');
+for (const token of [anonKey,a,users.staff.token]) deny(await req('/rest/v1/staff_roles',{token,schema:'private'}),'private roles');
+pass('RLS15 private roles not exposed');
+sql(`update public.customer_memberships set active=false where user_id='${users.a.id}';`);
+assert.deepEqual(await select('customers',a),[]);
+pass('RLS07/AUTH04 old JWT membership revocation');
+sql(`update public.customer_memberships set active=true where user_id='${users.a.id}'; update public.profiles set active=false where id='${users.a.id}';`);
+for(const table of ['profiles','customers','customer_memberships']) assert.deepEqual(await select(table,a),[]);
+pass('RLS08 profile disabled');
+sql(`do $test$ begin
+  begin insert into public.catalog_products(category_id,sku,slug,name) values ('${C}','TEST-1','test-duplicate','Duplicate'); raise exception 'missing unique'; exception when unique_violation then null; end;
+  begin insert into public.catalog_products(category_id,sku,slug,name) values ('${C}','TEST-4','test-public','Duplicate'); raise exception 'missing unique slug'; exception when unique_violation then null; end;
+  begin insert into public.catalog_products(category_id,sku,slug,name) values ('30000000-0000-4000-8000-000000000001','TEST-4','test-fk','Invalid FK'); raise exception 'missing fk'; exception when foreign_key_violation then null; end;
+  begin insert into public.customers(business_name,segment) values ('Invalid','admin'); raise exception 'missing segment check'; exception when check_violation then null; end;
+  begin delete from public.profiles where id='${users.a.id}'; raise exception 'missing restrict'; exception when foreign_key_violation then null; end;
+end $test$;`);
+pass('RLS16/17 constraints and restrict');
+sql(`do $test$ declare t text; r text; op text; begin
+  foreach t in array array['profiles','customers','customer_memberships','catalog_categories','catalog_products'] loop
+    if not exists(select 1 from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relname=t and c.relrowsecurity) then raise exception 'RLS missing %',t; end if;
+    foreach r in array array['anon','authenticated'] loop
+      foreach op in array array['INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER'] loop
+        if has_table_privilege(r,'public.'||t,op) then raise exception 'unexpected grant % % %',r,t,op; end if;
+      end loop;
+    end loop;
+  end loop;
+  if has_schema_privilege('anon','private','USAGE') or has_schema_privilege('authenticated','private','USAGE') then raise exception 'private schema grant'; end if;
+end $test$;`);
+pass('RLS18 actual grants and policies');
+deny(await req('/auth/v1/signup',{method:'POST',body:{email:'forbidden@example.invalid',password}}),'public signup');
+deny(await req('/auth/v1/signup',{method:'POST',body:{}}),'anonymous signup');
+pass('AUTH07 signup disabled');
+const pieces=a.split('.');const tampered=pieces[0]+'.'+Buffer.from(JSON.stringify({...JSON.parse(Buffer.from(pieces[1],'base64url').toString()),sub:users.b.id})).toString('base64url')+'.'+pieces[2];
+deny(await req('/rest/v1/customers',{token:tampered}),'tampered JWT');
+pass('AUTH03 forged JWT rejected by Data API');
+console.log('DEV03 LOCAL DATA API PASS — no application SSR tests yet');

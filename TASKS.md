@@ -3,8 +3,8 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-02 ; GO PO 2026-12-09. Branche de travail : dev-02-ambaz. Prototype indépendant dev-02-minimal archivé, non fusionné.
-- Lots validés : 1/12. DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
+- Lot actif : DEV-03 ; GO PO 2026-12-10. Branche de travail : dev-03-local. Prototype indépendant dev-02-minimal archivé, non fusionné.
+- Lots validés : 2/12 (DEV-01 et DEV-02, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
 - Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
@@ -17,8 +17,8 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 |---|---|---|---|
 | DEV-00 | Cadrage MVP et décisions techniques | Aucune | BLOQUÉ |
 | DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | VALIDÉ |
-| DEV-02 | Design system et interfaces de référence | DEV-01 | EN COURS |
-| DEV-03 | Données, identité et permissions | DEV-02 | À FAIRE |
+| DEV-02 | Design system et interfaces de référence | DEV-01 | VALIDÉ |
+| DEV-03 | Données, identité et permissions | DEV-02 | EN COURS |
 | DEV-04 | Site public | DEV-03 | À FAIRE |
 | DEV-05 | Catalogue et référentiels | DEV-04 | À FAIRE |
 | DEV-06 | Espace client et commandes | DEV-05 | À FAIRE |
@@ -221,3 +221,10 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - Corrections des 31 erreurs du dernier rapport sur 22 fichiers Ambaz existants : commits bc29919, 76050d4, 8246e92 ; résultat final de la CI 48502305474 à confirmer. Aucun changement de règles ESLint.
 - ADR-002 proposé : application cible Ambaz directement exécutable, socle racine temporaire, convergence avant intégration fonctionnelle DEV-03. README et lanceur local Windows ajoutés ; lanceur non testé sur Windows.
 - DEV-03A reste préparé séparément, aucune migration appliquée.
+
+### GO DEV-03 — 2026-12-10
+- [x] DEV-02 validé avec réserves : CI 48502563098 PASS, 0 erreur ESLint (25 avertissements), build/smoke, 28 contrôles responsive, 4 parcours navigateur, audit 0 vulnérabilité connue. Finitions, licence, Windows/appareils physiques et anciennes démos non recettées reportés ; NO GO production.
+- [x] Reprendre les trois documents préparatoires DEV-03A et adopter Ambaz comme cible unique de développement (ADR-002).
+- [x] Ajouter workflow de génération CLI et recette isolée Supabase locale : identité, catalogue et refus d'écriture. Tests non encore vérifiés.
+- [ ] Récupérer config et migration générées et vérifiées ; intégrer avec noms CLI authentiques. Aucun cloud.
+- [ ] Intégrer SDK SSR épinglés, contrôles session/membership, formulaires Ambaz, tests auth applicatifs, advisors et rollback ; pas de production.

@@ -1,5 +1,5 @@
 # ADR-002 — Application cible Ambaz et convergence du socle
-Date : 2026-12-10 | Statut : PROPOSÉ, à valider par le PO avant convergence définitive.
+Date : 2026-12-10 | Statut : ACCEPTÉ POUR DEV-03 (GO PO 2026-12-10). Convergence définitive à vérifier avant retrait du socle historique.
 
 ## Constat
 Le dépôt contient deux applications Next.js indépendantes. La racine (pnpm) est le socle technique DEV-01 et possède les contrôles de qualité, mais ne contient pas l'interface retenue. Le dossier ambaz-nextjs-v2-[Updated] (npm) contient le template adapté, ses composants, ses routes et sa CI propre. Le PO demande explicitement de réutiliser Ambaz sans recréer les composants. La branche dev-02-minimal reste archivée.
@@ -19,3 +19,5 @@ Les nouveaux services domaine, accès SQL, tests et fichiers de configuration so
 - Vérification des licences, secrets, données fictives, accès réseau et configuration.
 - CI verte sur l'application cible ; une seule source de vérité produit.
 - Validation du PO ; ne pas présenter la proposition comme une clôture DEV-02.
+
+Décision d'exécution : conserver Ambaz dans son dossier actuel, éviter le déplacement et la duplication de composants. Supabase versionné à la racine du dépôt, application et SDK dans Ambaz uniquement ; socle historique non supprimé. npm ci reste le mode reproductible du template.

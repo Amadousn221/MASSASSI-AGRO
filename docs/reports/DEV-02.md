@@ -44,3 +44,6 @@ CI 48500950796 (a275159850b944a1c96b7565162d368d194a7976), job 148994833448 : np
 
 ## Clôture technique — suite
 Corrections dans 22 fichiers existants des défauts signalés par ESLint (31 erreurs restantes au run 48500950796). Accordéons : visibilité sans mesure DOM pendant le rendu (animations de hauteur simplifiées). Galeries : gestion overflow dans effet, restauration ; onglets : reset au changement utilisateur ; comparaison/favoris : abonnements Zustand et index borné ; compte à rebours : initialisation déterministe. Aucune règle désactivée, aucun nouveau composant graphique. CI 48502305474 à confirmer. Les démos hors Grocery sont corrigées pour lint mais non recettées fonctionnellement. ADR-002 proposé et README clarifié : Ambaz directement exécutable, socle racine non supprimé, convergence à valider. Lanceur Windows non testé localement. Pas de fusion ni déploiement. DEV-03 reste en préparation.
+
+## Clôture avec GO PO — 2026-12-10
+CI 48502563098, commit cf7b36f, job 149000232586 : SUCCESS ; lint 0 erreur / 25 avertissements ; build, smoke, 28 checks responsive, 4 parcours navigateur, audit 0 vulnérabilité connue PASS. GO PO pour DEV-03. DEV-02 validé pour poursuite du développement, non pour production. Licence, finitions, Windows/appareils physiques et audits exhaustifs restent ouverts. Aucune fusion main.
