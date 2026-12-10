@@ -384,3 +384,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Intentions et mouvements candidats
 - [x] Formulaire intention depuis fournisseur actif et conditionnement publié ; coût estimé facultatif. Formulaire mouvement sur lot et commande confirmée compatible, réutilise journal et contrôle de rejeu existants.
 - [ ] Confirmer CI précédente et CI combinée, puis liste historique des mouvements et interface offres/acceptation. Sélection limitée aux 100 premières références et 100 dernières commandes ; pas de FIFO/FEFO automatique. Pas de DEV-08.
+
+### DEV-07 — Correctif de recette achats
+- [x] CI socle/Ambaz vertes sur 7100718 et 92cce2a ; CI DB 48544744757 et 48545269862 en échec sur le scénario navigateur achat. L'intention noCost avait déjà été transformée en rejectBuy : unicité intention/achat attendue.
+- [x] Utiliser l'intention fraîche créée dans le parcours navigateur, exposer recorded_purchase_id sur la liste interne et remplacer l'action par « Déjà enregistré » si achat existant ; assertion HTTP explicite.
+- [ ] Confirmer nouvelle CI complète ; aucun GO production. PO délègue les décisions techniques et la poursuite des lots, sans autoriser dépenses, cloud ou déploiement implicites.

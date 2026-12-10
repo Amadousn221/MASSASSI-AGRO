@@ -93,7 +93,11 @@ export async function GET(request:Request){
       const suppliers=await auth.client.from('suppliers').select('id,code,business_name').eq('active',true).order('code').limit(100);
       const packagings=await auth.client.from('catalog_packagings').select('id,label,code,unit_code,quantity,catalog_products!inner(name)').eq('published',true).neq('availability','indisponible').order('label').order('id').limit(100);
       if(suppliers.error||!suppliers.data||packagings.error||!packagings.data)return response({status:'unavailable'},503);
-      return response({actor_id:auth.user.id,intentions:result.data,supplier_options:suppliers.data,packaging_options:packagings.data},200);
+      const ids=result.data.map(row=>row.id);
+      const purchases=ids.length?await auth.client.from('recorded_purchases').select('id,intention_id').in('intention_id',ids):{data:[],error:null};
+      if(purchases.error||!purchases.data)return response({status:'unavailable'},503);
+      const purchaseByIntention=new Map(purchases.data.map(row=>[row.intention_id,row.id]));
+      return response({actor_id:auth.user.id,intentions:result.data.map(row=>({...row,recorded_purchase_id:purchaseByIntention.get(row.id)??null})),supplier_options:suppliers.data,packaging_options:packagings.data},200);
     }
     return response({status:'invalid'},400);
   }catch{return response({status:'unavailable'},503);}
