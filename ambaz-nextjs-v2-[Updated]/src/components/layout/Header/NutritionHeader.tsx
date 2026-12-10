@@ -65,7 +65,7 @@ export function NutritionHeader({ professional = false }: { professional?: boole
               <IconMenu />
             </button>
             <div className="nutrition-logo-desktop">
-              <Logo href={professional ? "/grocery/design-home-v2" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
+              <Logo href={professional ? "/home/grocery-shop" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
             </div>
             <div className="nutrition-desktop-nav-wrapper" style={{ marginLeft: '28px' }}>
               <NutritionDesktopNav professional={professional} />
@@ -74,7 +74,7 @@ export function NutritionHeader({ professional = false }: { professional?: boole
 
           {/* Mobile-only centered logo */}
           <div className="nutrition-logo-mobile">
-            <Logo href={professional ? "/grocery/design-home-v2" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
+            <Logo href={professional ? "/home/grocery-shop" : "/home/nutrition-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
           </div>
 
           {/* Right cluster: Action icons */}

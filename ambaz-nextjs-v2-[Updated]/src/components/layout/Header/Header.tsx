@@ -54,7 +54,7 @@ export function Header() {
   const pathname = usePathname();
   const { openMobileMenu } = useUIStore();
 
-  if (pathname === '/grocery/design-home-v2') {
+  if (pathname === '/grocery/design-home-v2' || pathname === '/home/grocery-shop' || pathname === '/') {
     return <NutritionHeader professional />;
   }
 

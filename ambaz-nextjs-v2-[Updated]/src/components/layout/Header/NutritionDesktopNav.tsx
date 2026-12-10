@@ -29,7 +29,7 @@ export function NutritionDesktopNav({ professional = false }: { professional?: b
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
   const navItems = professional
-    ? (professionalNavigation as NavigationItem[]).filter(item => !['nav-cart', 'nav-account'].includes(item.id)).map(item => item.id === 'nav-home' ? { ...item, href: '/grocery/design-home-v2' } : item)
+    ? (professionalNavigation as NavigationItem[]).filter(item => !['nav-cart', 'nav-account'].includes(item.id))
     : navigationData as NavigationItem[];
 
   const handleMouseEnter = (id: string) => {

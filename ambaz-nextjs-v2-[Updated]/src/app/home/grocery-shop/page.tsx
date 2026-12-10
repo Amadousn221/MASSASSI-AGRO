@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { HomepageEntrance } from '@/components/shared/HomepageEntrance';
 import dynamic from 'next/dynamic';
 
-const GroceryHero = dynamic(() => import('@/features/grocery-shop/components/GroceryHero').then((m) => ({ default: m.GroceryHero })));
+import { NutritionHero } from '@/features/nutrition/components/NutritionHero';
 const GroceryCategories = dynamic(() => import('@/features/grocery-shop/components/GroceryCategories').then((m) => ({ default: m.GroceryCategories })));
 const GroceryFeatures = dynamic(() => import('@/features/grocery-shop/components/GroceryFeatures').then((m) => ({ default: m.GroceryFeatures })));
 
@@ -19,7 +19,7 @@ export default function GroceryShopPage() {
   return (
     <HomepageEntrance>
       <div className="grocery-sections">
-        <GroceryHero />
+        <NutritionHero professional showLocalPhoto={process.env.NODE_ENV === 'development'} />
         <GroceryCategories />
         <GroceryFeatures />
         <GroceryFullBanner />
@@ -28,7 +28,7 @@ export default function GroceryShopPage() {
         <style>{`
           /* Spacing reduced for the professional storefront. */
           .grocery-sections {
-            padding-top: 24px;
+            padding-top: 0;
             padding-bottom: 48px;
           }
           .grocery-sections > * + * {

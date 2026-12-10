@@ -93,7 +93,7 @@ const professionalSlides = [
   },
 ];
 
-export function NutritionHero({ professional = false }: { professional?: boolean } = {}) {
+export function NutritionHero({ professional = false, showLocalPhoto = false }: { professional?: boolean; showLocalPhoto?: boolean } = {}) {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [animKey, setAnimKey] = useState(0);
@@ -120,14 +120,14 @@ export function NutritionHero({ professional = false }: { professional?: boolean
             <SwiperSlide key={slide.id}>
               <div className="nh-slide">
                 <div className={professional && i === 0 ? 'nh-slide-image massassi-photo' : 'nh-slide-image'}>
-                  <Image
+                  {(!professional || (showLocalPhoto && i === 0)) && <Image
                     src={slide.image}
                     alt={professional && i === 0 ? 'Commerçante parmi des régimes de bananes' : professional ? '' : [...slide.titleLinesA, ...slide.titleLinesB].join(' ')}
                     fill
                     style={{ objectFit: 'cover', objectPosition: 'center right' }}
                     sizes="100vw"
                     priority={i === 0}
-                  />
+                  />}
                 </div>
 
                 <div className="nh-slide-content container-main">
@@ -367,6 +367,7 @@ export function NutritionHero({ professional = false }: { professional?: boolean
         .nh-dot.is-active { border-color: rgb(140, 255, 100); }
         .nh-dot.is-active span { background: rgb(140, 255, 100); transform: scale(0.85); }
 
+        .massassi-hero-v2 .nh-slide-image { background: #14291e; }
         .massassi-hero-v2 .massassi-photo::after {
           content: '';
           position: absolute;

@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function DesignHomeV2Page() {
-  return <NutritionHero professional />;
+  return <NutritionHero professional showLocalPhoto />;
 }
