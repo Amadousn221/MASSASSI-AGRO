@@ -23,7 +23,7 @@ export default function GroceryShopPage() {
       <div className="grocery-sections">
         <NutritionHero professional showLocalPhoto={process.env.NODE_ENV === 'development'} />
         <GroceryFeatures />
-        <GroceryIntroduction showLocalPhoto={process.env.NODE_ENV === 'development'} />
+        <GroceryIntroduction />
         <GroceryCategories />
         <GroceryFullBanner />
         <GroceryShopFAQ />
