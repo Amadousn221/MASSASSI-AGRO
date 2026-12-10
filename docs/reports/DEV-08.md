@@ -49,3 +49,6 @@ Projection customer_delivery_tracking avec RLS sur appartenance active au client
 
 ## Correctif DEV-08F
 CI Ambaz 48585819152/job 149291817756 : TS18047 dans le contrôle de correspondance du manifeste à l'offre (offre potentiellement null dans callback). Correction par variable locale unknown, garde Array.isArray et correspondance des lignes maintenue, aucun cast non-null ni suppression de contrôle. CI à rejouer.
+
+## Validation DEV-08F
+CI 48586344665/job 149293747300, 48586344574, 48586344483 SUCCESS. DEV08 CUSTOMER TRACKING PASS, régressions livraison et navigateur. Export CLI vérifié octet pour octet, migration 20261210155626_customer_delivery_tracking.sql intégrée. Recette post-intégration et revue sécurité finale restent requises. Pas de clôture avec reliquats, retours non implémentés, tests supplémentaires concurrence avant pilote. Aucun déploiement.

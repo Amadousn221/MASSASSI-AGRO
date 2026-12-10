@@ -45,6 +45,7 @@ try{
   if(expected!==null)assert.equal(r.status,expected,resource);assert.match(r.headers.get('cache-control')??'',/no-store/);return {status:r.status,body:await r.json()};
  }
  await call(null,null,401);await call(ops,null,403);await call(finance,null,403);
+ if(process.env.MASSASSI_FINANCE_ENABLED==='1'){const aal1=await finance.client.from('finance_order_balances').select('*');assert.ok(!aal1.error);assert.deepEqual(aal1.data,[]);}
  await elevate(ops);await elevate(finance);await elevate(admin);await elevate(customer);
  for(const user of [finance,admin,customer]){await call(user,null,403);await call(user,null,403,'intentions');}
  const supplier={resource:'supplier',code:'CI_SUPPLIER',business_name:'Fournisseur fictif DEV07'};
@@ -678,6 +679,39 @@ try{
    console.log('DEV08 ASSIGNMENT CHANGES PASS — atomic predecessor, move/withdraw, restore, replay, immutable history, no stock mutation');
    console.log('DEV08 LOGISTICS UI PASS — zone, draft run, confirmed order assignment, mobile, role isolation');
    console.log('DEV08 PLANNING PASS — zones, draft windows, confirmed-only assignment, concurrency, retry, role isolation, no stock mutation');
+ }
+ if(process.env.MASSASSI_FINANCE_ENABLED==='1'){
+   const financialStock=await stock();
+   const readBalance=async()=>{const r=await finance.client.from('finance_order_balances').select('*').eq('order_id',order.id).single();assert.ok(!r.error,JSON.stringify(r.error));return r.data;};
+   const opening=await readBalance();assert.equal(opening.total_xof,3200);assert.equal(opening.remaining_xof,3200);assert.equal(opening.reconciled_xof,0);assert.equal(opening.payment_status,'non_rapproche');
+   const event={order_id:order.id,action:'receipt',amount_xof:1200,method:'mobile_money',internal_reference:'CI-RECEIPT-1',corrects_id:null,reason:'Fixture rapprochement',request_key:randomUUID()};
+   const write=(user,body)=>user.client.from('finance_payment_events').insert(body).select('id,amount_xof,action').single();
+   for(const user of [ops,admin,customer]){
+     const hidden=await user.client.from('finance_order_balances').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);
+     const denied=await write(user,event);assert.ok(denied.error);
+   }
+   const forged=await finance.client.from('finance_order_amounts').update({subtotal_xof:1}).eq('order_id',order.id);assert.ok(forged.error);
+   const tooMuch=await write(finance,{...event,amount_xof:3201});assert.equal(tooMuch.error?.code,'22023');
+   const firstReceipt=await write(finance,event);assert.ok(!firstReceipt.error,JSON.stringify(firstReceipt.error));
+   const duplicate=await write(finance,{...event,request_key:randomUUID()});assert.equal(duplicate.error?.code,'23505');
+   const replayRaw=await write(finance,{...event,internal_reference:'CI-RECEIPT-REPLAY'});assert.equal(replayRaw.error?.code,'23505');
+   const partialBalance=await readBalance();assert.equal(partialBalance.reconciled_xof,1200);assert.equal(partialBalance.remaining_xof,2000);assert.equal(partialBalance.payment_status,'partiel');
+   const correction={...event,action:'correction',amount_xof:200,corrects_id:firstReceipt.data.id,internal_reference:'CI-CORRECTION-1',reason:'Fixture correction erronée',request_key:randomUUID()};
+   assert.equal((await write(finance,{...correction,method:'cash'})).error?.code,'22023');
+   assert.equal((await write(finance,{...correction,amount_xof:1201})).error?.code,'22023');
+   const corrected=await write(finance,correction);assert.ok(!corrected.error,JSON.stringify(corrected.error));
+   assert.equal((await readBalance()).remaining_xof,2200);
+   assert.equal((await write(finance,{...correction,amount_xof:1001,internal_reference:'CI-CORRECTION-OVER',request_key:randomUUID()})).error?.code,'22023');
+   const race=await Promise.all([1,2].map(n=>write(finance,{...event,amount_xof:2200,internal_reference:'CI-FINAL-'+n,request_key:randomUUID()})));
+   assert.equal(race.filter(r=>!r.error).length,1);assert.equal(race.filter(r=>r.error?.code==='22023').length,1);
+   const full=await readBalance();assert.equal(full.reconciled_xof,3200);assert.equal(full.remaining_xof,0);assert.equal(full.payment_status,'rapproche');
+   assert.equal(full.receipts_xof,3400);assert.equal(full.corrections_xof,200);
+   const immutable=await finance.client.from('finance_payment_events').delete().eq('id',firstReceipt.data.id);assert.ok(immutable.error);
+   assert.deepEqual(await stock(),financialStock);
+   sql(`update private.staff_roles set active=false where user_id='${finance.id}' and role='finance';`);
+   const revokedFinance=await finance.client.from('finance_order_balances').select('*');assert.ok(!revokedFinance.error);assert.deepEqual(revokedFinance.data,[]);
+   const revokedWrite=await write(finance,{...event,internal_reference:'CI-REVOKED',request_key:randomUUID()});assert.ok(revokedWrite.error);
+   console.log('DEV09 FINANCE SQL PASS — projection, role/AAL isolation, partial/complete, correction, concurrent ceiling, immutability and stock unchanged');
  }
  const mutationOffer=await ops.client.from('order_offers').update({terms:'forged'}).eq('id',offer.id);assert.ok(mutationOffer.error);
  const forgedOrder=await customer.client.from('confirmed_orders').insert({offer_id:offer.id,customer_id:company,request_key:randomUUID()});assert.ok(forgedOrder.error);

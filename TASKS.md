@@ -468,3 +468,11 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-08F — Correctif de compilation
 - [x] CI Ambaz 48585819152/job 149291817756 FAIL TS18047 : offer.data nullable dans callback. Projection snapshot locale unknown et narrowing Array.isArray, contrôle de correspondance maintenu. Nouvelle recette requise.
+
+### DEV-08F — Migration suivi client intégrée
+- [x] CI 48586344483, 48586344574, 48586344665 SUCCESS sur 90a6848. DEV08 CUSTOMER TRACKING PASS (isolation, départ/partiel/complet, projection immuable, mobile). Export CLI vérifié octet pour octet, migration 20261210155626_customer_delivery_tracking.sql intégrée.
+- [ ] CI post-intégration et revue sécurité finale des projections privilégiées ; tests supplémentaires de concurrence départ/affectations et traitement des reliquats avant pilote. Aucun GO production.
+
+### DEV-09A — Finance SQL en recette isolée
+- [x] Base DEV-08F 90a6848 validée et migration committée sur 5c1477e ; branche finance synchronisée sans fusion main. Déclenchement CI avec toutes régressions DEV03–08. Projection de confirmation et journal finance append-only, tests REST directs et plafonds concurrence.
+- [ ] CI, Advisors, backfill peuplé, cas d'isolation et contrôles interleavings supplémentaires ; API/rejeu HTTP et UI à réaliser. Aucun GO pilote ni cloud.

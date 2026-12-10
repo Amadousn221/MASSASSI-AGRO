@@ -1,4 +1,4 @@
--- DEV-09A candidate ONLY. Never apply to a live DB. Requires DEV-08 technical closure.
+-- DEV-09A candidate. Disposable CI only; no pilot or live deployment.
 begin;
 lock table public.confirmed_orders in share row exclusive mode;
 create table public.finance_order_amounts (
@@ -85,7 +85,7 @@ revoke all on function private.prepare_finance_payment() from public,anon,authen
 create trigger prepare_finance_payment before insert on public.finance_payment_events for each row execute function private.prepare_finance_payment();
 create view public.finance_order_balances with(security_invoker=true) as
 select o.order_id,o.customer_id,o.subtotal_xof,o.fulfillment_fee_xof,o.total_xof,o.confirmed_at,
- coalesce(e.receipts,0)::bigint as receipts_xof,coalesce(e.corrections,0)::bigint as corrections_xof,
+ coalesce(e.receipts,0) as receipts_xof,coalesce(e.corrections,0) as corrections_xof,
  (coalesce(e.receipts,0)-coalesce(e.corrections,0))::bigint as reconciled_xof,
  (o.total_xof-coalesce(e.receipts,0)+coalesce(e.corrections,0))::bigint as remaining_xof,
  case when coalesce(e.receipts,0)-coalesce(e.corrections,0)=o.total_xof then 'rapproche'

@@ -1,0 +1,7 @@
+# DEV-09 — Recette du socle financier
+
+Base intégrée : 5c1477e (DEV-08F migration versionnée ; CI post-intégration en cours). Candidat initial b9ce0f4 conservé dans l'historique. Branche finance uniquement ; main et développement design intacts.
+
+Moteur : projection minimale des montants confirmés, role finance AAL2, trigger privé avec identité/membership vérifiés, RLS et grants explicites, journal encaissement/correction immuable, référence interne unique, solde plafonné, correction liée à l'original, verrou partagé finance distinct du verrou logistique. Tests directs REST en fixture locale : rôles, AAL1, projection à confirmation, paiement partiel, correction et plafond, concurrence solde final, rejeu brut rejeté par unicité, immutabilité, révocation et stock inchangé. Rejeu API à implémenter ; pas de confirmation de fonds réelle.
+
+CI inclut toutes migrations DEV03–08 et tous tests de régression avec flag logistique. Migration candidate créée par CLI et exportée après Advisors, pas d'application hors runner jetable. Backfill sur base peuplée et tests d'isolation/multi-lignes non encore réalisés. Montants agrégés à exposer en texte décimal avant UI/API afin d'éviter les pertes de précision JavaScript. Pas de CA comptable ni marge nette sans règles et coûts validés. Aucun déploiement.
