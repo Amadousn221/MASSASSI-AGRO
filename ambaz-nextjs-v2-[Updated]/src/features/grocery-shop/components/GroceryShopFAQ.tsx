@@ -62,17 +62,15 @@ export function GroceryShopFAQ() {
         .gsf-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #206b49; margin: 0 0 12px; }
         .gsf-heading h2 { color: #202a22; font-size: clamp(29px, 3.5vw, 44px); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; margin: 0 0 14px; }
         .gsf-lead { color: #56635a; font-size: 16px; line-height: 1.65; margin: 0; }
-        .gsf-accordion { width: 100%; min-width: 0; display: grid; gap: 10px; }
-        .gsf-item { background: #f8faf7; border: 1px solid #e2e8df; border-radius: 8px; min-width: 0; }
-        .gsf-item-open { background: #fff; border-color: #9bbba6; }
+        .gsf-accordion { width: 100%; min-width: 0; display: grid; gap: 0; border-top: 1px solid #dce2dc; }
+        .gsf-item { background: transparent; border: 0; border-bottom: 1px solid #dce2dc; min-width: 0; }
         .gsf-question { margin: 0; }
-        .gsf-question button { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; padding: 17px 20px; min-height: 60px; border: 0; background: none; text-align: left; color: #202a22; font: inherit; font-size: 16px; line-height: 1.45; font-weight: 600; cursor: pointer; }
-        .gsf-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border: 1px solid #dce5db; border-radius: 50%; color: #206b49; }
-        .gsf-item-open .gsf-icon { background: #206b49; color: #fff; border-color: #206b49; }
-        .gsf-answer { padding: 0 20px 20px; }
+        .gsf-question button { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; padding: 18px 0; min-height: 60px; border: 0; background: none; text-align: left; color: #202a22; font: inherit; font-size: 16px; line-height: 1.45; font-weight: 600; cursor: pointer; }
+        .gsf-icon { display: grid; place-items: center; flex: 0 0 24px; height: 24px; color: #206b49; }
+        .gsf-answer { padding: 0 32px 20px 0; }
         .gsf-answer p { color: #56635a; font-size: 15px; line-height: 1.75; margin: 0; }
-        .gsf-question button:focus-visible { outline: 2px solid #206b49; outline-offset: -3px; border-radius: 8px; }
-        @media (min-width: 750px) { .gsf-question button { padding: 20px 26px; font-size: 17px; } .gsf-answer { padding: 0 26px 23px; } }
+        .gsf-question button:focus-visible { outline: 2px solid #206b49; outline-offset: -2px; }
+        @media (min-width: 750px) { .gsf-question button { padding: 20px 0; font-size: 17px; } .gsf-answer { padding: 0 32px 23px 0; } }
         @media (min-width: 992px) { .gsf-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 5vw, 80px); } }
       `}</style>
     </section>
