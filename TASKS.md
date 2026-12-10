@@ -233,3 +233,9 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CLI 3.1.0 et génération de la première migration ; SQL appliqué lors du premier reset (CI 48503960091). Redémarrage Storage FAIL (DNS Docker) ; Auth/RLS non testés.
 - [x] Versionner config et migration issues de la génération CLI ; correction de la recette isolée, sans service Storage/Edge/analytics non requis ; contrôler ports loopback.
 - [ ] Vérifier nouvelle CI de reconstruction, JWT, RLS et advisors. Auth SSR Ambaz reste en attente.
+
+### DEV-03 — Recette RLS intermédiaire
+- [x] Recréer le stack jetable depuis migration versionnée et confirmer bindings loopback (48504619060).
+- [x] RLS01–18 et AUTH04 : vérifications Data API réelles PASS ; refus d'inscription 422 détecté, assertion trop restrictive à corriger.
+- [ ] Confirmer refus d'inscription sans création utilisateur, JWT falsifié et advisors (nouvelle CI).
+- [ ] Valider et intégrer SDKs Auth et endpoint SSR candidats (branche dev-03-auth-candidate, 48504847301) ; login réel et tests de session encore à réaliser.

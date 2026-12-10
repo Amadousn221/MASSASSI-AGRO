@@ -119,9 +119,25 @@ sql(`do $test$ declare t text; r text; op text; begin
   if has_schema_privilege('anon','private','USAGE') or has_schema_privilege('authenticated','private','USAGE') then raise exception 'private schema grant'; end if;
 end $test$;`);
 pass('RLS18 actual grants and policies');
-deny(await req('/auth/v1/signup',{method:'POST',body:{email:'forbidden@example.invalid',password}}),'public signup');
-deny(await req('/auth/v1/signup',{method:'POST',body:{}}),'anonymous signup');
-pass('AUTH07 signup disabled');
+const userIds = async () => {
+  const result = success(await req('/auth/v1/admin/users?page=1&per_page=100',{key:serviceKey}), 'list local synthetic users');
+  assert.ok(Array.isArray(result.users));
+  return result.users.map(user => user.id).sort();
+};
+const beforeSignup = await userIds();
+assert.equal(beforeSignup.length, 4);
+for (const [label, body] of [
+  ['public signup', {email:'forbidden@example.invalid',password}],
+  ['anonymous signup', {}],
+]) {
+  const result = await req('/auth/v1/signup',{method:'POST',body});
+  assert.ok([400,403,422].includes(result.code), label + ': HTTP ' + result.code);
+  assert.ok(!result.data?.access_token && !result.data?.user?.id, label + ': unexpected session/user');
+}
+assert.deepEqual(await userIds(), beforeSignup, 'signup created an account');
+pass('AUTH07 public and anonymous signup denied; user count unchanged');
+sql(`update public.profiles set active=true where id='${users.a.id}';`);
+assert.deepEqual(ids(await select('customers',a)),[A]);
 const pieces=a.split('.');const tampered=pieces[0]+'.'+Buffer.from(JSON.stringify({...JSON.parse(Buffer.from(pieces[1],'base64url').toString()),sub:users.b.id})).toString('base64url')+'.'+pieces[2];
 deny(await req('/rest/v1/customers',{token:tampered}),'tampered JWT');
 pass('AUTH03 forged JWT rejected by Data API');
