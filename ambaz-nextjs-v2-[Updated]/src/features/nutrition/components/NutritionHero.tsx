@@ -368,22 +368,30 @@ export function NutritionHero({ professional = false, showLocalPhoto = false }: 
         .nh-dot.is-active span { background: rgb(140, 255, 100); transform: scale(0.85); }
 
         .massassi-hero-v2 .nh-slide-image { background: #14291e; }
-        .massassi-hero-v2 .massassi-photo::after {
+        .massassi-hero-v2 .nh-slide-image::after {
           content: '';
           position: absolute;
           inset: 0;
           z-index: 1;
-          background: linear-gradient(90deg, rgba(0, 0, 0, .56), rgba(0, 0, 0, .08) 72%);
+          background: linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .94) 28%, rgba(255, 255, 255, .85) 47%, rgba(255, 255, 255, .34) 61%, rgba(255, 255, 255, 0) 74%);
           pointer-events: none;
         }
-        .massassi-hero-v2 .nh-title-accent { color: #e0f0de; }
+        .massassi-hero-v2 .nh-eyebrow { color: #17392b; }
+        .massassi-hero-v2 .nh-title { color: #17392b; }
+        .massassi-hero-v2 .nh-title-accent { color: #17392b; }
+        .massassi-hero-v2 .nh-subtitle { color: #263e31; }
+        @media (min-width: 750px) and (max-width: 991px) {
+          .massassi-hero-v2 .nh-slide-image::after {
+            background: linear-gradient(90deg, rgba(255, 255, 255, .97) 0%, rgba(255, 255, 255, .92) 45%, rgba(255, 255, 255, .82) 58%, rgba(255, 255, 255, 0) 85%);
+          }
+        }
         .massassi-hero-v2 .nh-cta { background: #206b49; color: #fff; box-shadow: none; }
         .massassi-hero-v2 .nh-cta:hover { background: #174d36; color: #fff; }
         .massassi-hero-v2 .nh-dot.is-active { border-color: #206b49; }
         .massassi-hero-v2 .nh-dot.is-active span { background: #206b49; }
 
         @media (max-width: 749px) {
-          .massassi-hero-v2 .massassi-photo::after { display: none; }
+          .massassi-hero-v2 .nh-slide-image::after { display: none; }
           .massassi-hero-v2 .nh-title-accent { color: #206b49; }
           .nh-hero-wrap {
             height: calc(clamp(280px, 58vw, 420px) + 280px);
