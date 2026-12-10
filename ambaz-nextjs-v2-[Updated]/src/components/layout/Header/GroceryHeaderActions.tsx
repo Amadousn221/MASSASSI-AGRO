@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCartStore } from '@/store/cartStore';
-import { isGrocerySlug } from '@/utils/storefront';
+import { useProfessionalCart } from '@/store/professionalCartStore';
 
 function IconUser({ size = 22 }: { size?: number }) {
   return (
@@ -65,10 +65,7 @@ function hoverOut(e: React.MouseEvent<HTMLElement>) { e.currentTarget.style.colo
 
 export function GroceryHeaderActions() {
   const openCartDrawer = useCartStore((s) => s.openDrawer);
-  const cartItems = useCartStore((s) => s.items);
-
-  const groceryCartItems = cartItems.filter((i) => isGrocerySlug(i.slug));
-  const totalCartItems = groceryCartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const totalCartItems = useProfessionalCart(state=>state.items.reduce((sum,item)=>sum+item.quantity,0));
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', justifySelf: 'end' }}>

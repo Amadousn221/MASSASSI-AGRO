@@ -2,7 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useProfessionalCart, loadPending, savePending, clearPending, type PendingRequest } from '@/store/professionalCartStore';
+import { formatXof } from '@/lib/catalogue/presentation';
 import { useCartStore } from '@/store/cartStore';
 import { QuantitySelector } from '@/components/ui/QuantitySelector';
 import { FeaturedSlider } from '@/features/home/components/FeaturedSlider';
@@ -199,7 +201,81 @@ function AccordionSection({
 
 /* ── Main component ──────────────────────────────────────────── */
 
-export function CartPageContent({ professional = false }: { professional?: boolean } = {}) {
+type Customer = { id: string; business_name: string };
+type HistoryItem = { id: string; created_at: string; estimated_subtotal_xof: number | null; snapshot_items: {name:string; packaging_label:string; quantity:number}[] };
+
+export function CartPageContent({ professional = false, requestsEnabled = false }: { professional?: boolean; requestsEnabled?: boolean } = {}) {
+  const draft = useProfessionalCart(state=>state.items);
+  const removeDraft = useProfessionalCart(state=>state.remove);
+  const changeDraft = useProfessionalCart(state=>state.setQuantity);
+  const clearDraft = useProfessionalCart(state=>state.clear);
+  const [customers,setCustomers] = useState<Customer[]>([]);
+  const [actor,setActor] = useState('');
+  const [customerId,setCustomerId] = useState('');
+  const [pending,setPending] = useState<PendingRequest|null>(null);
+  const [accountStatus,setAccountStatus] = useState('checking');
+  const [history,setHistory] = useState<HistoryItem[]>([]);
+  const [historyError,setHistoryError] = useState(false);
+  const [historyVersion,setHistoryVersion] = useState(0);
+  const [busy,setBusy] = useState(false);
+  const [message,setMessage] = useState('');
+  const [receipt,setReceipt] = useState('');
+  const inFlight = useRef(false);
+  useEffect(()=>{
+    if (!professional || !requestsEnabled) return;
+    const controller=new AbortController();
+    const saved=loadPending();
+    setPending(saved);
+    fetch('/api/account/session',{cache:'no-store',signal:controller.signal})
+      .then(async res=>{
+        if(!res.ok){setAccountStatus(res.status===401?'anonymous':res.status===403?'forbidden':'error');return;}
+        const data=await res.json();
+        if(controller.signal.aborted)return;
+        setCustomers(data.customers);
+        setActor(data.user_id);
+        setCustomerId(saved && saved.actor===data.user_id && data.customers.some((c:Customer)=>c.id===saved.payload.customer_id)?saved.payload.customer_id:data.customers.length===1?data.customers[0].id:'');
+        setAccountStatus('ready');
+      }).catch(()=>{if(!controller.signal.aborted)setAccountStatus('error');});
+    return ()=>controller.abort();
+  },[professional,requestsEnabled]);
+  useEffect(()=>{
+    if(!requestsEnabled || !customerId || !actor)return;
+    const controller=new AbortController();
+    fetch('/api/order-requests?customer='+encodeURIComponent(customerId),{cache:'no-store',signal:controller.signal})
+      .then(async res=>{
+        if(!res.ok)throw Error('history unavailable');
+        const data=await res.json();
+        if(!controller.signal.aborted){setHistory(data.requests);setHistoryError(false);}
+      }).catch(()=>{if(!controller.signal.aborted){setHistory([]);setHistoryError(true);}});
+    return ()=>controller.abort();
+  },[requestsEnabled,customerId,actor,historyVersion]);
+  const ownPending=!!pending && pending.actor===actor && pending.payload.customer_id===customerId && accountStatus==='ready';
+  async function submitRequest(){
+    if(inFlight.current || !requestsEnabled || accountStatus!=='ready' || !actor || !customerId || (pending&&!ownPending))return;
+    if(!pending&&!draft.length)return;
+    inFlight.current=true;setBusy(true);setMessage('');setReceipt('');
+    try{
+      const saved=loadPending();
+      if(saved&&(saved.actor!==actor||saved.payload.customer_id!==customerId)){
+        setPending(saved);setMessage('Une demande en attente appartient à un autre compte. Reconnectez-vous avec le compte initial.');return;
+      }
+      const operation=saved??{actor,payload:{customer_id:customerId,request_key:crypto.randomUUID(),request_items:draft.map(({packaging_id,quantity,expected_amount_xof})=>({packaging_id,quantity,expected_amount_xof}))}};
+      savePending(operation);setPending(operation);
+      const res=await fetch('/api/order-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(operation.payload),cache:'no-store',signal:AbortSignal.timeout(15000)});
+      const data=await res.json();
+      if(res.ok&&data.request?.id){
+        clearPending();setPending(null);clearDraft();setReceipt(data.request.id);setHistoryVersion(v=>v+1);
+      }else if(res.status===409&&data.status==='catalogue_changed'){
+        clearPending();setPending(null);setMessage('Les conditions ont changé. Retirez les références concernées et ajoutez-les à nouveau depuis le catalogue.');
+      }else if(res.status===409&&data.status==='idempotency_conflict'){
+        setMessage('Conflit de référence. Ne soumettez pas une nouvelle demande avant vérification.');
+      }else{
+        setMessage('Transmission non confirmée. Reconnectez-vous si nécessaire et réessayez avec la même référence.');
+      }
+    }catch{setMessage('Transmission non confirmée. Réessayez avec la même référence.');}
+    finally{setBusy(false);inFlight.current=false;}
+  }
+
   const { items, removeItem, updateQuantity, getSubtotal, getFreeShippingRemaining } = useCartStore();
   const [promoCode, setPromoCode] = useState('');
   const [country, setCountry] = useState('');
@@ -212,6 +288,65 @@ export function CartPageContent({ professional = false }: { professional?: boole
   const giftTotal = giftWrap ? items.reduce((s, i) => s + i.quantity, 0) * GIFT_WRAP_PRICE : 0;
   const total = subtotal + giftTotal;
   const shippingPct = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+
+  if (professional && requestsEnabled) {
+    const subtotalXof=draft.every(item=>item.expected_amount_xof!==null)?draft.reduce((sum,item)=>sum+(item.expected_amount_xof??0)*item.quantity,0):null;
+    return <>
+      <div className="container-main" style={{paddingTop:'3.6rem',paddingBottom:'8rem'}}>
+        <h1 className="cp-page-title">Votre panier</h1>
+        {receipt && <p role="status" className="cp-account-text" style={{marginBottom:'24px'}}>Demande enregistrée — référence {receipt}. En attente de confirmation.</p>}
+        <div className="cp-layout">
+          <div className="cp-left">
+            <div className="cp-cart-box">
+              <div className="cp-cart-head"><span className="cp-cart-label">Votre demande</span><span className="cp-cart-count">{draft.length} références</span></div>
+              {!draft.length && !pending && <div className="cp-empty-center"><p>Votre panier est vide.</p><Link className="cp-return-btn" href="/grocery/shop">Voir le catalogue</Link></div>}
+              {draft.map(item=><div key={item.packaging_id} className="cp-item" style={{position:'relative'}}>
+                <div className="cp-item-body">
+                  <Link href={'/grocery/product/'+item.slug} className="cp-item-name">{item.name}</Link>
+                  <p className="cp-item-attr">{item.label}</p>
+                  <div className="cp-item-foot">
+                    {busy||pending?<span>Quantité : {item.quantity}</span>:<QuantitySelector value={item.quantity} max={999} onChange={qty=>changeDraft(item.packaging_id,qty)}/>}
+                    <span className="cp-item-price">{item.expected_amount_xof===null?'Tarif à confirmer':formatXof(item.expected_amount_xof*item.quantity)}</span>
+                  </div>
+                </div>
+                <button type="button" className="cp-item-x" aria-label={'Retirer '+item.name+' '+item.label} disabled={busy||!!pending} onClick={()=>removeDraft(item.packaging_id)}><IcoClose/></button>
+              </div>)}
+            </div>
+            <p className="cp-account-text" style={{marginTop:'16px'}}><Link href="/grocery/shop">Continuer vers le catalogue</Link></p>
+            <div className="cp-cart-box" style={{marginTop:'24px'}}>
+              <div className="cp-cart-head"><span className="cp-cart-label">Historique des demandes</span></div>
+              {customerId && !historyError && history.length===0 && <p style={{padding:'16px'}}>Aucune demande enregistrée.</p>}
+              {historyError && <p role="alert" style={{padding:'16px'}}>Historique indisponible.</p>}
+              {history.map(order=><div className="cp-item" key={order.id}><div className="cp-item-body">
+                <p className="cp-item-name" style={{overflowWrap:'anywhere'}}>{order.id}</p>
+                <p className="cp-item-attr">{new Date(order.created_at).toLocaleString('fr-SN',{timeZone:'Africa/Dakar'})} · Demande</p>
+                {order.snapshot_items.map((item,index)=><p className="cp-item-attr" key={index}>{item.name} — {item.packaging_label} × {item.quantity}</p>)}
+                <p className="cp-item-price">{order.estimated_subtotal_xof===null?'Tarif à confirmer':formatXof(order.estimated_subtotal_xof)}</p>
+              </div></div>)}
+            </div>
+          </div>
+          <div className="cp-right">
+            <div className="cp-summary">
+              <h2 className="cp-summary-title">Récapitulatif</h2>
+              <p className="cp-account-text">Demande non engageante. Tarifs, disponibilité et livraison soumis à confirmation. Aucun paiement.</p>
+              {accountStatus==='checking'&&<p>Vérification de votre compte…</p>}
+              {accountStatus==='anonymous'&&<Link href="/login" className="cp-login-link">Connectez-vous pour transmettre votre demande</Link>}
+              {accountStatus==='forbidden'&&<p role="alert">Aucune entreprise autorisée. <Link href="/login">Mon compte</Link></p>}
+              {accountStatus==='error'&&<p role="alert">Compte indisponible. Actualisez la page.</p>}
+              {accountStatus==='ready'&&<><label className="cp-field-label" htmlFor="request-customer">Entreprise</label><select id="request-customer" className="cp-select" value={customerId} disabled={busy||!!pending} onChange={e=>{setHistory([]);setHistoryError(false);setCustomerId(e.target.value);}}>
+                <option value="">Choisir une entreprise</option>{customers.map(c=><option key={c.id} value={c.id}>{c.business_name}</option>)}
+              </select></>}
+              <div className="cp-totals"><div className="cp-total-row cp-total-bold"><span>Sous-total indicatif</span><span>{pending?'À vérifier':draft.length===0?'—':subtotalXof===null?'À confirmer':formatXof(subtotalXof)}</span></div></div>
+              {pending&&<p role="status" style={{overflowWrap:'anywhere'}}>Demande en attente de vérification. {ownPending?'Réessayez sans créer de doublon.':'Reconnectez-vous avec le compte initial.'}</p>}
+              {message&&<p role="alert">{message}</p>}
+              <button className="cp-checkout-btn" type="button" disabled={busy||accountStatus!=='ready'||!customerId||(!pending&&!draft.length)|| (!!pending&&!ownPending)} onClick={submitRequest}>{busy?'Transmission…':pending?'Réessayer la demande':'Transmettre la demande'}</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <style>{cpStyles}</style>
+    </>;
+  }
 
   /* ── Empty state ─────────────────────────────────── */
   if (professional || items.length === 0) {

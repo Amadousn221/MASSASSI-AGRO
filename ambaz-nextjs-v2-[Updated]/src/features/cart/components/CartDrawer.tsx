@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/store/cartStore';
+import { useProfessionalCart } from '@/store/professionalCartStore';
 import { formatPrice } from '@/utils/formatPrice';
 import { FREE_SHIPPING_THRESHOLD, GIFT_WRAP_PRICE } from '@/lib/constants';
 import { getStorefrontFromPath, getStorefrontOfSlug, productHrefBaseFor, shopHrefFor } from '@/utils/storefront';
@@ -122,6 +123,7 @@ export function CartDrawer() {
   const pathname = usePathname();
   const storefront = getStorefrontFromPath(pathname);
   const professional = storefront === 'grocery';
+  const draftCount = useProfessionalCart(state=>state.items.length);
   const items = professional ? [] : allItems.filter((i) => getStorefrontOfSlug(i.slug) === storefront);
   const productHrefBase = productHrefBaseFor(storefront);
   const shopHref = shopHrefFor(storefront);
@@ -206,9 +208,9 @@ export function CartDrawer() {
         <div style={{ flex: 1, overflowY: 'auto', padding: '0 24px' }}>
           {items.length === 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', paddingTop: '60px' }}>
-              <p style={{ fontSize: '18px', fontWeight: 600, color: '#222', marginBottom: '20px' }}>{professional ? 'Panier professionnel en préparation.' : 'Your cart is currently empty.'}</p>
+              <p style={{ fontSize: '18px', fontWeight: 600, color: '#222', marginBottom: '20px' }}>{professional ? (draftCount ? draftCount+' référence(s) dans votre panier.' : 'Panier professionnel en préparation.') : 'Your cart is currently empty.'}</p>
               <Link
-                href={shopHref}
+                href={professional && draftCount ? '/cart' : shopHref}
                 onClick={closeDrawer}
                 style={{
                   display: 'inline-block', padding: '14px 36px', backgroundColor: '#F15B41',
@@ -218,7 +220,7 @@ export function CartDrawer() {
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#000'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#F15B41'; }}
               >
-                {professional ? 'Voir le catalogue' : 'Return to shop'}
+                {professional ? (draftCount ? 'Voir le panier' : 'Voir le catalogue') : 'Return to shop'}
               </Link>
             </div>
           ) : (

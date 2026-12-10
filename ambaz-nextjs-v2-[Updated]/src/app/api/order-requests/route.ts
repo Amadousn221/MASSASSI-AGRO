@@ -1,4 +1,5 @@
 import { getLocalAuthConfig } from '@/lib/auth/local-config';
+import { orderRequestsEnabled } from '@/lib/orders/local-config';
 import { localServerClient, privateResponse as response } from '@/lib/auth/local-server';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +20,7 @@ function normalizeItems(value: unknown): Item[] | null {
   return items.sort((a,b)=>a.packaging_id.localeCompare(b.packaging_id));
 }
 function config() {
-  return process.env.MASSASSI_ORDER_REQUESTS_ENABLED === '1' ? getLocalAuthConfig() : null;
+  return orderRequestsEnabled() ? getLocalAuthConfig() : null;
 }
 
 export async function GET(request: Request) {

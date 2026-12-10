@@ -308,3 +308,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-06 — Intégration SQL
 - [x] CI 48518964929 SUCCESS : SQL, API, concurrence, isolation, repricing et révocation.
 - [x] Intégrer migration CLI vérifiée. CI post-intégration et panier/historique à tester.
+
+### DEV-06 — Panier candidat
+- [x] Implémenter raccordement produit/panier/historique à la demande locale avec flag, brouillon séparé et reprise idempotente par onglet.
+- [ ] Valider compilation et recette réelle navigateur, perte réseau, reprise, historique et isolement. Clôture DEV-06 non acquise.

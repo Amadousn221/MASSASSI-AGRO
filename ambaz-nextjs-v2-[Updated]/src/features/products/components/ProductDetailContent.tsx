@@ -15,6 +15,7 @@ import { useWishlistStore } from '@/store/wishlistStore';
 import { useCompareStore } from '@/store/compareStore';
 import { useProduct } from '@/features/products/hooks/useProduct';
 import { formatXof } from '@/lib/catalogue/presentation';
+import { useProfessionalCart } from '@/store/professionalCartStore';
 import { useProducts } from '@/features/products/hooks/useProducts';
 import { formatPrice } from '@/utils/formatPrice';
 import { calculateDiscount } from '@/utils/calculateDiscount';
@@ -549,6 +550,7 @@ interface ProductDetailContentProps {
   productHrefBase?: string;
   /** Which product card design to render for related/recently viewed. Default: "home". */
   cardVariant?: 'home' | 'grocery';
+  requestsEnabled?: boolean;
 }
 
 export function ProductDetailContent({
@@ -557,10 +559,13 @@ export function ProductDetailContent({
   relatedEndpoint,
   productHrefBase = '/products',
   cardVariant = 'home',
+  requestsEnabled = false,
 }: ProductDetailContentProps) {
   const { data, isLoading, isError } = useProduct(slug, { endpoint: apiEndpoint });
   const { data: relatedData } = useProducts({ limit: 10 }, { endpoint: relatedEndpoint ?? apiEndpoint });
   const { addItem } = useCartStore();
+  const addProfessional = useProfessionalCart(state=>state.add);
+  const [cartMessage,setCartMessage] = useState('');
   const { toggleItem: toggleWishlist, isInWishlist } = useWishlistStore();
   const { toggleItem: toggleCompare, isInCompare } = useCompareStore();
 
@@ -630,6 +635,7 @@ export function ProductDetailContent({
   const activeSize = product.sizes.includes(selectedSize) ? selectedSize : product.sizes[0] || '';
   const packs = product.catalogue?.packagings ?? [];
   const selectedPack = packs.find(pack=>pack.id===selectedSize) ?? packs[0];
+  const canRequest = requestsEnabled && !!product.catalogue && !!selectedPack && selectedPack.availability !== 'indisponible';
   const discount = calculateDiscount(product.price, product.compareAtPrice);
   const inWishlist = isInWishlist(product.id);
   const inCompare = isInCompare(product.id);
@@ -652,7 +658,12 @@ export function ProductDetailContent({
   };
 
   const handleAddToCart = () => {
-    if (professionalPreview) return;
+    if (professionalPreview) {
+      if (!canRequest || !selectedPack) return;
+      const added = addProfessional({packaging_id:selectedPack.id,quantity,expected_amount_xof:selectedPack.amountXof,slug:product.slug,name:product.name,label:selectedPack.label});
+      setCartMessage(added ? 'Ajouté au panier professionnel.' : 'Ajout impossible : vérifiez les quantités, les tarifs ou une demande en attente.');
+      return;
+    }
     const variant = product.variants.find(v => v.color === activeColor && v.size === activeSize) || product.variants[0];
     if (!variant) return;
     setAddingToCart(true);
@@ -759,12 +770,13 @@ export function ProductDetailContent({
                     <span className="pdp-qty-value" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 500, borderLeft: '1px solid #e5e5e5', borderRight: '1px solid #e5e5e5' }}>{quantity}</span>
                     <button onClick={() => setQuantity(Math.min(999, quantity + 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>+</button>
                   </div>
-                  <button onClick={handleAddToCart} disabled={addingToCart || professionalPreview} className="pdp-add-to-cart-btn" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '14px 0', backgroundColor: addingToCart ? '#555' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', borderRadius: '0', cursor: addingToCart ? 'wait' : 'pointer', transition: 'background-color 250ms ease', opacity: addingToCart ? 0.8 : 1 }}
+                  <button onClick={handleAddToCart} disabled={addingToCart || (professionalPreview && !canRequest)} className="pdp-add-to-cart-btn" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '14px 0', backgroundColor: addingToCart ? '#555' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', borderRadius: '0', cursor: addingToCart ? 'wait' : 'pointer', transition: 'background-color 250ms ease', opacity: addingToCart ? 0.8 : 1 }}
                     onMouseEnter={(e) => { if (!addingToCart) e.currentTarget.style.backgroundColor = '#F15B41'; }}
                     onMouseLeave={(e) => { if (!addingToCart) e.currentTarget.style.backgroundColor = '#222'; }}
-                  >{professionalPreview ? 'Commande indisponible' : addingToCart ? 'Adding...' : <><IconBag size={18} /> Add to cart</>}</button>
+                  >{professionalPreview ? (canRequest ? 'Ajouter au panier' : 'Commande indisponible') : addingToCart ? 'Adding...' : <><IconBag size={18} /> Add to cart</>}</button>
                 </div>
               </div>
+              {professionalPreview && cartMessage && <p role="status" style={{marginBottom:'16px'}}>{cartMessage} <Link href="/cart" style={{textDecoration:'underline'}}>Voir le panier</Link></p>}
 
 {!professionalPreview && (<>
               {/* Buy it now */}

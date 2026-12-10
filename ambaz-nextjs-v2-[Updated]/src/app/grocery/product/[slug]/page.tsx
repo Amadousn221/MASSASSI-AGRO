@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ProductDetailContent } from '@/features/products/components/ProductDetailContent';
 import { groceryProducts } from '@/data/grocery-products';
 import { catalogueMode, readCatalogue } from '@/lib/catalogue/read';
+import { orderRequestsEnabled } from '@/lib/orders/local-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,6 +52,7 @@ export default async function GroceryProductPage({ params }: ProductPageProps) {
         apiEndpoint="/api/grocery-products"
         productHrefBase="/grocery/product"
         cardVariant="grocery"
+        requestsEnabled={orderRequestsEnabled()}
       />
     </>
   );

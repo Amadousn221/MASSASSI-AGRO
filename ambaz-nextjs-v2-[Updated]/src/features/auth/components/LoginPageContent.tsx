@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useProfessionalCart } from '@/store/professionalCartStore';
 import { useEffect, useState, type FormEvent } from 'react';
 
 const ACCENT = '#1B8057';
@@ -87,6 +88,7 @@ export function LoginPageContent({ enabled = false, staff = false }: { enabled?:
     try {
       const res = await fetch(endpoint, { method: 'DELETE', cache: 'no-store' });
       if (!res.ok) { setMessage('Déconnexion impossible. Réessayez.'); return; }
+      useProfessionalCart.getState().clear();
       setCustomers([]); setRoles([]); setMfaPending(false); setCode('');
     } catch { setMessage('Déconnexion impossible. Réessayez.'); }
     finally { setBusy(false); }
@@ -109,6 +111,7 @@ export function LoginPageContent({ enabled = false, staff = false }: { enabled?:
                 <p className="li-new-text" role="status">{staff ? "Habilitations du personnel vérifiées." : "Vous êtes connecté à votre espace professionnel."}</p>
                 {roles.map(role => <p key={role} className="li-new-text">{role === "admin" ? "Administration" : role === "finance" ? "Finance" : "Opérations"}</p>)}
                 {customers.map(customer => <p key={customer.id} className="li-new-text">{customer.business_name}</p>)}
+                {!staff && <Link href="/cart" className="li-register-link">Panier et historique des demandes</Link>}
                 <button type="button" className="li-submit" disabled={busy} onClick={signOut}>Se déconnecter</button>
               </div>
             ) : mfaPending ? <form className="li-form" onSubmit={signIn}>

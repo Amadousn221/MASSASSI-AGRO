@@ -14,7 +14,7 @@ async function account(supabase: Awaited<ReturnType<typeof client>>) {
     .from('customers').select('id,business_name,segment').order('id');
   if (customerError) return response({ status: 'unavailable' }, 503);
   if (!customers?.length) return response({ status: 'forbidden' }, 403);
-  return response({ status: 'authenticated', customers }, 200);
+  return response({ status: 'authenticated', user_id: user.id, customers }, 200);
 }
 
 export async function GET() {

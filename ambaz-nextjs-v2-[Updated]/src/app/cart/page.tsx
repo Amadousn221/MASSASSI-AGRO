@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { CartPageContent } from '@/features/cart/components/CartPageContent';
+import { orderRequestsEnabled } from '@/lib/orders/local-config';
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Panier professionnel',
@@ -7,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function CartPage() {
-  return <CartPageContent professional />;
+  return <CartPageContent professional requestsEnabled={orderRequestsEnabled()} />;
 }
