@@ -321,3 +321,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] DEV-06 : CI 48523264750, 48523264719 et 48523264726 SUCCESS ; périmètre demandes non engageantes, réserves maintenues. Poursuite métier demandée par PO.
 - [ ] Recette SQL/API du référentiel fournisseurs et intentions internes, ADR-007 proposé ; coût protégé par Operations AAL2 ; aucun achat ferme/stock.
 - [ ] Intégrer migration validée ; concevoir confirmation, réception, mouvements et allocation avec règles métier, puis interface back-office. Ne pas intervenir sur design accueil Astra.
+
+### DEV-07 — Recette initiale
+- [x] CI 48525262266, 48525262242, 48525262173 SUCCESS : fournisseurs, intentions, coûts et isolation MFA.
+- [x] Intégrer migration CLI vérifiée ; CI post-intégration requise.
+- [ ] Préparer registre des achats et réceptions avec contrôle de concurrence, sans engagement externe ni allocation client.
