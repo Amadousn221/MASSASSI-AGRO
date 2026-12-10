@@ -100,6 +100,10 @@ export function PlantGardenHeader({ professional = false }: { professional?: boo
             will-change: transform;
           }
         }
+        @media (max-width: 520px) {
+          .pg-professional-actions { gap: 14px !important; }
+          .pg-professional-account { display: none !important; }
+        }
         @media (max-width: 920px) {
           /* 2-col grid: hamburger auto-width left, actions fill right */
           .pg-header-inner { grid-template-columns: auto 1fr !important; }
