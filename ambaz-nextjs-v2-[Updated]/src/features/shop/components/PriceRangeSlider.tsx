@@ -33,16 +33,23 @@ export function PriceRangeSlider({
   // once the pointer/touch has actually been released.
   const [local, setLocal] = useState<[number, number]>(value);
   const localRef = useRef(local);
-  localRef.current = local;
   const isPointerDownRef = useRef(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Re-sync when the parent value changes from elsewhere (e.g. the "Remove
   // all" button or the price filter tag's ✕, which reset the range without
   // going through this slider's own drag).
-  useEffect(() => {
+  const [previousValue, setPreviousValue] = useState(value);
+  if (previousValue[0] !== value[0] || previousValue[1] !== value[1]) {
+    setPreviousValue(value);
     setLocal(value);
-  }, [value[0], value[1]]);
+  }
+  useEffect(() => {
+    localRef.current = local;
+  }, [local]);
+  useEffect(() => () => {
+    if (debounceRef.current) clearTimeout(debounceRef.current);
+  }, []);
 
   const flushCommit = useCallback(() => {
     isPointerDownRef.current = false;
@@ -119,7 +126,7 @@ export function PriceRangeSlider({
           type="range" min={min} max={max} value={local[0]}
           onChange={(e) => {
             const v = parseInt(e.target.value);
-            if (v < local[1]) { setLocal([v, local[1]]); scheduleCommit(); }
+            if (v < local[1]) { const next: [number, number] = [v, local[1]]; localRef.current = next; setLocal(next); scheduleCommit(); }
           }}
           className="price-slider-thumb"
           style={{ position: 'absolute', left: '14px', right: '14px', top: '50%', transform: 'translateY(-50%)', height: '28px', WebkitAppearance: 'none', appearance: 'none', background: 'transparent', pointerEvents: 'none', zIndex: 3, margin: 0 }}
@@ -131,7 +138,7 @@ export function PriceRangeSlider({
           type="range" min={min} max={max} value={local[1]}
           onChange={(e) => {
             const v = parseInt(e.target.value);
-            if (v > local[0]) { setLocal([local[0], v]); scheduleCommit(); }
+            if (v > local[0]) { const next: [number, number] = [local[0], v]; localRef.current = next; setLocal(next); scheduleCommit(); }
           }}
           className="price-slider-thumb"
           style={{ position: 'absolute', left: '14px', right: '14px', top: '50%', transform: 'translateY(-50%)', height: '28px', WebkitAppearance: 'none', appearance: 'none', background: 'transparent', pointerEvents: 'none', zIndex: 4, margin: 0 }}

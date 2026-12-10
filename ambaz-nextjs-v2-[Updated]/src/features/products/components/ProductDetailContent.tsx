@@ -97,12 +97,10 @@ function ProductGallery({ images, onActiveChange }: { images: { id: string; src:
     setLightboxIndex(index);
     setLightboxOpen(true);
     setZooming(false);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeLightbox = () => {
     setLightboxOpen(false);
-    document.body.style.overflow = '';
   };
 
   const lightboxPrev = () => {
@@ -116,6 +114,13 @@ function ProductGallery({ images, onActiveChange }: { images: { id: string; src:
     setLightboxIndex(newIdx);
     lightboxSwiperRef.current?.slideTo(newIdx);
   };
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [lightboxOpen]);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -575,12 +580,13 @@ export function ProductDetailContent({
 
   const product = data?.product;
 
-  useEffect(() => {
-    if (product) {
-      setSelectedColor(product.colors[0]?.name || '');
-      setSelectedSize(product.sizes[0] || '');
-    }
-  }, [product]);
+  const [selectionSlug, setSelectionSlug] = useState(slug);
+  if (selectionSlug !== slug) {
+    setSelectionSlug(slug);
+    setSelectedColor('');
+    setSelectedSize('');
+    setQuantity(1);
+  }
 
   // Hide sticky bar as soon as the footer enters the viewport
   useEffect(() => {
@@ -618,8 +624,8 @@ export function ProductDetailContent({
   }
 
   const professionalPreview = cardVariant === 'grocery';
-  const activeColor = selectedColor || product.colors[0]?.name || '';
-  const activeSize = selectedSize || product.sizes[0] || '';
+  const activeColor = product.colors.some((color) => color.name === selectedColor) ? selectedColor : product.colors[0]?.name || '';
+  const activeSize = product.sizes.includes(selectedSize) ? selectedSize : product.sizes[0] || '';
   const discount = calculateDiscount(product.price, product.compareAtPrice);
   const inWishlist = isInWishlist(product.id);
   const inCompare = isInCompare(product.id);

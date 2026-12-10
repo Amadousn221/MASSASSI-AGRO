@@ -136,10 +136,13 @@ export function CartDrawer() {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
-      setActiveTab('none');
     }
     return () => { document.body.style.overflow = ''; };
   }, [isDrawerOpen]);
+
+  useEffect(() => useCartStore.subscribe((state, previous) => {
+    if (!state.isDrawerOpen && previous.isDrawerOpen) setActiveTab('none');
+  }), []);
 
   useEffect(() => {
     if (!isDrawerOpen) return;
@@ -162,6 +165,11 @@ export function CartDrawer() {
 
       {/* Drawer */}
       <div
+        role="dialog"
+        aria-label={professional ? 'Panier professionnel' : 'Cart'}
+        aria-modal={isDrawerOpen ? true : undefined}
+        aria-hidden={!isDrawerOpen}
+        inert={!isDrawerOpen}
         style={{
           position: 'fixed', top: 0, right: 0, bottom: 0, width: '460px', maxWidth: '100vw',
           backgroundColor: '#fff', zIndex: 9999, display: 'flex', flexDirection: 'column',

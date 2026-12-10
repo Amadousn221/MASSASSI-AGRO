@@ -45,13 +45,14 @@ export function QuickViewModal() {
 
   const product = quickViewProduct;
 
-  useEffect(() => {
-    if (product) {
-      setSelectedColor(product.colors[0]?.name || '');
-      setSelectedSize(product.sizes[0] || '');
-      setQuantity(1);
-    }
-  }, [product]);
+  const productId = product?.id ?? null;
+  const [selectionProductId, setSelectionProductId] = useState(productId);
+  if (selectionProductId !== productId) {
+    setSelectionProductId(productId);
+    setSelectedColor('');
+    setSelectedSize('');
+    setQuantity(1);
+  }
 
   useEffect(() => {
     if (product) {
