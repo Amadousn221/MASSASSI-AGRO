@@ -2,6 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ProductDetailContent } from '@/features/products/components/ProductDetailContent';
 import { groceryProducts } from '@/data/grocery-products';
+import { catalogueMode, readCatalogue } from '@/lib/catalogue/read';
+
+export const dynamic = 'force-dynamic';
 
 
 interface ProductPageProps {
@@ -10,7 +13,8 @@ interface ProductPageProps {
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = groceryProducts.find((p) => p.slug === slug);
+  const products = catalogueMode() === 'supabase' ? await readCatalogue().catch(() => []) : groceryProducts;
+  const product = products.find((p) => p.slug === slug);
 
   if (!product) {
     return { title: 'Produit introuvable' };
@@ -19,26 +23,26 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return {
     title: product.name,
     robots: { index: false, follow: false },
-    description: 'Référence de démonstration — tarif, disponibilité et conditionnement à confirmer.',
+    description: catalogueMode() === 'supabase' ? product.description || 'Référence agricole professionnelle.' : 'Référence de démonstration — tarif, disponibilité et conditionnement à confirmer.',
     openGraph: {
       title: product.name,
-      description: 'Référence de démonstration.',
+      description: catalogueMode() === 'supabase' ? product.description || 'Référence agricole professionnelle.' : 'Référence de démonstration.',
       images: product.images.map((img) => ({ url: img.src })),
       type: 'website',
     },
   };
 }
 
-export async function generateStaticParams() {
-  return groceryProducts.map((product) => ({
-    slug: product.slug,
-  }));
-}
-
 export default async function GroceryProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
 
-  if (!groceryProducts.some((product) => product.slug === slug)) notFound();
+  if (catalogueMode() === 'demo') {
+    if (!groceryProducts.some(product => product.slug === slug)) notFound();
+  } else {
+    const products = await readCatalogue().catch(() => null);
+    if (products && !products.some(product => product.slug === slug)) notFound();
+    // On an upstream failure the existing detail component displays an error, never a mock product.
+  }
 
   return (
     <>

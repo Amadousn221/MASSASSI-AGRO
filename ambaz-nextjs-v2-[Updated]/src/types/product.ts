@@ -31,7 +31,17 @@ export interface Review {
   verified: boolean;
 }
 
+export interface ProfessionalCatalogue {
+  categorySlug: string;
+  packagings: {
+    id: string; code: string; label: string; unit: string; quantity: number;
+    availability: 'a_confirmer' | 'indisponible';
+    amountXof: number | null; validFrom: string | null; validUntil: string | null;
+  }[];
+}
+
 export interface Product {
+  catalogue?: ProfessionalCatalogue;
   id: string;
   slug: string;
   name: string;

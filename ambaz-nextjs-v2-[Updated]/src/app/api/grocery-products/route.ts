@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { groceryProducts } from '@/data/grocery-products';
 import type { Product } from '@/types/product';
 import type { FilterCounts } from '@/types/common';
+import { catalogueMode, readCatalogue, matchesCategory, matchesQuery } from '@/lib/catalogue/read';
 
 /**
  * Grocery-only listing endpoint.
@@ -52,6 +53,23 @@ export async function GET(request: NextRequest) {
   const availability = searchParams.get('availability');
   const query = searchParams.get('q');
 
+  if (catalogueMode() === 'supabase') {
+    try {
+      const all = await readCatalogue();
+      const counts = new Map<string, number>();
+      for (const product of all) counts.set(product.category, (counts.get(product.category) ?? 0) + 1);
+      const filtered = all.filter(product => (!category || matchesCategory(product,category)) && (!query || matchesQuery(product,query)));
+      if (sort === 'name-desc') filtered.sort((a,b)=>b.name.localeCompare(a.name,'fr'));
+      else filtered.sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+      const totalProducts = filtered.length;
+      const totalPages = Math.max(1,Math.ceil(totalProducts/limit));
+      return NextResponse.json({
+        source:'supabase', products:filtered.slice((page-1)*limit,page*limit),
+        pagination:{currentPage:page,totalPages,totalProducts,hasNext:page<totalPages,hasPrev:page>1},
+        filters:{categories:[...counts].map(([name,count])=>({name,count})),brands:[],colors:[],sizes:[],priceRange:{min:0,max:0}},
+      },{headers:{'Cache-Control':'no-store'}});
+    } catch { return NextResponse.json({status:'unavailable'},{status:503,headers:{'Cache-Control':'no-store'}}); }
+  }
   const previewProducts = groceryProducts;
   let filtered = [...previewProducts];
 
@@ -120,6 +138,7 @@ export async function GET(request: NextRequest) {
   const paginated = filtered.slice(start, start + limit);
 
   return NextResponse.json({
+    source: 'demo',
     products: paginated,
     pagination: {
       currentPage: page,

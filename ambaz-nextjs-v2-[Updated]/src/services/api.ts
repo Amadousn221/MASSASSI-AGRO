@@ -34,5 +34,15 @@ export async function apiFetch<T>(endpoint: string, options: FetchOptions = {}):
     throw new Error(`API Error: ${response.status} ${response.statusText}`);
   }
 
-  return response.json();
+  const result = await response.json();
+  // Legacy Ambaz types require numeric price and availability internally.
+  // Only the grocery UI adapter receives these sentinels; wire prices remain null.
+  // Professional UI must read catalogue.packagings, never the legacy fields.
+  if (endpoint.startsWith('/api/grocery-') && result.source === 'supabase') {
+    const adapt = (product: { catalogue?: unknown; price?: number | null; availability?: string | null }) =>
+      product.catalogue ? {...product,price:0,availability:'out-of-stock'} : product;
+    if (Array.isArray(result.products)) result.products = result.products.map(adapt);
+    if (result.product) result.product = adapt(result.product);
+  }
+  return result;
 }
