@@ -102,15 +102,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210152056_delivery_ledger.sql
           cmp docs/drafts/DEV-08-delivery-ledger.sql supabase/migrations/20261210152056_delivery_ledger.sql
-      - name: Generate DEV-08 customer tracking candidate
+      - name: Require committed DEV-08 customer tracking migration
         if: github.ref_name == 'dev-08-preparation'
         run: |
-          supabase migration new --help
-          supabase migration new customer_delivery_tracking
-          migration="$(find supabase/migrations -maxdepth 1 -name '*_customer_delivery_tracking.sql' -print)"
-          test -n "$migration" && test -f "$migration"
-          cp docs/drafts/DEV-08-customer-tracking.sql "$migration"
-          echo "DEV08_TRACKING_MIGRATION=$migration" >> "$GITHUB_ENV"
+          test -f supabase/migrations/20261210155626_customer_delivery_tracking.sql
+          cmp docs/drafts/DEV-08-customer-tracking.sql supabase/migrations/20261210155626_customer_delivery_tracking.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -175,15 +171,6 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
-      - name: Export validated DEV-08 customer tracking migration
-        if: github.ref_name == 'dev-08-preparation'
-        run: |
-          cmp docs/drafts/DEV-08-customer-tracking.sql "$DEV08_TRACKING_MIGRATION"
-          echo "DEV08_TRACKING_FILE=$DEV08_TRACKING_MIGRATION"
-          echo DEV08_TRACKING_EXPORT_BEGIN
-          base64 -w0 "$DEV08_TRACKING_MIGRATION"
-          echo
-          echo DEV08_TRACKING_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |
