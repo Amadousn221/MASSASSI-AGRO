@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { PwaRegistration } from '@/features/pwa/PwaRegistration';
 import { Albert_Sans } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/lib/providers';
@@ -18,7 +19,11 @@ const albertSans = Albert_Sans({
   variable: '--font-albert-sans',
 });
 
+export const viewport: Viewport = {themeColor:'#1B8057'};
 export const metadata: Metadata = {
+  manifest:'/manifest.webmanifest',
+  appleWebApp:{capable:true,statusBarStyle:'default',title:'MASSASSI-AGRO'},
+  icons:{apple:'/pwa-icon/180'},
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL),
   title: {
     default: SITE_NAME,
@@ -47,6 +52,7 @@ export default function RootLayout({
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
+          <PwaRegistration />
 
           {/* Global overlays */}
           <MobileBottomNav />

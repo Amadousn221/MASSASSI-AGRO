@@ -4,7 +4,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 const pages = new Set([
   '/', '/home/grocery-shop', '/grocery/about', '/grocery/contact',
   '/grocery/shop', '/staff/operations', '/staff/logistics', '/staff/finance', '/order-offer', '/cart', '/checkout', '/login', '/register', '/reset-password',
-  '/robots.txt', '/favicon.ico',
+  '/robots.txt', '/favicon.ico', '/manifest.webmanifest', '/massassi-sw.js', '/pwa-icon/180', '/pwa-icon/192', '/pwa-icon/512',
 ]);
 const apis = new Set([
   '/api/grocery-products', '/api/grocery-search', '/api/account/session',
@@ -24,7 +24,9 @@ export function proxy(request: NextRequest) {
   if (pages.has(pathname) || apis.has(pathname) ||
       /^\/grocery\/product\/[a-zA-Z0-9_-]+$/.test(pathname) ||
       /^\/api\/grocery-products\/[a-zA-Z0-9_-]+$/.test(pathname)) {
-    return NextResponse.next();
+    const response=NextResponse.next();
+    if(pathname.startsWith('/staff/')||pathname.startsWith('/api/')||['/cart','/checkout','/login','/register','/reset-password','/order-offer'].includes(pathname))response.headers.set('Cache-Control','private, no-store, max-age=0');
+    return response;
   }
   // Keep template assets intact. This is a route exposure restriction, not removal of assets.
   if (pathname.startsWith('/_next/static/') || pathname === '/_next/image' ||

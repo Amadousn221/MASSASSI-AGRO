@@ -521,3 +521,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09D/E — Recette intégrée réussie
 - [x] CI 48620067915, 48620067572, 48620068119 SUCCESS sur 3651baf. DEV09 CUSTOMER PAYMENT PASS et contrôles HTTP/Playwright exports dans DEV09 DASHBOARD PASS. Migration 20261210184617_customer_payment_balance.sql exportée par CLI, comparée octet par octet et intégrée.
 - [ ] CI post-intégration et revue finale sécurité, test de backfill peuplé et test dédié des cellules CSV adversariales restent requis avant pilote. GO préparation DEV-10 uniquement ; aucun GO production ni déploiement.
+
+### DEV-10A — PWA installable candidate
+- [x] Branche distincte basée sur finance validée fonctionnellement, migration client intégrée ; manifeste, icônes PNG provisoires MA, installation progressive, worker réseau uniquement, fallback neutre et tests navigateur. Aucun cache de données métier ni synchronisation automatique. Régressions DEV03–09 raccordées.
+- [ ] CI et tests physiques Android/iPhone, HTTPS en recette réelle, validation icône finale et revue sécurité avant pilote. Aucun déploiement.
