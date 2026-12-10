@@ -55,17 +55,9 @@ function IconChevronRight({ size = 18 }: { size?: number }) {
 /* ── Component ── */
 
 export function ComparePageContent({ storefront }: { storefront?: Storefront } = {}) {
-  const [mounted, setMounted] = useState(false);
-  const [allItems, setAllItems] = useState<ReturnType<typeof useCompareStore.getState>['items']>([]);
-  const [slideIndex, setSlideIndex] = useState(0);
+  const allItems = useCompareStore((state) => state.items);
+  const [requestedSlide, setSlideIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(4);
-
-  useEffect(() => {
-    setMounted(true);
-    setAllItems(useCompareStore.getState().items);
-    const unsub = useCompareStore.subscribe((state) => setAllItems([...state.items]));
-    return unsub;
-  }, []);
 
   /* Update visibleCount on resize */
   useEffect(() => {
@@ -82,12 +74,7 @@ export function ComparePageContent({ storefront }: { storefront?: Storefront } =
     ? allItems.filter((p) => isSameStoreScope(getStorefrontOfProductId(p.id), storefront))
     : allItems;
 
-  /* Clamp slideIndex when items are removed or visibleCount changes */
-  useEffect(() => {
-    if (items.length === 0) return;
-    const maxIndex = Math.max(0, items.length - visibleCount);
-    setSlideIndex((prev) => (prev > maxIndex ? maxIndex : prev));
-  }, [items.length, visibleCount]);
+  const slideIndex = Math.max(0, Math.min(requestedSlide, Math.max(0, items.length - visibleCount)));
 
   const productHrefBase = productHrefBaseFor(storefront ?? 'fashion');
   const shopHref = shopHrefFor(storefront ?? 'fashion');
@@ -106,7 +93,6 @@ export function ComparePageContent({ storefront }: { storefront?: Storefront } =
     });
   };
 
-  if (!mounted) return null;
 
   /* Slider calculations */
   const visibleItems = items.slice(slideIndex, slideIndex + visibleCount);
@@ -144,7 +130,7 @@ export function ComparePageContent({ storefront }: { storefront?: Storefront } =
             </span>
             <button
               className="cp-nav-btn"
-              onClick={() => setSlideIndex((s) => s - 1)}
+              onClick={() => setSlideIndex(slideIndex - 1)}
               disabled={!canPrev}
               aria-label="Previous"
             >
@@ -152,7 +138,7 @@ export function ComparePageContent({ storefront }: { storefront?: Storefront } =
             </button>
             <button
               className="cp-nav-btn"
-              onClick={() => setSlideIndex((s) => s + 1)}
+              onClick={() => setSlideIndex(slideIndex + 1)}
               disabled={!canNext}
               aria-label="Next"
             >

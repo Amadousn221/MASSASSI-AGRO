@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useWishlistStore } from '@/store/wishlistStore';
@@ -86,15 +86,7 @@ function wishlistItemToProduct(item: ReturnType<typeof useWishlistStore.getState
 /* ── Component ── */
 
 export function WishlistPageContent({ storefront }: { storefront?: Storefront } = {}) {
-  const [mounted, setMounted] = useState(false);
-  const [allItems, setAllItems] = useState<ReturnType<typeof useWishlistStore.getState>['items']>([]);
-
-  useEffect(() => {
-    setMounted(true);
-    setAllItems(useWishlistStore.getState().items);
-    const unsub = useWishlistStore.subscribe((state) => setAllItems([...state.items]));
-    return unsub;
-  }, []);
+  const allItems = useWishlistStore((state) => state.items);
 
   const items = storefront
     ? allItems.filter((i) => isSameStoreScope(getStorefrontOfSlug(i.slug), storefront))
@@ -120,7 +112,6 @@ export function WishlistPageContent({ storefront }: { storefront?: Storefront } 
   const handleQuickView = (item: typeof items[0]) => openQuickView(wishlistItemToProduct(item));
   const handleCompare = (item: typeof items[0]) => toggleCompare(wishlistItemToProduct(item));
 
-  if (!mounted) return null;
 
   return (
     <>

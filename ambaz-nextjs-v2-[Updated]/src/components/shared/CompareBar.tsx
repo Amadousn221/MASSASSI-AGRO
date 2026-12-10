@@ -42,9 +42,9 @@ export function CompareBar() {
   const storefrontRef = useRef(storefront);
   useEffect(() => { storefrontRef.current = storefront; }, [storefront]);
 
-  const [visible, setVisible] = useState(false);
+  const [requestedVisible, setVisible] = useState(false);
   const [, setDismissed] = useState(false);
-  const [compareItems, setCompareItems] = useState<ReturnType<typeof useCompareStore.getState>['items']>([]);
+  const compareItems = useCompareStore((state) => state.items);
   const barRef = useRef<HTMLDivElement>(null);
 
   const visibleItems = useMemo(
@@ -53,11 +53,8 @@ export function CompareBar() {
   );
 
   useEffect(() => {
-    setCompareItems(useCompareStore.getState().items);
-
     const unsub = useCompareStore.subscribe((state) => {
       const newItems = state.items;
-      setCompareItems(newItems);
       const sf = storefrontRef.current;
       const forStorefront = newItems.filter((p) => getStorefrontOfProductId(p.id) === sf);
       if (forStorefront.length > 0) {
@@ -72,11 +69,7 @@ export function CompareBar() {
     return unsub;
   }, []);
 
-  useEffect(() => {
-    if (visibleItems.length === 0) {
-      setVisible(false);
-    }
-  }, [visibleItems.length]);
+  const visible = requestedVisible && visibleItems.length > 0;
 
   const handleRemove = useCallback((id: string) => {
     useCompareStore.getState().removeItem(id);
@@ -122,6 +115,8 @@ export function CompareBar() {
       <div
         ref={barRef}
         className="cb-bar"
+        aria-hidden={!visible}
+        inert={!visible}
         style={{
           transition: 'transform 400ms ease, opacity 300ms ease',
           transform: visible ? 'translateY(0)' : 'translateY(100%)',
