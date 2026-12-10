@@ -6,7 +6,6 @@ import { Logo } from './Logo';
 import { DesktopNav } from './DesktopNav';
 import { HeaderActions } from './HeaderActions';
 import { MobileNav } from './MobileNav';
-import { GroceryHeader } from './GroceryHeader';
 import { PetFoodHeader } from './PetFoodHeader';
 import { NutritionHeader } from './NutritionHeader';
 import { MegastoreHeader } from './MegastoreHeader';
@@ -54,7 +53,9 @@ export function Header() {
   const pathname = usePathname();
   const { openMobileMenu } = useUIStore();
 
-  if (pathname === '/grocery/design-home-v2' || pathname === '/home/grocery-shop' || pathname === '/') {
+  if (pathname === '/' ||
+    ['/cart', '/login', '/register', '/reset-password', '/checkout', '/order-offer'].includes(pathname ?? '') ||
+    pathname?.startsWith('/home/grocery-shop') || pathname?.startsWith('/grocery/')) {
     return <NutritionHeader professional />;
   }
 
@@ -70,14 +71,6 @@ export function Header() {
     pathname?.startsWith('/pet-food/')
   ) {
     return <PetFoodHeader />;
-  }
-
-  if (
-    pathname === '/' || ['/cart', '/login', '/register', '/reset-password', '/checkout'].includes(pathname ?? '') ||
-    pathname?.startsWith('/home/grocery-shop') ||
-    pathname?.startsWith('/grocery/')
-  ) {
-    return <GroceryHeader />;
   }
 
   if (
