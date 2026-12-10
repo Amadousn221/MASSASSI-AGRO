@@ -389,3 +389,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI socle/Ambaz vertes sur 7100718 et 92cce2a ; CI DB 48544744757 et 48545269862 en échec sur le scénario navigateur achat. L'intention noCost avait déjà été transformée en rejectBuy : unicité intention/achat attendue.
 - [x] Utiliser l'intention fraîche créée dans le parcours navigateur, exposer recorded_purchase_id sur la liste interne et remplacer l'action par « Déjà enregistré » si achat existant ; assertion HTTP explicite.
 - [ ] Confirmer nouvelle CI complète ; aucun GO production. PO délègue les décisions techniques et la poursuite des lots, sans autoriser dépenses, cloud ou déploiement implicites.
+
+### DEV-07 — Historique des mouvements candidat
+- [x] GET stock-history par lot (100 derniers mouvements, pertes historiques incluses) et consultation dans la page opérations ; contrôles rôles et parcours navigateur ajoutés.
+- [ ] CI combinée à vérifier ; offres/acceptation UI et recette globale restent ouvertes.

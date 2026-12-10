@@ -46,3 +46,6 @@ Ajout de sélecteurs Ambaz existants : fournisseur actif, conditionnement publi�
 
 ## Correctif du parcours navigateur achat
 CI 48544744757/job 149145783773 et 48545269862/job 149147624367 FAIL : attente du succès achat à 30 s ; build/lint (0 erreur, 25 avertissements), socle et recettes précédentes passent. Analyse du scénario : noCost est déjà acheté sous rejectBuy avant l'UI ; l'unicité SQL protège contre le deuxième achat. Correctif : réutiliser la nouvelle intention du parcours UI, vérifier HTTP 201 et interdire visuellement une nouvelle saisie pour les intentions dont un achat existe via recorded_purchase_id. RLS inchangée, aucun contournement du contrôle, nouvelle CI obligatoire. Pas de modification accueil ni cloud.
+
+## Historique des mouvements candidat
+GET procurement?resource=stock-history&receipt=<uuid> vérifie lot accessible, rôle Opérations AAL2, lit les 100 dernières entrées de chacune des deux sources puis fusionne par date et ID, renvoie 100 au maximum. Lecture du journal et des pertes historiques non réécrites, sans coût ni clé de rejeu. UI Historique du lot et retour, tests vérifiant cinq mouvements et accès refusés. Pas de migration ni changement d'invariants. Limite : pas de pagination au-delà des 100, ni export, ni historique consolidé multi-lots. Nouvelle CI requise.

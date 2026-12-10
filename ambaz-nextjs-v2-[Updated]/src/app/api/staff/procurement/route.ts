@@ -51,6 +51,19 @@ export async function GET(request:Request){
       }
       return response({actor_id:auth.user.id,source:'inventory_ledger',stock_lots:result.data,pagination:{page,limit,total:result.count},order_options:options},200);
     }
+    if(resource==='stock-history'){
+      const id=new URL(request.url).searchParams.get('receipt');
+      if(!id||!uuid.test(id))return response({status:'invalid'},400);
+      const lot=await auth.client.from('stock_lot_balances').select('receipt_id').eq('receipt_id',id).maybeSingle();
+      if(lot.error)return response({status:'unavailable'},503);
+      if(!lot.data)return response({status:'not_found'},404);
+      const events=await auth.client.from('stock_events').select('id,order_id,action,quantity,reason,created_at,lot_seq').eq('receipt_id',id).order('lot_seq',{ascending:false}).limit(100);
+      const legacy=await auth.client.from('stock_losses').select('id,quantity,reason,created_at,loss_seq').eq('receipt_id',id).order('loss_seq',{ascending:false}).limit(100);
+      if(events.error||!events.data||legacy.error||!legacy.data)return response({status:'unavailable'},503);
+      const rows=[...events.data.map(row=>({...row,source:'journal'})),...legacy.data.map(row=>({id:row.id,order_id:null,action:'loss',quantity:row.quantity,reason:row.reason,created_at:row.created_at,lot_seq:row.loss_seq,source:'historique'}))];
+      rows.sort((a,b)=>b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));
+      return response({actor_id:auth.user.id,stock_history:rows.slice(0,100)},200);
+    }
     if(resource==='received-lots'){
       // Read-only receipt origins; NOT physical or available inventory.
       const params=new URL(request.url).searchParams;

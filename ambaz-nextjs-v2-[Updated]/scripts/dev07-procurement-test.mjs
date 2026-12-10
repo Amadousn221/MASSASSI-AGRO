@@ -332,6 +332,15 @@ try{
    assert.equal(finalLot.physical_quantity,0);
    assert.equal(finalLot.reserved_quantity,0);
    assert.equal(finalLot.dispatched_quantity,1);
+   const history=(await call(ops,null,200,'stock-history&receipt='+committedReceipt.id)).body.stock_history;
+   assert.equal(history.length,5);
+   assert.deepEqual(history.map(x=>x.action).sort(),['dispatch','loss','release','reserve','reserve']);
+   for(const user of [finance,admin,customer])await call(user,null,403,'stock-history&receipt='+committedReceipt.id);
+   await newLot.getByRole('button',{name:'Historique du lot',exact:true}).click();
+   await wp.getByRole('heading',{name:'Historique du lot',exact:true}).waitFor();
+   await wt.getByText('Fixture mouvement dispatch',{exact:true}).waitFor();
+   assert.equal(await wt.locator('tbody tr').count(),5);
+   await wp.getByRole('button',{name:'Retour aux stocks',exact:true}).click();
    console.log('DEV07 INTENTION AND ALLOCATION UI PASS — existing supplier/packaging, confirmed order, reserve/release/dispatch');
    await writeView.context.close();
    console.log('DEV07 OPERATIONS WRITES PASS — actor mismatch, supplier, purchase, lost receipt response/retry, loss');

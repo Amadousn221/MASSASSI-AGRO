@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { formatXof } from '@/lib/catalogue/presentation';
 
-type Resource = 'suppliers' | 'intentions' | 'purchases' | 'stock-lots' | 'receipts';
+type Resource = 'suppliers' | 'intentions' | 'purchases' | 'stock-lots' | 'receipts' | 'stock-history';
 type Row = Record<string, unknown>;
 type Result = { key: string; rows: Row[]; total: number; error: string; actor?: string; suppliers?: Row[]; packagings?: Row[]; orders?: Row[] };
 type Action = 'supplier' | 'intention' | 'purchase' | 'receipt' | 'stock-loss' | 'stock-event';
@@ -27,6 +27,7 @@ const columns: Record<Resource, Column[]> = {
   intentions: [['id','Référence'],['supplier_id','Fournisseur (ID)'],['packaging_id','Conditionnement (ID)'],['quantity','Quantité'],['estimated_cost_xof','Coût estimé',true],['status','État']],
   purchases: [['external_reference','Référence externe'],['packaging_label','Conditionnement'],['quantity','Quantité'],['unit_cost_xof','Coût unitaire',true],['total_cost_xof','Coût total',true]],
   'stock-lots': [['receipt_id','Lot'],['packaging_label','Conditionnement'],['pack_quantity','Quantité par conditionnement'],['unit_code','Unité'],['accepted_quantity','Reçu'],['physical_quantity','Physique'],['reserved_quantity','Réservé'],['available_quantity','Disponible interne'],['lost_quantity','Pertes'],['dispatched_quantity','Sorti']],
+  'stock-history': [['created_at','Date UTC'],['source','Source'],['action','Mouvement'],['quantity','Quantité'],['order_id','Commande'],['reason','Motif']],
   receipts: [['receipt_seq','Séquence'],['accepted_quantity','Accepté'],['rejected_quantity','Rejeté'],['rejection_reason','Motif du rejet'],['cumulative_accounted','Cumul traité']],
 };
 function display(value: unknown, money?: boolean) {
@@ -79,6 +80,7 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
     const params = new URLSearchParams({resource});
     if(resource==='stock-lots'){params.set('page',String(page));params.set('limit','25');}
     if(resource==='receipts')params.set('purchase',purchase);
+    if(resource==='stock-history')params.set('receipt',purchase);
     async function read() {
       try {
         const response=await fetch('/api/staff/procurement?'+params.toString(),{cache:'no-store',signal:controller.signal});
@@ -90,7 +92,7 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
         const data:unknown=await response.json();
         if(controller.signal.aborted)return;
         if(!isRow(data))throw Error('invalid response');
-        const rows=data[resource==='stock-lots'?'stock_lots':resource];
+        const rows=data[resource==='stock-lots'?'stock_lots':resource==='stock-history'?'stock_history':resource];
         if(!Array.isArray(rows)||!rows.every(isRow))throw Error('invalid rows');
         const total=resource==='stock-lots'&&isRow(data.pagination)?data.pagination.total:rows.length;
         if(typeof total!=='number'||!Number.isSafeInteger(total)||total<0)throw Error('invalid count');
@@ -166,8 +168,9 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
         {tabs.map(tab=><Button key={tab.id} type="button" size="sm" variant={resource===tab.id?'dark':'outline'} aria-pressed={resource===tab.id} disabled={Boolean(pending)||busy} onClick={()=>navigate(tab.id)}>{tab.label}</Button>)}
       </nav>
       <div className="flex flex-wrap items-center justify-between gap-[1rem] mb-[1.5rem]">
-        <h2 className="text-[2rem] font-semibold text-heading">{resource==='receipts'?'Réceptions de l’achat':tabs.find(tab=>tab.id===resource)?.label}</h2>
+        <h2 className="text-[2rem] font-semibold text-heading">{resource==='receipts'?'Réceptions de l’achat':resource==='stock-history'?'Historique du lot':tabs.find(tab=>tab.id===resource)?.label}</h2>
         <div className="flex flex-wrap gap-[0.8rem]">
+          {resource==='stock-history'&&<Button type="button" size="sm" variant="outline" onClick={()=>navigate('stock-lots')}>Retour aux stocks</Button>}
           {resource==='receipts'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('purchases')}>Retour aux achats</Button>}
           {current?.actor&&resource==='suppliers'&&<Button type="button" size="sm" variant="dark" disabled={Boolean(pending)||busy} onClick={()=>choose('supplier')}>Créer un fournisseur</Button>}
           {current?.actor&&resource==='intentions'&&<Button type="button" size="sm" variant="dark" disabled={Boolean(pending)||busy} onClick={()=>choose('intention')}>Créer une intention d’achat</Button>}
@@ -175,6 +178,7 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
           <Button type="button" size="sm" variant="outline" onClick={refresh}>Actualiser</Button>
         </div>
       </div>
+      {resource==='stock-history'&&<p className="break-all mb-[1rem]">Lot : {purchase} — 100 mouvements les plus récents, pertes historiques incluses.</p>}
       {resource==='receipts'&&<p className="break-all mb-[1rem]">Achat : {purchase}</p>}
       {resource==='stock-lots'&&<p className="mb-[1rem]">Disponible interne, non garanti à la vente. Quantités en conditionnements, sans addition entre unités incompatibles.</p>}
       {feedback&&current?.actor===feedback.actor&&<p className="mb-[1rem]" role={feedback.error?'alert':'status'}>{feedback.text}</p>}
@@ -231,6 +235,7 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
               {resource==='purchases'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('receipts',String(row.id))}>Voir les réceptions</Button>}</td>}
               {resource==='intentions'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.recorded_purchase_id==='string'?<span>Déjà enregistré</span>:typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('purchase',String(row.id),'Intention '+String(row.id))}>Enregistrer un achat</Button>}</td>}
               {resource==='stock-lots'&&<td className="px-[1.2rem] py-[1rem]"><div className="flex flex-col gap-[0.6rem]">
+                {typeof row.receipt_id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('stock-history',String(row.receipt_id))}>Historique du lot</Button>}
                 {typeof row.receipt_id==='string'&&typeof row.available_quantity==='number'&&row.available_quantity>0&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('stock-loss',String(row.receipt_id),'Lot '+String(row.receipt_id))}>Déclarer une perte</Button>}
                 {typeof row.receipt_id==='string'&&typeof row.packaging_id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('stock-event',String(row.receipt_id),'Lot '+String(row.receipt_id),String(row.packaging_id))}>Gérer une réservation ou sortie</Button>}
               </div></td>}
