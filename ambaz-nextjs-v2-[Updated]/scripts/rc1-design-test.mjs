@@ -54,6 +54,10 @@ try{
   assert.equal(await featured.getByRole('link',{name:'Voir le catalogue'}).getAttribute('href'),'/grocery/shop?category=Fresh%20Fruits');
   await featured.getByRole('button',{name:'Tous',exact:true}).click();
   await featured.locator('.gfp-card').first().waitFor({state:'visible'});
+  const processSection=page.getByRole('region',{name:'De votre demande à la livraison.'});
+  await processSection.waitFor({state:'visible'});
+  assert.equal(await processSection.locator('.gop-step').count(),4);
+  assert.ok(await processSection.evaluate(el=>el.nextElementSibling?.classList.contains('gsf-section')));
   await page.getByRole('button',{name:'Comment fonctionnent les livraisons groupées ?'}).waitFor({state:'visible'});
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
