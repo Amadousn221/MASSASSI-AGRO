@@ -447,3 +447,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [ ] CI, navigateur départ et tests d'autres interleavings (insertion initiale, destination, isolation et multi-lignes) obligatoires avant intégration du candidat. Livraisons et suivi restent hors tranche.
 
 - [x] Recette navigateur départ physique et disparition des actions de mutation ; commande confirmée non sortie refusée, insertion initiale et destination partie refusées. Exécution à confirmer ; interleavings directs et multi-lignes restent à compléter.
+
+### DEV-08D — Migration départ intégrée
+- [x] CI 48575122808, 48575122850, 48575122745 SUCCESS sur 1c6802e ; DEV08 DEPARTURE UI PASS et DEV08 DEPARTURE PASS. Export CLI vérifié octet pour octet, migration 20261210150219_delivery_departure.sql intégrée.
+- [ ] Contrôles complémentaires de concurrence et isolation avant GO pilote ; recette post-intégration. Aucun cloud.
