@@ -29,7 +29,7 @@ export default function SmartWatchesContactPage() {
           <div className="swcontact-info">
             <h2 style={{ fontSize: '28px', fontWeight: 700, color: '#111', marginBottom: '12px' }}>Get in touch</h2>
             <p style={{ fontSize: '15px', color: '#777', lineHeight: 1.7, marginBottom: '36px' }}>
-              Have questions about your order or our watches? We're here to help. Reach out and we'll respond within 24 hours.
+              Have questions about your order or our watches? We&apos;re here to help. Reach out and we&apos;ll respond within 24 hours.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
               {[

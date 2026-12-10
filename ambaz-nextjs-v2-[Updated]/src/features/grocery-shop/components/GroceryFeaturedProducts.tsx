@@ -48,14 +48,16 @@ export function GroceryFeaturedProducts() {
   const showViewAllButton = hasMore && !showAll;
 
   // Reset expansion + cancel any pending reveal when switching tabs.
-  useEffect(() => {
+  const handleTabChange = (tab: string) => {
+    if (tab === activeTab) return;
+    setActiveTab(tab);
     setShowAll(false);
     setIsRevealing(false);
     if (revealTimerRef.current) {
       clearTimeout(revealTimerRef.current);
       revealTimerRef.current = null;
     }
-  }, [activeTab]);
+  };
 
   useEffect(() => {
     return () => {
@@ -84,7 +86,7 @@ export function GroceryFeaturedProducts() {
                 key={tab.id}
                 role="tab"
                 aria-selected={activeTab === tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleTabChange(tab.id)}
                 className={`gfp-tab ${activeTab === tab.id ? 'is-active' : ''}`}
               >
                 {tab.label}

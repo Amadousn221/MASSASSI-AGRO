@@ -12,7 +12,7 @@ const PRODUCTS = plantGardenProducts.slice(0, 8);
 const COUNTDOWN_END = Date.now() + 3 * 24 * 60 * 60 * 1000 + 8 * 60 * 60 * 1000 + 5 * 60 * 1000 + 58 * 1000;
 
 function useCountdown(endMs: number) {
-  const [diff, setDiff] = useState(endMs - Date.now());
+  const [diff, setDiff] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setDiff(endMs - Date.now()), 1000);
     return () => clearInterval(t);

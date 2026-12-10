@@ -65,7 +65,7 @@ export function PlantGardenBeforeAfter() {
               position: 'absolute',
               inset: 0,
               clipPath: `inset(0 ${100 - position}% 0 0)`,
-              transition: dragging.current ? 'none' : 'clip-path 0ms',
+              transition: 'none',
             }}
           >
             <Image

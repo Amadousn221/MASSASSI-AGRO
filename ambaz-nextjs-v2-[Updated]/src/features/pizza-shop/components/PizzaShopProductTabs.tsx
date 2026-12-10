@@ -33,14 +33,16 @@ export function PizzaShopProductTabs() {
   const hasMore           = filtered.length > INITIAL_LIMIT;
   const showViewAllButton = hasMore && !showAll;
 
-  useEffect(() => {
+  const handleTabChange = (tab: string) => {
+    if (tab === activeTab) return;
+    setActiveTab(tab);
     setShowAll(false);
     setIsRevealing(false);
     if (revealTimerRef.current) {
       clearTimeout(revealTimerRef.current);
       revealTimerRef.current = null;
     }
-  }, [activeTab]);
+  };
 
   useEffect(() => {
     return () => { if (revealTimerRef.current) clearTimeout(revealTimerRef.current); };
@@ -68,7 +70,7 @@ export function PizzaShopProductTabs() {
                 key={tab.id}
                 role="tab"
                 aria-selected={activeTab === tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleTabChange(tab.id)}
                 className={`ppt-tab${activeTab === tab.id ? ' is-active' : ''}`}
               >
                 {tab.label}

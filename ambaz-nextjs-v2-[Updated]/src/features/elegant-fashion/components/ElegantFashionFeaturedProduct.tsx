@@ -103,12 +103,10 @@ function ProductGallery({
     setLightboxIndex(index);
     setLightboxOpen(true);
     setZooming(false);
-    document.body.style.overflow = 'hidden';
   };
 
   const closeLightbox = () => {
     setLightboxOpen(false);
-    document.body.style.overflow = '';
   };
 
   const lightboxPrev = () => {
@@ -122,6 +120,13 @@ function ProductGallery({
     setLightboxIndex(newIdx);
     lightboxSwiperRef.current?.slideTo(newIdx);
   };
+
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [lightboxOpen]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -254,7 +259,6 @@ function ProductGallery({
 /* ── Product Info Accordion ── */
 function ProductInfoAccordion({ items }: { items: { title: string; content: React.ReactNode }[] }) {
   const [openIndex, setOpenIndex] = useState(0);
-  const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const toggle = (i: number) => setOpenIndex(openIndex === i ? -1 : i);
   return (
     <div>
@@ -274,8 +278,8 @@ function ProductInfoAccordion({ items }: { items: { title: string; content: Reac
                 </svg>
               </span>
             </button>
-            <div ref={(el) => { contentRefs.current[i] = el; }}
-              style={{ maxHeight: isOpen ? `${contentRefs.current[i]?.scrollHeight || 1000}px` : '0', overflow: 'hidden', transition: 'max-height 400ms cubic-bezier(0.4, 0, 0.2, 1)' }}>
+            <div 
+              style={{ display: isOpen ? 'block' : 'none', overflow: 'hidden', transition: 'max-height 400ms cubic-bezier(0.4, 0, 0.2, 1)' }}>
               <div style={{ paddingBottom: '22px', fontSize: '15px', color: '#555', lineHeight: 1.7 }}>{item.content}</div>
             </div>
           </div>
@@ -381,12 +385,14 @@ export function ElegantFashionFeaturedProduct() {
   const [shareMenuOpen, setShareMenuOpen] = useState(false);
   const addToCartRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (product) {
-      setSelectedColor(product.colors[0]?.name || '');
-      setSelectedSize(product.sizes[0] || '');
-    }
-  }, [product?.id]);
+  const productId = product?.id ?? null;
+  const [selectionProductId, setSelectionProductId] = useState(productId);
+  if (selectionProductId !== productId) {
+    setSelectionProductId(productId);
+    setSelectedColor('');
+    setSelectedSize('');
+    setQuantity(1);
+  }
 
   if (isLoading || !product) return <Skeleton />;
 
