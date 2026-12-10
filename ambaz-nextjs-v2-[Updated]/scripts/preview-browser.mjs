@@ -30,6 +30,9 @@ try {
     ['/grocery/shop', 'catalogue'],
     ['/grocery/about', 'a-propos'],
     ['/grocery/contact', 'contact'],
+    ['/grocery/partners', 'partenaires'],
+    ['/grocery/blog', 'actus'],
+    ['/grocery/recruitment', 'recrutement'],
     ['/grocery/product/' + first.slug, 'produit'],
     ['/cart', 'panier'],
     ['/login', 'connexion'],
@@ -49,6 +52,9 @@ try {
         await page.locator('main').waitFor({ state: 'visible' });
         if (name === 'accueil') { await page.locator('header.nutrition-professional-header').waitFor({state:'visible'}); await page.locator('.massassi-hero-v2').waitFor({state:'visible'}); assert.equal(await page.locator('img[src="/massassi/heroHomeM.jpg"]').count(),0); await page.getByRole('region',{name:'Nos engagements professionnels'}).waitFor({state:'visible'}); await page.getByRole('heading',{name:'Simplifier vos achats de produits agricoles.'}).waitFor({state:'visible'}); assert.ok(await page.locator('.massassi-hero-v2').evaluate(el=>el.nextElementSibling?.classList.contains('gf-section'))); }
         if (name === 'a-propos') await page.getByRole('heading', {name:'Une offre pour chaque professionnel'}).waitFor({state:'visible'});
+        if (name === 'partenaires') await page.getByRole('heading', { name: 'Nos partenaires', exact: true }).waitFor({ state: 'visible' });
+        if (name === 'actus') await page.getByRole('heading', { name: 'Actus', exact: true }).waitFor({ state: 'visible' });
+        if (name === 'recrutement') await page.getByRole('heading', { name: 'Recrutement', exact: true }).waitFor({ state: 'visible' });
         if (name === 'contact') assert.ok(await page.getByRole('button', {name:'Envoi indisponible'}).isDisabled());
         assert.match(response.headers()['x-robots-tag'] ?? '', /noindex/);
         if (name === 'catalogue') await page.locator('.gfp-card').first().waitFor({ state: 'visible' });
@@ -100,7 +106,7 @@ try {
     await page.close();
   }
   assert.deepEqual({ failures, errors }, { failures: [], errors: [] });
-  console.log('AMBAZ BROWSER PASS: 36 viewport checks, 4 preview guard flows, 4 public content flows');
+  console.log('AMBAZ BROWSER PASS: 48 viewport checks, 4 preview guard flows, 4 public content flows');
 } finally {
   if (browser) await browser.close();
   server.kill();
