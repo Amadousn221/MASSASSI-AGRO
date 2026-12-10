@@ -560,3 +560,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-10F — Rejeu de projections sur historique synthétique
 - [x] 91e2ea5 : DEV01 et Ambaz verts, DB FAIL sur aclexplode tableau ACL vide. Correction candidate cardinality et diagnostic par objet, conservation propriétaire de base. Test de rejeu ajouté sur copie restaurée seulement : projections suivi, coûts, dashboard et solde client, comparaison empreintes/droits et équivalence DEV09A. Pas de destruction des écritures historiques ni changement du schéma source.
 - [ ] CI restauration/rejeu, test Windows, appareils physiques, reste audit et arbitrages terrain. Aucun GO pilote/production.
+
+### DEV-10G — Dossier candidat RC1
+- [x] Inventaire 19 migrations et dossier RC1 préparés, guide de recette et critères GO/NO GO. Correction formatage candidate après échec DEV01 48637495946 ; pas de désactivation de la règle.
+- [ ] CI exacte RC1, restauration/rejeu, test Windows/Android/iPhone, consolidation design, validation sécurité et arbitrages terrain. Aucune release/tag final ni déploiement.

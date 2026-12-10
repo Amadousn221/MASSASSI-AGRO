@@ -115,10 +115,12 @@ function compareSecurity() {
     assert.ok(Array.isArray(x) && Array.isArray(y), key);
     assert.equal(x.length, y.length, key + ": object count");
     for (let i = 0; i < y.length; i++) {
+      const label = y[i].slice(0, 2).join(".");
+      const message = key + ": metadata mismatch at " + i + " " + label;
       assert.equal(
         createHash("sha256").update(JSON.stringify(x[i])).digest("hex"),
         createHash("sha256").update(JSON.stringify(y[i])).digest("hex"),
-        key + ": metadata mismatch at " + i + " " + y[i].slice(0, 2).join("."),
+        message,
       );
     }
   }
