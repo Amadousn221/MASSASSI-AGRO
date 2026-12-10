@@ -13,3 +13,6 @@ CI 48527101274 et 48527101132 FAIL : PostgREST type parser TS2345 sur union de c
 
 ## Lecture des origines de stock (candidate)
 CI 48528362763 et 48528362682 SUCCESS : correctif TypeScript, build Ambaz, smoke, navigateur, lint et audit. CI 48528362704 encore en cours au moment du changement (reconstruction et build passés). Ajout projection interne reçus acceptés, pagination, filtre conditionnement, exclusion des rejets totaux, snapshot du conditionnement, sans coûts et sans champ stock disponible. Réutilise RLS/flag existants, aucune migration stock ni mutation. Tests enrichis dans recette DEV-07 ; nouvelle CI requise. Pas de réservation sur demande non engageante, aucune interface accueil touchée.
+
+## Réceptions validées
+CI 48528362704/job 149088967782 SUCCESS : DEV07 RECEIPTS PASS, DEV07 PROCUREMENT PASS, régression Auth/catalogue/demandes et advisors PASS. Trois CI du correctif vertes. Migration CLI supabase/migrations/20261210104554_purchase_receipts.sql intégrée, contenu identique au brouillon par comparaison SHA blob. Nouvelle CI requise pour migration committée et projection received-lots ; cette dernière n'est pas encore validée. Aucun stock disponible ni mouvement ni allocation implémentés.

@@ -340,3 +340,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI build Ambaz 48528362682 et socle 48528362763 SUCCESS ; recette DB 48528362704 encore en cours au moment du changement.
 - [x] Développer projection interne des réceptions acceptées avec filtre, pagination et tests rejet total ; aucun stock disponible calculé.
 - [ ] Valider CI réceptions, intégrer migration CLI ; confirmer projection. Puis moteur journal et allocation après confirmation client.
+
+### DEV-07 — Réceptions validées
+- [x] CI 48528362704 SUCCESS : réception partielle, rejet, concurrence, rejeu et confidentialité.
+- [x] Migration CLI réception intégrée et vérifiée par SHA blob.
+- [ ] CI post-intégration et projection received-lots ; préparer ensuite journal de stock et confirmation de commande avant allocation.

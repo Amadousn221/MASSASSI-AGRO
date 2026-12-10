@@ -57,27 +57,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210102813_procurement.sql
           cmp docs/drafts/DEV-07-procurement.sql supabase/migrations/20261210102813_procurement.sql
-      - name: Generate DEV-07 receipts migration candidate
+      - name: Require committed DEV-07 receipts migration
         if: github.ref_name == 'dev-07-procurement'
         run: |
-          supabase migration new --help
-          supabase migration new purchase_receipts
-          migration=$(find supabase/migrations -name '*_purchase_receipts.sql')
-          test -n "$migration"
-          cp docs/drafts/DEV-07-receipts.sql "$migration"
-          mkdir -p "$RUNNER_TEMP/massassi-dev07-receipts"
-          cp "$migration" "$RUNNER_TEMP/massassi-dev07-receipts/"
-          echo "MIGRATION_FILE=$migration"
-          echo DEV07_RECEIPTS_EXPORT_BEGIN
-          base64 -w 120 "$migration"
-          echo DEV07_RECEIPTS_EXPORT_END
-      - name: Save DEV-07 receipts migration candidate
-        if: github.ref_name == 'dev-07-procurement'
-        uses: actions/upload-artifact@v4
-        with:
-          name: massassi-dev07-receipts
-          path: ${{ runner.temp }}/massassi-dev07-receipts/
-          if-no-files-found: error
+          test -f supabase/migrations/20261210104554_purchase_receipts.sql
+          cmp docs/drafts/DEV-07-receipts.sql supabase/migrations/20261210104554_purchase_receipts.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
