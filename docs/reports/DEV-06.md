@@ -11,3 +11,6 @@ Flag local MASSASSI_ORDER_REQUESTS_ENABLED=1 et catalogue Supabase requis. Réut
 
 ## Recette navigateur candidate
 Ajout test Chromium mobile : connexion B, produit/conditionnement, quantité x2, panier, interception après véritable création serveur puis perte volontaire de réponse, rechargement, rejeu même clé et preuve historique unique. En-tête acteur attendu comparé à l'identité getUser pour éviter qu'un changement de session dans un autre onglet n'enregistre une demande sous une autre identité ; ce contrôle complète RLS, sans s'y substituer. Résultat non encore disponible. Pas de promesse de reprise après fermeture d'onglet ni de persistance brouillon.
+
+## Correctif recette panier
+CI 48522396668 SUCCESS (socle). CI 48522396704 : build, smoke et Chromium démo PASS, lint FAIL (1 erreur react-hooks/set-state-in-effect sur CartPageContent, 25 warnings historiques) ; CI 48522396715 arrêtée au lint avant recette connectée, migrations/reconstruction PASS. Correction : charger l'opération en attente dans le callback asynchrone de vérification de session, respecter AbortSignal, conserver l'état de reprise en cas d'échec réseau et empêcher les modifications pendant la vérification. Aucun contournement du lint. Ajout assertion refus en-tête acteur différent de la session. Nouvelle CI requise ; ne pas démarrer DEV-07 avant recette DEV-06 verte.

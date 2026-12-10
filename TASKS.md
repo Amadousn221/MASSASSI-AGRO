@@ -312,3 +312,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-06 — Panier candidat
 - [x] Implémenter raccordement produit/panier/historique à la demande locale avec flag, brouillon séparé et reprise idempotente par onglet.
 - [ ] Valider compilation et recette réelle navigateur, perte réseau, reprise, historique et isolement. Clôture DEV-06 non acquise.
+
+### DEV-06 — Correction recette
+- [x] Identifier erreur lint 48522396704, corriger chargement asynchrone du pending et ajouter refus acteur divergent.
+- [ ] Confirmer les trois CI et la recette Chromium connectée ; DEV-07 reste non démarré.

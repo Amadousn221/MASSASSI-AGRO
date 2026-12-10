@@ -224,10 +224,11 @@ export function CartPageContent({ professional = false, requestsEnabled = false 
   useEffect(()=>{
     if (!professional || !requestsEnabled) return;
     const controller=new AbortController();
-    const saved=loadPending();
-    setPending(saved);
     fetch('/api/account/session',{cache:'no-store',signal:controller.signal})
       .then(async res=>{
+        if(controller.signal.aborted)return;
+        const saved=loadPending();
+        setPending(saved);
         if(!res.ok){setAccountStatus(res.status===401?'anonymous':res.status===403?'forbidden':'error');return;}
         const data=await res.json();
         if(controller.signal.aborted)return;
@@ -235,7 +236,7 @@ export function CartPageContent({ professional = false, requestsEnabled = false 
         setActor(data.user_id);
         setCustomerId(saved && saved.actor===data.user_id && data.customers.some((c:Customer)=>c.id===saved.payload.customer_id)?saved.payload.customer_id:data.customers.length===1?data.customers[0].id:'');
         setAccountStatus('ready');
-      }).catch(()=>{if(!controller.signal.aborted)setAccountStatus('error');});
+      }).catch(()=>{if(!controller.signal.aborted){setPending(loadPending());setAccountStatus('error');}});
     return ()=>controller.abort();
   },[professional,requestsEnabled]);
   useEffect(()=>{
@@ -305,11 +306,11 @@ export function CartPageContent({ professional = false, requestsEnabled = false 
                   <Link href={'/grocery/product/'+item.slug} className="cp-item-name">{item.name}</Link>
                   <p className="cp-item-attr">{item.label}</p>
                   <div className="cp-item-foot">
-                    {busy||pending?<span>Quantité : {item.quantity}</span>:<QuantitySelector value={item.quantity} max={999} onChange={qty=>changeDraft(item.packaging_id,qty)}/>}
+                    {busy||pending||accountStatus==='checking'?<span>Quantité : {item.quantity}</span>:<QuantitySelector value={item.quantity} max={999} onChange={qty=>changeDraft(item.packaging_id,qty)}/>}
                     <span className="cp-item-price">{item.expected_amount_xof===null?'Tarif à confirmer':formatXof(item.expected_amount_xof*item.quantity)}</span>
                   </div>
                 </div>
-                <button type="button" className="cp-item-x" aria-label={'Retirer '+item.name+' '+item.label} disabled={busy||!!pending} onClick={()=>removeDraft(item.packaging_id)}><IcoClose/></button>
+                <button type="button" className="cp-item-x" aria-label={'Retirer '+item.name+' '+item.label} disabled={busy||!!pending||accountStatus==='checking'} onClick={()=>removeDraft(item.packaging_id)}><IcoClose/></button>
               </div>)}
             </div>
             <p className="cp-account-text" style={{marginTop:'16px'}}><Link href="/grocery/shop">Continuer vers le catalogue</Link></p>

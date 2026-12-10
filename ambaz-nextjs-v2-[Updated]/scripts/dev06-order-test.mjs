@@ -58,6 +58,8 @@ try{
  await call('',base,401);
  await call(cookieA,base,403,endpoint,'http://evil.invalid');
  await call(cookieB,base,403);
+ const wrongActor = await fetch(origin+endpoint,{method:'POST',headers:{Cookie:cookieA,Origin:origin,'Content-Type':'application/json','X-Massassi-Actor':users.b.id},body:JSON.stringify(base)});
+ assert.equal(wrongActor.status,403,'session actor mismatch denied');
  await call(cookieA,{...base,request_items:[{...base.request_items[0],quantity:0}]},400);
  await call(cookieA,{...base,request_items:[{...base.request_items[0],expected_amount_xof:1}]},409);
  await call(cookieA,{...base,request_items:[{packaging_id:hidden,quantity:1,expected_amount_xof:null}]},409);
