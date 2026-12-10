@@ -434,3 +434,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [ ] CI et intégration migration candidate ; recette navigateur des nouveaux formulaires et départ atomique à réaliser. Aucun départ ni livraison autorisés.
 
 - [x] Recette navigateur DEV-08C étendue : retrait, restauration motivée, historique, mobile ; exécution à confirmer.
+
+### DEV-08C — Correctif de typage
+- [x] CI 48566766430 et 48566766270 FAIL au build TS2538 (resource potentiellement null après élargissement du payload). Définir discriminant WriteResource et request_key string, conserver null exclusivement possible pour champs métier, aucun cast de contournement.
+- [ ] Rejouer CI, vérifier scénario navigateur et exporter migration uniquement après PASS.

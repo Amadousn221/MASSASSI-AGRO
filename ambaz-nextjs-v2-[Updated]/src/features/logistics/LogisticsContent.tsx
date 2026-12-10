@@ -9,7 +9,8 @@ import { Select } from '@/components/ui/Select';
 type Resource='zone'|'run'|'assignment'|'preparation'|'readiness'|'history';
 type Row=Record<string,unknown>;
 type Result={key:string;actor:string;rows:Row[];zones:Row[];orders:Row[];runs:Row[];runLabel:string;error:string};
-type Pending={actor:string;payload:Record<string,string|number|null>};
+type WriteResource='zone'|'run'|'assignment'|'assignment-change';
+type Pending={actor:string;payload:Record<string,string|number|null>&{resource:WriteResource;request_key:string}};
 const endpoint='/api/staff/logistics';
 const listKey={zone:'zones',run:'runs',assignment:'assignments',preparation:'preparation',readiness:'readiness',history:'changes'} as const;
 function record(v:unknown):v is Row{return typeof v==='object'&&v!==null&&!Array.isArray(v);}
