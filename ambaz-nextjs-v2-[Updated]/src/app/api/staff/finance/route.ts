@@ -5,7 +5,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const isId=(v:unknown):v is string=>typeof v==='string'&&uuid.test(v);
 const balances='order_id,customer_id,subtotal_xof::text,fulfillment_fee_xof::text,total_xof::text,confirmed_at,receipts_xof::text,corrections_xof::text,reconciled_xof::text,remaining_xof::text,payment_status';
 const events='id,order_id,action,amount_xof::text,method,internal_reference,corrects_id,reason,request_key,created_at';
-const amount=(v:unknown):v is string=>typeof v==='string'&&/^[1-9][0-9]{0,15}$/.test(v)&&BigInt(v)<=1000000000000000n;
+const amount=(v:unknown):v is string=>typeof v==='string'&&/^[1-9][0-9]{0,15}$/.test(v)&&BigInt(v)<=BigInt('1000000000000000');
 function config(){return process.env.MASSASSI_FINANCE_ENABLED==='1'?getLocalAuthConfig():null;}
 async function auth(cfg:NonNullable<ReturnType<typeof config>>){
  const client=await localServerClient(cfg);const session=await client.auth.getUser();const user=session.data.user;

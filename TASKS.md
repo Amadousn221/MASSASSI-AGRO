@@ -484,3 +484,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09A — API et interface de rapprochement
 - [x] API locale staff finance AAL2, soldes en texte décimal exact, recherche par référence, journal 100 dernières écritures, saisie encaissement/correction et confirmation, rejeu par acteur, lien depuis espace personnel. Tests API et navigateur ajoutés.
 - [ ] CI API/UI, correction navigateur, backfill peuplé et revue finale ; coûts et marges à traiter séparément. Aucun mouvement financier réel.
+
+### DEV-09A — Correctif de compilation API/UI
+- [x] CI 48593323730/job 149318992272 et 48593323800/job 149318990872 FAIL TS2737, littéraux BigInt incompatibles avec cible TypeScript existante. Remplacement par BigInt(chaîne), sans changement global ni approximation. Recette à rejouer.

@@ -53,7 +53,7 @@ export function FinanceContent({enabled}:{enabled:boolean}){
   e.preventDefault();if(!data?.balance||!editing||editing.actor!==data.actor_id||pending||writing.current)return;
   const f=new FormData(e.currentTarget),read=(name:string)=>String(f.get(name)??'').trim();
   const amount=read('amount'),reference=read('reference').toUpperCase(),reason=read('reason');
-  if(!/^[1-9][0-9]{0,15}$/.test(amount)||BigInt(amount)>1000000000000000n||!reason||f.get('confirmed')!=='on')return;
+  if(!/^[1-9][0-9]{0,15}$/.test(amount)||BigInt(amount)>BigInt('1000000000000000')||!reason||f.get('confirmed')!=='on')return;
   if(editing.action==='receipt'&&BigInt(amount)>BigInt(data.balance.remaining_xof)){setMessage('Montant supérieur au solde.');return;}
   void send({actor:data.actor_id,payload:{resource:'payment-event',order_id:order,action:editing.action,amount_xof:amount,method:editing.target?.method??read('method'),internal_reference:reference,corrects_id:editing.target?.id??null,reason,request_key:crypto.randomUUID()}});
  }

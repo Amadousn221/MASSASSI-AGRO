@@ -11,3 +11,6 @@ CI 48589184539/job 149303999576, 48589184894, 48589184735 SUCCESS. DEV09 FINANCE
 
 ## API et interface DEV-09A candidates
 GET balances et events, POST payment-event sous flag local et finance AAL2, Origin et acteur vérifiés ; colonnes monétaires castées en texte via PostgREST (https://docs.postgrest.org/en/stable/references/api/tables_views.html), montant positif entier transmis en chaîne, comparaison BigInt côté UI et plafond SQL. Recherche exacte au-delà des 100 dernières commandes ; journal limité à 100, pas de total sur listes tronquées. Encaissement/correction motivée avec confirmation et retry même clé en mémoire. Corrections ne sont pas des remboursements. Page /staff/finance et lien rôle finance. Tests API accès, origine, rejeu et format, navigateur mobile encaissement ; correction UI et backfill peuplé restent à tester. CI à confirmer ; aucun cloud ni paiement réel.
+
+## Correctif compilation finance
+CI Ambaz 48593323730 et DB 48593323800 échouent avant tests métier sur TS2737. Remplacement des deux littéraux BigInt par constructeur avec chaîne décimale exacte ; plafond inchangé et configuration TypeScript préservée. CI nouvelle requise.
