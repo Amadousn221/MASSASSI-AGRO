@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const status = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const base = status.API_URL;
@@ -142,3 +143,58 @@ const pieces=a.split('.');const tampered=pieces[0]+'.'+Buffer.from(JSON.stringif
 deny(await req('/rest/v1/customers',{token:tampered}),'tampered JWT');
 pass('AUTH03 forged JWT rejected by Data API');
 console.log('DEV03 LOCAL DATA API PASS — no application SSR tests yet');
+
+const publishable = status.PUBLISHABLE_KEY;
+assert.ok(publishable?.startsWith('sb_publishable_'), 'Local publishable key required');
+const appOrigin = 'http://127.0.0.1:4322';
+const app = spawn(process.execPath, ['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','4322'], {
+  cwd:'ambaz-nextjs-v2-[Updated]',
+  env:{...process.env,SUPABASE_LOCAL_URL:'http://127.0.0.1:54321',SUPABASE_LOCAL_PUBLISHABLE_KEY:publishable,MASSASSI_LOCAL_APP_ORIGIN:appOrigin},
+  stdio:'inherit'
+});
+try {
+  let ready=false;
+  for(let i=0;i<80;i++){
+    if(app.exitCode!==null) throw Error('Application exited');
+    try { const r=await fetch(appOrigin+'/api/account/session'); if(r.status===401){ready=true;break;} } catch {}
+    await delay(500);
+  }
+  assert.ok(ready,'Application not ready / anonymous session not denied');
+  const path='/api/account/session';
+  async function request(jar,method='GET',body,origin=appOrigin){
+    const r=await fetch(appOrigin+path,{method,headers:{...(jar.size?{Cookie:[...jar].map(([n,v])=>n+'='+v).join('; ')}:{}),...(method!=='GET'?{Origin:origin}:{}),...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+    assert.match(r.headers.get('cache-control')??'',/no-store/);
+    for(const cookie of r.headers.getSetCookie()){
+      assert.match(cookie,/httponly/i);
+      assert.match(cookie,/samesite=lax/i);
+      const [nameValue]=cookie.split(';');
+      const eq=nameValue.indexOf('=');
+      const name=nameValue.slice(0,eq), value=nameValue.slice(eq+1);
+      if(!value||/max-age=0(?:;|$)/i.test(cookie))jar.delete(name);else jar.set(name,value);
+    }
+    return {code:r.status,data:await r.json()};
+  }
+  const jarA=new Map(),jarB=new Map(),anonymous=new Map();
+  assert.equal((await request(anonymous)).code,401);
+  const credentials=(label)=>({email:'massassi-'+label+'@example.invalid',password});
+  assert.equal((await request(anonymous,'POST',credentials('a'),'http://evil.invalid')).code,403);
+  assert.equal((await request(anonymous,'POST',{...credentials('a'),password:'wrong-password'})).code,401);
+  assert.equal((await request(jarA,'POST',credentials('a'))).code,200);
+  assert.ok(jarA.size>0);
+  assert.deepEqual(ids((await request(jarA)).data.customers),[A]);
+  assert.equal((await request(jarB,'POST',credentials('b'))).code,200);
+  assert.deepEqual(ids((await request(jarB)).data.customers),[B]);
+  assert.deepEqual(ids((await request(jarA)).data.customers),[A]);
+  assert.equal((await request(new Map(),'POST',credentials('none'))).code,403);
+  assert.equal((await request(new Map(),'POST',credentials('staff'))).code,403);
+  const forged=new Map([...jarA].map(([n])=>[n,'invalid-session']));
+  assert.equal((await request(forged)).code,401);
+  sql(`update public.customer_memberships set active=false where user_id='${users.a.id}';`);
+  assert.equal((await request(jarA)).code,403);
+  assert.deepEqual(ids((await request(jarB)).data.customers),[B]);
+  assert.equal((await request(jarB,'DELETE',undefined,'http://evil.invalid')).code,403);
+  assert.equal((await request(jarB,'DELETE')).code,200);
+  assert.equal((await request(jarB)).code,401);
+  assert.equal((await request(anonymous)).code,401);
+  console.log('DEV03 APP AUTH PASS — login, isolation, invalid credentials/cookies, CSRF, revocation, logout and no-store');
+} finally { app.kill(); }

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 
 const ACCENT = '#1B8057';
 const DARK = '#111111';
@@ -33,10 +33,49 @@ function ArrowDiag() {
   );
 }
 
-export function LoginPageContent() {
+type Customer = { id: string; business_name: string; segment: string };
+
+export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [customers, setCustomers] = useState<Customer[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    if (!enabled) return;
+    const controller = new AbortController();
+    fetch('/api/account/session', { cache: 'no-store', signal: controller.signal })
+      .then(async (res) => { if (res.ok) { const data = await res.json(); setCustomers(data.customers); } })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [enabled]);
+
+  async function signIn(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!enabled || busy) return;
+    setBusy(true); setMessage('');
+    try {
+      const res = await fetch('/api/account/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }), cache: 'no-store' });
+      if (!res.ok) { setMessage('Connexion impossible. Vérifiez vos identifiants et votre accès professionnel.'); return; }
+      const data = await res.json();
+      setCustomers(data.customers);
+      setEmail('');
+    } catch { setMessage('Connexion indisponible.'); }
+    finally { setPassword(''); setBusy(false); }
+  }
+
+  async function signOut() {
+    if (busy) return;
+    setBusy(true); setMessage('');
+    try {
+      const res = await fetch('/api/account/session', { method: 'DELETE', cache: 'no-store' });
+      if (!res.ok) { setMessage('Déconnexion impossible. Réessayez.'); return; }
+      setCustomers([]);
+    } catch { setMessage('Déconnexion impossible. Réessayez.'); }
+    finally { setBusy(false); }
+  }
 
   return (
     <>
@@ -50,11 +89,19 @@ export function LoginPageContent() {
           {/* ── Left: Login form ── */}
           <section>
             <h2 className="li-heading">Connexion</h2>
-            <form className="li-form" onSubmit={(e) => e.preventDefault()}>
+            {customers.length > 0 ? (
+              <div className="li-form">
+                <p className="li-new-text" role="status">Vous êtes connecté à votre espace professionnel.</p>
+                {customers.map(customer => <p key={customer.id} className="li-new-text">{customer.business_name}</p>)}
+                <button type="button" className="li-submit" disabled={busy} onClick={signOut}>Se déconnecter</button>
+              </div>
+            ) : <form className="li-form" onSubmit={signIn}>
               <input
                 type="email"
                 placeholder="Adresse e-mail *"
-                disabled
+                aria-label="Adresse e-mail"
+                autoComplete="username"
+                disabled={!enabled || busy}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -64,7 +111,9 @@ export function LoginPageContent() {
                 <input
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Mot de passe *"
-                  disabled
+                  aria-label="Mot de passe"
+                  autoComplete="current-password"
+                  disabled={!enabled || busy}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -87,16 +136,17 @@ export function LoginPageContent() {
               </div>
 
               <div>
-                <button type="submit" className="li-submit" disabled>Connexion indisponible</button>
+                <button type="submit" className="li-submit" disabled={!enabled || busy}>{!enabled ? "Connexion indisponible" : busy ? "Connexion…" : "Se connecter"}</button>
               </div>
-            </form>
+            </form>}
+            {message && <p className="li-new-text" role="alert">{message}</p>}
           </section>
 
           {/* ── Right: New user ── */}
           <section>
             <h2 className="li-heading">Nouveau professionnel</h2>
             <p className="li-new-text">
-              Les comptes professionnels seront disponibles après activation de l’authentification.
+              Les comptes professionnels sont ouverts sur invitation uniquement. L’inscription publique reste indisponible.
             </p>
             <Link href="/register" className="li-register-link">
               Inscription <ArrowDiag />

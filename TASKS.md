@@ -239,3 +239,9 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] RLS01–18 et AUTH04 : vérifications Data API réelles PASS ; refus d'inscription 422 détecté, assertion trop restrictive à corriger.
 - [ ] Confirmer refus d'inscription sans création utilisateur, JWT falsifié et advisors (nouvelle CI).
 - [ ] Valider et intégrer SDKs Auth et endpoint SSR candidats (branche dev-03-auth-candidate, 48504847301) ; login réel et tests de session encore à réaliser.
+
+### DEV-03 — Auth SSR intégrée
+- [x] CI base locale 48504998197 SUCCESS : 18 scénarios RLS, AUTH03/04/07, reconstruction, advisors.
+- [x] SDKs épinglés et lock exact intégré après CI 48504847301 SUCCESS.
+- [x] Route session serveur GET/POST/DELETE et formulaire de connexion Ambaz adapté (local uniquement, inscriptions fermées).
+- [ ] Valider CI combinée réelle Auth+DB+Ambaz : cookies, CSRF, isolation, révocation et logout. Recette navigateur, refresh session, MFA/personnel et durcissement production restent à faire.

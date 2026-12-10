@@ -63,6 +63,15 @@ jobs:
                   for b in binds or []:
                       assert b['HostIp'] in ('127.0.0.1','::1'), (c['Name'],b['HostIp'])
           PY
+      - name: Install and build actual Ambaz application
+        working-directory: 'ambaz-nextjs-v2-[Updated]'
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm run lint
+          npm audit --audit-level=high
       - name: Verify real Auth and Data API isolation
         run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Local database advisors
