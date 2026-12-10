@@ -94,14 +94,6 @@ jobs:
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev05-catalogue-test.mjs "$RUNNER_TEMP/massassi-status.json"
-      - name: Export exact formatter candidate for root catalogue test
-        if: always() && github.ref_name == 'dev-05-catalogue'
-        run: |
-          npm install --prefix "$RUNNER_TEMP/massassi-format" --no-save --package-lock=false prettier@3.6.2
-          "$RUNNER_TEMP/massassi-format/node_modules/.bin/prettier" scripts/dev05-catalogue-test.mjs > "$RUNNER_TEMP/dev05-formatted.mjs"
-          echo DEV05_FORMAT_EXPORT_BEGIN
-          base64 -w 120 "$RUNNER_TEMP/dev05-formatted.mjs"
-          echo DEV05_FORMAT_EXPORT_END
       - name: Local database advisors
         run: |
           supabase db advisors --help

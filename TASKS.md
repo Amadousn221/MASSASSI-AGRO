@@ -294,3 +294,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-05 — Raccordement UI
 - [x] Implémenter lecture Supabase sur les 3 API Ambaz et affichage conditionnements/prix dans les composants d'origine ; migration déjà intégrée.
 - [ ] Vérifier build, tests navigateur connecté, absence de fallback et format socle ; données commerciales à valider. Aucun DEV-06 sans GO.
+
+### DEV-05 — Recette connectée
+- [x] CI 48516943028 SUCCESS : catalogue réel, RLS, API et Chromium 390/1280, régression Auth/MFA. CI Ambaz 48516943038 verte.
+- [x] Intégrer format exact Prettier 3.6.2 du script de recette.
+- [ ] Confirmer CI socle post-format et clôture technique ; données réelles et licence restent réservées.
