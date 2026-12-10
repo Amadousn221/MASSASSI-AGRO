@@ -57,7 +57,7 @@ try{
   const processSection=page.getByRole('region',{name:'De votre demande à la livraison.'});
   await processSection.waitFor({state:'visible'});
   assert.equal(await processSection.locator('.gop-step').count(),4);
-  assert.ok(await processSection.evaluate(el=>el.nextElementSibling?.classList.contains('gsf-section')));
+  assert.ok(await processSection.evaluate(el=>el.nextElementSibling?.classList.contains('gpc-section') && el.nextElementSibling?.nextElementSibling?.classList.contains('gsf-section')));
   await page.getByRole('button',{name:'Comment fonctionnent les livraisons groupées ?'}).waitFor({state:'visible'});
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
