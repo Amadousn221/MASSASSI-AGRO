@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { NutritionHero } from '@/features/nutrition/components/NutritionHero';
 import { GroceryIntroduction } from '@/features/grocery-shop/components/GroceryIntroduction';
 import { GroceryProfessionalCTA } from '@/features/grocery-shop/components/GroceryProfessionalCTA';
+import { GroceryOrderProcess } from '@/features/grocery-shop/components/GroceryOrderProcess';
 const GroceryFeaturedProducts = dynamic(() => import('@/features/grocery-shop/components/GroceryFeaturedProducts').then((m) => ({ default: m.GroceryFeaturedProducts })));
 const GroceryFeatures = dynamic(() => import('@/features/grocery-shop/components/GroceryFeatures').then((m) => ({ default: m.GroceryFeatures })));
 
@@ -26,6 +27,7 @@ export default function GroceryShopPage() {
         <GroceryIntroduction />
         <GroceryFeaturedProducts />
         <GroceryFullBanner />
+        <GroceryOrderProcess />
         <GroceryShopFAQ />
         <GroceryProfessionalCTA />
 
