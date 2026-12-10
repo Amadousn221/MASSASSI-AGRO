@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Ouvrir http://127.0.0.1:3000 (redirection vers /home/grocery-shop). Le script Windows `DEMARRER-AMBAZ.cmd` à la racine permet aussi d'installer les dépendances verrouillées et de lancer cette application. Il ne déploie rien.
+Ouvrir http://127.0.0.1:3000 (redirection vers /home/grocery-shop). Le script Windows `DEMARRER-AMBAZ.cmd` à la racine installe les dépendances au premier lancement et réutilise une installation marquée si le manifeste, le lockfile, le runtime et les versions critiques sont inchangés. Pour forcer une réinstallation depuis cmd : `DEMARRER-AMBAZ.cmd --reinstall`. Les installations antérieures sans marqueur nécessitent une dernière installation propre. Le serveur écoute exclusivement sur 127.0.0.1:3000. Il ne déploie rien.
 
 Catalogue : données fictives, pas de commande réelle. Authentification réelle locale disponible après configuration Supabase ; voir [recette Windows DEV-03](docs/quality/DEV-03-RECETTE-WINDOWS.md). Ne pas exposer ce serveur à Internet. Vérification dans le dossier Ambaz : `npm run build`, `node scripts/preview-smoke.mjs` et `npm run lint` ; la recette Chromium est disponible dans la CI Ambaz.
 

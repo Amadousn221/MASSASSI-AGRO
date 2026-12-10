@@ -1,0 +1,43 @@
+import { NextResponse, type NextRequest } from 'next/server';
+
+// Exposure guard for the current preview; authorization remains in route handlers and RLS.
+const pages = new Set([
+  '/', '/home/grocery-shop', '/grocery/about', '/grocery/contact',
+  '/grocery/shop', '/cart', '/checkout', '/login', '/register', '/reset-password',
+  '/robots.txt', '/favicon.ico',
+]);
+const apis = new Set([
+  '/api/grocery-products', '/api/grocery-search', '/api/account/session',
+  '/api/staff/access', '/api/staff/session',
+]);
+const assetDirectories = new Set([
+  'active-wear','backpack','basketball','boutique-fashion','car-accessories','coffee',
+  'craft-and-decore','electronics store','elegant-fashion','fashion-03','fashion-04',
+  'fashion','footwear','furniture','glasses','grocery-shop','headphones','jewelry-2',
+  'jewelry','lipstain','megastore','nutrition','pet-food','phone-case','pizza',
+  'plant-and-garden','plumbing-supplies','pod','popup','single -product',
+  'skin-care','smart-watches','sneaker','socks','toys',
+]);
+
+export function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname.replace(/\/$/, '') || '/';
+  if (pages.has(pathname) || apis.has(pathname) ||
+      /^\/grocery\/product\/[a-zA-Z0-9_-]+$/.test(pathname) ||
+      /^\/api\/grocery-products\/[a-zA-Z0-9_-]+$/.test(pathname)) {
+    return NextResponse.next();
+  }
+  // Keep template assets intact. This is a route exposure restriction, not removal of assets.
+  if (pathname.startsWith('/_next/static/') || pathname === '/_next/image' ||
+      pathname.startsWith('/_next/webpack-hmr')) return NextResponse.next();
+  let decoded = '';
+  try { decoded = decodeURIComponent(pathname); } catch { /* refuse malformed paths */ }
+  if (assetDirectories.has(decoded.split('/')[1]) &&
+      /\.(webp|png|jpe?g|gif|svg|avif|ico|woff2?|ttf|mp4)$/i.test(decoded) &&
+      !decoded.includes('..') && !decoded.includes('\\')) return NextResponse.next();
+  return new NextResponse('Page indisponible', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
+  });
+}
+
+export const config = { matcher: '/:path*' };

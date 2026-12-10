@@ -275,3 +275,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Adapter navigation desktop, liens fonctionnement, labels contact et garde noindex (robots et en-tête).
 - [x] Ajouter recette 36 contrôles responsive et 8 parcours (dont 4 publics), captures 18 ; conserver CI DEV-03 sur nouvelle branche.
 - [ ] Vérifier CI, captures, isolation des routes démo et budget performance ; coordonnées/contact, images, SEO final et métier à valider.
+
+### DEV-04 — Contrôles de finition
+- [x] CI 48511566481 : 36/36 responsive, 8/8 parcours, 18 captures ; CI Auth et socle vertes.
+- [x] Implémenter isolation des routes démo et améliorer lanceur local avec cache contrôlé. Tests ajoutés, résultats en attente.
+- [ ] Vérifier CI, finitions visuelles, performance, canal contact et licence. DEV-05 non démarré.

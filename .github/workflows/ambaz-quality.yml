@@ -25,6 +25,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Build original template
         run: npm run build
+      - name: Verify launcher install state
+        run: node --test scripts/install-state.test.mjs
       - name: Smoke test adapted template
         run: node scripts/preview-smoke.mjs
       - name: Install isolated Chromium test tool

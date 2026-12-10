@@ -53,6 +53,28 @@ try {
   const robots = await fetch(base + '/robots.txt');
   assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Disallow:\s*\//);
+  // Every existing demo page/route is enumerated from source, not just examples.
+  const { readdir } = await import('node:fs/promises');
+  const { join } = await import('node:path');
+  async function inventory(dir, prefix = '') {
+    const routes = [];
+    for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) routes.push(...await inventory(join(dir, entry.name), prefix+'/'+entry.name.replace(/\[.*?\]/g,'demo-fixture')));
+      else if (/^(page|route)\.tsx?$/.test(entry.name)) routes.push(prefix || '/');
+    }
+    return routes;
+  }
+  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session']);
+  const blocked = [...new Set(await inventory('src/app'))].filter(route => !allowed.has(route));
+  assert.ok(blocked.length > 100, 'Demo inventory incomplete');
+  for (let i=0;i<blocked.length;i+=12) {
+    await Promise.all(blocked.slice(i,i+12).map(async route => {
+      const res = await fetch(base+route,{redirect:'manual',signal:AbortSignal.timeout(20000)});
+      assert.equal(res.status,404,route);
+      assert.equal(await res.text(),'Page indisponible',route);
+    }));
+  }
+  console.log('PASS demo route exposure: '+blocked.length+' routes refused');
   const checkout = await fetch(base + '/checkout');
   assert.equal(new URL(checkout.url).pathname, '/cart');
   console.log('AMBAZ SMOKE PASS: routes, category filters, search, pagination, checkout guard');
