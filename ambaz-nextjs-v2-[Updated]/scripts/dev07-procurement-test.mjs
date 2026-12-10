@@ -499,6 +499,25 @@ try{
      await context.close();
    }finally{await logisticsBrowser.close()}
    assert.deepEqual(await stock(),beforeStock);
+   const move={resource:'assignment-change',order_id:order.id,from_run_id:winnerRun,to_run_id:wrongRun,prior_seq:0,reason:'Fixture déplacement',request_key:randomUUID()};
+   for(const user of [finance,admin,customer])assert.equal((await writeLogistics(user,move)).status,403);
+   const moves=await Promise.all([writeLogistics(ops,move),writeLogistics(ops,{...move,to_run_id:null,request_key:randomUUID()})]);
+   assert.deepEqual(moves.map(x=>x.status).sort(),[201,409]);
+   const changed=moves.find(x=>x.status===201).body['assignment-change'];
+   const winningPayload=changed.to_run_id===null?{...move,to_run_id:null,request_key:changed.request_key}:move;
+   assert.equal((await writeLogistics(ops,winningPayload)).status,200);
+   assert.equal((await writeLogistics(ops,{...move,request_key:randomUUID()})).status,409);
+   const active=await ops.client.from('delivery_assignment_state').select('run_id,revision').eq('order_id',order.id).single();
+   assert.ok(!active.error);assert.equal(active.data.run_id,changed.to_run_id);assert.equal(active.data.revision,1);
+   const restored=await writeLogistics(ops,{...move,from_run_id:changed.to_run_id,to_run_id:winnerRun,prior_seq:1,reason:'Fixture restauration',request_key:randomUUID()});
+   assert.equal(restored.status,201);
+   assert.equal((await prepRead(ops)).status,200);
+   const historyResponse=await fetch(origin+logistics+'?resource=assignment-history&order='+order.id,{headers:{Cookie:[...ops.jar].map(([k,v])=>k+'='+v).join('; ')}});
+   assert.equal(historyResponse.status,200);const changes=await historyResponse.json();assert.equal(changes.changes.length,2);assert.equal(changes.initial.run_id,winnerRun);
+   const immutable=await ops.client.from('delivery_assignment_changes').delete().eq('id',changed.id);assert.ok(immutable.error);
+   for(const user of [finance,admin,customer]){const hidden=await user.client.from('delivery_assignment_state').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
+   assert.deepEqual(await stock(),beforeStock);
+   console.log('DEV08 ASSIGNMENT CHANGES PASS — atomic predecessor, move/withdraw, restore, replay, immutable history, no stock mutation');
    console.log('DEV08 LOGISTICS UI PASS — zone, draft run, confirmed order assignment, mobile, role isolation');
    console.log('DEV08 PLANNING PASS — zones, draft windows, confirmed-only assignment, concurrency, retry, role isolation, no stock mutation');
  }

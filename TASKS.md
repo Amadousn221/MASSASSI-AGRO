@@ -427,3 +427,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-08B — Migration préparation intégrée
 - [x] CI 48563316230, 48563316085, 48563316137 SUCCESS sur 365a795. Export CLI vérifié octet par octet et migration intégrée (20261210140403_delivery_preparation.sql). Recette synthèse et post-intégration à confirmer.
+
+### DEV-08C — Changements d’affectation candidats
+- [x] CI 48564397663, 48564397252, 48564397279 SUCCESS sur 0c6d06a ; préparation et synthèse validées.
+- [x] Journal append-only de retrait/réaffectation/restauration sur tournées brouillon, révision attendue et unicité par ordre/séquence, projection d’affectation courante, API, UI et tests API. Stock inchangé.
+- [ ] CI et intégration migration candidate ; recette navigateur des nouveaux formulaires et départ atomique à réaliser. Aucun départ ni livraison autorisés.

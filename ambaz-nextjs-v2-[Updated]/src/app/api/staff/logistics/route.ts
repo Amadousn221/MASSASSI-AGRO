@@ -10,6 +10,7 @@ const resources={
  zone:{table:'delivery_zones',fields:'id,code,label,request_key,created_at',list:'zones'},
  run:{table:'delivery_runs',fields:'id,zone_id,label,starts_at,ends_at,status,request_key,created_at',list:'runs'},
  assignment:{table:'delivery_assignments',fields:'id,run_id,order_id,request_key,created_at',list:'assignments'},
+ 'assignment-change':{table:'delivery_assignment_changes',fields:'id,order_id,from_run_id,to_run_id,prior_seq,event_seq,reason,request_key,created_at',list:'changes'},
 } as const;
 type Resource=keyof typeof resources;
 function validResource(v:unknown):v is Resource{return typeof v==='string'&&Object.prototype.hasOwnProperty.call(resources,v);}
@@ -30,12 +31,21 @@ export async function GET(request:Request){
   const a=await auth(cfg);if('error'in a)return a.error;
   const params=new URL(request.url).searchParams;
   const resource=params.get('resource');
+  if(resource==='assignment-history'){
+   const order=params.get('order');if(!isId(order))return response({status:'invalid'},400);
+   const initial=await a.client.from('delivery_assignments').select('id,run_id,order_id,created_at').eq('order_id',order).maybeSingle();
+   if(initial.error)return response({status:'unavailable'},503);
+   if(!initial.data)return response({status:'not_found'},404);
+   const events=await a.client.from('delivery_assignment_changes').select('id,from_run_id,to_run_id,event_seq,reason,created_at').eq('order_id',order).order('event_seq',{ascending:false}).limit(100);
+   if(events.error||!events.data)return response({status:'unavailable'},503);
+   return response({actor_id:a.user.id,initial:initial.data,changes:events.data},200);
+  }
   if(resource==='readiness'){
    const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
    const selected=await a.client.from('delivery_runs').select('id,label').eq('id',run).maybeSingle();
    if(selected.error)return response({status:'unavailable'},503);
    if(!selected.data)return response({status:'not_found'},404);
-   const assigned=await a.client.from('delivery_assignments').select('order_id').eq('run_id',run).order('order_id').limit(101);
+   const assigned=await a.client.from('delivery_assignment_state').select('order_id').eq('run_id',run).order('order_id').limit(101);
    if(assigned.error||!assigned.data)return response({status:'unavailable'},503);
    if(assigned.data.length>100)return response({status:'readiness_limit'},409);
    const ids=assigned.data.map(row=>row.order_id);
@@ -58,16 +68,16 @@ export async function GET(request:Request){
   if(resource==='preparation'){
    const run=params.get('run'),order=params.get('order');
    if(!isId(run)||!isId(order))return response({status:'invalid'},400);
-   const assigned=await a.client.from('delivery_assignments').select('id').eq('run_id',run).eq('order_id',order).maybeSingle();
+   const assigned=await a.client.from('delivery_assignment_state').select('id').eq('run_id',run).eq('order_id',order).maybeSingle();
    if(assigned.error)return response({status:'unavailable'},503);
    if(!assigned.data)return response({status:'not_found'},404);
    const result=await a.client.from('delivery_preparation_lines').select('run_id,order_id,packaging_id,product_name,packaging_label,unit_code,pack_quantity,ordered_quantity,reserved_quantity,dispatched_quantity,remaining_to_dispatch,remaining_to_reserve').eq('run_id',run).eq('order_id',order).order('packaging_id').limit(51);
    if(result.error||!result.data||result.data.length<1||result.data.length>50)return response({status:'unavailable'},503);
    return response({actor_id:a.user.id,preparation:result.data},200);
   }
-  if(!validResource(resource))return response({status:'invalid'},400);
+  if(!validResource(resource)||resource==='assignment-change')return response({status:'invalid'},400);
   const spec=resources[resource];
-  let query=a.client.from(spec.table).select(spec.fields);
+  let query=resource==='assignment'?a.client.from('delivery_assignment_state').select(spec.fields+',revision'):a.client.from(spec.table).select(spec.fields);
   if(resource==='assignment'){
    const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
    query=query.eq('run_id',run);
@@ -87,10 +97,13 @@ export async function GET(request:Request){
    const confirmed=await a.client.from('confirmed_orders').select('id,accepted_at').order('accepted_at',{ascending:false}).order('id').limit(100);
    if(confirmed.error||!confirmed.data)return response({status:'unavailable'},503);
    const ids=confirmed.data.map(row=>row.id);
-   const used=ids.length?await a.client.from('delivery_assignments').select('order_id').in('order_id',ids):{data:[],error:null};
+   const used=ids.length?await a.client.from('delivery_assignment_state').select('order_id,run_id,revision').in('order_id',ids):{data:[],error:null};
    if(used.error||!used.data)return response({status:'unavailable'},503);
-   const usedIds=new Set(used.data.map(row=>row.order_id));
-   extra.order_options=confirmed.data.filter(row=>!usedIds.has(row.id));
+   const byOrder=new Map(used.data.map(row=>[row.order_id,row]));
+   extra.order_options=confirmed.data.filter(row=>!byOrder.get(row.id)?.run_id).map(row=>({...row,revision:byOrder.get(row.id)?.revision??null}));
+   const targets=await a.client.from('delivery_runs').select('id,label').eq('status','brouillon').neq('id',run.data.id).order('starts_at').order('id').limit(100);
+   if(targets.error||!targets.data)return response({status:'unavailable'},503);
+   extra.run_options=targets.data;
    extra.run=run.data;
   }
   return response({actor_id:a.user.id,[spec.list]:result.data,...extra},200);
@@ -108,21 +121,24 @@ export async function POST(request:Request){
   let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
   if(!body||typeof body!=='object'||!validResource(body.resource)||!isId(body.request_key))return response({status:'invalid'},400);
   const resource=body.resource as Resource,spec=resources[resource];
-  let payload:Record<string,string>;
+  let payload:Record<string,string|number|null>;
   if(resource==='zone'){
    if(Object.keys(body).length!==4||typeof body.code!=='string'||! /^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(body.code)||!label(body.label))return response({status:'invalid'},400);
    payload={code:body.code,label:body.label.trim(),request_key:body.request_key};
   }else if(resource==='run'){
    if(Object.keys(body).length!==6||!isId(body.zone_id)||!label(body.label)||!stamp(body.starts_at)||!stamp(body.ends_at)||Date.parse(body.starts_at)>=Date.parse(body.ends_at))return response({status:'invalid'},400);
    payload={zone_id:body.zone_id,label:body.label.trim(),starts_at:body.starts_at,ends_at:body.ends_at,request_key:body.request_key};
+  }else if(resource==='assignment-change'){
+   if(Object.keys(body).length!==7||!isId(body.order_id)||!(body.from_run_id===null||isId(body.from_run_id))||!(body.to_run_id===null||isId(body.to_run_id))||body.from_run_id===body.to_run_id||!Number.isSafeInteger(body.prior_seq)||body.prior_seq<0||body.prior_seq>2147483646||typeof body.reason!=='string'||!body.reason.trim()||body.reason.trim().length>300)return response({status:'invalid'},400);
+   payload={order_id:body.order_id,from_run_id:body.from_run_id,to_run_id:body.to_run_id,prior_seq:body.prior_seq,reason:body.reason.trim(),request_key:body.request_key};
   }else{
    if(Object.keys(body).length!==4||!isId(body.run_id)||!isId(body.order_id))return response({status:'invalid'},400);
    payload={run_id:body.run_id,order_id:body.order_id,request_key:body.request_key};
   }
-  const existing=()=>a.client.from(spec.table).select(spec.fields).eq('created_by',a.user.id).eq('request_key',payload.request_key).maybeSingle();
+  const existing=()=>a.client.from(spec.table).select(spec.fields).eq('created_by',a.user.id).eq('request_key',String(payload.request_key)).maybeSingle();
   function replay(row:unknown){
    const data=row as Record<string,unknown>;
-   const same=Object.entries(payload).every(([key,val])=>key==='starts_at'||key==='ends_at'?typeof data[key]==='string'&&Date.parse(data[key] as string)===Date.parse(val):data[key]===val);
+   const same=Object.entries(payload).every(([key,val])=>key==='starts_at'||key==='ends_at'?typeof data[key]==='string'&&Date.parse(data[key] as string)===Date.parse(String(val)):data[key]===val);
    return same?response({[resource]:row,replayed:true},200):response({status:'idempotency_conflict'},409);
   }
   const before=await existing();if(before.error)return response({status:'unavailable'},503);if(before.data)return replay(before.data);
