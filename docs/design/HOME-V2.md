@@ -22,3 +22,10 @@ Les images actuelles des slides sont les placeholders du template Grocery. Elles
 
 ## Recette
 Compilation, lint, contrôle production 404, contrôles visuels 360/390/768/1280 et parcours recherche/panier/compte à exécuter sur la branche. Aucune validation d'ensemble ni mise en service tant que la recette n'est pas terminée. La sélection des catégories et des sections suivantes reste ouverte.
+
+## Itération hero — image et navigation
+- Première diapositive : `public/massassi/heroHomeM.jpg`, photographie fournie par le PO (commerçante et bananes). Affichage dans `NutritionHero` avec un voile de lisibilité sur grand écran ; usage public soumis à confirmation des droits de l'image.
+- Texte : « Des produits frais de qualité » ; « Pour vos achats professionnels, nous recherchons le bon équilibre entre qualité et prix, avec une sélection adaptée à vos besoins. » La formulation exprime une démarche sans garantie chiffrée.
+- Flèches latérales retirées uniquement pour la variante professionnelle ; points et gestes tactiles conservés. Les autres démonstrations Ambaz gardent leurs flèches.
+- Sur petit mobile, l'action compte du header est masquée afin de dégager le logo ; l'accès compte reste disponible dans la navigation basse et mène à `/login` pour l'aperçu V2.
+- Les visuels des diapositives 2 et 3 restent provisoires et attendent une sélection avec le PO.
