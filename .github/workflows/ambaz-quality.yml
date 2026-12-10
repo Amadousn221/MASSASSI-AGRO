@@ -1,13 +1,13 @@
 name: Ambaz template quality
 on:
   push:
-    branches: [dev-02-ambaz, dev-04-public, dev-05-catalogue, dev-06-requests, dev-07-procurement]
+    branches: [dev-02-ambaz, dev-04-public, dev-05-catalogue, dev-06-requests, dev-07-procurement, dev-08-preparation]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   template:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     defaults:
       run:

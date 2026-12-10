@@ -42,7 +42,7 @@ function isRow(value: unknown): value is Row {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-export function OperationsPageContent({ enabled }: { enabled: boolean }) {
+export function OperationsPageContent({ enabled, logisticsEnabled=false }: { enabled: boolean; logisticsEnabled?: boolean }) {
   const [resource,setResource] = useState<Resource>('suppliers');
   const [purchase,setPurchase] = useState('');
   const [page,setPage] = useState(1);
@@ -163,7 +163,7 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
   return <section className="container-main py-[4rem] min-w-0">
     <div className="flex flex-wrap items-center justify-between gap-[1.5rem] mb-[2rem]">
       <div><p>MASSASSI-AGRO / Espace interne</p><h1 className="text-[2.8rem] font-semibold text-heading">Espace opérations</h1><p>Gestion locale : les achats enregistrés ne sont pas transmis aux fournisseurs.</p></div>
-      <Link href="/login?espace=personnel" className="underline">Connexion du personnel</Link>
+      <div className="flex flex-wrap gap-[1rem]">{logisticsEnabled&&current?.actor&&<Link href="/staff/logistics" className="underline">Planification logistique</Link>}<Link href="/login?espace=personnel" className="underline">Connexion du personnel</Link></div>
     </div>
     {!enabled?<p role="status">Espace opérations indisponible : recette locale non activée.</p>:<>
       <nav aria-label="Rubriques opérations" className="flex flex-wrap gap-[0.8rem] mb-[2rem]">

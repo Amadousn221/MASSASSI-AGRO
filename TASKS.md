@@ -408,3 +408,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08A — Planification candidate
 - [x] Zones, tournées brouillon avec créneaux explicites et affectations à commandes confirmées, unicité inter-tournées, RLS Ops AAL2, API locale flag désactivé par défaut. Tests d'accès et de concurrence ajoutés ; CI DEV-08 rejoue DEV-05/06/07.
 - [ ] Valider migration générée en CI et la versionner ; ajouter UI, retrait/réaffectation historisés, départ et preuve de livraison. Aucune mutation de stock par planification.
+
+### DEV-08A — Interface de planification candidate
+- [x] Page /staff/logistics, création zone/créneau/tournée et affectation depuis choix de commandes confirmées non encore affectées ; lecture des listes et refus des rôles non Ops. Tests Chromium ajoutés. CI Ambaz déclenchée en DEV-08, runner 24.04.
+- [ ] Valider CI, intégrer migration CLI, puis réaffectation et préparation/livraison. Limites de 100 références et brouillons immuables maintenues.

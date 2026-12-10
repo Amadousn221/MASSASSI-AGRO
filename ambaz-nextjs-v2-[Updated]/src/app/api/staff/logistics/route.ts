@@ -39,7 +39,26 @@ export async function GET(request:Request){
   }
   const result=await query.order('created_at',{ascending:false}).order('id').limit(100);
   if(result.error||!result.data)return response({status:'unavailable'},503);
-  return response({actor_id:a.user.id,[spec.list]:result.data},200);
+  const extra:Record<string,unknown>={};
+  if(resource==='run'){
+   const zones=await a.client.from('delivery_zones').select('id,code,label').order('code').limit(100);
+   if(zones.error||!zones.data)return response({status:'unavailable'},503);
+   extra.zone_options=zones.data;
+  }
+  if(resource==='assignment'){
+   const run=await a.client.from('delivery_runs').select('id,label').eq('id',params.get('run')).maybeSingle();
+   if(run.error)return response({status:'unavailable'},503);
+   if(!run.data)return response({status:'not_found'},404);
+   const confirmed=await a.client.from('confirmed_orders').select('id,accepted_at').order('accepted_at',{ascending:false}).order('id').limit(100);
+   if(confirmed.error||!confirmed.data)return response({status:'unavailable'},503);
+   const ids=confirmed.data.map(row=>row.id);
+   const used=ids.length?await a.client.from('delivery_assignments').select('order_id').in('order_id',ids):{data:[],error:null};
+   if(used.error||!used.data)return response({status:'unavailable'},503);
+   const usedIds=new Set(used.data.map(row=>row.order_id));
+   extra.order_options=confirmed.data.filter(row=>!usedIds.has(row.id));
+   extra.run=run.data;
+  }
+  return response({actor_id:a.user.id,[spec.list]:result.data,...extra},200);
  }catch{return response({status:'unavailable'},503);}
 }
 export async function POST(request:Request){

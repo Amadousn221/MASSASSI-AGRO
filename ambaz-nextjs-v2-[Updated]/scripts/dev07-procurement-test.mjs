@@ -425,6 +425,49 @@ try{
    const prohibited=await ops.client.from('delivery_runs').update({status:'depart'}).eq('id',run.id);assert.ok(prohibited.error);
    const remove=await ops.client.from('delivery_assignments').delete().eq('id',winnerAssignment.id);assert.ok(remove.error);
    assert.deepEqual(await stock(),beforeStock);
+   const logisticsBrowser=await chromium.launch();
+   try{
+     for(const user of [customer,finance,admin]){
+       const context=await logisticsBrowser.newContext({viewport:{width:390,height:844}});
+       await context.addCookies([...user.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
+       const page=await context.newPage();
+       await page.goto(origin+'/staff/logistics');
+       await page.getByRole('alert').filter({hasText:'Accès refusé'}).waitFor();
+       assert.equal(await page.getByRole('table',{name:'Données logistiques'}).count(),0);
+       await context.close();
+     }
+     const context=await logisticsBrowser.newContext({viewport:{width:390,height:844}});
+     await context.addCookies([...ops.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
+     const page=await context.newPage();
+     await page.goto(origin+'/staff/logistics');
+     await page.getByRole('button',{name:'Créer une zone',exact:true}).click();
+     await page.getByLabel('Code zone',{exact:true}).fill('CI_UI_ZONE');
+     await page.getByLabel('Nom de la zone',{exact:true}).fill('Zone UI fictive');
+     await page.getByRole('button',{name:'Confirmer la planification',exact:true}).click();
+     await page.getByText('Planification enregistrée.',{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Tournées',exact:true}).click();
+     await page.getByRole('button',{name:'Créer une tournée',exact:true}).click();
+     await page.getByLabel('Zone',{exact:true}).selectOption(zone.id);
+     await page.getByLabel('Nom de la tournée',{exact:true}).fill('Tournée UI fictive');
+     await page.getByLabel('Début (heure de Dakar)',{exact:true}).fill(runPayload.starts_at.slice(0,16));
+     await page.getByLabel('Fin (heure de Dakar)',{exact:true}).fill(runPayload.ends_at.slice(0,16));
+     await page.getByRole('button',{name:'Confirmer la planification',exact:true}).click();
+     await page.getByText('Planification enregistrée.',{exact:true}).waitFor();
+     await page.getByRole('row').filter({hasText:'Tournée UI fictive'}).getByRole('button',{name:'Voir les commandes',exact:true}).click();
+     await page.getByRole('button',{name:'Affecter une commande',exact:true}).click();
+     const options=page.getByLabel('Commande confirmée',{exact:true});
+     assert.equal(await options.locator('option[value="'+order.id+'"]').count(),0);
+     const remaining=await ops.client.from('confirmed_orders').select('id').neq('id',order.id).limit(1).single();
+     assert.ok(!remaining.error);
+     await options.selectOption(remaining.data.id);
+     await page.getByRole('button',{name:'Confirmer la planification',exact:true}).click();
+     await page.getByText('Planification enregistrée.',{exact:true}).waitFor();
+     await page.getByRole('table',{name:'Données logistiques'}).getByText(remaining.data.id,{exact:true}).waitFor();
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+     await context.close();
+   }finally{await logisticsBrowser.close()}
+   assert.deepEqual(await stock(),beforeStock);
+   console.log('DEV08 LOGISTICS UI PASS — zone, draft run, confirmed order assignment, mobile, role isolation');
    console.log('DEV08 PLANNING PASS — zones, draft windows, confirmed-only assignment, concurrency, retry, role isolation, no stock mutation');
  }
  const mutationOffer=await ops.client.from('order_offers').update({terms:'forged'}).eq('id',offer.id);assert.ok(mutationOffer.error);

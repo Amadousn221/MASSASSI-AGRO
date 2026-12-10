@@ -53,6 +53,11 @@ try {
   const operations = await fetch(base + '/staff/operations');
   assert.equal(operations.status,200);
   assert.match(await operations.text(),/recette locale non activée/);
+  const logistics = await fetch(base + '/staff/logistics');
+  assert.equal(logistics.status,200);
+  assert.match(await logistics.text(),/recette locale non activée/);
+  const logisticsApi=await fetch(base+'/api/staff/logistics?resource=zone');
+  assert.equal(logisticsApi.status,503);
   const robots = await fetch(base + '/robots.txt');
   assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Disallow:\s*\//);
@@ -67,7 +72,7 @@ try {
     }
     return routes;
   }
-  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/staff/operations', '/order-offer', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations', '/api/staff/logistics']);
+  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/staff/operations', '/staff/logistics', '/order-offer', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations', '/api/staff/logistics']);
   const blocked = [...new Set(await inventory('src/app'))].filter(route => !allowed.has(route));
   assert.ok(blocked.length > 100, 'Demo inventory incomplete');
   for (let i=0;i<blocked.length;i+=12) {
