@@ -1,60 +1,41 @@
-﻿'use client';
+'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
+import { useId, useState } from 'react';
+
+const FAQ_ITEMS = [
+  { question: 'À qui s’adresse MASSASSI-AGRO ?', answer: 'Aux grands acheteurs, grossistes, revendeurs et détaillants qui souhaitent organiser leur approvisionnement en produits agricoles.' },
+  { question: 'Comment passer commande ?', answer: 'Le parcours prévu consiste à consulter le catalogue, préparer les quantités souhaitées et transmettre une demande. Les conditions sont ensuite confirmées avant engagement. Les commandes ne sont pas encore ouvertes.' },
+  { question: 'Comment fonctionnent les livraisons groupées ?', answer: 'Le modèle prévoit de réunir plusieurs demandes d’une même zone pour organiser une tournée commune, tout en conservant une référence distincte pour chaque commande.' },
+  { question: 'Quels sont les jours de livraison ?', answer: 'Les jours et secteurs de livraison à Dakar seront définis à l’issue de la préparation du pilote. Aucun calendrier de livraison n’est encore confirmé.' },
+  { question: 'Les prix et les quantités sont-ils confirmés ?', answer: 'Le catalogue actuel est un aperçu. Les tarifs, conditionnements, quantités et disponibilités seront confirmés avant tout engagement.' },
+  { question: 'Comment ouvrir un compte professionnel ?', answer: 'Les comptes sont actuellement réservés aux tests et aux invitations. Les inscriptions publiques seront ouvertes lorsque le service sera prêt. Les paiements ne sont pas encore disponibles.' },
+];
 
 function FaqAccordion({ items }: { items: { question: string; answer: string }[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(3);
-  
-
-  const toggle = (i: number) => {
-    setOpenIndex(openIndex === i ? null : i);
-  };
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const uid = useId();
 
   return (
-    <div>
+    <div className="gsf-accordion">
       {items.map((item, i) => {
         const isOpen = openIndex === i;
-        const isFirst = i === 0;
-        const isLast = i === items.length - 1;
+        const questionId = uid + '-question-' + i;
+        const answerId = uid + '-answer-' + i;
         return (
-          <div key={i} style={{ borderTop: isFirst ? 'none' : '1px solid #e5e5e5', borderBottom: isLast ? 'none' : undefined }}>
-            <button
-              aria-expanded={isOpen} onClick={() => toggle(i)}
-              style={{
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                width: '100%', padding: '22px 0', fontSize: '24px', fontWeight: 600,
-                color: '#222', background: 'none', border: 'none', cursor: 'pointer',
-                textAlign: 'left', gap: '16px',
-              }}
-            >
-              <span style={{ flex: 1 }}>{item.question}</span>
-              <span style={{
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                flexShrink: 0, width: '24px', height: '24px', position: 'relative',
-              }}>
-                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 10 10" width="20" height="20"
-                  style={{ position: 'absolute', transition: 'opacity 350ms ease, transform 350ms ease', opacity: isOpen ? 0 : 1, transform: isOpen ? 'rotate(90deg)' : 'rotate(0deg)' }}>
-                  <path fillRule="evenodd" clipRule="evenodd" d="M1 4.51a.5.5 0 000 1h3.5l.01 3.5a.5.5 0 001-.01V5.5l3.5-.01a.5.5 0 00-.01-1H5.5L5.49.99a.5.5 0 00-1 .01v3.5l-3.5.01H1z" fill="currentColor" />
-                </svg>
-                <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 10 2" width="20" height="20"
-                  style={{ position: 'absolute', transition: 'opacity 350ms ease, transform 350ms ease', opacity: isOpen ? 1 : 0, transform: isOpen ? 'rotate(0deg)' : 'rotate(-90deg)' }}>
-                  <path fillRule="evenodd" clipRule="evenodd" d="M.5 1C.5.7.7.5 1 .5h8a.5.5 0 110 1H1A.5.5 0 01.5 1z" fill="currentColor" />
-                </svg>
-              </span>
-            </button>
-            <div
-              
-              style={{
-                display: isOpen ? 'block' : 'none',
-                opacity: isOpen ? 1 : 0,
-                overflow: 'hidden',
-                transition: 'max-height 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94)',
-              }}
-            >
-              <div style={{ paddingBottom: '22px', fontSize: '14px', color: '#555', lineHeight: 1.7, whiteSpace: 'pre-line' }}>
-                {item.answer}
-              </div>
+          <div className={'gsf-item' + (isOpen ? ' gsf-item-open' : '')} key={item.question}>
+            <h3 className="gsf-question">
+              <button id={questionId} aria-expanded={isOpen} aria-controls={answerId} onClick={() => setOpenIndex(isOpen ? null : i)} type="button">
+                <span>{item.question}</span>
+                <span className="gsf-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                    <path d="M5 12h14" />
+                    {!isOpen && <path d="M12 5v14" />}
+                  </svg>
+                </span>
+              </button>
+            </h3>
+            <div id={answerId} aria-labelledby={questionId} role="region" hidden={!isOpen} className="gsf-answer">
+              <p>{item.answer}</p>
             </div>
           </div>
         );
@@ -63,69 +44,34 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
   );
 }
 
-const FAQ_ITEMS = [
-  { question: 'À qui s’adresse MASSASSI-AGRO ?', answer: 'Aux grands acheteurs, grossistes, revendeurs et détaillants qui souhaitent organiser leur approvisionnement agricole.' },
-  { question: 'Comment fonctionnent les livraisons groupées ?', answer: 'Le modèle prévoit de réunir plusieurs demandes d’une même zone pour organiser une tournée commune. Les secteurs et jours du pilote restent à confirmer.' },
-  { question: 'Les prix et les quantités sont-ils confirmés ?', answer: 'Non. Le catalogue actuel est un aperçu. Les tarifs, unités, disponibilités et conditions seront confirmés avant tout engagement.' },
-  { question: 'Puis-je commander maintenant ?', answer: 'La plateforme est en développement. Les commandes et les paiements ne sont pas encore ouverts. Les comptes professionnels sont actuellement réservés aux tests et aux invitations.' },
-];
-
 export function GroceryShopFAQ() {
   return (
-    <section className="gsf-section">
-      <div className="container-main" style={{ padding: '80px 0' }}>
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <h2 style={{ fontSize: '28px', fontWeight: 600, color: '#222', marginBottom: '8px' }}>F.A.Q.</h2>
-          <p style={{ fontSize: '14px', color: '#888' }}>Vos questions sur le futur service professionnel</p>
+    <section className="gsf-section" aria-labelledby="gsf-title">
+      <div className="container-main">
+        <div className="gsf-heading">
+          <p className="gsf-eyebrow">Questions fréquentes</p>
+          <h2 id="gsf-title">Avant votre première commande.</h2>
+          <p className="gsf-lead">Tout savoir sur les achats professionnels, les conditions commerciales et les livraisons groupées.</p>
         </div>
-
-        <div className="gsf-grid">
-          <div className="gsf-accordion-col">
-            <FaqAccordion items={FAQ_ITEMS} />
-          </div>
-          <div className="gsf-image-col">
-            <Image
-              src="/grocery-shop/faq/faq1.webp"
-              alt="Illustration du catalogue agricole"
-              fill
-              style={{ objectFit: 'cover', objectPosition: 'center' }}
-              sizes="(min-width: 992px) 50vw, 100vw"
-            />
-          </div>
-        </div>
+        <FaqAccordion items={FAQ_ITEMS} />
       </div>
-
       <style>{`
-        .gsf-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 32px;
-          align-items: stretch;
-        }
-        .gsf-accordion-col {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-        }
-        .gsf-image-col {
-          position: relative;
-          width: 100%;
-          height: 360px;
-          overflow: hidden;
-        }
-        @media (min-width: 992px) {
-          .gsf-grid {
-            grid-template-columns: 1fr 1fr;
-            gap: 0;
-          }
-          .gsf-accordion-col {
-            padding-right: 60px;
-            min-height: 750px;
-          }
-          .gsf-image-col {
-            height: 750px;
-          }
-        }
+        .gsf-section { background: #fff; padding-block: clamp(40px, 6vw, 80px); }
+        .gsf-heading { max-width: 680px; margin: 0 auto 32px; text-align: center; }
+        .gsf-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #206b49; margin: 0 0 12px; }
+        .gsf-heading h2 { color: #202a22; font-size: clamp(29px, 3.5vw, 44px); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; margin: 0 0 14px; }
+        .gsf-lead { color: #56635a; font-size: 16px; line-height: 1.65; margin: 0; }
+        .gsf-accordion { max-width: 880px; margin-inline: auto; display: grid; gap: 10px; }
+        .gsf-item { background: #f8faf7; border: 1px solid #e2e8df; border-radius: 8px; min-width: 0; }
+        .gsf-item-open { background: #fff; border-color: #9bbba6; }
+        .gsf-question { margin: 0; }
+        .gsf-question button { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 16px; padding: 17px 20px; min-height: 60px; border: 0; background: none; text-align: left; color: #202a22; font: inherit; font-size: 16px; line-height: 1.45; font-weight: 600; cursor: pointer; }
+        .gsf-icon { display: grid; place-items: center; flex: 0 0 32px; height: 32px; border: 1px solid #dce5db; border-radius: 50%; color: #206b49; }
+        .gsf-item-open .gsf-icon { background: #206b49; color: #fff; border-color: #206b49; }
+        .gsf-answer { padding: 0 20px 20px; }
+        .gsf-answer p { color: #56635a; font-size: 15px; line-height: 1.75; margin: 0; }
+        .gsf-question button:focus-visible { outline: 2px solid #206b49; outline-offset: -3px; border-radius: 8px; }
+        @media (min-width: 750px) { .gsf-heading { margin-bottom: 40px; } .gsf-question button { padding: 20px 26px; font-size: 17px; } .gsf-answer { padding: 0 26px 23px; } }
       `}</style>
     </section>
   );
