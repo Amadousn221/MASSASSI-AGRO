@@ -45,3 +45,6 @@ Les trois CI de référence : 48523264750 (SQL/Auth/catalogue/panier/Chromium co
 
 ## 8. Transmission design vers métier
 Remettre branche + SHA, base exacte, liste des fichiers modifiés, composants Ambaz choisis et provenance, capture 360/390/768/1280, tests exécutés et résultats, limites. Signaler les fichiers partagés (header/footer, navigation, catalogue et panier) éventuellement touchés. Le contrat reste valable jusqu'à modification documentée ; en cas de divergence, lire la version source correspondante et signaler. Aucun changement d'accueil dans ce commit de documentation.
+
+## Mise à jour DEV-07 — 2026-12-10
+Fournisseurs et intentions d'achat : CI 48525262266 SUCCESS, migration intégrée. Nouvelle extension interne candidate procurement pour achats enregistrés et réceptions ; aucun changement des API publiques, du panier ni des composants accueil. Ne pas exposer ces ressources dans le site public ; la vue cumul reçu n'est pas un indicateur de stock disponible.

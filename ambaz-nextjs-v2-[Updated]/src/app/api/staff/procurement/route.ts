@@ -4,6 +4,8 @@ import { localServerClient, privateResponse as response } from '@/lib/auth/local
 export const dynamic='force-dynamic';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const supplierFields='id,code,business_name,active,created_at';
+const purchaseFields='id,intention_id,supplier_id,packaging_id,packaging_label,unit_code,pack_quantity,quantity,unit_cost_xof,total_cost_xof,external_reference,request_key,created_at';
+const receiptFields='id,purchase_id,accepted_quantity,rejected_quantity,rejection_reason,receipt_seq,cumulative_accounted,request_key,created_at';
 const intentionFields='id,supplier_id,packaging_id,quantity,proposed_unit_cost_xof,estimated_cost_xof,currency,status,request_key,created_at';
 function cfg(){return process.env.MASSASSI_PROCUREMENT_ENABLED==='1'?getLocalAuthConfig():null;}
 async function authorize(config:NonNullable<ReturnType<typeof cfg>>){
@@ -20,6 +22,20 @@ export async function GET(request:Request){
   try{
     const auth=await authorize(config);if('error' in auth)return auth.error;
     const resource=new URL(request.url).searchParams.get('resource');
+    if(resource==='purchases'){
+      const result=await auth.client.from('recorded_purchases').select(purchaseFields).order('created_at',{ascending:false}).order('id').limit(100);
+      return result.error?response({status:'unavailable'},503):response({purchases:result.data},200);
+    }
+    if(resource==='receipts'||resource==='receipt-summary'){
+      const id=new URL(request.url).searchParams.get('purchase');
+      if(!id||!uuid.test(id))return response({status:'invalid'},400);
+      if(resource==='receipts'){
+        const result=await auth.client.from('purchase_receipts').select(receiptFields).eq('purchase_id',id).order('receipt_seq',{ascending:false}).limit(100);
+        return result.error?response({status:'unavailable'},503):response({receipts:result.data},200);
+      }
+      const result=await auth.client.from('purchase_receipt_summary').select('*').eq('purchase_id',id).maybeSingle();
+      return result.error?response({status:'unavailable'},503):result.data?response({summary:result.data},200):response({status:'not_found'},404);
+    }
     if(resource==='suppliers'){
       const result=await auth.client.from('suppliers').select(supplierFields).order('code').limit(100);
       return result.error?response({status:'unavailable'},503):response({suppliers:result.data},200);
@@ -40,6 +56,34 @@ export async function POST(request:Request){
     const raw=await request.text();if(raw.length>8192)return response({status:'invalid'},413);
     let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
     if(!body||typeof body!=='object')return response({status:'invalid'},400);
+    if(body.resource==='purchase'||body.resource==='receipt'){
+      const purchase=body.resource==='purchase';
+      const positive=(n:unknown,max:number)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=1&&n<=max;
+      const nonnegative=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0&&n<=999999;
+      if(typeof body.request_key!=='string'||!uuid.test(body.request_key))return response({status:'invalid'},400);
+      let payload:Record<string,string|number|null>;
+      if(purchase){
+        if(Object.keys(body).length!==5||typeof body.intention_id!=='string'||!uuid.test(body.intention_id)||
+          !positive(body.unit_cost_xof,1000000000)||typeof body.external_reference!=='string'||
+          !body.external_reference.trim()||body.external_reference.trim().length>120)return response({status:'invalid'},400);
+        payload={intention_id:body.intention_id,unit_cost_xof:body.unit_cost_xof,external_reference:body.external_reference.trim(),request_key:body.request_key};
+      }else{
+        if(Object.keys(body).length!==6||typeof body.purchase_id!=='string'||!uuid.test(body.purchase_id)||
+          !nonnegative(body.accepted_quantity)||!nonnegative(body.rejected_quantity)||body.accepted_quantity+body.rejected_quantity<1||
+          !(body.rejected_quantity===0?body.rejection_reason===null:typeof body.rejection_reason==='string'&&body.rejection_reason.trim().length>=1&&body.rejection_reason.trim().length<=300))return response({status:'invalid'},400);
+        payload={purchase_id:body.purchase_id,accepted_quantity:body.accepted_quantity,rejected_quantity:body.rejected_quantity,rejection_reason:body.rejection_reason?.trim()??null,request_key:body.request_key};
+      }
+      const table=purchase?'recorded_purchases':'purchase_receipts',fields=purchase?purchaseFields:receiptFields,key=purchase?'purchase':'receipt';
+      const existing=()=>auth.client.from(table).select(fields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle();
+      const replay=(row:Record<string,unknown>)=>Object.entries(payload).every(([k,v])=>row[k]===v)?response({[key]:row,replayed:true},200):response({status:'idempotency_conflict'},409);
+      const previous=await existing();if(previous.error)return response({status:'unavailable'},503);if(previous.data)return replay(previous.data);
+      const result=await auth.client.from(table).insert(payload).select(fields).single();
+      if(!result.error&&result.data)return response({[key]:result.data,replayed:false},201);
+      const raced=await existing();if(!raced.error&&raced.data)return replay(raced.data);
+      if(result.error?.code==='42501')return response({status:'forbidden'},403);
+      if(['22023','23505','23503','23514'].includes(result.error?.code??''))return response({status:'purchase_or_receipt_conflict'},409);
+      return response({status:'unavailable'},503);
+    }
     if(body.resource==='supplier'){
       if(Object.keys(body).length!==3||typeof body.code!=='string'||!/^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(body.code)||
          typeof body.business_name!=='string'||!body.business_name.trim()||body.business_name.trim().length>160)return response({status:'invalid'},400);

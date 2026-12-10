@@ -326,3 +326,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48525262266, 48525262242, 48525262173 SUCCESS : fournisseurs, intentions, coûts et isolation MFA.
 - [x] Intégrer migration CLI vérifiée ; CI post-intégration requise.
 - [ ] Préparer registre des achats et réceptions avec contrôle de concurrence, sans engagement externe ni allocation client.
+
+### DEV-07 — Réception candidate
+- [x] Développer SQL et API achats enregistrés/réceptions, séquence unique, rapprochement accepté/rejeté/reliquat ; ADR-008 proposé.
+- [ ] Confirmer CI et intégrer la migration générée ; définir stock/sorties/allocation après confirmation client. Aucun DEV-08.

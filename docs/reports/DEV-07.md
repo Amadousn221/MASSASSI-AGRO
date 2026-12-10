@@ -4,3 +4,6 @@ Implémentation candidate : fournisseurs internes, intentions d'achat (une ligne
 
 ## Recette fournisseurs et intentions
 CI 48525262266/job 149078209074 SUCCESS : DEV07 PROCUREMENT PASS ; régression DEV06 Chromium/API, DEV05 et Auth/MFA PASS, audit 0 vulnérabilité connue. CI socle 48525262242 et Ambaz 48525262173 SUCCESS. Migration générée par CLI 20261210102813_procurement.sql intégrée par blob identique au brouillon. Nouvelle CI post-intégration requise. Pas de données réelles ni cloud.
+
+## Achats et réceptions candidats
+ADR-008 : achat enregistré à partir d'une intention et référence externe, coût réel saisi par opérateur, pas d'envoi fournisseur. Réceptions immuables, accepté/rejeté et reliquat, contrôle concurrent par séquence unique, API procurement étendue (purchase/receipt, purchases/receipts/receipt-summary). Cumul accepté seulement ; pas de stock disponible, sorties ou allocation. Tests réels prévus : coût, double achat, retry, réception partielle, rejet, concurrence et confidentialité, modification interdite. Migration CLI candidate non intégrée ; CI à confirmer. Aucun fichier accueil modifié.

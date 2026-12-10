@@ -67,6 +67,37 @@ try{
  }
  const forbidden=await ops.client.from('purchase_intentions').update({status:'commandee'}).eq('id',intention.id);assert.ok(forbidden.error);
  const forged=await ops.client.from('purchase_intentions').insert({supplier_id:created.id,packaging_id:pkg,quantity:1,proposed_unit_cost_xof:1,request_key:randomUUID(),created_by:customer.id});assert.ok(forged.error);
+ const buy={resource:'purchase',intention_id:intention.id,unit_cost_xof:720,external_reference:'CI-EXTERNAL-001',request_key:randomUUID()};
+ const purchase=(await call(ops,buy,201)).body.purchase;
+ assert.equal(purchase.quantity,10);assert.equal(purchase.total_cost_xof,7200);
+ assert.equal(purchase.packaging_label,'Kilogramme test');
+ assert.equal((await call(ops,buy,200)).body.purchase.id,purchase.id);
+ await call(ops,{...buy,request_key:randomUUID()},409);
+ await call(finance,buy,403);
+ const receipt={resource:'receipt',purchase_id:purchase.id,accepted_quantity:4,rejected_quantity:1,rejection_reason:'Fixture écart',request_key:randomUUID()};
+ const first=(await call(ops,receipt,201)).body.receipt;
+ assert.equal(first.receipt_seq,1);assert.equal(first.cumulative_accounted,5);
+ assert.equal((await call(ops,receipt,200)).body.receipt.id,first.id);
+ await call(ops,{...receipt,rejection_reason:null,request_key:randomUUID()},400);
+ await call(ops,{...receipt,accepted_quantity:6,request_key:randomUUID()},409);
+ const contenders=[{...receipt,accepted_quantity:4,rejected_quantity:0,rejection_reason:null,request_key:randomUUID()},{...receipt,accepted_quantity:4,rejected_quantity:0,rejection_reason:null,request_key:randomUUID()}];
+ const races=await Promise.all(contenders.map(body=>call(ops,body,null)));
+ assert.deepEqual(races.map(r=>r.status).sort(),[201,409]);
+ const final={...receipt,accepted_quantity:1,rejected_quantity:0,rejection_reason:null,request_key:randomUUID()};
+ await call(ops,final,201);
+ await call(ops,{...final,request_key:randomUUID()},409);
+ const summary=await ops.client.from('purchase_receipt_summary').select('*').eq('purchase_id',purchase.id).single();
+ assert.ok(!summary.error);assert.equal(summary.data.purchased_quantity,10);assert.equal(summary.data.accepted_quantity,9);assert.equal(summary.data.rejected_quantity,1);assert.equal(summary.data.remaining_quantity,0);
+ const apiSummary=await call(ops,null,200,'receipt-summary&purchase='+purchase.id);
+ assert.equal(apiSummary.body.summary.remaining_quantity,0);
+ for(const user of [finance,admin,customer]){
+   for(const table of ['recorded_purchases','purchase_receipts','purchase_receipt_summary']){
+     const hidden=await user.client.from(table).select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);
+   }
+ }
+ const mutation=await ops.client.from('purchase_receipts').update({accepted_quantity:99}).eq('id',first.id);assert.ok(mutation.error);
+ const forgedSeq=await ops.client.from('purchase_receipts').insert({purchase_id:purchase.id,accepted_quantity:1,rejected_quantity:0,request_key:randomUUID(),receipt_seq:999});assert.ok(forgedSeq.error);
+ console.log('DEV07 RECEIPTS PASS — recorded purchase, immutable snapshot, partial receipts, rejected quantities, concurrent over-receipt denied, isolation');
  sql(`update public.suppliers set active=false where id='${created.id}';`);
  await call(ops,{...draft,request_key:randomUUID()},403);
  sql(`update private.staff_roles set active=false where user_id='${ops.id}' and role='operations';`);
