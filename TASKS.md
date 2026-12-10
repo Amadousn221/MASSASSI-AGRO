@@ -528,3 +528,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-10A — Correctif React et validation finance post-intégration
 - [x] DEV09 post-intégration be78fef : CI 48622245654, 48622245702, 48622245632 SUCCESS. DEV10 283c580 : build passé, lint react-hooks/set-state-in-effect bloquant (48622599403 et 48622599320). État navigateur lu avec useSyncExternalStore, SSR neutre, écoute des événements ; aucun lint désactivé, aucune dépendance. Nouvelle CI requise.
+
+### DEV-10B — Durcissement et mesures mobiles
+- [x] 17189f3 : CI 48623349702/job 149427286949 DEV10 PWA PASS ; 48623349993/job 149427289163 régressions DEV09 PASS ; DEV01 48623349948 SUCCESS. Advisors observés : 11 WARN performance, aucune entrée SECURITY/ERROR dans le log lu.
+- [x] Tests candidats no-store navigation, fallback privé, API/POST hors ligne, observation mobile réseau limité, CSV adversarial et contrôle SQL des projections. Gate Advisors sécurité erreur ajouté. CI à confirmer.
+- [ ] Mesures réelles, résolution WARN selon impact, audit complet, sauvegarde/restauration et backfill peuplé, tests physiques et GO pilote distinct. Aucun déploiement.

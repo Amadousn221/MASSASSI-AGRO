@@ -27,6 +27,9 @@ jobs:
         run: npm run build
       - name: Verify launcher install state
         run: node --test scripts/install-state.test.mjs
+      - name: Verify finance CSV adversarial inputs
+        if: github.ref_name == 'dev-10-pwa'
+        run: node --test scripts/finance-csv.test.mjs
       - name: Smoke test adapted template
         run: node scripts/preview-smoke.mjs
       - name: Install isolated Chromium test tool

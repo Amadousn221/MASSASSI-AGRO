@@ -184,6 +184,7 @@ jobs:
         if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
         env:
           MASSASSI_CUSTOMER_PAYMENT_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
+          MASSASSI_FINAL_AUDIT: ${{ github.ref_name == 'dev-10-pwa' && '1' || '0' }}
           MASSASSI_FINANCE_EXPORT_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
           MASSASSI_DASHBOARD_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
           MASSASSI_COST_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
@@ -196,6 +197,7 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
+          supabase db advisors --local --type security --fail-on error
       - name: Stop disposable stack
         if: always()
         run: |

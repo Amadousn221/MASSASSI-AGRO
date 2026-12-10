@@ -4,3 +4,6 @@ Base be78fef : DEV09D/E recette verte, migration intégrée ; revue finale finan
 
 ## Correctif DEV-10A
 CI 48622599403/job 149424663188 et 48622599320/job 149424649399 bloquées au lint React set-state-in-effect. État navigateur lu via useSyncExternalStore (snapshot primitif stable, SSR neutre), changement de mode standalone/connexion par abonnement, état installation via événements. Pas de règle désactivée, espace vide évité. DEV09 post-intégration be78fef : 48622245654, 48622245702, 48622245632 SUCCESS. Nouvelle recette PWA complète requise.
+
+## DEV-10B — Recette étendue
+17189f3 : CI 48623349702, 48623349993, 48623349948 SUCCESS, journal PWA PASS et régressions finance PASS. Advisors : 11 WARN de performance, aucune entrée SECURITY/ERROR observée ; pas un audit final. Ajout tests no-store/fallback privé et API/POST sans réseau, observation catalogue mobile 390px sur Chromium, cache froid 1.6 Mbps / 750 kbps, 150 ms latence, LCP observé et somme de shifts (pas un score Web Vitals certifié), volume transféré ; aucun seuil arbitraire. Test unitaire CSV (formules ASCII et pleine chasse, échappements, montants exacts), audit SQL des fonctions privées project_*, RLS et vues financières, gate Advisors security fail-on error. CI nouvelle requise ; restauration/backfill peuplé, tests physiques, audit final et GO pilote restent ouverts.

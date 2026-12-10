@@ -3,7 +3,7 @@ export type ReportKind='summary'|'flows'|'products';
 export function reportKind(v:unknown):v is ReportKind{return v==='summary'||v==='flows'||v==='products';}
 function textCell(value:unknown):string{
  if(typeof value!=='string')throw Error('invalid text cell');
- const safe=/^[\s\u0000-\u001f]*[=+\-@]/u.test(value)||/^[\t\r\n]/.test(value)?"'"+value:value;
+ const safe=/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(value)||/^[\t\r\n]/.test(value)?"'"+value:value;
  return '"'+safe.replaceAll('"','""')+'"';
 }
 function decimal(value:unknown):string{

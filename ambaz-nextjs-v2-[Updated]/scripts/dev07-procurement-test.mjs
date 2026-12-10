@@ -44,6 +44,28 @@ try{
   const r=await fetch(origin+endpoint+'?resource='+resource,{method:body?'POST':'GET',headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):'',Origin:site,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
   if(expected!==null)assert.equal(r.status,expected,resource);assert.match(r.headers.get('cache-control')??'',/no-store/);return {status:r.status,body:await r.json()};
  }
+ if(process.env.MASSASSI_FINAL_AUDIT==='1'){
+  sql(`do $audit$
+  declare x record;
+  begin
+   for x in select p.oid,p.proname,p.prosecdef,p.proconfig from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' and p.proname like 'project_%'
+   loop
+    if not x.prosecdef or not exists(select 1 from unnest(coalesce(x.proconfig,array[]::text[])) v where v in ('search_path=','search_path=""')) then raise exception 'projection function not hardened: %',x.proname;end if;
+    if has_function_privilege('anon',x.oid,'EXECUTE') or has_function_privilege('authenticated',x.oid,'EXECUTE') then raise exception 'projection function exposed: %',x.proname;end if;
+   end loop;
+   if (select count(*) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' and p.proname like 'project_%')<8 then raise exception 'projection inventory incomplete';end if;
+   for x in select c.oid,c.relname,c.relrowsecurity from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='r' and (c.relname like 'finance_%' or c.relname='customer_delivery_tracking' or c.relname='customer_payment_balances')
+   loop
+    if not x.relrowsecurity then raise exception 'RLS disabled: %',x.relname;end if;
+    if has_table_privilege('anon',x.oid,'SELECT') or has_table_privilege('authenticated',x.oid,'UPDATE') or has_table_privilege('authenticated',x.oid,'DELETE') then raise exception 'excess privileges: %',x.relname;end if;
+   end loop;
+   for x in select c.relname,c.reloptions from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname='public' and c.relkind='v' and c.relname like 'finance_%'
+   loop
+    if not ('security_invoker=true'=any(coalesce(x.reloptions,array[]::text[]))) then raise exception 'non invoker finance view: %',x.relname;end if;
+   end loop;
+  end $audit$;`);
+  console.log('DEV10 PROJECTION SECURITY PASS — private definer ACL/search_path, projection RLS and invoker views');
+ }
  await call(null,null,401);await call(ops,null,403);await call(finance,null,403);
  if(process.env.MASSASSI_FINANCE_ENABLED==='1'){const aal1=await finance.client.from('finance_order_balances').select('*');assert.ok(!aal1.error);assert.deepEqual(aal1.data,[]);}
  if(process.env.MASSASSI_COST_ENABLED==='1'){const denied=await finance.client.from('finance_line_economics').select('*');assert.ok(!denied.error);assert.deepEqual(denied.data,[]);}
