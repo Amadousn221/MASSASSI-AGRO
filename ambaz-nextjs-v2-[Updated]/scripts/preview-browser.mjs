@@ -47,7 +47,7 @@ try {
         const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200, route);
         await page.locator('main').waitFor({ state: 'visible' });
-        if (name === 'accueil') { await page.locator('header.nutrition-professional-header').waitFor({state:'visible'}); await page.locator('.massassi-hero-v2').waitFor({state:'visible'}); assert.equal(await page.locator('img[src="/massassi/heroHomeM.jpg"]').count(),0); }
+        if (name === 'accueil') { await page.locator('header.nutrition-professional-header').waitFor({state:'visible'}); await page.locator('.massassi-hero-v2').waitFor({state:'visible'}); assert.equal(await page.locator('img[src="/massassi/heroHomeM.jpg"]').count(),0); await page.getByRole('region',{name:'Nos engagements professionnels'}).waitFor({state:'visible'}); await page.getByRole('heading',{name:'Simplifier vos achats de produits agricoles.'}).waitFor({state:'visible'}); assert.ok(await page.locator('.massassi-hero-v2').evaluate(el=>el.nextElementSibling?.classList.contains('gf-section'))); }
         if (name === 'a-propos') await page.getByRole('heading', {name:'Une offre pour chaque professionnel'}).waitFor({state:'visible'});
         if (name === 'contact') assert.ok(await page.getByRole('button', {name:'Envoi indisponible'}).isDisabled());
         assert.match(response.headers()['x-robots-tag'] ?? '', /noindex/);

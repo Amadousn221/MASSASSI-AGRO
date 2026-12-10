@@ -1,5 +1,3 @@
-'use client';
-
 function IconShippingBox({ size = 60 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -95,99 +93,61 @@ function IconShieldCheck({ size = 60 }: { size?: number }) {
 const features = [
   {
     id: 'shipping',
-    icon: <IconShippingBox size={60} />,
+    icon: <IconShippingBox size={40} />,
     title: 'Livraisons groupées',
     description: 'Créneaux et zones à confirmer',
   },
   {
     id: 'support',
-    icon: <IconHeadphones size={60} />,
-    title: 'Accompagnement professionnel',
-    description: 'Pour les acheteurs et revendeurs',
+    icon: <IconHeadphones size={40} />,
+    title: 'Achats professionnels',
+    description: 'Grossistes, revendeurs et détaillants',
   },
   {
     id: 'secure',
-    icon: <IconShieldCheck size={60} />,
-    title: 'Validation des conditions',
-    description: 'Tarifs et disponibilité à confirmer',
+    icon: <IconShieldCheck size={40} />,
+    title: 'Conditions confirmées',
+    description: 'Tarifs et quantités avant engagement',
   },
 ];
 
 export function GroceryFeatures() {
   return (
-    <section className="gf-section">
+    <section className="gf-section" aria-label="Nos engagements professionnels">
       <div className="container-main">
         <div className="gf-grid">
           {features.map((item) => (
             <div key={item.id} className="gf-item">
-              <div className="gf-icon">{item.icon}</div>
-              <h3 className="gf-title">{item.title}</h3>
-              <p className="gf-description">{item.description}</p>
+              <div className="gf-icon" aria-hidden="true">{item.icon}</div>
+              <div className="gf-copy">
+                <h2 className="gf-title">{item.title}</h2>
+                <p className="gf-description">{item.description}</p>
+              </div>
             </div>
           ))}
         </div>
       </div>
 
       <style>{`
-        .gf-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 20px;
-        }
-
-        .gf-item {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-          padding: 16px 12px;
-          transition: transform 400ms ease;
-        }
-        .gf-item:hover {
-          transform: translateY(-4px);
-        }
-
-        .gf-icon {
-          color: #222;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          margin-bottom: 16px;
-          transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms ease;
-        }
-        .gf-item:hover .gf-icon {
-          color: rgb(27, 128, 87);
-          transform: scale(1.08);
-        }
-
-        .gf-title {
-          font-size: 18px;
-          font-weight: 700;
-          color: #222;
-          margin-bottom: 8px;
-          letter-spacing: -0.1px;
-          transition: color 300ms ease;
-        }
-        .gf-item:hover .gf-title {
-          color: rgb(27, 128, 87);
-        }
-
-        .gf-description {
-          font-size: 14px;
-          color: #6b7280;
-          line-height: 1.5;
-          max-width: 280px;
-        }
-
+        .gf-section { background: #fff; border-bottom: 1px solid #e6e8e5; }
+        .gf-grid { display: grid; grid-template-columns: 1fr; padding-block: 8px; }
+        .gf-item { display: flex; align-items: center; gap: 15px; padding: 16px 0; min-width: 0; }
+        .gf-item + .gf-item { border-top: 1px solid #e6e8e5; }
+        .gf-icon { flex: 0 0 40px; color: #206b49; display: flex; align-items: center; justify-content: center; }
+        .gf-copy { min-width: 0; }
+        .gf-title { font-size: 15px; font-weight: 600; line-height: 1.35; color: #202420; margin: 0 0 4px; }
+        .gf-description { font-size: 13px; line-height: 1.5; color: #5d645e; margin: 0; }
         @media (min-width: 750px) {
-          .gf-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+          .gf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 26px; }
+          .gf-item { padding: 0 18px; gap: 12px; }
+          .gf-item:first-child { padding-left: 0; }
+          .gf-item:last-child { padding-right: 0; }
+          .gf-item + .gf-item { border-top: 0; border-left: 1px solid #e6e8e5; }
         }
-
-        @media (min-width: 992px) {
-          .gf-grid { grid-template-columns: repeat(3, 1fr); gap: 30px; }
-          .gf-item { padding: 20px 12px; }
-          .gf-icon { margin-bottom: 22px; }
-          .gf-title { font-size: 18px; }
+        @media (min-width: 1100px) {
+          .gf-item { padding-inline: 30px; gap: 18px; }
+          .gf-title { font-size: 16px; }
+          .gf-description { font-size: 14px; }
         }
       `}</style>
     </section>

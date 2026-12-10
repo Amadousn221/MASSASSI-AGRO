@@ -3,6 +3,7 @@ import { HomepageEntrance } from '@/components/shared/HomepageEntrance';
 import dynamic from 'next/dynamic';
 
 import { NutritionHero } from '@/features/nutrition/components/NutritionHero';
+import { GroceryIntroduction } from '@/features/grocery-shop/components/GroceryIntroduction';
 const GroceryCategories = dynamic(() => import('@/features/grocery-shop/components/GroceryCategories').then((m) => ({ default: m.GroceryCategories })));
 const GroceryFeatures = dynamic(() => import('@/features/grocery-shop/components/GroceryFeatures').then((m) => ({ default: m.GroceryFeatures })));
 
@@ -20,8 +21,9 @@ export default function GroceryShopPage() {
     <HomepageEntrance>
       <div className="grocery-sections">
         <NutritionHero professional showLocalPhoto={process.env.NODE_ENV === 'development'} />
-        <GroceryCategories />
         <GroceryFeatures />
+        <GroceryIntroduction showLocalPhoto={process.env.NODE_ENV === 'development'} />
+        <GroceryCategories />
         <GroceryFullBanner />
         <GroceryShopFAQ />
 
@@ -34,6 +36,7 @@ export default function GroceryShopPage() {
           .grocery-sections > * + * {
             margin-top: 48px;
           }
+          .grocery-sections > .gf-section { margin-top: 0; }
         `}</style>
       </div>
     </HomepageEntrance>

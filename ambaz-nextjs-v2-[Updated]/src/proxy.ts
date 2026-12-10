@@ -22,7 +22,7 @@ const assetDirectories = new Set([
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname.replace(/\/$/, '') || '/';
   // Preview and photograph are local-development only.
-  if (process.env.NODE_ENV === 'development' && request.nextUrl.hostname === '127.0.0.1' &&
+  if (process.env.NODE_ENV === 'development' && ['127.0.0.1','localhost'].includes(request.nextUrl.hostname) && /^(127\.0\.0\.1|localhost)(:\d+)?$/.test(request.headers.get('host') ?? '') &&
       (pathname === '/grocery/design-home-v2' || pathname === '/massassi/heroHomeM.jpg')) {
     const response = NextResponse.next();
     response.headers.set('Cache-Control','no-store');
