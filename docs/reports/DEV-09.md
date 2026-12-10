@@ -32,3 +32,6 @@ Build passé, lint bloqué par cinq apostrophes JSX dans FinanceDashboard (CI 48
 
 ## Validation DEV-09C
 CI 48614582582/job 149395811872, 48614582520, 48614582535 SUCCESS. DEV09 DASHBOARD PASS : cohorte/flux exacts, bornes période, produits, données vides, isolation et mobile. Export CLI comparé octet par octet ; migration 20261210181835_finance_dashboard.sql intégrée. Aucun déploiement. Recette post-intégration et revue finale requises.
+
+## DEV-09D en recette
+Candidat 3947f46 intégré après succès DEV09 DASHBOARD PASS. Migration générée par CLI sur runner jetable, flag customer payment activé en CI uniquement. Projection SELECT du membre actif, montants exacts et net/solde, aucune référence interne ni coût. Tests directs, HTTP et navigateur des états 0/partiel/complet, correction/rejeu, accès inter-entreprises et révocation. CI à confirmer ; backfill peuplé et revue sécurité finale non clos. Aucun paiement ni déploiement.

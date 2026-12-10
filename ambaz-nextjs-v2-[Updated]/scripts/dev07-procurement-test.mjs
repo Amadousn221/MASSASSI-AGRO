@@ -719,6 +719,24 @@ try{
    const financialStock=await stock();
    const readBalance=async()=>{const r=await finance.client.from('finance_order_balances').select('*').eq('order_id',order.id).single();assert.ok(!r.error,JSON.stringify(r.error));return r.data;};
    const opening=await readBalance();assert.equal(opening.total_xof,3200);assert.equal(opening.remaining_xof,3200);assert.equal(opening.reconciled_xof,0);assert.equal(opening.payment_status,'non_rapproche');
+   const customerPaymentEnabled=process.env.MASSASSI_CUSTOMER_PAYMENT_ENABLED==='1';
+   const verifyCustomerPayment=async(net,remaining,status)=>{
+     const r=await confirm(customer,null,200);
+     assert.deepEqual(r.body.payment,{total_xof:'3200',reconciled_xof:net,remaining_xof:remaining,status});
+   };
+   if(customerPaymentEnabled){
+     await verifyCustomerPayment('0','3200','non_rapproche');
+     assert.equal((await confirm(ops,null,200)).body.payment,null);
+     for(const user of [ops,finance,admin]){const r=await user.client.from('customer_payment_balances').select('*');assert.ok(!r.error);assert.deepEqual(r.data,[]);}
+     const forged=await customer.client.from('customer_payment_balances').update({reconciled_xof:3200}).eq('order_id',order.id);assert.ok(forged.error);
+     const stranger=await fixture('payment-stranger',null);
+     try{
+       const otherCompany=randomUUID();
+       sql(`insert into public.customers(id,business_name,segment,active) values ('${otherCompany}','Payment isolation fixture','grossiste',true); insert into public.customer_memberships(customer_id,user_id,active) values ('${otherCompany}','${stranger.id}',true);`);
+       await confirm(stranger,null,404);
+       const hidden=await stranger.client.from('customer_payment_balances').select('*').eq('order_id',order.id);assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);
+     }finally{await stranger.client.auth.signOut({scope:'local'});}
+   }
    const event={order_id:order.id,action:'receipt',amount_xof:1200,method:'mobile_money',internal_reference:'CI-RECEIPT-1',corrects_id:null,reason:'Fixture rapprochement',request_key:randomUUID()};
    const write=(user,body)=>user.client.from('finance_payment_events').insert(body).select('id,amount_xof,action').single();
    for(const user of [ops,admin,customer]){
@@ -731,15 +749,18 @@ try{
    const duplicate=await write(finance,{...event,request_key:randomUUID()});assert.equal(duplicate.error?.code,'23505');
    const replayRaw=await write(finance,{...event,internal_reference:'CI-RECEIPT-REPLAY'});assert.equal(replayRaw.error?.code,'23505');
    const partialBalance=await readBalance();assert.equal(partialBalance.reconciled_xof,1200);assert.equal(partialBalance.remaining_xof,2000);assert.equal(partialBalance.payment_status,'partiel');
+   if(customerPaymentEnabled)await verifyCustomerPayment('1200','2000','partiel');
    const correction={...event,action:'correction',amount_xof:200,corrects_id:firstReceipt.data.id,internal_reference:'CI-CORRECTION-1',reason:'Fixture correction erronée',request_key:randomUUID()};
    assert.equal((await write(finance,{...correction,method:'cash'})).error?.code,'22023');
    assert.equal((await write(finance,{...correction,amount_xof:1201})).error?.code,'22023');
    const corrected=await write(finance,correction);assert.ok(!corrected.error,JSON.stringify(corrected.error));
    assert.equal((await readBalance()).remaining_xof,2200);
+   if(customerPaymentEnabled)await verifyCustomerPayment('1000','2200','partiel');
    assert.equal((await write(finance,{...correction,amount_xof:1001,internal_reference:'CI-CORRECTION-OVER',request_key:randomUUID()})).error?.code,'22023');
    const race=await Promise.all([1,2].map(n=>write(finance,{...event,amount_xof:2200,internal_reference:'CI-FINAL-'+n,request_key:randomUUID()})));
    assert.equal(race.filter(r=>!r.error).length,1);assert.equal(race.filter(r=>r.error?.code==='22023').length,1);
    const full=await readBalance();assert.equal(full.reconciled_xof,3200);assert.equal(full.remaining_xof,0);assert.equal(full.payment_status,'rapproche');
+   if(customerPaymentEnabled)await verifyCustomerPayment('3200','0','rapproche');
    assert.equal(full.receipts_xof,3400);assert.equal(full.corrections_xof,200);
    const httpFinance=async(user,body=null,query='?resource=balances',site=origin)=>{const r=await fetch(origin+'/api/staff/finance'+query,{method:body?'POST':'GET',headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):'',Origin:site,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});assert.match(r.headers.get('cache-control')??'',/no-store/);return {status:r.status,body:await r.json()};};
    assert.equal((await httpFinance(null)).status,401);
@@ -750,6 +771,7 @@ try{
    const apiPair=await Promise.all([httpFinance(finance,apiCorrection),httpFinance(finance,apiCorrection)]);assert.deepEqual(apiPair.map(x=>x.status).sort(),[200,201]);
    assert.equal(apiPair[0].body.event.amount_xof,'100');assert.equal(apiPair[0].body.event.id,apiPair[1].body.event.id);
    assert.equal((await httpFinance(finance,{...apiCorrection,amount_xof:'101'})).status,409);
+   if(customerPaymentEnabled)await verifyCustomerPayment('3100','100','partiel');
    assert.equal((await httpFinance(finance,{...apiCorrection,amount_xof:100})).status,400);
    const financeChromium=createRequire(resolve(process.env.MASSASSI_BROWSER_ROOT,'package.json'))('playwright').chromium;
    const browser=await financeChromium.launch();
@@ -802,6 +824,21 @@ try{
      }finally{await chartBrowser.close();}
      console.log('DEV09 DASHBOARD PASS — exact cohort/flow, period bounds, products, empty data, role isolation and mobile');
    }
+   if(customerPaymentEnabled){
+     await verifyCustomerPayment('3200','0','rapproche');
+     const customerPayBrowser=await financeChromium.launch();
+     try{
+       const ctx=await customerPayBrowser.newContext({viewport:{width:390,height:844}});
+       await ctx.addCookies([...customer.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
+       const page=await ctx.newPage();await page.goto(origin+'/order-offer?request='+rid);
+       const section=page.getByRole('region',{name:'Suivi de mes règlements'});
+       await section.getByText('Règlement intégralement rapproché',{exact:true}).waitFor();
+       assert.equal(await page.getByText('CI-UI-RECEIPT',{exact:true}).count(),0);
+       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+       await ctx.close();
+     }finally{await customerPayBrowser.close();}
+     console.log('DEV09 CUSTOMER PAYMENT PASS — own order only, exact amounts, corrections/replay, no internal details, mobile');
+   }
    console.log('DEV09 FINANCE API UI PASS — exact decimal strings, replay, origin, role, mobile receipt');
    const immutable=await finance.client.from('finance_payment_events').delete().eq('id',firstReceipt.data.id);assert.ok(immutable.error);
    assert.deepEqual(await stock(),financialStock);
@@ -815,6 +852,7 @@ try{
  const forgedOrder=await customer.client.from('confirmed_orders').insert({offer_id:offer.id,customer_id:company,request_key:randomUUID()});assert.ok(forgedOrder.error);
  sql(`update public.customer_memberships set active=false where user_id='${customer.id}' and customer_id='${company}';`);
  await confirm(customer,accept,403);await confirm(customer,null,404);
+ if(process.env.MASSASSI_CUSTOMER_PAYMENT_ENABLED==='1'){const hidden=await customer.client.from('customer_payment_balances').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
  if(process.env.MASSASSI_LOGISTICS_ENABLED==='1'){const revokedTracking=await customer.client.from('customer_delivery_tracking').select('*');assert.ok(!revokedTracking.error);assert.deepEqual(revokedTracking.data,[]);}
  console.log('DEV07 CONFIRMATIONS PASS — explicit offer, recalculation, immutable terms, customer acceptance, concurrent retry, isolation and revocation');
  sql(`update public.suppliers set active=false where id='${created.id}';`);
