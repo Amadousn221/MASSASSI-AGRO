@@ -494,3 +494,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09B — Coûts et marges en recette
 - [x] SQL candidat b5683c4 intégré uniquement au runner jetable, trois projections finance AAL2 et calcul conservateur des marges. Tests de coût 720/800, livraison partielle ambiguë, complète connue, rôle/AAL, immutabilité et révocation ajoutés.
 - [ ] Exécution CI, backfill peuplé, vérification sécurité et API/UI d'indicateurs. Aucun déploiement.
+
+### DEV-09B — Migration coûts intégrée
+- [x] CI 48597269911, 48597270098, 48597270007 SUCCESS sur bd26ba9. DEV09 COST MARGIN PASS, DEV09 FINANCE API UI PASS et DEV09 FINANCE SQL PASS. Export CLI vérifié octet par octet, migration 20261210164825_finance_cost_margin.sql intégrée.
+- [ ] Recette post-intégration, backfill peuplé et revue sécurité finale ; dashboard et projection financière client restent à réaliser. Aucun déploiement.
