@@ -10,3 +10,6 @@ ADR-008 : achat enregistré à partir d'une intention et référence externe, co
 
 ## Correctif TypeScript et cadrage stock
 CI 48527101274 et 48527101132 FAIL : PostgREST type parser TS2345 sur union de chaînes select achat/réception ; migrations candidates et reconstruction PASS, tests métier non exécutés. CI socle 48527101187 SUCCESS, lint Ambaz et audit PASS. Correction : requêtes littérales distinctes selon table (sans cast ni désactivation du typecheck), ajout test concurrence même clé de réception sur la dernière unité. Nouvelle CI nécessaire. ADR-009 stock proposé, pas de migration de stock avant recette achats/réceptions. Pas de modification graphique ni cloud.
+
+## Lecture des origines de stock (candidate)
+CI 48528362763 et 48528362682 SUCCESS : correctif TypeScript, build Ambaz, smoke, navigateur, lint et audit. CI 48528362704 encore en cours au moment du changement (reconstruction et build passés). Ajout projection interne reçus acceptés, pagination, filtre conditionnement, exclusion des rejets totaux, snapshot du conditionnement, sans coûts et sans champ stock disponible. Réutilise RLS/flag existants, aucune migration stock ni mutation. Tests enrichis dans recette DEV-07 ; nouvelle CI requise. Pas de réservation sur demande non engageante, aucune interface accueil touchée.

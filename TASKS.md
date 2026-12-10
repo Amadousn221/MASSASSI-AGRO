@@ -335,3 +335,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Identifier TS2345 dans CI 48527101132 et corriger les select littéraux séparés ; test concurrent de même clé renforcé.
 - [x] Documenter ADR-009 modèle stock/allocation proposé, règles ouvertes et critères de recette.
 - [ ] Confirmer CI achats/réceptions, intégrer migration générée uniquement après PASS ; ensuite implémenter stock. Ne pas démarrer DEV-08.
+
+### DEV-07 — Origines de stock
+- [x] CI build Ambaz 48528362682 et socle 48528362763 SUCCESS ; recette DB 48528362704 encore en cours au moment du changement.
+- [x] Développer projection interne des réceptions acceptées avec filtre, pagination et tests rejet total ; aucun stock disponible calculé.
+- [ ] Valider CI réceptions, intégrer migration CLI ; confirmer projection. Puis moteur journal et allocation après confirmation client.

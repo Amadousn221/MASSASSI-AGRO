@@ -48,3 +48,5 @@ Remettre branche + SHA, base exacte, liste des fichiers modifiés, composants Am
 
 ## Mise à jour DEV-07 — 2026-12-10
 Fournisseurs et intentions d'achat : CI 48525262266 SUCCESS, migration intégrée. Nouvelle extension interne candidate procurement pour achats enregistrés et réceptions ; aucun changement des API publiques, du panier ni des composants accueil. Ne pas exposer ces ressources dans le site public ; la vue cumul reçu n'est pas un indicateur de stock disponible.
+
+DEV-07 : projection candidate interne received-lots (réceptions acceptées, pas stock disponible), réservée aux opérations MFA. Aucun changement du contrat public.

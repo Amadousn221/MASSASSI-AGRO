@@ -22,6 +22,24 @@ export async function GET(request:Request){
   try{
     const auth=await authorize(config);if('error' in auth)return auth.error;
     const resource=new URL(request.url).searchParams.get('resource');
+    if(resource==='received-lots'){
+      // Read-only receipt origins; NOT physical or available inventory.
+      const params=new URL(request.url).searchParams;
+      const rawPage=params.get('page')??'1',rawLimit=params.get('limit')??'25';
+      if(!/^[1-9][0-9]{0,4}$/.test(rawPage)||! /^[1-9][0-9]{0,2}$/.test(rawLimit))return response({status:'invalid'},400);
+      const page=Number(rawPage),limit=Number(rawLimit);
+      if(page>10000||limit>100)return response({status:'invalid'},400);
+      const packaging=params.get('packaging');
+      if(packaging!==null&&!uuid.test(packaging))return response({status:'invalid'},400);
+      let query=auth.client.from('purchase_receipts').select(
+        'id,purchase_id,accepted_quantity,created_at,recorded_purchases!inner(packaging_id,packaging_label,unit_code,pack_quantity)',
+        {count:'exact'},
+      ).gt('accepted_quantity',0);
+      if(packaging)query=query.eq('recorded_purchases.packaging_id',packaging);
+      const result=await query.order('created_at',{ascending:false}).order('id').range((page-1)*limit,page*limit-1);
+      if(result.error||!result.data||result.count===null)return response({status:'unavailable'},503);
+      return response({source:'accepted_receipts',received_lots:result.data,pagination:{page,limit,total:result.count}},200);
+    }
     if(resource==='purchases'){
       const result=await auth.client.from('recorded_purchases').select(purchaseFields).order('created_at',{ascending:false}).order('id').limit(100);
       return result.error?response({status:'unavailable'},503):response({purchases:result.data},200);

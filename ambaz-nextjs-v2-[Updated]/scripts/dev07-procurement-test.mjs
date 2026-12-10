@@ -92,6 +92,33 @@ try{
  assert.ok(!summary.error);assert.equal(summary.data.purchased_quantity,10);assert.equal(summary.data.accepted_quantity,9);assert.equal(summary.data.rejected_quantity,1);assert.equal(summary.data.remaining_quantity,0);
  const apiSummary=await call(ops,null,200,'receipt-summary&purchase='+purchase.id);
  assert.equal(apiSummary.body.summary.remaining_quantity,0);
+ const lots=(await call(ops,null,200,'received-lots&packaging='+pkg)).body;
+ assert.equal(lots.source,'accepted_receipts');
+ assert.equal(lots.pagination.total,3);
+ assert.equal(new Set(lots.received_lots.map(l=>l.id)).size,3);
+ assert.equal(lots.received_lots.reduce((sum,l)=>sum+l.accepted_quantity,0),9);
+ for(const lot of lots.received_lots){
+   assert.equal(lot.purchase_id,purchase.id);
+   assert.equal(lot.recorded_purchases.packaging_id,pkg);
+   assert.equal(lot.recorded_purchases.pack_quantity,1);
+   assert.equal(lot.recorded_purchases.unit_code,'kg');
+   assert.equal(lot.recorded_purchases.unit_cost_xof,undefined);
+   assert.equal(lot.available_quantity,undefined);
+ }
+ const page2=(await call(ops,null,200,'received-lots&packaging='+pkg+'&limit=2&page=2')).body;
+ assert.equal(page2.pagination.total,3);assert.equal(page2.received_lots.length,1);
+ await call(ops,null,400,'received-lots&limit=101');
+ await call(ops,null,400,'received-lots&packaging=invalid');
+ await call(finance,null,403,'received-lots');
+ await call(admin,null,403,'received-lots');
+ await call(customer,null,403,'received-lots');
+ // A fully rejected receipt produces no stock origin.
+ const rejectBuy=(await call(ops,{...buy,intention_id:noCost.id,external_reference:'CI-EXTERNAL-REJECTED',request_key:randomUUID()},201)).body.purchase;
+ await call(ops,{resource:'receipt',purchase_id:rejectBuy.id,accepted_quantity:0,rejected_quantity:10,rejection_reason:'Fixture rejet total',request_key:randomUUID()},201);
+ const afterReject=(await call(ops,null,200,'received-lots&packaging='+pkg)).body;
+ assert.equal(afterReject.pagination.total,3);
+ assert.equal(afterReject.received_lots.reduce((sum,l)=>sum+l.accepted_quantity,0),9);
+ console.log('PASS DEV07 received lots — accepted receipts only, exact packaging snapshot, pagination, confidential access');
  for(const user of [finance,admin,customer]){
    for(const table of ['recorded_purchases','purchase_receipts','purchase_receipt_summary']){
      const hidden=await user.client.from(table).select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);
