@@ -16,8 +16,8 @@ export function GroceryProfessionalCTA() {
         </div>
       </div>
       <style>{`
-        .gpc-section { padding-bottom: clamp(36px, 5vw, 64px); }
-        .gpc-panel { background: #eef4e9; border: 1px solid #dce8d6; border-radius: 14px; padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 48px); text-align: center; }
+        .gpc-section { width: 100%; background: #eef4e9; }
+        .gpc-panel { padding: clamp(32px, 5vw, 64px) 0; text-align: center; }
         .gpc-eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; color: #206b49; margin: 0 0 14px; }
         .gpc-panel h2 { max-width: 760px; margin: 0 auto 14px; color: #17392b; font-size: clamp(28px, 3.5vw, 42px); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
         .gpc-description { max-width: 630px; margin: 0 auto 24px; color: #536057; font-size: 16px; line-height: 1.65; }
