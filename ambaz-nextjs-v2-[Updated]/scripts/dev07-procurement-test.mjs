@@ -35,7 +35,7 @@ async function elevate(user){
 }
 const ops=await fixture('ops','operations'),finance=await fixture('finance','finance'),admin=await fixture('admin','admin'),customer=await fixture('customer',null);
 const origin='http://127.0.0.1:4325',endpoint='/api/staff/procurement';
-const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','4325'],{env:{...process.env,SUPABASE_LOCAL_URL:'http://127.0.0.1:54321',SUPABASE_LOCAL_PUBLISHABLE_KEY:cfg.PUBLISHABLE_KEY,MASSASSI_LOCAL_APP_ORIGIN:origin,MASSASSI_PROCUREMENT_ENABLED:'1'},stdio:'inherit'});
+const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H','127.0.0.1','-p','4325'],{env:{...process.env,SUPABASE_LOCAL_URL:'http://127.0.0.1:54321',SUPABASE_LOCAL_PUBLISHABLE_KEY:cfg.PUBLISHABLE_KEY,MASSASSI_LOCAL_APP_ORIGIN:origin,MASSASSI_PROCUREMENT_ENABLED:'1',MASSASSI_CONFIRMATIONS_ENABLED:'1'},stdio:'inherit'});
 try{
  let ready=false;for(let i=0;i<80;i++){if(app.exitCode!==null)throw Error('app exited');try{if((await fetch(origin+endpoint+'?resource=suppliers')).status===401){ready=true;break}}catch{}await delay(500)}assert.ok(ready);
  async function call(user,body,expected,resource='suppliers',site=origin){
@@ -150,6 +150,41 @@ try{
  const mutation=await ops.client.from('purchase_receipts').update({accepted_quantity:99}).eq('id',first.id);assert.ok(mutation.error);
  const forgedSeq=await ops.client.from('purchase_receipts').insert({purchase_id:purchase.id,accepted_quantity:1,rejected_quantity:0,request_key:randomUUID(),receipt_seq:999});assert.ok(forgedSeq.error);
  console.log('DEV07 RECEIPTS PASS — recorded purchase, immutable snapshot, partial receipts, rejected quantities, concurrent over-receipt denied, isolation');
+ // Separate customer request and immutable commercial offer.
+ const company=randomUUID();
+ sql(`insert into public.customers(id,business_name,segment,active) values ('${company}','DEV07 confirmation fixture','grossiste',true);
+ insert into public.customer_memberships(customer_id,user_id,active) values ('${company}','${customer.id}',true);`);
+ const current=await customer.client.from('catalog_prices').select('amount_xof').eq('packaging_id',pkg).single();
+ assert.ok(!current.error);
+ const requestResult=await customer.client.from('order_requests').insert({customer_id:company,request_key:randomUUID(),request_items:[{packaging_id:pkg,quantity:2,expected_amount_xof:current.data.amount_xof}]}).select('id').single();
+ assert.ok(!requestResult.error);
+ const rid=requestResult.data.id;
+ async function confirm(user,body,expected){
+   const r=await fetch(origin+'/api/order-confirmations?request='+rid,{method:body?'POST':'GET',headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):'',Origin:origin,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+   if(expected!==null)assert.equal(r.status,expected);assert.match(r.headers.get('cache-control')??'',/no-store/);return {status:r.status,body:await r.json()};
+ }
+ const proposal={resource:'offer',order_request_id:rid,proposed_prices:[{packaging_id:pkg,amount_xof:1500}],fulfillment_fee_xof:200,terms:'Fixture conditions à accepter, sans promesse de stock',expires_at:new Date(Date.now()+3600000).toISOString(),request_key:randomUUID()};
+ await confirm(null,null,401);await confirm(finance,null,404);await confirm(customer,proposal,403);
+ await confirm(ops,{...proposal,proposed_prices:[{packaging_id:randomUUID(),amount_xof:1500}]},409);
+ await confirm(ops,{...proposal,expires_at:new Date(Date.now()-1000).toISOString()},409);
+ const offer=(await confirm(ops,proposal,201)).body.offer;
+ assert.equal(offer.subtotal_xof,3000);assert.equal(offer.total_xof,3200);
+ assert.equal(offer.snapshot_items[0].quantity,2);assert.equal(offer.snapshot_items[0].amount_xof,1500);
+ assert.equal((await confirm(ops,proposal,200)).body.offer.id,offer.id);
+ assert.equal((await confirm(customer,null,200)).body.order,null);
+ const accept={resource:'accept',offer_id:offer.id,request_key:randomUUID()};
+ await confirm(ops,accept,403);await confirm(finance,accept,403);
+ const concurrent=await Promise.all([confirm(customer,accept,null),confirm(customer,accept,null)]);
+ assert.deepEqual(concurrent.map(x=>x.status).sort(),[200,201]);
+ const order=concurrent[0].body.order;
+ assert.equal(concurrent[1].body.order.id,order.id);
+ assert.equal((await confirm(customer,null,200)).body.order.id,order.id);
+ await confirm(customer,{...accept,request_key:randomUUID()},409);
+ const mutationOffer=await ops.client.from('order_offers').update({terms:'forged'}).eq('id',offer.id);assert.ok(mutationOffer.error);
+ const forgedOrder=await customer.client.from('confirmed_orders').insert({offer_id:offer.id,customer_id:company,request_key:randomUUID()});assert.ok(forgedOrder.error);
+ sql(`update public.customer_memberships set active=false where user_id='${customer.id}' and customer_id='${company}';`);
+ await confirm(customer,accept,403);await confirm(customer,null,404);
+ console.log('DEV07 CONFIRMATIONS PASS — explicit offer, recalculation, immutable terms, customer acceptance, concurrent retry, isolation and revocation');
  sql(`update public.suppliers set active=false where id='${created.id}';`);
  await call(ops,{...draft,request_key:randomUUID()},403);
  sql(`update private.staff_roles set active=false where user_id='${ops.id}' and role='operations';`);

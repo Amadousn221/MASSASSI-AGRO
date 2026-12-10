@@ -22,3 +22,6 @@ Migration de réception validée intégrée au commit 329ca919. Nouveau SQL cand
 
 ## Stock physique limité validé
 CI 48529270395/job 149092110417 SUCCESS : projection received-lots, pertes et stock physique, concurrence, idempotence et droits ; régressions précédentes et advisors PASS. CI 48529270269 et 48529270359 SUCCESS. Migration CLI supabase/migrations/20261210105111_stock_losses.sql intégrée, contenu identique au brouillon par comparaison SHA blob. Nouvelle CI post-intégration requise. Réservations, sorties, confirmation et interface restent hors périmètre validé.
+
+## Confirmation des commandes candidate
+ADR-010 : offre opérateur sur demande, prix par conditionnement explicite, frais et conditions, validité, mêmes quantités, acceptation membre actif, commande confirmée unique, aucun changement de contrat des demandes. Nouvelle API GET/POST /api/order-confirmations sous MASSASSI_CONFIRMATIONS_ENABLED=1, Origin/no-store/getUser, RLS/trigger invoker, rejeu concurrent. SQL candidat à générer en CI, tests calcul, accès client/ops/finance, rejet dates/prix invalides, immutabilité, révocation. Interface non raccordée, pas d'engagement réel, réservations non implémentées. Changelog MD inaccessible, documentation RLS Supabase consultée ; aucune dépendance modifiée. Nouvelle CI nécessaire.

@@ -354,3 +354,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48529270395, 48529270269, 48529270359 SUCCESS : projection lots, pertes, solde physique et concurrence.
 - [x] Migration CLI stock intégrée et vérifiée.
 - [ ] Confirmation des commandes avec accord client et réservation atomique ; CI post-intégration.
+
+### DEV-07 — Confirmation candidate
+- [x] Développer offre explicite et acceptation distincte, prix/conditions immuables et unique commande, API locale et tests. ADR-010 proposé.
+- [ ] Valider CI et intégrer migration générée ; interface et journal atomique stock/allocation restent à réaliser. Pas de DEV-08.
