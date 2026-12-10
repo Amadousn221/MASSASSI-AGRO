@@ -47,7 +47,7 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
 export function GroceryShopFAQ() {
   return (
     <section className="gsf-section" aria-labelledby="gsf-title">
-      <div className="container-main">
+      <div className="container-main gsf-layout">
         <div className="gsf-heading">
           <p className="gsf-eyebrow">Questions fréquentes</p>
           <h2 id="gsf-title">Avant votre première commande.</h2>
@@ -57,11 +57,12 @@ export function GroceryShopFAQ() {
       </div>
       <style>{`
         .gsf-section { background: #fff; padding-block: clamp(40px, 6vw, 80px); }
-        .gsf-heading { max-width: 680px; margin: 0 auto 32px; text-align: center; }
+        .gsf-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: start; }
+        .gsf-heading { max-width: 520px; min-width: 0; margin: 0; text-align: left; }
         .gsf-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #206b49; margin: 0 0 12px; }
         .gsf-heading h2 { color: #202a22; font-size: clamp(29px, 3.5vw, 44px); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; margin: 0 0 14px; }
         .gsf-lead { color: #56635a; font-size: 16px; line-height: 1.65; margin: 0; }
-        .gsf-accordion { max-width: 880px; margin-inline: auto; display: grid; gap: 10px; }
+        .gsf-accordion { width: 100%; min-width: 0; display: grid; gap: 10px; }
         .gsf-item { background: #f8faf7; border: 1px solid #e2e8df; border-radius: 8px; min-width: 0; }
         .gsf-item-open { background: #fff; border-color: #9bbba6; }
         .gsf-question { margin: 0; }
@@ -71,7 +72,8 @@ export function GroceryShopFAQ() {
         .gsf-answer { padding: 0 20px 20px; }
         .gsf-answer p { color: #56635a; font-size: 15px; line-height: 1.75; margin: 0; }
         .gsf-question button:focus-visible { outline: 2px solid #206b49; outline-offset: -3px; border-radius: 8px; }
-        @media (min-width: 750px) { .gsf-heading { margin-bottom: 40px; } .gsf-question button { padding: 20px 26px; font-size: 17px; } .gsf-answer { padding: 0 26px 23px; } }
+        @media (min-width: 750px) { .gsf-question button { padding: 20px 26px; font-size: 17px; } .gsf-answer { padding: 0 26px 23px; } }
+        @media (min-width: 992px) { .gsf-layout { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(36px, 5vw, 80px); } }
       `}</style>
     </section>
   );
