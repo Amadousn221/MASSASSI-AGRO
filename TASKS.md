@@ -564,3 +564,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-10G — Dossier candidat RC1
 - [x] Inventaire 19 migrations et dossier RC1 préparés, guide de recette et critères GO/NO GO. Correction formatage candidate après échec DEV01 48637495946 ; pas de désactivation de la règle.
 - [ ] CI exacte RC1, restauration/rejeu, test Windows/Android/iPhone, consolidation design, validation sécurité et arbitrages terrain. Aucune release/tag final ni déploiement.
+
+### DEV-10G — Correctif formatage restant
+- [x] a013180 DEV01 48637992983 FAIL format ; expression de création de base simplifiée. Aucun contrôle supprimé. CI à confirmer.
+- [ ] Recette de restauration et rejeu encore en cours sur ac88ad1/a013180 lors du contrôle. Aucun GO RC1.

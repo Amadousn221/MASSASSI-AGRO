@@ -28,3 +28,6 @@ Lanceur DEMARRER-RECETTE.cmd + scripts/demarrer-recette.ps1 distinct du design. 
 
 ## DEV-10G — Dossier RC1
 ac88ad1 : DEV01 48637495946/job 149477728337 FAIL au formatage de scripts/dev10-restore-test.mjs. Ambaz et DB en cours lors du contrôle. Correction candidate du formatage par extraction du libellé de diagnostic, sans modifier la comparaison. Dossier RC1 documenté avec 19 migrations et preuves disponibles, aucun tag ni publication de release, aucun GO pilote. CI exacte requise.
+
+## Correctif formatage restant
+DEV01 48637992983/job 149479488287 échoue encore sur format de scripts/dev10-restore-test.mjs. Expression longue de création de base remplacée par variable et template literal, sans changement du SQL ni désactivation Prettier. Recette DB toujours en cours au contrôle. Aucun GO.

@@ -154,10 +154,8 @@ try {
     "select pg_get_userbyid(datdba) from pg_database where datname='postgres'",
   );
   assert.match(sourceOwner, /^(postgres|supabase_admin)$/);
-  sql(
-    "postgres",
-    "create database massassi_restore_ci owner " + sourceOwner + " template template0",
-  );
+  const createDatabase = `create database massassi_restore_ci owner ${sourceOwner} template template0`;
+  sql("postgres", createDatabase);
   created = true;
   command(
     [
