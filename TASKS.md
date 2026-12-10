@@ -458,3 +458,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-08E — Interface livraisons candidate
 - [x] Synthèse par tournée et commandes (sans addition de conditionnements), livraison ou incident par ligne, journal, clôture explicite et états lecture seule. Parcours navigateur ajouté ; recette moteur et UI à confirmer.
+
+### DEV-08E — Migration livraison intégrée
+- [x] CI 48579066158, 48579065761, 48579066364 SUCCESS sur 8e3d50b ; DEV08 DELIVERY UI PASS et DEV08 DELIVERY PASS. Export CLI vérifié octet pour octet, migration 20261210152056_delivery_ledger.sql intégrée. Suivi client et recette post-intégration à réaliser.

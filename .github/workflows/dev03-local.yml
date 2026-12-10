@@ -97,15 +97,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210150219_delivery_departure.sql
           cmp docs/drafts/DEV-08-delivery-departure.sql supabase/migrations/20261210150219_delivery_departure.sql
-      - name: Generate DEV-08 delivery ledger candidate
+      - name: Require committed DEV-08 delivery migration
         if: github.ref_name == 'dev-08-preparation'
         run: |
-          supabase migration new --help
-          supabase migration new delivery_ledger
-          migration="$(find supabase/migrations -maxdepth 1 -name '*_delivery_ledger.sql' -print)"
-          test -n "$migration" && test -f "$migration"
-          cp docs/drafts/DEV-08-delivery-ledger.sql "$migration"
-          echo "DEV08_DELIVERY_MIGRATION=$migration" >> "$GITHUB_ENV"
+          test -f supabase/migrations/20261210152056_delivery_ledger.sql
+          cmp docs/drafts/DEV-08-delivery-ledger.sql supabase/migrations/20261210152056_delivery_ledger.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -170,15 +166,6 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
-      - name: Export validated DEV-08 delivery migration
-        if: github.ref_name == 'dev-08-preparation'
-        run: |
-          cmp docs/drafts/DEV-08-delivery-ledger.sql "$DEV08_DELIVERY_MIGRATION"
-          echo "DEV08_DELIVERY_FILE=$DEV08_DELIVERY_MIGRATION"
-          echo DEV08_DELIVERY_EXPORT_BEGIN
-          base64 -w0 "$DEV08_DELIVERY_MIGRATION"
-          echo
-          echo DEV08_DELIVERY_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |

@@ -40,3 +40,6 @@ Moteur SQL append-only delivery_events, livraison positive par ligne figée du m
 
 ## Interface DEV-08E candidate
 Synthèse interne par tournée (commandes à livrer, partielles, livrées), détail par conditionnement, constat livraison/incident avec confirmation, journal 100 derniers événements et clôture motivée. Les lectures par lots sont indicatives ; seul SQL autorise événements/clôture. Rejeu explicite en mémoire ; aucun changement du stock. Tests navigateur réutilisent commande déjà sortie, incident puis livraison puis clôture, et API synthèse partielle/refus rôles. CI non confirmée ; suivi client reste à réaliser après recette.
+
+## Validation DEV-08E
+CI 48579066364/job 149267458028, 48579065761, 48579066158 SUCCESS. Tests navigateur incident/livraison/clôture et API plafonds, concurrence, rejeu et stock inchangé PASS. Export CLI comparé octet pour octet, migration 20261210152056_delivery_ledger.sql intégrée. Aucun déploiement ; reliquats non résolus et retours restent hors tranche.
