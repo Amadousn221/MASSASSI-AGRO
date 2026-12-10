@@ -46,6 +46,7 @@ try{
  }
  await call(null,null,401);await call(ops,null,403);await call(finance,null,403);
  if(process.env.MASSASSI_FINANCE_ENABLED==='1'){const aal1=await finance.client.from('finance_order_balances').select('*');assert.ok(!aal1.error);assert.deepEqual(aal1.data,[]);}
+ if(process.env.MASSASSI_COST_ENABLED==='1'){const denied=await finance.client.from('finance_line_economics').select('*');assert.ok(!denied.error);assert.deepEqual(denied.data,[]);}
  await elevate(ops);await elevate(finance);await elevate(admin);await elevate(customer);
  for(const user of [finance,admin,customer]){await call(user,null,403);await call(user,null,403,'intentions');}
  const supplier={resource:'supplier',code:'CI_SUPPLIER',business_name:'Fournisseur fictif DEV07'};
@@ -214,6 +215,12 @@ try{
  await call(ops,{...evt,action:'release',quantity:1,request_key:randomUUID()},201);
  await call(ops,{...evt,quantity:1,request_key:randomUUID()},201);
  await call(ops,{...evt,action:'dispatch',quantity:1,request_key:randomUUID()},201);
+ if(process.env.MASSASSI_COST_ENABLED==='1'){
+   const economy=await finance.client.from('finance_line_economics').select('*').eq('order_id',order.id).single();
+   assert.ok(!economy.error,JSON.stringify(economy.error));assert.equal(economy.data.dispatched_quantity,2);assert.equal(economy.data.dispatched_cost_xof,1440);assert.equal(economy.data.delivered_quantity,0);assert.equal(economy.data.margin_status,'no_delivery');
+   for(const user of [ops,customer,admin])for(const table of ['finance_order_lines','finance_dispatch_costs','finance_delivered_quantities','finance_line_economics']){const hidden=await user.client.from(table).select('*');assert.ok(!hidden.error,JSON.stringify(hidden.error));assert.deepEqual(hidden.data,[]);}
+   const forged=await finance.client.from('finance_dispatch_costs').update({unit_cost_xof:1}).eq('order_id',order.id);assert.ok(forged.error);
+ }
  const done=(await stock()).find(x=>x.receipt_id===lot4.receipt_id);
  assert.equal(done.physical_quantity,2);assert.equal(done.reserved_quantity,0);assert.equal(done.dispatched_quantity,2);
  await call(ops,{...evt,quantity:1,request_key:randomUUID()},409);
@@ -645,6 +652,9 @@ try{
    const progressLine=(await progress.json()).delivery_progress[0];
    assert.equal(progressLine.delivered_quantity,1);assert.equal(progressLine.remaining_quantity,1);assert.equal(progressLine.incident_count,1);
    const customerPartial=(await confirm(customer,null,200)).body.tracking;assert.equal(customerPartial.status,'partial');assert.equal(customerPartial.lines[0].delivered_quantity,1);assert.deepEqual(Object.keys(customerPartial.lines[0]).sort(),['packaging_id','dispatched_quantity','delivered_quantity','departed_at','last_delivery_at'].sort());
+   if(process.env.MASSASSI_COST_ENABLED==='1'){
+     const e=await finance.client.from('finance_line_economics').select('*').eq('order_id',order.id).single();assert.ok(!e.error,JSON.stringify(e.error));assert.equal(e.data.delivered_value_xof,1500);assert.equal(e.data.delivered_cost_xof,720);assert.equal(e.data.indicative_goods_margin_xof,780);assert.equal(e.data.margin_status,'known_cost');
+   }
    const partialSummary=await readLogistics(ops,'delivery-summary',winnerRun);assert.equal(partialSummary.status,200);assert.equal(partialSummary.body.delivery_summary[0].delivery_status,'Partielle');
    for(const user of [finance,admin,customer])assert.equal((await readLogistics(user,'delivery-summary',winnerRun)).status,403);
    assert.equal((await writeLogistics(ops,closure)).status,409);
@@ -659,6 +669,31 @@ try{
    const immutableDelivery=await ops.client.from('delivery_events').delete().eq('id',partial[0].body['delivery-event'].id);assert.ok(immutableDelivery.error);
    for(const user of [finance,admin,customer]){const hidden=await user.client.from('delivery_progress_lines').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
    assert.deepEqual(await stock(),beforeStock);
+   if(process.env.MASSASSI_COST_ENABLED==='1'){
+     const e=await finance.client.from('finance_line_economics').select('*').eq('order_id',order.id).single();assert.ok(!e.error,JSON.stringify(e.error));assert.equal(e.data.delivered_value_xof,3000);assert.equal(e.data.delivered_cost_xof,1440);assert.equal(e.data.indicative_goods_margin_xof,1560);
+     const beforeMixed=await stock();
+     const mixedRequest=await customer.client.from('order_requests').insert({customer_id:company,request_key:randomUUID(),request_items:[{packaging_id:pkg,quantity:2,expected_amount_xof:current.data.amount_xof}]}).select('id').single();assert.ok(!mixedRequest.error);
+     const mixedOffer=(await confirm(ops,{...proposal,order_request_id:mixedRequest.data.id,request_key:randomUUID(),expires_at:new Date(Date.now()+3600000).toISOString()},201)).body.offer;
+     const mixedOrder=(await confirm(customer,{resource:'accept',offer_id:mixedOffer.id,request_key:randomUUID()},201)).body.order;
+     const costIntent=(await call(ops,{...draft,quantity:2,proposed_unit_cost_xof:800,request_key:randomUUID()},201)).body.intention;
+     const costPurchase=(await call(ops,{...buy,intention_id:costIntent.id,unit_cost_xof:800,external_reference:'CI-COST-MIXED',request_key:randomUUID()},201)).body.purchase;
+     const costReceipt=(await call(ops,{resource:'receipt',purchase_id:costPurchase.id,accepted_quantity:2,rejected_quantity:0,rejection_reason:null,request_key:randomUUID()},201)).body.receipt;
+     assert.ok(beforeMixed.find(x=>x.receipt_id===lot4.receipt_id).available_quantity>=1);
+     for(const receipt_id of [lot4.receipt_id,costReceipt.id]){
+       const event={...evt,receipt_id,order_id:mixedOrder.id,quantity:1,request_key:randomUUID()};
+       await call(ops,event,201);await call(ops,{...event,action:'dispatch',request_key:randomUUID()},201);
+     }
+     const newRun=await writeLogistics(ops,{resource:'run',zone_id:runState.body.run.zone_id??(await readLogistics(ops,'zone')).body.zones[0].id,label:'Fixture coûts mixtes',starts_at:new Date(Date.now()+86400000).toISOString(),ends_at:new Date(Date.now()+90000000).toISOString(),request_key:randomUUID()});assert.equal(newRun.status,201);
+     const mixedRun=newRun.body.run.id;
+     assert.equal((await writeLogistics(ops,{resource:'assignment',run_id:mixedRun,order_id:mixedOrder.id,request_key:randomUUID()})).status,201);
+     assert.equal((await writeLogistics(ops,{resource:'departure',run_id:mixedRun,expected_assignments:[{order_id:mixedOrder.id,revision:0}],reason:'Fixture départ coûts mixtes',request_key:randomUUID()})).status,201);
+     const mixedDelivery={...delivered,run_id:mixedRun,order_id:mixedOrder.id,request_key:randomUUID()};
+     assert.equal((await writeLogistics(ops,mixedDelivery)).status,201);
+     const ambiguous=await finance.client.from('finance_line_economics').select('*').eq('order_id',mixedOrder.id).single();assert.ok(!ambiguous.error,JSON.stringify(ambiguous.error));assert.equal(ambiguous.data.dispatched_cost_xof,1520);assert.equal(ambiguous.data.delivered_value_xof,1500);assert.equal(ambiguous.data.delivered_cost_xof,null);assert.equal(ambiguous.data.indicative_goods_margin_xof,null);assert.equal(ambiguous.data.margin_status,'ambiguous_cost');
+     assert.equal((await writeLogistics(ops,{...mixedDelivery,request_key:randomUUID()})).status,201);
+     const complete=await finance.client.from('finance_line_economics').select('*').eq('order_id',mixedOrder.id).single();assert.ok(!complete.error);assert.equal(complete.data.delivered_cost_xof,1520);assert.equal(complete.data.indicative_goods_margin_xof,1480);assert.equal(complete.data.margin_status,'known_cost');
+     console.log('DEV09 COST MARGIN PASS — real purchase costs, partial/full, ambiguous mixed lots, role/AAL isolation and immutable projections');
+   }
    const customerFull=(await confirm(customer,null,200)).body.tracking;assert.equal(customerFull.status,'delivered');assert.equal(customerFull.lines[0].delivered_quantity,2);
    for(const user of [ops,finance,admin]){const hidden=await user.client.from('customer_delivery_tracking').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
    const customerBrowser=await chromium.launch();
@@ -741,6 +776,7 @@ try{
    const immutable=await finance.client.from('finance_payment_events').delete().eq('id',firstReceipt.data.id);assert.ok(immutable.error);
    assert.deepEqual(await stock(),financialStock);
    sql(`update private.staff_roles set active=false where user_id='${finance.id}' and role='finance';`);
+   if(process.env.MASSASSI_COST_ENABLED==='1'){const hidden=await finance.client.from('finance_line_economics').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
    const revokedFinance=await finance.client.from('finance_order_balances').select('*');assert.ok(!revokedFinance.error);assert.deepEqual(revokedFinance.data,[]);
    const revokedWrite=await write(finance,{...event,internal_reference:'CI-REVOKED',request_key:randomUUID()});assert.ok(revokedWrite.error);
    console.log('DEV09 FINANCE SQL PASS — projection, role/AAL isolation, partial/complete, correction, concurrent ceiling, immutability and stock unchanged');

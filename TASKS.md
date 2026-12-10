@@ -490,3 +490,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-09A — Correctif recette navigateur
 - [x] CI 48595864061 et 48595864297 SUCCESS ; CI DB 48595864169/job 149328191358 FAIL sur locator strict Playwright, bouton Rechercher partagé avec menu mobile. Libellé explicite Rechercher la commande, test adapté sans réduction des assertions. API et régressions DEV08 ont passé les étapes précédentes. Recette complète à rejouer.
+
+### DEV-09B — Coûts et marges en recette
+- [x] SQL candidat b5683c4 intégré uniquement au runner jetable, trois projections finance AAL2 et calcul conservateur des marges. Tests de coût 720/800, livraison partielle ambiguë, complète connue, rôle/AAL, immutabilité et révocation ajoutés.
+- [ ] Exécution CI, backfill peuplé, vérification sécurité et API/UI d'indicateurs. Aucun déploiement.

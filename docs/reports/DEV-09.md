@@ -17,3 +17,6 @@ CI Ambaz 48593323730 et DB 48593323800 échouent avant tests métier sur TS2737.
 
 ## Correctif navigateur finance
 Build Ambaz 48595864061 SUCCESS, DB 48595864169/job 149328191358 arrêté à la recherche mobile (deux boutons de même nom), après contrôles API finance et régressions DEV08. Libellé spécifique Rechercher la commande, même parcours et assertions. Nouvelle recette requise.
+
+## DEV-09B en recette
+Candidat b5683c4 intégré dans workflow isolé après correctif navigateur finance 782b172. SQL créé via CLI au runtime, projections lignes/sorties/livraisons en lecture finance AAL2 seule, coût réel des achats figés, marge marchandise indicative NULL quand livraison partielle de lots à coûts différents, agrégations séparées. Tests REST de référence 720 FCFA, partiel/complet, second achat 800 FCFA et lot mixte, accès et révocation. CI non confirmée ; backfill peuplé et revue sécurité à compléter. Aucun déploiement ni marge nette fictive.

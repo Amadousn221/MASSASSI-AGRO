@@ -112,6 +112,15 @@ jobs:
         run: |
           test -f supabase/migrations/20261210160950_finance_reconciliation.sql
           cmp docs/drafts/DEV-09A-finance-reconciliation.sql supabase/migrations/20261210160950_finance_reconciliation.sql
+      - name: Generate DEV-09 cost migration candidate
+        if: github.ref_name == 'dev-09-finance-preparation'
+        run: |
+          supabase migration new --help
+          supabase migration new finance_cost_margin
+          migration="$(find supabase/migrations -maxdepth 1 -name '*_finance_cost_margin.sql' -print)"
+          test -n "$migration" && test -f "$migration"
+          cp docs/drafts/DEV-09B-cost-margin.sql "$migration"
+          echo "DEV09_COST_MIGRATION=$migration" >> "$GITHUB_ENV"
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -168,6 +177,7 @@ jobs:
       - name: Verify DEV-07 procurement and explicit staff permissions
         if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || github.ref_name == 'dev-09-finance-preparation')
         env:
+          MASSASSI_COST_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_FINANCE_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_LOGISTICS_ENABLED: ${{ (github.ref_name == 'dev-08-preparation' || github.ref_name == 'dev-09-finance-preparation') && '1' || '0' }}
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
@@ -177,6 +187,15 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
+      - name: Export validated DEV-09 cost migration
+        if: github.ref_name == 'dev-09-finance-preparation'
+        run: |
+          cmp docs/drafts/DEV-09B-cost-margin.sql "$DEV09_COST_MIGRATION"
+          echo "DEV09_COST_FILE=$DEV09_COST_MIGRATION"
+          echo DEV09_COST_EXPORT_BEGIN
+          base64 -w0 "$DEV09_COST_MIGRATION"
+          echo
+          echo DEV09_COST_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |
