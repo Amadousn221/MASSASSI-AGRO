@@ -28,6 +28,9 @@ try{
    await nav.waitFor({state:'visible'});
    assert.deepEqual(await nav.getByRole('link').allTextContents(),['Accueil','Nos produits','Qui sommes-nous ?','Actus','Contact']);
    assert.equal(await nav.getByRole('link').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
+   const navBox=await nav.boundingBox();
+   const headerBox=await page.locator('header.nutrition-professional-header').boundingBox();
+   assert.ok(navBox && headerBox && Math.abs(navBox.x+navBox.width/2-headerBox.x-headerBox.width/2)<=2,'Desktop navigation must be centered');
    assert.equal(Math.round((await page.locator('header.nutrition-professional-header').boundingBox()).height),76);
   }
   const hero=page.locator('.massassi-hero-v2');await hero.waitFor({state:'visible'});
