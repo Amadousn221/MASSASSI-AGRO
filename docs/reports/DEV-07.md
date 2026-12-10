@@ -16,3 +16,6 @@ CI 48528362763 et 48528362682 SUCCESS : correctif TypeScript, build Ambaz, smoke
 
 ## Réceptions validées
 CI 48528362704/job 149088967782 SUCCESS : DEV07 RECEIPTS PASS, DEV07 PROCUREMENT PASS, régression Auth/catalogue/demandes et advisors PASS. Trois CI du correctif vertes. Migration CLI supabase/migrations/20261210104554_purchase_receipts.sql intégrée, contenu identique au brouillon par comparaison SHA blob. Nouvelle CI requise pour migration committée et projection received-lots ; cette dernière n'est pas encore validée. Aucun stock disponible ni mouvement ni allocation implémentés.
+
+## Stock physique limité — candidat
+Migration de réception validée intégrée au commit 329ca919. Nouveau SQL candidat stock_losses, projection stock_lot_balances (reçu accepté - pertes), perte immuable et motivée, concurrence par séquence, idempotence, coût exclu projection, droits Ops MFA. API stock-lots et stock-loss sous flag local. Tests sur vrais rôles : rejet total, calcul, pertes simultanées, rejeu, quantité excessive, motif manquant, mutation et accès interdits. Pas de réservation/sortie, pas de calcul de disponibilité ; ne pas exploiter commercialement avant extension et validation. CI à confirmer. Aucun changement interface publique.

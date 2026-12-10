@@ -114,11 +114,34 @@ try{
  await call(customer,null,403,'received-lots');
  // A fully rejected receipt produces no stock origin.
  const rejectBuy=(await call(ops,{...buy,intention_id:noCost.id,external_reference:'CI-EXTERNAL-REJECTED',request_key:randomUUID()},201)).body.purchase;
- await call(ops,{resource:'receipt',purchase_id:rejectBuy.id,accepted_quantity:0,rejected_quantity:10,rejection_reason:'Fixture rejet total',request_key:randomUUID()},201);
+ const rejectReceipt=(await call(ops,{resource:'receipt',purchase_id:rejectBuy.id,accepted_quantity:0,rejected_quantity:10,rejection_reason:'Fixture rejet total',request_key:randomUUID()},201)).body.receipt;
  const afterReject=(await call(ops,null,200,'received-lots&packaging='+pkg)).body;
  assert.equal(afterReject.pagination.total,3);
  assert.equal(afterReject.received_lots.reduce((sum,l)=>sum+l.accepted_quantity,0),9);
  console.log('PASS DEV07 received lots — accepted receipts only, exact packaging snapshot, pagination, confidential access');
+ const stock=async()=> (await call(ops,null,200,'stock-lots&packaging='+pkg)).body.stock_lots;
+ const before=await stock();
+ assert.equal(before.length,3);assert.equal(before.reduce((sum,x)=>sum+x.physical_quantity,0),9);
+ const loss={resource:'stock-loss',receipt_id:first.id,quantity:1,reason:'Fixture produit détérioré',request_key:randomUUID()};
+ await call(ops,{...loss,receipt_id:rejectReceipt.id,request_key:randomUUID()},409);
+ await call(ops,{...loss,reason:' '},400);
+ const lossPair=await Promise.all([call(ops,loss,null),call(ops,loss,null)]);
+ assert.deepEqual(lossPair.map(r=>r.status).sort(),[200,201]);
+ assert.equal(lossPair[0].body.loss.id,lossPair[1].body.loss.id);
+ await call(ops,{...loss,quantity:2},409);
+ const competition=await Promise.all([call(ops,{...loss,quantity:2,request_key:randomUUID()},null),call(ops,{...loss,quantity:2,request_key:randomUUID()},null)]);
+ assert.deepEqual(competition.map(r=>r.status).sort(),[201,409]);
+ const balances=await stock();
+ assert.equal(balances.find(x=>x.receipt_id===first.id).physical_quantity,1);
+ assert.equal(balances.reduce((sum,x)=>sum+x.physical_quantity,0),6);
+ assert.ok(balances.every(x=>x.available_quantity===undefined&&x.unit_cost_xof===undefined));
+ await call(ops,{...loss,quantity:2,request_key:randomUUID()},409);
+ const alter=await ops.client.from('stock_losses').update({quantity:0}).eq('id',lossPair[0].body.loss.id);assert.ok(alter.error);
+ for(const user of [finance,admin,customer]){
+   await call(user,null,403,'stock-lots');await call(user,loss,403);
+   const rows=await user.client.from('stock_lot_balances').select('*');assert.ok(!rows.error);assert.deepEqual(rows.data,[]);
+ }
+ console.log('DEV07 STOCK LOSS PASS — physical receipts less losses, duplicate and concurrent loss denied, roles isolated');
  for(const user of [finance,admin,customer]){
    for(const table of ['recorded_purchases','purchase_receipts','purchase_receipt_summary']){
      const hidden=await user.client.from(table).select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);

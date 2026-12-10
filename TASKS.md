@@ -345,3 +345,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48528362704 SUCCESS : réception partielle, rejet, concurrence, rejeu et confidentialité.
 - [x] Migration CLI réception intégrée et vérifiée par SHA blob.
 - [ ] CI post-intégration et projection received-lots ; préparer ensuite journal de stock et confirmation de commande avant allocation.
+
+### DEV-07 — Stock physique candidat
+- [x] Implémenter candidat SQL pertes et projection physique reçus moins pertes, API et tests concurrence/rôles ; aucun mouvement réel.
+- [ ] Recette de la projection reçus et du stock candidat ; intégrer migration CLI seulement après PASS. Confirmation client, réservation et sortie atomiques restent à développer.
