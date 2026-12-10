@@ -1,0 +1,66 @@
+name: DEV-03 Auth SDK candidate
+on:
+  push:
+    branches: [dev-03-auth-candidate]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 'ambaz-nextjs-v2-[Updated]'
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - name: Resolve exact SDK candidate
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact @supabase/supabase-js@2.120.0 @supabase/ssr@0.12.7
+          mkdir -p "$RUNNER_TEMP/massassi-auth-candidate"
+          cp package.json package-lock.json "$RUNNER_TEMP/massassi-auth-candidate/"
+          sha256sum package.json package-lock.json
+          echo MANIFEST_EXPORT_BEGIN
+          base64 -w 120 package.json
+          echo MANIFEST_EXPORT_END
+          echo LOCK_EXPORT_BEGIN
+          base64 -w 120 package-lock.json
+          echo LOCK_EXPORT_END
+      - name: Save candidate files
+        uses: actions/upload-artifact@v4
+        with:
+          name: massassi-auth-candidate
+          path: ${{ runner.temp }}/massassi-auth-candidate/
+          if-no-files-found: error
+      - name: Install candidate lock
+        run: npm ci --no-audit --no-fund
+      - name: Build candidate
+        run: npm run build
+      - name: Smoke candidate
+        run: node scripts/preview-smoke.mjs
+      - name: Verify session fails closed without config
+        run: |
+          node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 4322 > "$RUNNER_TEMP/ambaz-auth.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl -s -o /dev/null http://127.0.0.1:4322/api/account/session; then break; fi
+            sleep 1
+          done
+          code=$(curl -sS -D "$RUNNER_TEMP/session-headers" -o "$RUNNER_TEMP/session-body" -w '%{http_code}' http://127.0.0.1:4322/api/account/session)
+          test "$code" = 503
+          grep -qi 'cache-control:.*no-store' "$RUNNER_TEMP/session-headers"
+          node -e "const a=require('node:assert/strict');a.deepEqual(JSON.parse(require('node:fs').readFileSync(process.env.RUNNER_TEMP+'/session-body','utf8')),{status:'unavailable'})"
+      - name: Lint candidate
+        if: always()
+        run: npm run lint
+      - name: Audit candidate
+        if: always()
+        run: npm audit --audit-level=high
