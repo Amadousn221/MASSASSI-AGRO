@@ -5,7 +5,7 @@ export function formatXof(amount: number) {
 }
 export function cataloguePriceLabel(product: Product) {
   const packages = product.catalogue?.packagings ?? [];
-  const prices = packages.filter(p => p.availability !== 'indisponible' && p.amountXof !== null).map(p => p.amountXof!);
-  if (!prices.length) return 'Tarif à confirmer';
-  return (packages.length > 1 ? 'Dès ' : '') + formatXof(Math.min(...prices));
+  const published = packages.filter(p => p.availability !== 'indisponible' && p.amountXof !== null).sort((a,b) => a.amountXof! - b.amountXof!);
+  const first = published[0];
+  return first?.amountXof != null ? formatXof(first.amountXof) + ' / ' + first.label : 'Tarif à confirmer';
 }

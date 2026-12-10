@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync, spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true');
 assert.equal(process.env.MASSASSI_DISPOSABLE_LOCAL, '1');
@@ -91,4 +93,50 @@ try {
  await get('?page=-1',400);
  assert.equal((await get('?category=dev05-public&page=2&limit=1')).products.length,0);
  console.log('DEV05 CATALOGUE API PASS — genuine Supabase data, no fallback, dated XOF and packaging');
+ async function grocery(path, expected=200){
+   const r=await fetch(origin+path);
+   assert.equal(r.status,expected,path);
+   return r.json();
+ }
+ const list=await grocery('/api/grocery-products?category=dev05-public&q=produit%20fictif');
+ assert.equal(list.source,'supabase');
+ assert.equal(list.products.length,1);
+ assert.equal(list.products[0].price,null);
+ assert.equal(list.products[0].availability,null);
+ assert.equal(list.products[0].catalogue.packagings.find(p=>p.code==='kg').amountXof,1234);
+ assert.equal(list.products[0].catalogue.packagings.find(p=>p.code==='sac').amountXof,null);
+ assert.equal((await grocery('/api/grocery-search?q=produit%20fictif')).products[0].slug,'dev05-product');
+ assert.equal((await grocery('/api/grocery-products/dev05-product')).product.id,product.id);
+ await grocery('/api/grocery-products/dev05-draft',404);
+ assert.equal((await grocery('/api/grocery-products?q=__no_catalogue_match__')).products.length,0);
+ console.log('PASS DEV05 Ambaz API adapter: real list, filter, search, detail, null prices and no mock products');
+ assert.ok(process.env.MASSASSI_BROWSER_ROOT);
+ const {chromium}=createRequire(resolve(process.env.MASSASSI_BROWSER_ROOT,'package.json'))('playwright');
+ const browser=await chromium.launch();
+ try{
+   for(const width of [390,1280]){
+     const page=await browser.newPage({viewport:{width,height:900}});
+     const errors=[];
+     page.on('pageerror',error=>errors.push(error.message));
+     await page.goto(origin+'/grocery/shop?category=dev05-public&q=produit%20fictif');
+     const card=page.locator('.gfp-card').filter({hasText:'Produit fictif DEV05'});
+     await card.waitFor({state:'visible'});
+     assert.equal(await page.locator('.gfp-card').count(),1);
+     assert.match(await card.innerText(),/1\s?234 FCFA/);
+     assert.match(await card.innerText(),/Kilogramme test/);
+     await card.locator('.gfp-card-name').click();
+     await page.getByRole('heading',{name:'Produit fictif DEV05',exact:true}).waitFor({state:'visible'});
+     assert.match(await page.locator('.pdp-info-price').innerText(),/1\s?234 FCFA/);
+     await page.getByRole('button',{name:'Sac test',exact:true}).click();
+     assert.equal(await page.locator('.pdp-info-price').innerText(),'Tarif à confirmer');
+     assert.match(await page.locator('.pdp-info-size').innerText(),/25 kg/);
+     assert.ok(await page.getByRole('button',{name:'Commande indisponible',exact:true}).isDisabled());
+     assert.equal(await page.locator('main img[src=""]').count(),0);
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),true);
+     assert.deepEqual(errors,[]);
+     await page.close();
+     console.log('PASS DEV05 browser connected '+width+'px');
+   }
+ }finally{await browser.close()}
+
 } finally {app.kill()}
