@@ -64,7 +64,7 @@ try {
     }
     return routes;
   }
-  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue']);
+  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests']);
   const blocked = [...new Set(await inventory('src/app'))].filter(route => !allowed.has(route));
   assert.ok(blocked.length > 100, 'Demo inventory incomplete');
   for (let i=0;i<blocked.length;i+=12) {

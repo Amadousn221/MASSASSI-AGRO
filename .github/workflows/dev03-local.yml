@@ -1,7 +1,7 @@
 name: DEV-03 local database
 on:
   push:
-    branches: [dev-03-local, dev-04-public, dev-05-catalogue]
+    branches: [dev-03-local, dev-04-public, dev-05-catalogue, dev-06-requests]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,10 +43,31 @@ jobs:
           test -f supabase/migrations/20261210084416_staff_access.sql
           cmp docs/drafts/DEV-03-staff-access.sql supabase/migrations/20261210084416_staff_access.sql
       - name: Require committed DEV-05 migration
-        if: github.ref_name == 'dev-05-catalogue'
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests'
         run: |
           test -f supabase/migrations/20261210092130_catalogue_packaging_prices.sql
           cmp docs/drafts/DEV-05-catalogue.sql supabase/migrations/20261210092130_catalogue_packaging_prices.sql
+      - name: Generate DEV-06 migration candidate
+        if: github.ref_name == 'dev-06-requests'
+        run: |
+          supabase migration new --help
+          supabase migration new order_requests
+          migration=$(find supabase/migrations -name '*_order_requests.sql')
+          test -n "$migration"
+          cp docs/drafts/DEV-06-order-requests.sql "$migration"
+          mkdir -p "$RUNNER_TEMP/massassi-dev06-generated"
+          cp "$migration" "$RUNNER_TEMP/massassi-dev06-generated/"
+          echo "MIGRATION_FILE=$migration"
+          echo DEV06_MIGRATION_EXPORT_BEGIN
+          base64 -w 120 "$migration"
+          echo DEV06_MIGRATION_EXPORT_END
+      - name: Save DEV-06 migration candidate
+        if: github.ref_name == 'dev-06-requests'
+        uses: actions/upload-artifact@v4
+        with:
+          name: massassi-dev06-migration
+          path: ${{ runner.temp }}/massassi-dev06-generated/
+          if-no-files-found: error
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -90,10 +111,14 @@ jobs:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-05 catalogue SQL, read API and browser
-        if: github.ref_name == 'dev-05-catalogue'
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests'
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev05-catalogue-test.mjs "$RUNNER_TEMP/massassi-status.json"
+      - name: Verify DEV-06 non-binding requests
+        if: github.ref_name == 'dev-06-requests'
+        working-directory: 'ambaz-nextjs-v2-[Updated]'
+        run: node scripts/dev06-order-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Local database advisors
         run: |
           supabase db advisors --help

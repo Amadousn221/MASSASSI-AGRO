@@ -14,3 +14,6 @@ CI post-migration 48516101654 SUCCESS. Build et smoke du raccordement API interm
 
 ## Recette connectée réussie
 CI 48516943028 / 149049380482 SUCCESS : SQL/RLS, API catalogue, contrats Ambaz (liste, filtre, recherche, détail), prix null sur le fil, Chromium connecté 390/1280 px (prix du conditionnement, sélection sac sans tarif, commande désactivée), Auth/MFA régression et advisors. CI Ambaz 48516943038 SUCCESS. CI socle 48516942987 FAIL au format ; intégration du fichier exact formaté par Prettier 3.6.2 depuis la CI, suppression de l'étape temporaire d'export, nouvelle CI nécessaire. Aucun prix commercial réel. DEV-06 préparation possible, clôture finale sous réserve de CI socle verte.
+
+## GO poursuite DEV-06
+PO valide la poursuite. CI socle après format 48518420476 SUCCESS ; CI SQL et navigateur précédente 48516943028 / 48516943038 SUCCESS. CI post-format restantes en cours à la reprise. DEV-05 validé pour développement avec réserves : données réelles, images, gestion catalogue interne, choix unités et tarifs, limite pilote 1000, licence/production. Nouvelle branche DEV-06 ; aucune activation commerciale.

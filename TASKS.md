@@ -3,8 +3,8 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-05 ; GO PO 2026-12-10. Branche de travail : dev-05-catalogue. Prototype indépendant dev-02-minimal archivé, non fusionné.
-- Lots validés : 4/12 (DEV-01 à DEV-04, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
+- Lot actif : DEV-06 ; GO PO 2026-12-10. Branche de travail : dev-06-requests. Prototype indépendant dev-02-minimal archivé, non fusionné.
+- Lots validés : 5/12 (DEV-01 à DEV-05, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
 - Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
@@ -20,8 +20,8 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 | DEV-02 | Design system et interfaces de référence | DEV-01 | VALIDÉ |
 | DEV-03 | Données, identité et permissions | DEV-02 | VALIDÉ |
 | DEV-04 | Site public | DEV-03 | VALIDÉ |
-| DEV-05 | Catalogue et référentiels | DEV-04 | EN COURS |
-| DEV-06 | Espace client et commandes | DEV-05 | À FAIRE |
+| DEV-05 | Catalogue et référentiels | DEV-04 | VALIDÉ |
+| DEV-06 | Espace client et commandes | DEV-05 | EN COURS |
 | DEV-07 | Achats, disponibilité et préparation | DEV-06 | À FAIRE |
 | DEV-08 | Regroupement, tournées et livraison | DEV-07 | À FAIRE |
 | DEV-09 | Règlements, administration et pilotage | DEV-08 | À FAIRE |
@@ -299,3 +299,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48516943028 SUCCESS : catalogue réel, RLS, API et Chromium 390/1280, régression Auth/MFA. CI Ambaz 48516943038 verte.
 - [x] Intégrer format exact Prettier 3.6.2 du script de recette.
 - [ ] Confirmer CI socle post-format et clôture technique ; données réelles et licence restent réservées.
+
+### DEV-06 — GO PO
+- [x] DEV-05 recette catalogue connectée et socle format corrigé/CI 48518420476 verte ; réserves documentées. Autres CI post-format encore en cours à la reprise.
+- [ ] Valider migration candidate demandes non engageantes, API locale et tests isolation/idempotence/concurrence/prix. Aucun panier ni commande ferme activés.
+- [ ] Intégrer migration vérifiée, réutiliser panier Ambaz, historique et recette navigateur ; arbitrer confirmation, annulation, notification, frais et conditions métier avant mise en service.
