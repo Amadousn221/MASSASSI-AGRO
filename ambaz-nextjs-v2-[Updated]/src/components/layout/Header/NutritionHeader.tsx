@@ -46,7 +46,7 @@ export function NutritionHeader({ professional = false }: { professional?: boole
           }}
         >
           {/* Left cluster: hamburger + desktop logo + nav */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <div className="nutrition-header-left" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <button
               onClick={openMobileMenu}
               aria-label={professional ? "Ouvrir le menu" : "Open menu"}
@@ -119,8 +119,16 @@ export function NutritionHeader({ professional = false }: { professional?: boole
         }
         .nutrition-professional-header .nutrition-desktop-nav-wrapper { flex-shrink: 0; }
         .nutrition-professional-header .nutrition-professional-actions { flex-shrink: 0; }
-        @media (min-width: 1000px) and (max-width: 1199px) {
-          .nutrition-professional-header .nutrition-header-inner { gap: 14px !important; }
+        @media (min-width: 1000px) {
+          .nutrition-professional-header .nutrition-header-inner {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            gap: clamp(12px, 1.5vw, 24px) !important;
+          }
+          .nutrition-professional-header .nutrition-header-left { display: contents !important; }
+          .nutrition-professional-header .nutrition-logo-desktop { grid-column: 1; grid-row: 1; justify-self: start; }
+          .nutrition-professional-header .nutrition-desktop-nav-wrapper { grid-column: 2; grid-row: 1; justify-self: center; margin-left: 0 !important; }
+          .nutrition-professional-header .nutrition-professional-actions { grid-column: 3; grid-row: 1; justify-self: end; }
         }
         /* Preserve the original 76px Nutrition header; compact only when necessary. */
         @media (max-width: 999px) {
