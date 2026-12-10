@@ -79,9 +79,10 @@ export function GroceryFullBanner() {
         .gfb-content { color: #fff; min-width: 0; }
         .gfb-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #d5ed83; margin: 0 0 16px; }
         .gfb-title { color: #fff; font-size: clamp(29px, 3.6vw, 46px); font-weight: 700; line-height: 1.13; letter-spacing: -.025em; margin: 0 0 20px; }
-        .gfb-description { max-width: 590px; font-size: 16px; line-height: 1.7; color: #eef5ee; margin: 0 0 23px; }
+        .gfb-description { max-width: 590px; font-size: 16px; line-height: 1.7; color: #ffffff; margin: 0 0 23px; }
         .gfb-services { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 13px; }
-        .gfb-services li { display: flex; align-items: flex-start; gap: 11px; color: #fff; font-size: 15px; line-height: 1.6; }
+        .gfb-services li { display: flex; align-items: flex-start; gap: 11px; color: #ffffff; font-size: 15px; line-height: 1.6; }
+        .gfb-services li span { color: #ffffff; }
         .gfb-services svg { flex: 0 0 19px; color: #d5ed83; margin-top: 2px; }
         .gfb-btn { display: inline-flex; align-items: center; gap: 8px; color: #d5ed83; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
         .gfb-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
