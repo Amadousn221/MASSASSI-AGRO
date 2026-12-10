@@ -1,150 +1,62 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { groceryProducts } from '@/data/grocery-products';
+import { useState } from 'react';
+import Link from 'next/link';
+import { useProducts } from '@/features/products/hooks/useProducts';
 import { GroceryProductCard } from './GroceryProductCard';
 
-function IconArrowRight({ size = 14 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
-      <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" />
-    </svg>
-  );
-}
-
-const INITIAL_LIMIT = 8;
-const REVEAL_DELAY_MS = 600;
-
-const allProducts = groceryProducts;
-
 const tabs = [
-  { id: 'all', label: 'All' },
-  { id: 'fruits', label: 'Fresh Fruits' },
-  { id: 'dairy', label: 'Milk & Dairies' },
-  { id: 'meats', label: 'Meats' },
-  { id: 'vegetables', label: 'Vegetables' },
-];
-
-const tabCategoryMap: Record<string, string> = {
-  all: '',
-  fruits: 'Fresh Fruits',
-  dairy: 'Milk & Dairies',
-  meats: 'Meats',
-  vegetables: 'Vegetables',
-};
+  { id: 'all', label: 'Tous', category: undefined },
+  { id: 'fruits', label: 'Fruits', category: 'Fresh Fruits' },
+  { id: 'vegetables', label: 'Légumes', category: 'Vegetables' },
+  { id: 'grocery', label: 'Épicerie', category: 'Grocery' },
+] as const;
 
 export function GroceryFeaturedProducts() {
-  const [activeTab, setActiveTab] = useState('all');
-  const [showAll, setShowAll] = useState(false);
-  const [isRevealing, setIsRevealing] = useState(false);
-  const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const filtered = tabCategoryMap[activeTab]
-    ? allProducts.filter((p) => p.category === tabCategoryMap[activeTab])
-    : allProducts;
-
-  const visibleProducts = showAll ? filtered : filtered.slice(0, INITIAL_LIMIT);
-  const hasMore = filtered.length > INITIAL_LIMIT;
-  const showViewAllButton = hasMore && !showAll;
-
-  // Reset expansion + cancel any pending reveal when switching tabs.
-  const handleTabChange = (tab: string) => {
-    if (tab === activeTab) return;
-    setActiveTab(tab);
-    setShowAll(false);
-    setIsRevealing(false);
-    if (revealTimerRef.current) {
-      clearTimeout(revealTimerRef.current);
-      revealTimerRef.current = null;
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
-    };
-  }, []);
-
-  const handleViewAll = () => {
-    if (isRevealing || showAll) return;
-    setIsRevealing(true);
-    revealTimerRef.current = setTimeout(() => {
-      setShowAll(true);
-      setIsRevealing(false);
-      revealTimerRef.current = null;
-    }, REVEAL_DELAY_MS);
-  };
+  const [activeTab, setActiveTab] = useState<(typeof tabs)[number]['id']>('all');
+  const category = tabs.find(tab => tab.id === activeTab)?.category;
+  const { data, isLoading, isError } = useProducts({ page: 1, limit: 8, category }, { endpoint: '/api/grocery-products' });
+  const products = data?.products ?? [];
+  const catalogueHref = category ? '/grocery/shop?category=' + encodeURIComponent(category) : '/grocery/shop';
 
   return (
-    <section className="gfp-section">
+    <section className="gfp-section" aria-labelledby="gfp-title">
       <div className="container-main">
         <div className="gfp-heading-row">
-          <h2 className="gfp-heading">Featured Products</h2>
-          <div className="gfp-tabs" role="tablist">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                role="tab"
-                aria-selected={activeTab === tab.id}
-                onClick={() => handleTabChange(tab.id)}
-                className={`gfp-tab ${activeTab === tab.id ? 'is-active' : ''}`}
-              >
+          <h2 className="gfp-heading" id="gfp-title">Nos produits</h2>
+          <div className="gfp-tabs" role="group" aria-label="Filtrer par catégorie">
+            {tabs.map(tab => (
+              <button key={tab.id} type="button" aria-pressed={activeTab === tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`gfp-tab ${activeTab === tab.id ? 'is-active' : ''}`}>
                 {tab.label}
               </button>
             ))}
           </div>
         </div>
-
-        <div className="gfp-grid">
-          {visibleProducts.length === 0 ? (
-            <div className="gfp-empty">No products in this category yet.</div>
-          ) : (
-            visibleProducts.map((product, i) => {
-              const isNewlyRevealed = showAll && i >= INITIAL_LIMIT;
-              const delayIndex = isNewlyRevealed ? i - INITIAL_LIMIT : i;
-              return (
-                <div
-                  key={product.id}
-                  style={{
-                    animation: 'gfpFadeUp 400ms ease forwards',
-                    animationDelay: `${delayIndex * 40}ms`,
-                    opacity: 0,
-                  }}
-                >
-                  <GroceryProductCard product={product} showCountdown={i === 0 && activeTab === 'all'} />
-                </div>
-              );
-            })
-          )}
+        <p className="gfp-preview-note">Catalogue en préparation · conditions commerciales à confirmer.</p>
+        <div className="gfp-grid" aria-busy={isLoading}>
+          {isLoading ? <p className="gfp-empty" role="status">Chargement des produits…</p>
+            : isError ? <p className="gfp-empty" role="status">Le catalogue est temporairement indisponible.</p>
+            : products.length === 0 ? <p className="gfp-empty" role="status">Aucun produit dans cette catégorie pour le moment.</p>
+            : products.map(product => (
+              <div className="gfp-featured-item" key={product.id}>
+                <GroceryProductCard product={{ ...product, images: product.images.filter(img => !/^\\/grocery-shop\\/products\\/products\\d+\\.webp$/.test(img.src)) }} />
+              </div>
+            ))}
         </div>
-
-        {showViewAllButton && (
-          <div className="gfp-view-all-wrap">
-            <button
-              type="button"
-              className={`gfp-view-all ${isRevealing ? 'is-loading' : ''}`}
-              onClick={handleViewAll}
-              disabled={isRevealing}
-              aria-live="polite"
-              aria-busy={isRevealing}
-            >
-              {isRevealing ? (
-                <>
-                  <span className="gfp-spinner" aria-hidden="true" />
-                  Loading...
-                </>
-              ) : (
-                <>
-                  View All
-                  <IconArrowRight size={13} />
-                </>
-              )}
-            </button>
-          </div>
-        )}
+        <div className="gfp-view-all-wrap">
+          <Link href={catalogueHref} className="gfp-view-all">Voir le catalogue <span aria-hidden="true">↗</span></Link>
+        </div>
       </div>
-
       <style>{`
+        .gfp-preview-note { font-size: 13px; color: #58635b; margin: -18px 0 24px; }
+        .gfp-featured-item .gfp-card { height: 100%; display: flex; flex-direction: column; }
+        .gfp-featured-item .gfp-card-info { text-align: center; flex: 1; display: flex; flex-direction: column; }
+        .gfp-featured-item .gfp-card-name { white-space: normal; overflow-wrap: anywhere; }
+        .gfp-featured-item .gfp-card-price { justify-content: center; flex: 1; }
+        .gfp-featured-item .gfp-quick-add { border-radius: 40px; text-decoration: none; }
+        .gfp-tab:focus-visible { outline: 2px solid #206b49; outline-offset: 4px; }
         .gfp-heading-row {
           display: flex;
           flex-direction: column;
