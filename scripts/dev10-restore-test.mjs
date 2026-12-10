@@ -103,9 +103,26 @@ function fingerprints(database) {
   return result;
 }
 const metadataQuery =
-  "select jsonb_build_object('tables',(select jsonb_agg(jsonb_build_array(n.nspname,c.relname,c.relrowsecurity,c.relforcerowsecurity,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(c.relacl,acldefault('r',c.relowner))) z),pg_get_userbyid(c.relowner),c.reloptions) order by n.nspname,c.relname) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and c.relkind in ('r','p','v')),'columns',(select jsonb_agg(jsonb_build_array(n.nspname,c.relname,a.attname,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(a.attacl,'{}'::aclitem[])) z)) order by n.nspname,c.relname,a.attnum) from pg_attribute a join pg_class c on c.oid=a.attrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and c.relkind in ('r','p','v') and a.attnum>0 and not a.attisdropped),'schemas',(select jsonb_agg(jsonb_build_array(n.nspname,pg_get_userbyid(n.nspowner),(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(n.nspacl,acldefault('n',n.nspowner))) z)) order by n.nspname) from pg_namespace n where n.nspname in ('public','private')),'policies',(select jsonb_agg(to_jsonb(p) order by p.schemaname,p.tablename,p.policyname) from pg_policies p where p.schemaname in ('public','private')),'functions',(select jsonb_agg(jsonb_build_array(n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),p.prosecdef,p.proconfig,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) z),pg_get_userbyid(p.proowner)) order by n.nspname,p.proname,pg_get_function_identity_arguments(p.oid)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' or (n.nspname='public' and p.proname='finance_dashboard')))::text";
+  "select jsonb_build_object('tables',(select jsonb_agg(jsonb_build_array(n.nspname,c.relname,c.relrowsecurity,c.relforcerowsecurity,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(case when cardinality(coalesce(c.relacl,acldefault('r',c.relowner)))>0 then coalesce(c.relacl,acldefault('r',c.relowner)) else null::aclitem[] end) z),pg_get_userbyid(c.relowner),c.reloptions) order by n.nspname,c.relname) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and c.relkind in ('r','p','v')),'columns',(select jsonb_agg(jsonb_build_array(n.nspname,c.relname,a.attname,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(case when cardinality(coalesce(a.attacl,'{}'::aclitem[]))>0 then coalesce(a.attacl,'{}'::aclitem[]) else null::aclitem[] end) z)) order by n.nspname,c.relname,a.attnum) from pg_attribute a join pg_class c on c.oid=a.attrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and c.relkind in ('r','p','v') and a.attnum>0 and not a.attisdropped),'schemas',(select jsonb_agg(jsonb_build_array(n.nspname,pg_get_userbyid(n.nspowner),(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(case when cardinality(coalesce(n.nspacl,acldefault('n',n.nspowner)))>0 then coalesce(n.nspacl,acldefault('n',n.nspowner)) else null::aclitem[] end) z)) order by n.nspname) from pg_namespace n where n.nspname in ('public','private')),'policies',(select jsonb_agg(to_jsonb(p) order by p.schemaname,p.tablename,p.policyname) from pg_policies p where p.schemaname in ('public','private')),'functions',(select jsonb_agg(jsonb_build_array(n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),p.prosecdef,p.proconfig,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(case when cardinality(coalesce(p.proacl,acldefault('f',p.proowner)))>0 then coalesce(p.proacl,acldefault('f',p.proowner)) else null::aclitem[] end) z),pg_get_userbyid(p.proowner)) order by n.nspname,p.proname,pg_get_function_identity_arguments(p.oid)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' or (n.nspname='public' and p.proname='finance_dashboard')))::text";
 const before = fingerprints("postgres");
 const securityBefore = sql("postgres", metadataQuery);
+function compareSecurity() {
+  const actual = JSON.parse(sql(target, metadataQuery));
+  const expected = JSON.parse(securityBefore);
+  for (const key of Object.keys(expected)) {
+    const x = actual[key];
+    const y = expected[key];
+    assert.ok(Array.isArray(x) && Array.isArray(y), key);
+    assert.equal(x.length, y.length, key + ": object count");
+    for (let i = 0; i < y.length; i++) {
+      assert.equal(
+        createHash("sha256").update(JSON.stringify(x[i])).digest("hex"),
+        createHash("sha256").update(JSON.stringify(y[i])).digest("hex"),
+        key + ": metadata mismatch at " + i + " " + y[i].slice(0, 2).join("."),
+      );
+    }
+  }
+}
 const usersBefore = sql("postgres", "select count(*) from auth.users");
 assert.ok(Number(usersBefore) > 0);
 assert.equal(
@@ -130,7 +147,15 @@ try {
   ]);
   assert.ok(dump.length > 0);
   assert.equal(dump.subarray(0, 5).toString(), "PGDMP");
-  sql("postgres", "create database massassi_restore_ci template template0");
+  const sourceOwner = sql(
+    "postgres",
+    "select pg_get_userbyid(datdba) from pg_database where datname='postgres'",
+  );
+  assert.match(sourceOwner, /^(postgres|supabase_admin)$/);
+  sql(
+    "postgres",
+    "create database massassi_restore_ci owner " + sourceOwner + " template template0",
+  );
   created = true;
   command(
     [
@@ -146,12 +171,7 @@ try {
     { input: dump },
   );
   assert.deepEqual(fingerprints(target), before, "business data mismatch");
-  const restoredSecurity = sql(target, metadataQuery);
-  assert.equal(
-    createHash("sha256").update(restoredSecurity).digest("hex"),
-    createHash("sha256").update(securityBefore).digest("hex"),
-    "normalized security metadata mismatch",
-  );
+  compareSecurity();
   assert.equal(sql(target, "select count(*) from auth.users"), usersBefore);
   for (const name of ["postgres", target]) {
     assert.equal(
@@ -178,6 +198,80 @@ try {
         elapsed_ms: Date.now() - started,
       }),
   );
+  // Rebuild only derived tables in the isolated restored copy.
+  // Keep all original payment events, confirmed orders and stock/delivery ledgers.
+  assert.equal(target, "massassi_restore_ci");
+  sql(
+    target,
+    `begin;
+drop function public.finance_dashboard(date,date);
+drop trigger project_customer_payment_confirmation on public.finance_order_amounts;
+drop trigger project_customer_payment_event on public.finance_payment_events;
+drop function private.project_customer_payment_confirmation();
+drop function private.project_customer_payment_event();
+drop table public.customer_payment_balances;
+drop view public.finance_line_economics;
+drop trigger project_finance_order_lines on public.confirmed_orders;
+drop trigger project_finance_dispatch_cost on public.stock_events;
+drop trigger project_finance_delivery_quantity on public.delivery_events;
+drop function private.project_finance_order_lines();
+drop function private.project_finance_dispatch_cost();
+drop function private.project_finance_delivery_quantity();
+drop table public.finance_delivered_quantities;
+drop table public.finance_dispatch_costs;
+drop table public.finance_order_lines;
+drop trigger project_customer_departure on public.delivery_departures;
+drop trigger project_customer_delivery on public.delivery_events;
+drop function private.project_customer_departure();
+drop function private.project_customer_delivery();
+drop table public.customer_delivery_tracking;
+commit;`,
+  );
+  for (const file of [
+    "20261210155626_customer_delivery_tracking.sql",
+    "20261210164825_finance_cost_margin.sql",
+    "20261210181835_finance_dashboard.sql",
+    "20261210184617_customer_payment_balance.sql",
+  ]) {
+    const migration = readFileSync("supabase/migrations/" + file, "utf8");
+    command(
+      [
+        "psql",
+        "-X",
+        "-q",
+        "-w",
+        "-v",
+        "ON_ERROR_STOP=1",
+        "-U",
+        "supabase_admin",
+        "-d",
+        target,
+      ],
+      { input: "set role postgres;\n" + migration },
+    );
+  }
+  assert.deepEqual(fingerprints(target), before, "populated replay mismatch");
+  compareSecurity();
+  // DEV09A amount backfill checked by equivalence without dropping its ledger.
+  assert.equal(
+    sql(
+      target,
+      `select count(*) from (
+select o.id,o.customer_id,f.subtotal_xof,f.fulfillment_fee_xof,o.accepted_at
+from public.confirmed_orders o join public.order_offers f on f.id=o.offer_id
+except all
+select order_id,customer_id,subtotal_xof,fulfillment_fee_xof,confirmed_at
+from public.finance_order_amounts
+) missing`,
+    ),
+    "0",
+  );
+  assert.equal(
+    sql(target, "select count(*) from public.finance_order_amounts"),
+    sql(target, "select count(*) from public.confirmed_orders"),
+  );
+  assert.deepEqual(fingerprints("postgres"), before, "source changed");
+  console.log("DEV10 POPULATED PROJECTION REPLAY PASS");
 } finally {
   if (created) sql("postgres", "drop database massassi_restore_ci");
 }

@@ -556,3 +556,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-10E — Lanceur de recette Windows candidat
 - [x] Lanceur distinct, vérification stack local préexistant / ports loopback / migrations / port app ; flags processus uniquement ; aucune écriture .env, aucun reset, aucun déploiement. Guide et fixture synthétique à exécuter manuellement dans Studio local.
 - [ ] Exécution Windows réelle, vérification fixture et lanceur, restauration finale et migration historique peuplée. CI 91e2ea5 non terminée au contrôle. Aucun GO pilote.
+
+### DEV-10F — Rejeu de projections sur historique synthétique
+- [x] 91e2ea5 : DEV01 et Ambaz verts, DB FAIL sur aclexplode tableau ACL vide. Correction candidate cardinality et diagnostic par objet, conservation propriétaire de base. Test de rejeu ajouté sur copie restaurée seulement : projections suivi, coûts, dashboard et solde client, comparaison empreintes/droits et équivalence DEV09A. Pas de destruction des écritures historiques ni changement du schéma source.
+- [ ] CI restauration/rejeu, test Windows, appareils physiques, reste audit et arbitrages terrain. Aucun GO pilote/production.
