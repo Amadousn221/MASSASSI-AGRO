@@ -366,3 +366,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Allocation candidate
 - [x] Implémenter journal unifié SQL/API pour réservations, libérations et sorties, avec protections lot/ligne et tests ; migration candidat uniquement.
 - [ ] Valider et intégrer migration CLI après CI verte ; vérifier historique des pertes, puis interface opérateur/client et recette globale. DEV-08 non démarré.
+
+### DEV-07 — Allocation validée (reprise)
+- [x] CI 48537172985, 48537172915 et 48537173002 SUCCESS sur 338f801 : journal, réservations, libérations, sorties, concurrence lot/ligne, pertes historiques, rôles et régressions.
+- [x] Migration CLI supabase/migrations/20261210113713_stock_allocation.sql intégrée à partir du contenu exporté par CI, comparé à l'identique au brouillon (blob 022c941834abf530daf2b07014dc4068a5073a59). Workflow exige désormais la migration committée.
+- [ ] Confirmer CI post-intégration, puis inventorier les composants Ambaz et réaliser interface opérateur/client avec recette permissions, erreurs et rejeu. Pas de DEV-08 avant GO PO. Annulation, retour et péremption restent à arbitrer.
