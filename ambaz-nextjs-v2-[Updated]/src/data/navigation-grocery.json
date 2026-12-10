@@ -7,14 +7,32 @@
   },
   {
     "id": "nav-shop",
-    "label": "Catalogue",
+    "label": "Nos produits",
     "href": "/grocery/shop",
     "type": "link"
   },
   {
     "id": "nav-about",
-    "label": "À propos",
+    "label": "Qui sommes-nous ?",
     "href": "/grocery/about",
+    "type": "link"
+  },
+  {
+    "id": "nav-partners",
+    "label": "Nos partenaires",
+    "href": "/grocery/partners",
+    "type": "link"
+  },
+  {
+    "id": "nav-news",
+    "label": "Actus",
+    "href": "/grocery/blog",
+    "type": "link"
+  },
+  {
+    "id": "nav-careers",
+    "label": "Recrutement",
+    "href": "/grocery/recruitment",
     "type": "link"
   },
   {
