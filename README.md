@@ -26,3 +26,6 @@ Sans configuration Supabase, l'interface reste en démonstration. Une configurat
 
 ## Demandes professionnelles DEV-06 (recette locale)
 Sur dev-06-requests uniquement, après démarrage de la base locale et application des migrations versionnées, configurer la clé publishable locale et MASSASSI_ORDER_REQUESTS_ENABLED=1 dans .env.local de l'application Ambaz. Utiliser uniquement les comptes et références fictifs créés pour la recette ; aucune donnée commerciale en seed. Le catalogue connecté doit contenir un conditionnement publié pour ajouter au panier. La demande n'est pas une commande ferme. Le brouillon est en mémoire ; en cas de réponse perdue, la même opération est conservée pour réessai dans le même onglet/session navigateur. Ne pas fermer l'onglet tant que l'enregistrement n'est pas vérifié. Aucun règlement ni livraison activée. Recette navigateur en attente ; ne pas activer en production.
+
+## Recette locale intégrale DEV-10
+Sur dev-10-pwa : [guide Windows](docs/quality/DEV-10-RECETTE-WINDOWS.md), lanceur `DEMARRER-RECETTE.cmd` distinct du lanceur de design, vérification du stack préexistant et de l'historique des migrations. Modules métier activés dans le processus uniquement. Fixture synthétique explicite, jamais injectée automatiquement. Windows physique et restauration finale restent à vérifier.

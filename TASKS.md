@@ -552,3 +552,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] c9ad717 : CI Ambaz 48635444699/job 149470425502 SUCCESS, DEV10 PWA PASS. 390px réseau 1.6 Mbps, somme shifts 0.0004826179 contre 0.7683348 (-99.94 %), LCP observé 3368ms, 555886 octets. DEV01 48635444764 SUCCESS ; DB en cours au contrôle. Pas de CLS officiel ni mesure production.
 - [x] 17390b2 restauration : pg_restore et empreintes métier passent ; comparaison ACL brute échoue (private.staff_roles NULL vs ACL propriétaire explicite). Correction candidate : expansion ACL PostgreSQL avec defaults natifs et tri grantor/grantee/privilege/grantable, ajout ACL colonnes et schémas, comparaison empreinte sécurité ; aucun grant ni suppression des contrôles. Autres différences éventuelles non exclues, CI requise.
 - [ ] Restauration complète validée, test migration peuplée et appareils physiques ; LCP à améliorer. Aucun déploiement.
+
+### DEV-10E — Lanceur de recette Windows candidat
+- [x] Lanceur distinct, vérification stack local préexistant / ports loopback / migrations / port app ; flags processus uniquement ; aucune écriture .env, aucun reset, aucun déploiement. Guide et fixture synthétique à exécuter manuellement dans Studio local.
+- [ ] Exécution Windows réelle, vérification fixture et lanceur, restauration finale et migration historique peuplée. CI 91e2ea5 non terminée au contrôle. Aucun GO pilote.
