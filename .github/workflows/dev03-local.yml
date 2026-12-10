@@ -82,6 +82,15 @@ jobs:
         run: |
           test -f supabase/migrations/20261210134946_delivery_planning.sql
           cmp docs/drafts/DEV-08-delivery-planning.sql supabase/migrations/20261210134946_delivery_planning.sql
+      - name: Generate DEV-08 preparation migration candidate
+        if: github.ref_name == 'dev-08-preparation'
+        run: |
+          supabase migration new --help
+          supabase migration new delivery_preparation
+          migration="$(find supabase/migrations -maxdepth 1 -name '*_delivery_preparation.sql' -print)"
+          test -n "$migration" && test -f "$migration"
+          cp docs/drafts/DEV-08-delivery-preparation.sql "$migration"
+          echo "DEV08_PREPARATION_MIGRATION=$migration" >> "$GITHUB_ENV"
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -146,6 +155,15 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
+      - name: Export validated DEV-08 preparation migration
+        if: github.ref_name == 'dev-08-preparation'
+        run: |
+          cmp docs/drafts/DEV-08-delivery-preparation.sql "$DEV08_PREPARATION_MIGRATION"
+          echo "DEV08_PREPARATION_FILE=$DEV08_PREPARATION_MIGRATION"
+          echo DEV08_PREPARATION_EXPORT_BEGIN
+          base64 -w0 "$DEV08_PREPARATION_MIGRATION"
+          echo
+          echo DEV08_PREPARATION_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |

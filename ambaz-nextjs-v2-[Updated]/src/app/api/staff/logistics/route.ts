@@ -30,6 +30,16 @@ export async function GET(request:Request){
   const a=await auth(cfg);if('error'in a)return a.error;
   const params=new URL(request.url).searchParams;
   const resource=params.get('resource');
+  if(resource==='preparation'){
+   const run=params.get('run'),order=params.get('order');
+   if(!isId(run)||!isId(order))return response({status:'invalid'},400);
+   const assigned=await a.client.from('delivery_assignments').select('id').eq('run_id',run).eq('order_id',order).maybeSingle();
+   if(assigned.error)return response({status:'unavailable'},503);
+   if(!assigned.data)return response({status:'not_found'},404);
+   const result=await a.client.from('delivery_preparation_lines').select('run_id,order_id,packaging_id,product_name,packaging_label,unit_code,pack_quantity,ordered_quantity,reserved_quantity,dispatched_quantity,remaining_to_dispatch,remaining_to_reserve').eq('run_id',run).eq('order_id',order).order('packaging_id').limit(51);
+   if(result.error||!result.data||result.data.length<1||result.data.length>50)return response({status:'unavailable'},503);
+   return response({actor_id:a.user.id,preparation:result.data},200);
+  }
   if(!validResource(resource))return response({status:'invalid'},400);
   const spec=resources[resource];
   let query=a.client.from(spec.table).select(spec.fields);

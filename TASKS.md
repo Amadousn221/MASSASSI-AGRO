@@ -416,3 +416,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08A — Validé
 - [x] CI 48560556907, 48560556872, 48560556780 SUCCESS ; logs DEV08 LOGISTICS UI PASS et DEV08 PLANNING PASS, Advisors OK. Migration CLI supabase/migrations/20261210134946_delivery_planning.sql intégrée par réutilisation du blob df6cf99181383b24dda690d396d067d688984a93, export base64 comparé à l'identique.
 - [ ] CI post-intégration ; DEV-08B préparation et transitions. Pas de cloud.
+
+### DEV-08B — Projection de préparation candidate
+- [x] Vue security_invoker par ligne confirmée et affectation, quantités réservées/sorties et reliquats, aucune mutation. GET interne et page de détail en lecture seule. Tests de confidentialité, exactitude et navigateur.
+- [ ] CI et intégration du second fichier CLI ; retirer/réaffecter avec historique et concurrence, départ puis livraisons dans tranches distinctes. Aucune clôture implicite.

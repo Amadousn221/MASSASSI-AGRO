@@ -419,6 +419,21 @@ try{
    const winnerRun=winnerAssignment.run_id;
    assert.equal((await readLogistics(ops,'assignment',winnerRun)).body.assignments[0].id,winnerAssignment.id);
    assert.equal((await readLogistics(ops,'run')).body.runs.length,2);
+   const prepUrl=origin+logistics+'?resource=preparation&run='+winnerRun+'&order='+order.id;
+   const prepRead=async(user,url=prepUrl)=>fetch(url,{headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):''}});
+   const preparation=await prepRead(ops);assert.equal(preparation.status,200);
+   const lines=(await preparation.json()).preparation;
+   assert.equal(lines.length,1);
+   assert.equal(lines[0].ordered_quantity,2);assert.equal(lines[0].dispatched_quantity,2);assert.equal(lines[0].reserved_quantity,0);
+   assert.equal(lines[0].remaining_to_dispatch,0);assert.equal(lines[0].remaining_to_reserve,0);
+   const wrongRun=winnerRun===run.id?otherRun.id:run.id;
+   assert.equal((await prepRead(ops,origin+logistics+'?resource=preparation&run='+wrongRun+'&order='+order.id)).status,404);
+   assert.equal((await prepRead(null)).status,401);
+   for(const user of [customer,finance,admin]){
+     assert.equal((await prepRead(user)).status,403);
+     const direct=await user.client.from('delivery_preparation_lines').select('*');assert.ok(!direct.error);assert.deepEqual(direct.data,[]);
+   }
+   console.log('DEV08 PREPARATION PASS — exact confirmed-line quantities, dispatch ledger, assignment and role isolation');
    for(const user of [finance,admin,customer]){
      const direct=await user.client.from('delivery_assignments').select('*');assert.ok(!direct.error);assert.deepEqual(direct.data,[]);
    }
@@ -463,6 +478,10 @@ try{
      await page.getByRole('button',{name:'Confirmer la planification',exact:true}).click();
      await page.getByText('Planification enregistrée.',{exact:true}).waitFor();
      await page.getByRole('table',{name:'Données logistiques'}).getByText(remaining.data.id,{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Voir la préparation',exact:true}).click();
+     await page.getByRole('heading',{name:'Préparation de la commande',exact:true}).waitFor();
+     await page.getByRole('columnheader',{name:'À sortir',exact:true}).waitFor();
+     await page.getByRole('button',{name:'Retour aux commandes',exact:true}).click();
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
      await context.close();
    }finally{await logisticsBrowser.close()}

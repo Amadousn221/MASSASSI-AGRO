@@ -6,3 +6,6 @@ Page /staff/logistics et accès depuis opérations, sous flag local. Réutilise 
 
 ## Validation DEV-08A
 CI 48560556907/job 149201426317, 48560556872 et 48560556780 SUCCESS. Tests DEV08 LOGISTICS UI PASS et DEV08 PLANNING PASS, Advisors terminés. Export CLI supabase/migrations/20261210134946_delivery_planning.sql comparé à l'identique au brouillon (blob df6cf99181383b24dda690d396d067d688984a93) et intégré ; workflow exige désormais fichier committé. Pas de déploiement. CI post-intégration requise.
+
+## DEV-08B — Projection de préparation candidate
+Vue public.delivery_preparation_lines security_invoker, opérations AAL2 seulement, jointure affectation et instantané de l'offre confirmée, agrégats du journal stock par commande et conditionnement. Les quantités réservées nettes, sorties, reliquats à réserver et à sortir sont en conditionnements ; pas de total mélangeant unités, pas de coût exposé, pas de mutation. GET par paire tournée/commande vérifie affectation ; limite contractuelle 50 lignes. UI « Voir la préparation » depuis commandes affectées, retour et actualisation. Tests API, RLS et navigateur ajoutés. Génération CLI en CI avant stack locale, export après Advisors ; pas de migration cloud. Départ, retrait et réaffectation non encore disponibles : nécessitent invariants atomiques avec transitions, pas de contournement API. CI non vérifiée.
