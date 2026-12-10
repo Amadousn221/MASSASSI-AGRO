@@ -1,120 +1,46 @@
-﻿'use client';
-
-import Image from 'next/image';
 import Link from 'next/link';
 
-function IconArrowRight({ size = 16 }: { size?: number }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
-      <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" />
-    </svg>
-  );
+function IconArrowRight() {
+  return <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>;
 }
 
 export function GroceryFullBanner() {
   return (
-    <section className="gfb-section">
-      <div className="container-main">
-        <div className="gfb-wrap">
-          <Image
-            src="/grocery-shop/full-width-banner/full-width-banner1.webp"
-            alt=""
-            fill
-            className="gfb-image"
-            style={{ objectFit: 'cover' }}
-            sizes="(min-width: 992px) 90vw, 100vw"
-            priority={false}
-          />
-
-          <div className="gfb-content">
-            <h2 className="gfb-title">
-              Regrouper les besoins,
-              <br />
-              organiser les livraisons
-            </h2>
-            <p className="gfb-description">
-              Découvrez le fonctionnement envisagé pour rapprocher les demandes des commerçants et préparer des tournées communes.
-            </p>
-            <Link href="/grocery/about#fonctionnement" className="gfb-btn">
-              Comprendre le fonctionnement
-              <IconArrowRight size={16} />
-            </Link>
-          </div>
+    <section className="gfb-section" aria-labelledby="gfb-title">
+      <div className="container-main gfb-wrap">
+        <div className="gfb-content">
+          <p className="gfb-eyebrow">Commande et livraison</p>
+          <h2 className="gfb-title" id="gfb-title">
+            <span>Commandez en gros.</span>
+            <span>Livrons par secteur.</span>
+          </h2>
+          <p className="gfb-description">Préparez vos besoins en produits agricoles. Notre objectif : regrouper les commandes et organiser des tournées adaptées aux professionnels de Dakar.</p>
+          <Link href="/grocery/about#fonctionnement" className="gfb-btn">Comprendre le fonctionnement <IconArrowRight /></Link>
+        </div>
+        <div className="gfb-card">
+          <h3>Découvrez l’offre de votre secteur</h3>
+          <p>Découvrez l’espace professionnel et préparez vos achats. Les zones et créneaux de livraison seront confirmés avant engagement.</p>
+          <Link href="/register" className="gfb-card-btn">Découvrir le compte pro <IconArrowRight /></Link>
+          <small>Inscriptions non ouvertes pendant la phase de préparation.</small>
         </div>
       </div>
-
       <style>{`
-        .gfb-wrap {
-          position: relative;
-          display: block;
-          width: 100%;
-          height: 380px;
-          border-radius: 18px;
-          overflow: hidden;
-        }
-
-        .gfb-content {
-          position: absolute;
-          top: 50%;
-          left: 24px;
-          transform: translateY(-50%);
-          z-index: 2;
-          max-width: 75%;
-        }
-        .gfb-title {
-          font-size: 24px;
-          font-weight: 700;
-          color: #0f3620;
-          line-height: 1.22;
-          margin: 0 0 12px;
-          letter-spacing: -0.4px;
-        }
-        .gfb-description {
-          font-size: 13px;
-          color: #27472a;
-          line-height: 1.6;
-          margin: 0 0 16px;
-          max-width: 380px;
-        }
-        .gfb-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          background-color: #0f3620;
-          color: #fff;
-          font-size: 13px;
-          font-weight: 500;
-          padding: 10px 22px;
-          border-radius: 40px;
-          text-decoration: none;
-          transition: background-color 250ms ease, transform 250ms ease, box-shadow 250ms ease;
-        }
-        .gfb-btn:hover {
-          background-color: #072110;
-          transform: translateY(-2px);
-          box-shadow: 0 8px 18px rgba(0,0,0,0.18);
-        }
-
-        @media (min-width: 750px) {
-          .gfb-wrap { height: 520px; }
-          .gfb-content { left: 40px; max-width: 55%; }
-          .gfb-title { font-size: 36px; margin-bottom: 18px; letter-spacing: -0.6px; }
-          .gfb-description { font-size: 14px; line-height: 1.7; margin-bottom: 24px; }
-          .gfb-btn { padding: 12px 28px; font-size: 14px; }
-        }
-
-        @media (min-width: 992px) {
-          .gfb-wrap { height: 720px; }
-          .gfb-content { left: 55px; max-width: 34%; }
-          .gfb-title { font-size: 48px; margin-bottom: 24px; letter-spacing: -0.8px; }
-          .gfb-description { font-size: 16px; margin-bottom: 32px; }
-          .gfb-btn { padding: 14px 32px; font-size: 15px; }
-        }
-
-        @media (min-width: 1200px) {
-          .gfb-title { font-size: 56px; }
-          .gfb-description { font-size: 17px; }
-        }
+        .gfb-section { background: #17392b; padding-block: clamp(38px, 5vw, 70px); }
+        .gfb-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; align-items: center; }
+        .gfb-content { color: #fff; min-width: 0; }
+        .gfb-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #d5ed83; margin: 0 0 18px; }
+        .gfb-title { color: #fff; font-size: clamp(30px, 4vw, 51px); font-weight: 700; line-height: 1.08; letter-spacing: -.035em; margin: 0 0 22px; }
+        .gfb-title span { display: block; }
+        .gfb-description { max-width: 530px; font-size: 16px; line-height: 1.7; color: #eef5ee; margin: 0 0 25px; }
+        .gfb-btn { display: inline-flex; align-items: center; gap: 8px; color: #d5ed83; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 5px; }
+        .gfb-card { background: #faf9f5; padding: clamp(24px, 4vw, 44px); border-radius: 15px; min-width: 0; color: #1f3326; }
+        .gfb-card h3 { font-size: clamp(23px, 2.35vw, 31px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 12px; }
+        .gfb-card p { font-size: 16px; line-height: 1.65; color: #536057; margin: 0 0 22px; }
+        .gfb-card-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 21px; min-height: 48px; border-radius: 9px; background: #d5ed83; color: #1e3323; font-size: 15px; font-weight: 700; text-decoration: none; }
+        .gfb-card small { display: block; margin-top: 12px; color: #536057; font-size: 12px; line-height: 1.5; }
+        .gfb-btn:focus-visible, .gfb-card-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+        @media (hover: hover) { .gfb-card-btn:hover { background: #c8e46f; } }
+        @media (min-width: 992px) { .gfb-wrap { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(35px, 5vw, 80px); } }
       `}</style>
     </section>
   );
