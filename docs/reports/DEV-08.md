@@ -12,3 +12,6 @@ Vue public.delivery_preparation_lines security_invoker, opérations AAL2 seuleme
 
 ## Synthèse de préparation candidate
 GET readiness par tournée : contrôle identité et rôle existants, tournée existante, maximum 100 affectations (101e entraîne 409), lignes lues par groupes de dix commandes (maximum 50 lignes/commande), contrôles numériques et cohérence ; aucun agrégat de quantités entre conditionnements. État par commande : à préparer, couverture complète mais sortie restante, sortie complète. Interface compteurs et drill-down vers la préparation existante. Tests API + Chromium ajoutés (sortie complète, tournée vide, accès refusés, lecture indicative). Les lectures multi-requêtes ne constituent pas un instantané transactionnel ; jamais utiliser cette synthèse pour autoriser un départ. Le futur départ devra être validé atomiquement dans la base. Aucun changement SQL supplémentaire ni déploiement. CI non confirmée.
+
+## Validation projection préparation
+CI 48563316230/job 149211212171 SUCCESS : DEV08 PREPARATION PASS, DEV08 LOGISTICS UI PASS, export CLI comparé intégralement au brouillon ; fichier 20261210140403_delivery_preparation.sql intégré. Workflow vérifie désormais le fichier committé. Les nouvelles synthèses restent candidates jusqu'à leur recette, et aucun départ n'est autorisé. Aucun déploiement.

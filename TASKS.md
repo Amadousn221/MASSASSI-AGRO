@@ -424,3 +424,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08B — Synthèse de préparation candidate
 - [x] Projection existante par ligne conservée ; synthèse par tournée avec compteurs de commandes, couverture des lignes et sortie complète, drill-down. Accès Opérations AAL2 et refus client/finance/admin/anonyme. Lecture indicative seulement, aucun départ autorisé.
 - [ ] Recette intégrée ; migration préparation à intégrer depuis export CLI validé ; départ et réaffectation restent à concevoir avec transitions atomiques. Limite de 100 commandes/tournée pour synthèse, refus explicite plutôt que calcul tronqué.
+
+### DEV-08B — Migration préparation intégrée
+- [x] CI 48563316230, 48563316085, 48563316137 SUCCESS sur 365a795. Export CLI vérifié octet par octet et migration intégrée (20261210140403_delivery_preparation.sql). Recette synthèse et post-intégration à confirmer.
