@@ -25,3 +25,6 @@ CI 48529270395/job 149092110417 SUCCESS : projection received-lots, pertes et st
 
 ## Confirmation des commandes candidate
 ADR-010 : offre opérateur sur demande, prix par conditionnement explicite, frais et conditions, validité, mêmes quantités, acceptation membre actif, commande confirmée unique, aucun changement de contrat des demandes. Nouvelle API GET/POST /api/order-confirmations sous MASSASSI_CONFIRMATIONS_ENABLED=1, Origin/no-store/getUser, RLS/trigger invoker, rejeu concurrent. SQL candidat à générer en CI, tests calcul, accès client/ops/finance, rejet dates/prix invalides, immutabilité, révocation. Interface non raccordée, pas d'engagement réel, réservations non implémentées. Changelog MD inaccessible, documentation RLS Supabase consultée ; aucune dépendance modifiée. Nouvelle CI nécessaire.
+
+## Confirmation validée
+CI 48536074438/job 149115661373 SUCCESS : offre, calcul, acceptation explicite, rejeu concurrent, révocation et régressions. CI 48536074496 et 48536074398 SUCCESS. Migration CLI supabase/migrations/20261210113046_order_confirmations.sql intégrée, SHA blob identique au brouillon. Nouvelle CI post-intégration requise. Pas d'interface de confirmation ni de réservation validée.

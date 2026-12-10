@@ -358,3 +358,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Confirmation candidate
 - [x] Développer offre explicite et acceptation distincte, prix/conditions immuables et unique commande, API locale et tests. ADR-010 proposé.
 - [ ] Valider CI et intégrer migration générée ; interface et journal atomique stock/allocation restent à réaliser. Pas de DEV-08.
+
+### DEV-07 — Confirmation validée
+- [x] CI 48536074438, 48536074496, 48536074398 SUCCESS ; intégrer migration CLI confirmée.
+- [ ] Journal unifié stock et allocation ; interface et recette post-intégration.

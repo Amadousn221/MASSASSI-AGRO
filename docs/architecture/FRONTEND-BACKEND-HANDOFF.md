@@ -58,3 +58,5 @@ Stock physique candidat DEV-07 : vue interne des reçus acceptés moins pertes e
 Stock physique (réceptions acceptées moins pertes) validé CI 48529270395 ; migration intégrée. Aucune disponibilité commerciale ni réservation active, contrat public inchangé.
 
 Confirmation candidate DEV-07 : /api/order-confirmations?request=<uuid> GET renvoie offre/commande (null si inexistante), POST offre Opérations AAL2 et acceptation membre actif sous flag local. Le statut historique des demandes reste demande. Interface non raccordée ; ne pas afficher de commande confirmée ni garantie de stock sans preuve de l'API. Aucun changement des composants accueil.
+
+Confirmation : backend local validé CI 48536074438, migration intégrée. Interface encore non raccordée ; aucun engagement réel.
