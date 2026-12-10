@@ -26,7 +26,7 @@ try{
   if(width>=1000){
    const nav=page.getByRole('navigation',{name:'Navigation principale'});
    await nav.waitFor({state:'visible'});
-   assert.deepEqual(await nav.getByRole('link').allTextContents(),['Accueil','Nos produits','Qui sommes-nous ?','Nos partenaires','Actus','Recrutement','Contact']);
+   assert.deepEqual(await nav.getByRole('link').allTextContents(),['Accueil','Nos produits','Qui sommes-nous ?','Actus','Contact']);
    assert.equal(await nav.getByRole('link').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
    assert.equal(Math.round((await page.locator('header.nutrition-professional-header').boundingBox()).height),76);
   }
