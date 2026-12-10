@@ -126,7 +126,8 @@ export function GroceryHeader() {
             className="container-main grocery-nav-grid"
             style={{
               display: 'grid',
-              gridTemplateColumns: '20% 60% 20%',
+              gridTemplateColumns: 'auto minmax(0, 1fr)',
+              columnGap: '20px',
               alignItems: 'center',
               height: '56px',
             }}
@@ -135,11 +136,9 @@ export function GroceryHeader() {
               <AllCategoriesButton />
             </div>
 
-            <div className="grocery-desktop-nav-wrapper" style={{ display: 'flex', justifyContent: 'flex-start' }}>
+            <div className="grocery-desktop-nav-wrapper" style={{ display: 'flex', justifyContent: 'center' }}>
               <GroceryDesktopNav />
             </div>
-
-            <span className="grocery-callus" style={{ justifySelf: 'end', fontSize: '14px' }}>Espace professionnel</span>
           </div>
         </div>
       </header>
