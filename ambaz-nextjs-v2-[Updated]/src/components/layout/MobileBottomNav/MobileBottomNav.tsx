@@ -302,7 +302,7 @@ export function MobileBottomNav() {
   const accent = accentFor(storefront);
   const homeHref = homeHrefFor(storefront);
   const shopHref = shopHrefFor(storefront);
-  const accountHref = accountHrefFor(storefront);
+  const accountHref = pathname === '/grocery/design-home-v2' ? '/login' : accountHrefFor(storefront);
 
   const openCart = useCartStore((s) => s.openDrawer);
   const cartItems = useCartStore((s) => s.items);
