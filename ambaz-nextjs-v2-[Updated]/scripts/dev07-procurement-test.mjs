@@ -433,6 +433,16 @@ try{
      assert.equal((await prepRead(user)).status,403);
      const direct=await user.client.from('delivery_preparation_lines').select('*');assert.ok(!direct.error);assert.deepEqual(direct.data,[]);
    }
+   const ready=await readLogistics(ops,'readiness',winnerRun);
+   assert.equal(ready.status,200);
+   assert.equal(ready.body.indicative,true);
+   assert.deepEqual(ready.body.readiness,[{id:order.id,order_id:order.id,line_count:1,covered_lines:1,dispatched_lines:1,preparation_status:'Sortie complète'}]);
+   const emptyReadiness=await readLogistics(ops,'readiness',wrongRun);
+   assert.equal(emptyReadiness.status,200);assert.deepEqual(emptyReadiness.body.readiness,[]);
+   for(const user of [customer,finance,admin])assert.equal((await readLogistics(user,'readiness',winnerRun)).status,403);
+   assert.equal((await readLogistics(null,'readiness',winnerRun)).status,401);
+   assert.equal((await readLogistics(ops,'readiness',randomUUID())).status,404);
+   console.log('DEV08 READINESS PASS — per-order coverage and dispatch, empty run, isolation, indicative only');
    console.log('DEV08 PREPARATION PASS — exact confirmed-line quantities, dispatch ledger, assignment and role isolation');
    for(const user of [finance,admin,customer]){
      const direct=await user.client.from('delivery_assignments').select('*');assert.ok(!direct.error);assert.deepEqual(direct.data,[]);
@@ -478,6 +488,9 @@ try{
      await page.getByRole('button',{name:'Confirmer la planification',exact:true}).click();
      await page.getByText('Planification enregistrée.',{exact:true}).waitFor();
      await page.getByRole('table',{name:'Données logistiques'}).getByText(remaining.data.id,{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Synthèse de préparation',exact:true}).click();
+     await page.getByRole('heading',{name:'Synthèse de préparation',exact:true}).waitFor();
+     await page.getByRole('table',{name:'Données logistiques'}).getByText('Sortie complète',{exact:true}).waitFor();
      await page.getByRole('button',{name:'Voir la préparation',exact:true}).click();
      await page.getByRole('heading',{name:'Préparation de la commande',exact:true}).waitFor();
      await page.getByRole('columnheader',{name:'À sortir',exact:true}).waitFor();

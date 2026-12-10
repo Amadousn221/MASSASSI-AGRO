@@ -6,12 +6,12 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 
-type Resource='zone'|'run'|'assignment'|'preparation';
+type Resource='zone'|'run'|'assignment'|'preparation'|'readiness';
 type Row=Record<string,unknown>;
 type Result={key:string;actor:string;rows:Row[];zones:Row[];orders:Row[];runLabel:string;error:string};
 type Pending={actor:string;payload:Record<string,string>};
 const endpoint='/api/staff/logistics';
-const listKey={zone:'zones',run:'runs',assignment:'assignments',preparation:'preparation'} as const;
+const listKey={zone:'zones',run:'runs',assignment:'assignments',preparation:'preparation',readiness:'readiness'} as const;
 function record(v:unknown):v is Row{return typeof v==='object'&&v!==null&&!Array.isArray(v);}
 function rows(v:unknown):Row[]{return Array.isArray(v)&&v.every(record)?v:[];}
 function value(v:unknown){return typeof v==='string'?v:typeof v==='number'&&Number.isFinite(v)?String(v):'—';}
@@ -20,6 +20,7 @@ const fields:Record<Resource,{key:string;label:string;date?:boolean}[]>={
  zone:[{key:'code',label:'Code'},{key:'label',label:'Zone'}],
  run:[{key:'label',label:'Tournée'},{key:'zone_id',label:'Zone'},{key:'starts_at',label:'Début (Dakar)',date:true},{key:'ends_at',label:'Fin (Dakar)',date:true},{key:'status',label:'État'}],
  assignment:[{key:'order_id',label:'Commande confirmée'},{key:'created_at',label:'Affectée le (Dakar)',date:true}],
+ readiness:[{key:'order_id',label:'Commande confirmée'},{key:'line_count',label:'Lignes'},{key:'covered_lines',label:'Lignes couvertes'},{key:'dispatched_lines',label:'Lignes sorties'},{key:'preparation_status',label:'État indicatif'}],
  preparation:[{key:'product_name',label:'Produit'},{key:'packaging_label',label:'Conditionnement'},{key:'pack_quantity',label:'Contenu'},{key:'unit_code',label:'Unité'},{key:'ordered_quantity',label:'Confirmé'},{key:'reserved_quantity',label:'Réservé'},{key:'dispatched_quantity',label:'Sorti'},{key:'remaining_to_reserve',label:'À réserver'},{key:'remaining_to_dispatch',label:'À sortir'}]
 };
 export function LogisticsContent({enabled}:{enabled:boolean}){
@@ -45,13 +46,13 @@ export function LogisticsContent({enabled}:{enabled:boolean}){
   if(!enabled||document.hidden)return;
   const controller=new AbortController();
   const params=new URLSearchParams({resource});
-  if(resource==='assignment'||resource==='preparation')params.set('run',run);
+  if(resource==='assignment'||resource==='preparation'||resource==='readiness')params.set('run',run);
   if(resource==='preparation')params.set('order',order);
   function failure(error:string){if(!controller.signal.aborted)setResult({key,actor:'',rows:[],zones:[],orders:[],runLabel:'',error});}
   async function read(){
    try{
     const res=await fetch(endpoint+'?'+params.toString(),{cache:'no-store',signal:controller.signal});
-    if(!res.ok){failure(res.status===401?'Connexion du personnel requise.':res.status===403?'Accès refusé.':'Planification indisponible.');return;}
+    if(!res.ok){failure(res.status===401?'Connexion du personnel requise.':res.status===403?'Accès refusé.':res.status===409?'Synthèse indisponible au-delà de 100 commandes. Consultez les commandes individuellement.':'Planification indisponible.');return;}
     const data:unknown=await res.json();
     if(!record(data)||typeof data.actor_id!=='string'||!Array.isArray(data[listKey[resource]]))throw Error('invalid');
     if(!controller.signal.aborted)setResult({key,actor:data.actor_id,rows:rows(data[listKey[resource]]),zones:rows(data.zone_options),orders:rows(data.order_options),runLabel:record(data.run)?value(data.run.label):'',error:''});
@@ -88,7 +89,7 @@ export function LogisticsContent({enabled}:{enabled:boolean}){
  }
  function submit(e:FormEvent<HTMLFormElement>){
   e.preventDefault();
-  if(resource==='preparation'||!current?.actor||editing!==current.actor||pending||inFlight.current)return;
+  if(resource==='preparation'||resource==='readiness'||!current?.actor||editing!==current.actor||pending||inFlight.current)return;
   const form=new FormData(e.currentTarget);
   const read=(name:string)=>String(form.get(name)??'').trim();
   let payload:Record<string,string>={resource,request_key:crypto.randomUUID()};
@@ -100,7 +101,7 @@ export function LogisticsContent({enabled}:{enabled:boolean}){
   }else payload={...payload,run_id:run,order_id:read('order')};
   void send({actor:current.actor,payload});
  }
- const title=resource==='zone'?'Zones de livraison':resource==='run'?'Tournées brouillon':resource==='preparation'?'Préparation de la commande':'Commandes affectées';
+ const title=resource==='zone'?'Zones de livraison':resource==='run'?'Tournées brouillon':resource==='preparation'?'Préparation de la commande':resource==='readiness'?'Synthèse de préparation':'Commandes affectées';
  const action=resource==='zone'?'Créer une zone':resource==='run'?'Créer une tournée':'Affecter une commande';
  const zoneOptions=[{value:'',label:'Sélectionner une zone'},...(current?.zones??[]).map(row=>({value:value(row.id),label:value(row.code)+' — '+value(row.label)}))];
  const orderOptions=[{value:'',label:'Sélectionner une commande'},...(current?.orders??[]).map(row=>({value:value(row.id),label:value(row.id)}))];
@@ -111,13 +112,14 @@ export function LogisticsContent({enabled}:{enabled:boolean}){
     <Button type="button" variant={resource==='zone'?'dark':'outline'} disabled={busy||Boolean(pending)} onClick={()=>navigate('zone')}>Zones</Button>
     <Button type="button" variant={resource!=='zone'?'dark':'outline'} disabled={busy||Boolean(pending)} onClick={()=>navigate('run')}>Tournées</Button>
    </nav>
-   <div className="flex flex-wrap gap-[1rem] items-center justify-between mb-[1.5rem]"><h2 className="text-[2rem] text-heading font-semibold">{title}</h2><div className="flex flex-wrap gap-[0.8rem]">{resource==='assignment'&&<Button type="button" variant="outline" disabled={busy||Boolean(pending)} onClick={()=>navigate('run')}>Retour aux tournées</Button>}{resource==='preparation'&&<Button type="button" variant="outline" onClick={()=>navigate('assignment',run)}>Retour aux commandes</Button>}{resource!=='preparation'&&current?.actor&&<Button type="button" variant="dark" disabled={busy||Boolean(pending)} onClick={start}>{action}</Button>}<Button type="button" variant="outline" onClick={refresh}>Actualiser</Button></div></div>
+   <div className="flex flex-wrap gap-[1rem] items-center justify-between mb-[1.5rem]"><h2 className="text-[2rem] text-heading font-semibold">{title}</h2><div className="flex flex-wrap gap-[0.8rem]">{resource==='assignment'&&<Button type="button" variant="outline" disabled={busy||Boolean(pending)} onClick={()=>navigate('run')}>Retour aux tournées</Button>}{(resource==='preparation'||resource==='readiness')&&<Button type="button" variant="outline" onClick={()=>navigate('assignment',run)}>Retour aux commandes</Button>}{resource==='assignment'&&current?.actor&&<Button type="button" variant="outline" disabled={busy||Boolean(pending)} onClick={()=>navigate('readiness',run)}>Synthèse de préparation</Button>}{resource!=='preparation'&&resource!=='readiness'&&current?.actor&&<Button type="button" variant="dark" disabled={busy||Boolean(pending)} onClick={start}>{action}</Button>}<Button type="button" variant="outline" onClick={refresh}>Actualiser</Button></div></div>
    {!current?<p role="status">Chargement…</p>:current.error?<p role="alert">{current.error} <Link href="/login?espace=personnel" className="underline">Connexion</Link></p>:<>
+    {resource==='readiness'&&<><p className="break-all mb-[1rem]">Tournée : {current.runLabel} — {run}</p><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1rem] mb-[2rem]">{[{label:'Commandes affectées',count:current.rows.length},{label:'À préparer',count:current.rows.filter(row=>row.preparation_status==='À préparer').length},{label:'Couverture complète, sortie restante',count:current.rows.filter(row=>row.preparation_status==='Couverture complète').length},{label:'Sortie complète',count:current.rows.filter(row=>row.preparation_status==='Sortie complète').length}].map(item=><div key={item.label} className="border border-border rounded-[var(--radius-md)] p-[1.5rem]"><p>{item.label}</p><p className="text-[2.4rem] font-semibold text-heading">{item.count}</p></div>)}</div><p className="mb-[1rem]">Indicateurs de consultation : les lignes couvertes sont réservées ou sorties intégralement. Les lignes sorties ont quitté le stock physique. Cette lecture n’autorise ni départ ni livraison ; les données peuvent évoluer.</p></>}
     {resource==='preparation'&&<><p className="break-all mb-[1rem]">Commande : {order}</p><p className="mb-[1rem]">Quantités en conditionnements, calculées depuis les lignes confirmées et le journal de stock. Une sortie ne prouve pas une livraison.</p></>}
     {resource==='assignment'&&<p className="break-all mb-[1rem]">Tournée : {current.runLabel} — {run}</p>}
     {feedback?.actor===current.actor&&<p role={feedback.error?'alert':'status'} className="mb-[1rem]">{feedback.text}</p>}
     {pending&&pending.actor!==current.actor&&<p role="alert">Revenez au compte initial pour vérifier l’opération.</p>}
-    {resource!=='preparation'&&editing===current.actor&&<form onSubmit={submit} className="max-w-[60rem] border border-border rounded-[var(--radius-md)] p-[2rem] mb-[2rem]">
+    {resource!=='preparation'&&resource!=='readiness'&&editing===current.actor&&<form onSubmit={submit} className="max-w-[60rem] border border-border rounded-[var(--radius-md)] p-[2rem] mb-[2rem]">
      <fieldset disabled={busy||Boolean(pending)} className="flex flex-col gap-[1rem] min-w-0">
       <h3 className="text-[1.8rem] font-semibold text-heading">{action}</h3>
       {resource==='zone'&&<><Input id="log-code" name="code" label="Code zone" required maxLength={32}/><Input id="log-label" name="label" label="Nom de la zone" required maxLength={120}/></>}
@@ -128,7 +130,7 @@ export function LogisticsContent({enabled}:{enabled:boolean}){
      </fieldset>
      {pending?<Button type="button" variant="dark" disabled={busy} onClick={()=>void send(pending)}>Réessayer la même opération</Button>:<Button type="button" variant="outline" className="mt-[1rem]" onClick={()=>setEditing(null)}>Annuler la saisie</Button>}
     </form>}
-    {current.rows.length===0?<p>Aucune donnée disponible.</p>:<div className="overflow-x-auto max-w-full border border-border rounded-[var(--radius-md)]"><table className="w-full text-left" aria-label="Données logistiques"><thead><tr>{fields[resource].map(field=><th key={field.key} scope="col" className="p-[1rem] bg-bg-light whitespace-nowrap">{field.label}</th>)}{resource==='run'&&<th scope="col" className="p-[1rem] bg-bg-light">Commandes</th>}{resource==='assignment'&&<th scope="col" className="p-[1rem] bg-bg-light">Préparation</th>}</tr></thead><tbody>{current.rows.map(row=><tr key={value(resource==='preparation'?row.packaging_id:row.id)} className="border-t border-border">{fields[resource].map(field=><td key={field.key} className="p-[1rem] min-w-[8rem] break-words">{field.date?time(row[field.key]):field.key==='zone_id'?value(current.zones.find(zone=>zone.id===row.zone_id)?.label??row.zone_id):value(row[field.key])}</td>)}{resource==='assignment'&&<td className="p-[1rem]"><Button type="button" size="sm" variant="outline" disabled={busy||Boolean(pending)} onClick={()=>navigate('preparation',run,value(row.order_id))}>Voir la préparation</Button></td>}{resource==='run'&&<td className="p-[1rem]"><Button type="button" size="sm" variant="outline" disabled={busy||Boolean(pending)} onClick={()=>navigate('assignment',value(row.id))}>Voir les commandes</Button></td>}</tr>)}</tbody></table></div>}
+    {current.rows.length===0?<p>Aucune donnée disponible.</p>:<div className="overflow-x-auto max-w-full border border-border rounded-[var(--radius-md)]"><table className="w-full text-left" aria-label="Données logistiques"><thead><tr>{fields[resource].map(field=><th key={field.key} scope="col" className="p-[1rem] bg-bg-light whitespace-nowrap">{field.label}</th>)}{resource==='run'&&<th scope="col" className="p-[1rem] bg-bg-light">Commandes</th>}{(resource==='assignment'||resource==='readiness')&&<th scope="col" className="p-[1rem] bg-bg-light">Préparation</th>}</tr></thead><tbody>{current.rows.map(row=><tr key={value(resource==='preparation'?row.packaging_id:row.id)} className="border-t border-border">{fields[resource].map(field=><td key={field.key} className="p-[1rem] min-w-[8rem] break-words">{field.date?time(row[field.key]):field.key==='zone_id'?value(current.zones.find(zone=>zone.id===row.zone_id)?.label??row.zone_id):value(row[field.key])}</td>)}{(resource==='assignment'||resource==='readiness')&&<td className="p-[1rem]"><Button type="button" size="sm" variant="outline" disabled={busy||Boolean(pending)} onClick={()=>navigate('preparation',run,value(row.order_id))}>Voir la préparation</Button></td>}{resource==='run'&&<td className="p-[1rem]"><Button type="button" size="sm" variant="outline" disabled={busy||Boolean(pending)} onClick={()=>navigate('assignment',value(row.id))}>Voir les commandes</Button></td>}</tr>)}</tbody></table></div>}
     <p className="mt-[1rem]">100 résultats maximum par liste.</p>
    </>}
   </>}

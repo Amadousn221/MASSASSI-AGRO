@@ -420,3 +420,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08B — Projection de préparation candidate
 - [x] Vue security_invoker par ligne confirmée et affectation, quantités réservées/sorties et reliquats, aucune mutation. GET interne et page de détail en lecture seule. Tests de confidentialité, exactitude et navigateur.
 - [ ] CI et intégration du second fichier CLI ; retirer/réaffecter avec historique et concurrence, départ puis livraisons dans tranches distinctes. Aucune clôture implicite.
+
+### DEV-08B — Synthèse de préparation candidate
+- [x] Projection existante par ligne conservée ; synthèse par tournée avec compteurs de commandes, couverture des lignes et sortie complète, drill-down. Accès Opérations AAL2 et refus client/finance/admin/anonyme. Lecture indicative seulement, aucun départ autorisé.
+- [ ] Recette intégrée ; migration préparation à intégrer depuis export CLI validé ; départ et réaffectation restent à concevoir avec transitions atomiques. Limite de 100 commandes/tournée pour synthèse, refus explicite plutôt que calcul tronqué.

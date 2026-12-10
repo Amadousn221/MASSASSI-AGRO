@@ -30,6 +30,31 @@ export async function GET(request:Request){
   const a=await auth(cfg);if('error'in a)return a.error;
   const params=new URL(request.url).searchParams;
   const resource=params.get('resource');
+  if(resource==='readiness'){
+   const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
+   const selected=await a.client.from('delivery_runs').select('id,label').eq('id',run).maybeSingle();
+   if(selected.error)return response({status:'unavailable'},503);
+   if(!selected.data)return response({status:'not_found'},404);
+   const assigned=await a.client.from('delivery_assignments').select('order_id').eq('run_id',run).order('order_id').limit(101);
+   if(assigned.error||!assigned.data)return response({status:'unavailable'},503);
+   if(assigned.data.length>100)return response({status:'readiness_limit'},409);
+   const ids=assigned.data.map(row=>row.order_id);
+   const summaries:{id:string;order_id:string;line_count:number;covered_lines:number;dispatched_lines:number;preparation_status:string}[]=[];
+   // Keep each bounded query below the Data API 1000-row limit. No totals mix pack units.
+   for(let offset=0;offset<ids.length;offset+=10){
+    const batch=ids.slice(offset,offset+10);
+    const lines=await a.client.from('delivery_preparation_lines').select('order_id,packaging_id,ordered_quantity,reserved_quantity,dispatched_quantity,remaining_to_dispatch,remaining_to_reserve').eq('run_id',run).in('order_id',batch).order('order_id').order('packaging_id').limit(501);
+    if(lines.error||!lines.data||lines.data.length>500)return response({status:'unavailable'},503);
+    for(const id of batch){
+     const items=lines.data.filter(row=>row.order_id===id);
+     if(!items.length||items.length>50||items.some(row=>![row.ordered_quantity,row.reserved_quantity,row.dispatched_quantity,row.remaining_to_dispatch,row.remaining_to_reserve].every(n=>Number.isSafeInteger(n)&&n>=0)||row.ordered_quantity<1||row.ordered_quantity-row.dispatched_quantity!==row.remaining_to_dispatch||row.remaining_to_dispatch-row.reserved_quantity!==row.remaining_to_reserve))return response({status:'unavailable'},503);
+     const covered=items.filter(row=>row.remaining_to_reserve===0).length;
+     const dispatched=items.filter(row=>row.remaining_to_dispatch===0).length;
+     summaries.push({id,order_id:id,line_count:items.length,covered_lines:covered,dispatched_lines:dispatched,preparation_status:dispatched===items.length?'Sortie complète':covered===items.length?'Couverture complète':'À préparer'});
+    }
+   }
+   return response({actor_id:a.user.id,run:selected.data,readiness:summaries,indicative:true},200);
+  }
   if(resource==='preparation'){
    const run=params.get('run'),order=params.get('order');
    if(!isId(run)||!isId(order))return response({status:'invalid'},400);
