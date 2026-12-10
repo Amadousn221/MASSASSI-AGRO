@@ -19,3 +19,6 @@ CI 48528362704/job 149088967782 SUCCESS : DEV07 RECEIPTS PASS, DEV07 PROCUREMENT
 
 ## Stock physique limité — candidat
 Migration de réception validée intégrée au commit 329ca919. Nouveau SQL candidat stock_losses, projection stock_lot_balances (reçu accepté - pertes), perte immuable et motivée, concurrence par séquence, idempotence, coût exclu projection, droits Ops MFA. API stock-lots et stock-loss sous flag local. Tests sur vrais rôles : rejet total, calcul, pertes simultanées, rejeu, quantité excessive, motif manquant, mutation et accès interdits. Pas de réservation/sortie, pas de calcul de disponibilité ; ne pas exploiter commercialement avant extension et validation. CI à confirmer. Aucun changement interface publique.
+
+## Stock physique limité validé
+CI 48529270395/job 149092110417 SUCCESS : projection received-lots, pertes et stock physique, concurrence, idempotence et droits ; régressions précédentes et advisors PASS. CI 48529270269 et 48529270359 SUCCESS. Migration CLI supabase/migrations/20261210105111_stock_losses.sql intégrée, contenu identique au brouillon par comparaison SHA blob. Nouvelle CI post-intégration requise. Réservations, sorties, confirmation et interface restent hors périmètre validé.

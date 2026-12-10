@@ -62,27 +62,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210104554_purchase_receipts.sql
           cmp docs/drafts/DEV-07-receipts.sql supabase/migrations/20261210104554_purchase_receipts.sql
-      - name: Generate DEV-07 stock loss migration candidate
+      - name: Require committed DEV-07 stock loss migration
         if: github.ref_name == 'dev-07-procurement'
         run: |
-          supabase migration new --help
-          supabase migration new stock_losses
-          migration=$(find supabase/migrations -name '*_stock_losses.sql')
-          test -n "$migration"
-          cp docs/drafts/DEV-07-stock-losses.sql "$migration"
-          mkdir -p "$RUNNER_TEMP/massassi-dev07-stock"
-          cp "$migration" "$RUNNER_TEMP/massassi-dev07-stock/"
-          echo "MIGRATION_FILE=$migration"
-          echo DEV07_STOCK_EXPORT_BEGIN
-          base64 -w 120 "$migration"
-          echo DEV07_STOCK_EXPORT_END
-      - name: Save DEV-07 stock migration candidate
-        if: github.ref_name == 'dev-07-procurement'
-        uses: actions/upload-artifact@v4
-        with:
-          name: massassi-dev07-stock
-          path: ${{ runner.temp }}/massassi-dev07-stock/
-          if-no-files-found: error
+          test -f supabase/migrations/20261210105111_stock_losses.sql
+          cmp docs/drafts/DEV-07-stock-losses.sql supabase/migrations/20261210105111_stock_losses.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci

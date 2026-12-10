@@ -349,3 +349,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Stock physique candidat
 - [x] Implémenter candidat SQL pertes et projection physique reçus moins pertes, API et tests concurrence/rôles ; aucun mouvement réel.
 - [ ] Recette de la projection reçus et du stock candidat ; intégrer migration CLI seulement après PASS. Confirmation client, réservation et sortie atomiques restent à développer.
+
+### DEV-07 — Stock physique validé
+- [x] CI 48529270395, 48529270269, 48529270359 SUCCESS : projection lots, pertes, solde physique et concurrence.
+- [x] Migration CLI stock intégrée et vérifiée.
+- [ ] Confirmation des commandes avec accord client et réservation atomique ; CI post-intégration.

@@ -54,3 +54,5 @@ DEV-07 : projection candidate interne received-lots (réceptions acceptées, pas
 Achats enregistrés/réceptions : CI 48528362704 SUCCESS, migration CLI intégrée. Projection received-lots candidate. Pas de modification du contrat public ni de promesse de stock.
 
 Stock physique candidat DEV-07 : vue interne des reçus acceptés moins pertes enregistrées, aucune disponibilité commerciale, aucun changement aux API publiques.
+
+Stock physique (réceptions acceptées moins pertes) validé CI 48529270395 ; migration intégrée. Aucune disponibilité commerciale ni réservation active, contrat public inchangé.
