@@ -304,3 +304,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] DEV-05 recette catalogue connectée et socle format corrigé/CI 48518420476 verte ; réserves documentées. Autres CI post-format encore en cours à la reprise.
 - [ ] Valider migration candidate demandes non engageantes, API locale et tests isolation/idempotence/concurrence/prix. Aucun panier ni commande ferme activés.
 - [ ] Intégrer migration vérifiée, réutiliser panier Ambaz, historique et recette navigateur ; arbitrer confirmation, annulation, notification, frais et conditions métier avant mise en service.
+
+### DEV-06 — Intégration SQL
+- [x] CI 48518964929 SUCCESS : SQL, API, concurrence, isolation, repricing et révocation.
+- [x] Intégrer migration CLI vérifiée. CI post-intégration et panier/historique à tester.

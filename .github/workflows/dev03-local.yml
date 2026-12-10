@@ -47,27 +47,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210092130_catalogue_packaging_prices.sql
           cmp docs/drafts/DEV-05-catalogue.sql supabase/migrations/20261210092130_catalogue_packaging_prices.sql
-      - name: Generate DEV-06 migration candidate
+      - name: Require committed DEV-06 migration
         if: github.ref_name == 'dev-06-requests'
         run: |
-          supabase migration new --help
-          supabase migration new order_requests
-          migration=$(find supabase/migrations -name '*_order_requests.sql')
-          test -n "$migration"
-          cp docs/drafts/DEV-06-order-requests.sql "$migration"
-          mkdir -p "$RUNNER_TEMP/massassi-dev06-generated"
-          cp "$migration" "$RUNNER_TEMP/massassi-dev06-generated/"
-          echo "MIGRATION_FILE=$migration"
-          echo DEV06_MIGRATION_EXPORT_BEGIN
-          base64 -w 120 "$migration"
-          echo DEV06_MIGRATION_EXPORT_END
-      - name: Save DEV-06 migration candidate
-        if: github.ref_name == 'dev-06-requests'
-        uses: actions/upload-artifact@v4
-        with:
-          name: massassi-dev06-migration
-          path: ${{ runner.temp }}/massassi-dev06-generated/
-          if-no-files-found: error
+          test -f supabase/migrations/20261210095210_order_requests.sql
+          cmp docs/drafts/DEV-06-order-requests.sql supabase/migrations/20261210095210_order_requests.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
