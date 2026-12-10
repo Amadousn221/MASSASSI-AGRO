@@ -537,3 +537,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-10C — Test de sauvegarde/restauration candidat
 - [x] Script CI jetable : sauvegarde logique PostgreSQL format custom, restauration dans base distincte sur instance locale, empreintes des tables public/private, contrôles propriétaires/ACL/RLS/politiques/fonctions, nombre utilisateurs et invariants financiers ; aucun dump publié. Source intacte, cible supprimée. CI à confirmer.
 - [ ] Compatibilité de restauration extensions Supabase, résultat effectif, scénario migration sur base peuplée (distinct de restauration), RPO/RTO et environnement réel. Aucun GO pilote.
+
+### DEV-10C — Résultats et correctif restauration
+- [x] e523647 : trois CI SUCCESS, DEV10 PROJECTION SECURITY PASS, tests CSV et PWA PASS. 6c4e83f : Ambaz SUCCESS, mesure catalogue de démonstration 390px sous réseau limité : 556008 octets, TTFB 5ms, DOM 587ms, load 2951ms, LCP observé 3376ms, somme de shifts 0.7683348 (pas CLS officiel). DEV01 format FAIL, DB restauration FAIL propriétaire auth supabase_admin.
+- [x] Correctif candidat : format racine, restauration via rôle système préexistant vérifié sur socket du conteneur jetable (aucun grant, aucune modification des rôles/auth, pas de secret cloud) ; échec si non disponible. Trace des cinq shifts majeurs sans texte utilisateur. CI à rejouer.
+- [ ] Restauration effective, optimisation ciblée des shifts, migration base peuplée, tests physiques et GO distinct.
