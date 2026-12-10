@@ -285,3 +285,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - DEV-04 : GO pour poursuite après CI publique 48511566481 et socle/Auth verts ; dernière CI durcissement 48513047323 (build, cache lanceur et smoke PASS, reste en attente lors de la reprise), réserves visuelles, contact, licence et Windows. Pas de GO production.
 - Implémenter brouillon SQL conditionnements, prix datés XOF, visibilité en cascade RLS et API réelle en lecture seule ; recette jetable via CLI. À valider avant intégration définitive de la migration.
 - Catalogue Ambaz encore démonstration : remplacer ses trois endpoints et la fiche après validation de la source de données, sans valeur fictive ni fallback silencieux en mode connecté. Aucun DEV-06 avant GO.
+
+### DEV-05 — Recette SQL initiale
+- [x] CI 48513649986 : SQL/RLS, prix datés, API catalogue Supabase et régression Auth PASS.
+- [x] Intégrer migration générée par CLI, verrouiller sa présence dans CI.
+- [ ] Corriger format du script DEV-05 (socle 48513649990), connecter UI et valider CI complète.
