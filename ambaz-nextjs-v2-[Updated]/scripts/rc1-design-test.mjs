@@ -40,7 +40,7 @@ try{
   assert.equal(await reassurance.locator('.gf-item').count(),3);
   assert.ok(await hero.evaluate(el=>el.nextElementSibling?.classList.contains('gf-section')));
   assert.ok(await reassurance.evaluate(el=>el.nextElementSibling?.classList.contains('massassi-intro')));
-  await page.getByRole('heading',{name:'Simplifier vos achats de produits agricoles.'}).waitFor({state:'visible'});
+  await page.getByRole('heading',{name:'Un maillon clé de la chaîne d’approvisionnement.'}).waitFor({state:'visible'});
   await page.getByRole('button',{name:'Comment fonctionnent les livraisons groupées ?'}).waitFor({state:'visible'});
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
