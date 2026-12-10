@@ -12,6 +12,18 @@
     "type": "link"
   },
   {
+    "id": "nav-about",
+    "label": "À propos",
+    "href": "/grocery/about",
+    "type": "link"
+  },
+  {
+    "id": "nav-contact",
+    "label": "Contact",
+    "href": "/grocery/contact",
+    "type": "link"
+  },
+  {
     "id": "nav-cart",
     "label": "Panier",
     "href": "/cart",

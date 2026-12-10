@@ -28,15 +28,15 @@ export function GroceryFullBanner() {
 
           <div className="gfb-content">
             <h2 className="gfb-title">
-              Your Favorite Groceries
+              Regrouper les besoins,
               <br />
-              in One Place
+              organiser les livraisons
             </h2>
             <p className="gfb-description">
-              Grocery shopping made simple with fresh produce, pantry staples, and fast delivery right to your door.
+              Découvrez le fonctionnement envisagé pour rapprocher les demandes des commerçants et préparer des tournées communes.
             </p>
-            <Link href="/grocery/shop" className="gfb-btn">
-              Shop Now
+            <Link href="/grocery/about#fonctionnement" className="gfb-btn">
+              Comprendre le fonctionnement
               <IconArrowRight size={16} />
             </Link>
           </div>

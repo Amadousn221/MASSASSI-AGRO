@@ -169,7 +169,7 @@ export function Footer() {
 
           <FooterColumn id="quick" title={professional ? 'Navigation' : 'Quick Links'} expanded={!!openCols.quick} onToggle={() => toggleCol('quick')} isPizza={isPizza}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {(professional ? [{ label: 'Accueil', href: '/home/grocery-shop' }, { label: 'Catalogue', href: '/grocery/shop' }] : FOOTER_LINKS.quickLinks).map((link) => (
+              {(professional ? [{ label: 'Accueil', href: '/home/grocery-shop' }, { label: 'Catalogue', href: '/grocery/shop' }, { label: 'À propos', href: '/grocery/about' }, { label: 'Contact', href: '/grocery/contact' }] : FOOTER_LINKS.quickLinks).map((link) => (
                 <Link key={link.label} href={link.href} style={{ fontSize: '15px', color: fc.text, textDecoration: 'none', transition: 'color 200ms ease' }}
                   onMouseEnter={(e) => { e.currentTarget.style.color = fc.linkHover; }}
                   onMouseLeave={(e) => { e.currentTarget.style.color = fc.text; }}

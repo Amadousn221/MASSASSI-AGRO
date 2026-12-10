@@ -6,6 +6,9 @@ const GroceryHero = dynamic(() => import('@/features/grocery-shop/components/Gro
 const GroceryCategories = dynamic(() => import('@/features/grocery-shop/components/GroceryCategories').then((m) => ({ default: m.GroceryCategories })));
 const GroceryFeatures = dynamic(() => import('@/features/grocery-shop/components/GroceryFeatures').then((m) => ({ default: m.GroceryFeatures })));
 
+const GroceryFullBanner = dynamic(() => import('@/features/grocery-shop/components/GroceryFullBanner').then((m) => ({ default: m.GroceryFullBanner })));
+const GroceryShopFAQ = dynamic(() => import('@/features/grocery-shop/components/GroceryShopFAQ').then((m) => ({ default: m.GroceryShopFAQ })));
+
 export const metadata: Metadata = {
   title: 'Approvisionnement professionnel',
   description: 'Aperçu de la plateforme de distribution agricole pour les professionnels.',
@@ -19,6 +22,8 @@ export default function GroceryShopPage() {
         <GroceryHero />
         <GroceryCategories />
         <GroceryFeatures />
+        <GroceryFullBanner />
+        <GroceryShopFAQ />
 
         <style>{`
           /* Spacing reduced for the professional storefront. */

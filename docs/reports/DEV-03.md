@@ -23,3 +23,6 @@ CI 48507410322/job 149016701837 SUCCESS : STAFF01 AAL1/anon refusés, STAFF02 AA
 
 ## Connexion personnel — implémentation locale
 Ajout d'une route staff/session et d'un mode du formulaire Ambaz /login?espace=personnel, réutilisation des styles/inputs existants. Le challenge TOTP exige un facteur préalablement vérifié, profil actif, et contrôle RLS AAL2 du rôle. Aucun secret d'enrôlement affiché ; pas d'enrôlement ni récupération UI, aucun écran de gestion. Nouveau test Chromium STAFF05 sur compte synthétique déjà enrôlé, contrôle refus AAL1, connexion AAL2, séparation des rôles, reload et logout. Résultat à confirmer ; le test attend une nouvelle fenêtre TOTP dans la CI. Aucun déploiement, aucun changement de base distante.
+
+## GO PO — DEV-04
+CI 48510391881, job 149026838703 : SUCCESS sur 366eb52, y compris parcours Chromium personnel. Le PO valide la poursuite vers DEV-04. DEV-03 validé pour développement local avec réserves : enrôlement/récupération MFA, expiration naturelle, Windows et production non validés. Aucune opération métier staff ouverte. Pas de déploiement.

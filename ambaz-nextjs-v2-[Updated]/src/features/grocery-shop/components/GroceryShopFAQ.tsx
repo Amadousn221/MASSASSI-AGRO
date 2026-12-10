@@ -64,22 +64,10 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
 }
 
 const FAQ_ITEMS = [
-  {
-    question: 'How fresh are your groceries?',
-    answer: 'All produce, dairy, and meat are sourced daily from local farms and trusted suppliers. Perishables are refrigerated the entire journey and picked the morning of your delivery so they arrive at peak freshness.',
-  },
-  {
-    question: 'What are your delivery areas and times?',
-    answer: 'We currently deliver across the metro area seven days a week, from 8:00 AM to 10:00 PM. Choose a one-hour slot at checkout, and our team will bring your order straight to your door.',
-  },
-  {
-    question: 'What happens if an item is out of stock?',
-    answer: 'If something on your list is unavailable, our shoppers will select the closest equivalent at the same or lower price. You can also opt out of substitutions in your cart settings and we will simply refund the missing item.',
-  },
-  {
-    question: 'What is your return and refund policy?',
-    answer: '1. If any item arrives damaged, expired, or not as described, contact us within 24 hours and we will issue a full refund or free replacement — no need to return the product.\n\n2. For non-perishable goods, unopened items can be returned within 7 days of delivery for a full refund.',
-  },
+  { question: 'À qui s’adresse MASSASSI-AGRO ?', answer: 'Aux grands acheteurs, grossistes, revendeurs et détaillants qui souhaitent organiser leur approvisionnement agricole.' },
+  { question: 'Comment fonctionnent les livraisons groupées ?', answer: 'Le modèle prévoit de réunir plusieurs demandes d’une même zone pour organiser une tournée commune. Les secteurs et jours du pilote restent à confirmer.' },
+  { question: 'Les prix et les quantités sont-ils confirmés ?', answer: 'Non. Le catalogue actuel est un aperçu. Les tarifs, unités, disponibilités et conditions seront confirmés avant tout engagement.' },
+  { question: 'Puis-je commander maintenant ?', answer: 'La plateforme est en développement. Les commandes et les paiements ne sont pas encore ouverts. Les comptes professionnels sont actuellement réservés aux tests et aux invitations.' },
 ];
 
 export function GroceryShopFAQ() {
@@ -88,7 +76,7 @@ export function GroceryShopFAQ() {
       <div className="container-main" style={{ padding: '80px 0' }}>
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <h2 style={{ fontSize: '28px', fontWeight: 600, color: '#222', marginBottom: '8px' }}>F.A.Q.</h2>
-          <p style={{ fontSize: '14px', color: '#888' }}>Explore additional details in our FAQ section</p>
+          <p style={{ fontSize: '14px', color: '#888' }}>Vos questions sur le futur service professionnel</p>
         </div>
 
         <div className="gsf-grid">
@@ -98,7 +86,7 @@ export function GroceryShopFAQ() {
           <div className="gsf-image-col">
             <Image
               src="/grocery-shop/faq/faq1.webp"
-              alt="FAQ section"
+              alt="Illustration du catalogue agricole"
               fill
               style={{ objectFit: 'cover', objectPosition: 'center' }}
               sizes="(min-width: 992px) 50vw, 100vw"

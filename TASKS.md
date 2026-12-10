@@ -3,8 +3,8 @@ Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
 - État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-03 ; GO PO 2026-12-10. Branche de travail : dev-03-local. Prototype indépendant dev-02-minimal archivé, non fusionné.
-- Lots validés : 2/12 (DEV-01 et DEV-02, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
+- Lot actif : DEV-04 ; GO PO 2026-12-10. Branche de travail : dev-04-public. Prototype indépendant dev-02-minimal archivé, non fusionné.
+- Lots validés : 3/12 (DEV-01, DEV-02 et DEV-03, réserves documentées). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
 - Gouvernance : CLAUDE.md et ce registre initialisés.
 - Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
 - Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
@@ -18,8 +18,8 @@ Une case cochée représente un résultat vérifié, pas une intention. Le PO va
 | DEV-00 | Cadrage MVP et décisions techniques | Aucune | BLOQUÉ |
 | DEV-01 | Socle local et qualité | DEV-00 (GO démarrage PO) | VALIDÉ |
 | DEV-02 | Design system et interfaces de référence | DEV-01 | VALIDÉ |
-| DEV-03 | Données, identité et permissions | DEV-02 | EN COURS |
-| DEV-04 | Site public | DEV-03 | À FAIRE |
+| DEV-03 | Données, identité et permissions | DEV-02 | VALIDÉ |
+| DEV-04 | Site public | DEV-03 | EN COURS |
 | DEV-05 | Catalogue et référentiels | DEV-04 | À FAIRE |
 | DEV-06 | Espace client et commandes | DEV-05 | À FAIRE |
 | DEV-07 | Achats, disponibilité et préparation | DEV-06 | À FAIRE |
@@ -265,3 +265,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Migration staff générée intégrée (7d214ab), CI candidate 48507410322 verte.
 - [x] Mode personnel dans le formulaire Ambaz existant avec challenge TOTP pré-enrôlé ; test STAFF05 ajouté.
 - [ ] Confirmer CI intégrée, documenter enrôlement/récupération contrôlés et limites ; pas de back-office ni de production.
+
+### DEV-04 — GO PO
+- [x] DEV-03 : CI 48510391881 SUCCESS, parcours personnel MFA réel. GO PO pour poursuivre, réserves production, enrôlement/récupération et Windows maintenues.
+- [x] Adapter accueil, à propos, offres, fonctionnement, FAQ, contact et navigation à partir des composants/pages existants Ambaz. Aucun nouveau composant visuel. Envoi contact désactivé, données et visuels provisoires.
+- [ ] Recette responsive/navigation, métadonnées et garde d'indexation, inventaire routes de démo, choix canal contact et validation métier. Aucune publication.

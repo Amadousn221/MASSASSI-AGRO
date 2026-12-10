@@ -1,84 +1,12 @@
-﻿'use client';
-
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { TestimonialSection } from '@/features/home/components/TestimonialSection';
-import { Marquee } from '@/components/shared/Marquee';
-import { GroceryInstagram } from '@/features/grocery-shop/components/GroceryInstagram';
 
 
-function VideoBannerSection() {
-  const [playing, setPlaying] = useState(false);
-
-  return (
-    <div className="gr-ab-vb-outer">
-      <div className="gr-ab-vb-grid">
-        {/* Left — Content */}
-        <div className="gr-ab-vb-content">
-          <div>
-            <h2 className="gr-ab-vb-h2">From farm to your door</h2>
-            <p style={{ fontSize: '17px', color: '#777', lineHeight: 1.7, marginBottom: '34px' }}>
-              See how our team hand-picks fresh produce every morning, packs each order with care, and delivers it to your doorstep — all in under two hours.
-            </p>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-              {[
-                { title: 'Hand-picked daily', desc: 'Our partner farms harvest at sunrise — nothing is more than a day old when it reaches you.' },
-                { title: 'Cold chain, always', desc: 'Dairy, meat, and frozen goods stay in refrigerated transit from warehouse to doorstep.' },
-                { title: 'Two-hour delivery', desc: 'Schedule a one-hour window and we will hit it — or the delivery is on us.' },
-              ].map((item, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '50%', border: '1.5px solid #222', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                  </div>
-                  <div>
-                    <p style={{ fontSize: '18px', fontWeight: 600, color: '#222', marginBottom: '4px' }}>{item.title}</p>
-                    <p style={{ fontSize: '15px', color: '#777', lineHeight: 1.6 }}>{item.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Right — Video */}
-        <div className="gr-ab-vb-video">
-          {!playing ? (
-            <>
-              <Image src="/grocery-shop/video-with-banner/video-with-banner1.webp" alt="Video thumbnail" fill style={{ objectFit: 'cover' }} sizes="50vw" />
-              <button
-                onClick={() => setPlaying(true)}
-                className="about-play-btn"
-                style={{
-                  position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
-                  zIndex: 5, background: '#fff', border: '2px solid #222',
-                  cursor: 'pointer', padding: 0,
-                  width: '8rem', height: '8rem', borderRadius: '50%',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  transition: 'transform 300ms ease, box-shadow 300ms ease',
-                  boxShadow: '0 4px 20px rgba(0,0,0,0.1)',
-                  color: '#222',
-                }}
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="36" height="36">
-                  <path d="M12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22ZM12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20ZM10.6219 8.41459L15.5008 11.6672C15.6846 11.7897 15.7343 12.0381 15.6117 12.2219C15.5824 12.2658 15.5447 12.3035 15.5008 12.3328L10.6219 15.5854C10.4381 15.708 10.1897 15.6583 10.0672 15.4745C10.0234 15.4088 10 15.3316 10 15.2526V8.74741C10 8.52649 10.1791 8.34741 10.4 8.34741C10.479 8.34741 10.5562 8.37078 10.6219 8.41459Z" />
-                </svg>
-              </button>
-            </>
-          ) : (
-            <iframe
-              src="https://www.youtube.com/embed/a2zZzAr1e_c?autoplay=1&rel=0"
-              title="Video"
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              style={{ width: '100%', height: '100%', border: 'none' }}
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
+export const metadata = {
+  title: 'À propos et fonctionnement',
+  description: 'MASSASSI-AGRO, projet de distribution agricole B2B à Dakar : grands acheteurs, grossistes et détaillants.',
+  robots: { index: false, follow: false },
+};
 
 export default function GroceryAboutPage() {
   return (
@@ -89,11 +17,11 @@ export default function GroceryAboutPage() {
       <div className="gr-ab-page-header">
         <div className="container-main">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '14px', marginBottom: '16px' }}>
-            <Link href="/home/grocery-shop" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Home</Link>
+            <Link href="/home/grocery-shop" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Accueil</Link>
             <span style={{ color: '#bbb' }}>/</span>
-            <span style={{ color: '#222' }}>About us</span>
+            <span style={{ color: '#222' }}>À propos</span>
           </div>
-          <h1 className="gr-ab-h1">About us</h1>
+          <h1 className="gr-ab-h1">À propos</h1>
         </div>
       </div>
 
@@ -105,7 +33,7 @@ export default function GroceryAboutPage() {
           {/* Left — Image with rotating badge */}
           <div style={{ position: 'relative' }}>
             <div className="gr-ab-hero-img">
-              <Image src="/grocery-shop/img-with-text/img-with-text1.webp" alt="About our grocery" fill style={{ objectFit: 'cover', objectPosition: 'center' }} sizes="50vw" />
+              <Image src="/grocery-shop/img-with-text/img-with-text1.webp" alt="Illustration de la distribution agricole" fill style={{ objectFit: 'cover', objectPosition: 'center' }} sizes="50vw" />
             </div>
             <div className="gr-ab-hero-badge">
               <svg viewBox="0 0 100 100" width="140" height="140" style={{ animation: 'aboutRotateText 10s linear infinite' }}>
@@ -113,7 +41,7 @@ export default function GroceryAboutPage() {
                   <path id="grAboutCirclePath" d="M 50,50 m -40,0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" />
                 </defs>
                 <text fontSize="9" fontWeight="600" fill="#222" letterSpacing="5.5">
-                  <textPath href="#grAboutCirclePath">Fresh DailyOrganicLocal</textPath>
+                  <textPath href="#grAboutCirclePath">MASSASSI AGRO B2B · </textPath>
                 </text>
               </svg>
               <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', color: '#222' }}>
@@ -126,12 +54,12 @@ export default function GroceryAboutPage() {
 
           {/* Right — Text content */}
           <div className="gr-ab-hero-text">
-            <h2 className="gr-ab-hero-h2">Fresh Groceries, Delivered Daily</h2>
+            <h2 className="gr-ab-hero-h2">Un approvisionnement pensé pour les professionnels</h2>
             <p style={{ fontSize: '17px', color: '#666', lineHeight: 1.8, marginBottom: '32px' }}>
-              We partner with local farms and trusted suppliers to bring you the freshest produce, dairy, meat, and pantry staples — harvested in the morning, at your door by afternoon.
+              MASSASSI-AGRO développe une solution de distribution de produits agricoles pour les professionnels à Dakar. Notre objectif : centraliser les besoins, organiser les achats auprès des fournisseurs et préparer des livraisons adaptées aux activités des commerçants. Le service est en préparation ; les conditions commerciales seront confirmées avant toute commande.
             </p>
             <Link href="/grocery/shop" className="gr-ab-hero-cta">
-              Shop Now
+              Découvrir le catalogue
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" /></svg>
             </Link>
           </div>
@@ -141,13 +69,13 @@ export default function GroceryAboutPage() {
       {/* ══════════════════════════════════
           3. MULTICOLUMN — 3 Feature Cards
          ══════════════════════════════════ */}
-      <div className="container-main gr-ab-multi-section">
-        <h2 className="gr-ab-multi-h2">What we stand for</h2>
+      <div id="offres" className="container-main gr-ab-multi-section">
+        <h2 className="gr-ab-multi-h2">Une offre pour chaque professionnel</h2>
         <div className="gr-ab-multi-grid">
           {[
-            { img: '/grocery-shop/multicolumn/multicolumn1.webp', title: 'Farm Fresh', desc: 'Produce harvested the morning of delivery — nothing sits on a warehouse shelf for days before it reaches your kitchen.' },
-            { img: '/grocery-shop/multicolumn/multicolumn2.webp', title: 'Locally Sourced', desc: 'We work directly with regional farms and artisans so your grocery dollars support the growers in your community.' },
-            { img: '/grocery-shop/multicolumn/multicolumn3.webp', title: 'Always Organic', desc: 'Certified organic options across every aisle — from leafy greens to dairy to pantry staples, with no hidden additives.' },
+            { img: '/grocery-shop/multicolumn/multicolumn1.webp', title: 'Grands acheteurs', desc: 'Préparer les besoins en volumes importants et convenir des quantités, du conditionnement et du calendrier selon les disponibilités.' },
+            { img: '/grocery-shop/multicolumn/multicolumn2.webp', title: 'Grossistes', desc: 'Organiser le réapprovisionnement de votre activité et confirmer les conditions de chaque demande avant engagement.' },
+            { img: '/grocery-shop/multicolumn/multicolumn3.webp', title: 'Revendeurs et détaillants', desc: 'Regrouper les besoins de plusieurs commerçants par secteur pour préparer une tournée de livraison commune.' },
           ].map((card) => (
             <div key={card.title} style={{ textAlign: 'center' }}>
               <div style={{ position: 'relative', width: '100%', aspectRatio: '1 / 1', overflow: 'hidden', marginBottom: '20px', backgroundColor: '#f5f5f5' }}>
@@ -160,32 +88,38 @@ export default function GroceryAboutPage() {
         </div>
       </div>
 
-      {/* ══════════════════════════════════
-          4. VIDEO BANNER — Text + Video
-         ══════════════════════════════════ */}
-      <VideoBannerSection />
-
-      {/* ══════════════════════════════════
-          5. TESTIMONIALS
-         ══════════════════════════════════ */}
-      <div className="about-testimonial-wrap">
-        <TestimonialSection />
-      </div>
-
-      {/* ══════════════════════════════════
-          6. MARQUEE
-         ══════════════════════════════════ */}
-      <div className="about-marquee-wrap">
-        <Marquee text="Welcome to store" />
-      </div>
-
-      <div style={{ height: '80px', backgroundColor: '#fff' }} />
-
-      {/* ══════════════════════════════════
-          7. GALLERY
-         ══════════════════════════════════ */}
-      <div className="about-gallery-wrap" style={{ marginBottom: '80px' }}>
-        <GroceryInstagram />
+      {/* Existing Ambaz text-and-media section, adapted to the proposed process. */}
+      <div id="fonctionnement" className="gr-ab-vb-outer">
+        <div className="gr-ab-vb-grid">
+          <div className="gr-ab-vb-content">
+            <div>
+              <h2 className="gr-ab-vb-h2">Comment fonctionneront les commandes groupées ?</h2>
+              <p style={{ fontSize: '17px', color: '#777', lineHeight: 1.7, marginBottom: '34px' }}>
+                Le principe : rapprocher les demandes des commerçants d’une même zone pour organiser l’approvisionnement et la livraison. Les zones, jours et conditions du pilote restent à confirmer.
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                {[
+                  { title: '1. Exprimer les besoins', desc: 'Consulter les familles de produits et préparer les quantités souhaitées.' },
+                  { title: '2. Confirmer les conditions', desc: 'Vérifier les disponibilités, les tarifs, les conditionnements et le créneau avant engagement.' },
+                  { title: '3. Regrouper et livrer', desc: 'Préparer une tournée commune par zone, tout en conservant une référence distincte pour chaque commande.' },
+                ].map(item => (
+                  <div key={item.title} style={{ display: 'flex', alignItems: 'flex-start', gap: '14px' }}>
+                    <div style={{ width: '32px', height: '32px', borderRadius: '50%', border: '1.5px solid #222', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                    </div>
+                    <div>
+                      <p style={{ fontSize: '18px', fontWeight: 600, color: '#222', marginBottom: '4px' }}>{item.title}</p>
+                      <p style={{ fontSize: '15px', color: '#777', lineHeight: 1.6 }}>{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="gr-ab-vb-video">
+            <Image src="/grocery-shop/video-with-banner/video-with-banner1.webp" alt="Illustration du parcours d’approvisionnement" fill style={{ objectFit: 'cover' }} sizes="50vw" />
+          </div>
+        </div>
       </div>
 
       <style>{`
