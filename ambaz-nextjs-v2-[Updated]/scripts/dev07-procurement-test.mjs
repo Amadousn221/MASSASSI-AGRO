@@ -514,7 +514,18 @@ try{
      assert.equal(await page.getByRole('table',{name:'Données logistiques'}).locator('tbody tr').count(),2);
      await page.getByRole('button',{name:'Retour aux commandes',exact:true}).click();
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+     await page.getByRole('button',{name:'Synthèse de préparation',exact:true}).click();
+     await page.getByRole('button',{name:'Enregistrer le départ',exact:true}).click();
+     await page.getByLabel('Motif du départ',{exact:true}).fill('Fixture départ UI');
+     await page.getByRole('checkbox',{name:'Je confirme le départ physique des marchandises de ce manifeste.'}).check();
+     await page.getByRole('button',{name:'Confirmer le départ',exact:true}).click();
+     await page.getByText('Tournée partie : affectations verrouillées.',{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Retour aux commandes',exact:true}).click();
+     await page.getByRole('table',{name:'Données logistiques'}).getByText(remaining.data.id,{exact:true}).waitFor();
+     assert.equal(await page.getByRole('button',{name:'Modifier l’affectation',exact:true}).count(),0);
+     assert.equal(await page.getByRole('button',{name:'Affecter une commande',exact:true}).count(),0);
      await context.close();
+     console.log('DEV08 DEPARTURE UI PASS — explicit physical confirmation, state and frozen assignments, mobile');
      console.log('DEV08 ASSIGNMENT UI PASS — withdraw, restore, change history, mobile');
    }finally{await logisticsBrowser.close()}
    assert.deepEqual(await stock(),beforeStock);
@@ -557,6 +568,21 @@ try{
    const manifests=await readLogistics(ops,'departure',winnerRun);assert.equal(manifests.status,200);
    assert.equal(manifests.body.departure.id,departureId);assert.equal(manifests.body.departure.manifest.length,1);assert.equal(manifests.body.departure.manifest[0].dispatched_quantity,2);
    assert.equal((await readLogistics(ops,'run')).body.runs.find(row=>row.id===winnerRun).status,'partie');
+   // A fresh confirmed order has never been assigned or dispatched.
+   const unpreparedRequest=await customer.client.from('order_requests').insert({customer_id:company,request_key:randomUUID(),request_items:[{packaging_id:pkg,quantity:1,expected_amount_xof:current.data.amount_xof}]}).select('id').single();
+   assert.ok(!unpreparedRequest.error);
+   const unpreparedOffer=(await confirm(ops,{...proposal,order_request_id:unpreparedRequest.data.id,request_key:randomUUID(),expires_at:new Date(Date.now()+3600000).toISOString()},201)).body.offer;
+   const unpreparedOrder=(await confirm(customer,{resource:'accept',offer_id:unpreparedOffer.id,request_key:randomUUID()},201)).body.order;
+   const initialFrozen=await writeLogistics(ops,{resource:'assignment',run_id:winnerRun,order_id:unpreparedOrder.id,request_key:randomUUID()});
+   assert.equal(initialFrozen.status,409);
+   const unpreparedAssignment=await writeLogistics(ops,{resource:'assignment',run_id:wrongRun,order_id:unpreparedOrder.id,request_key:randomUUID()});
+   assert.equal(unpreparedAssignment.status,201);
+   const incompleteDeparture={resource:'departure',run_id:wrongRun,expected_assignments:[{order_id:unpreparedOrder.id,revision:0}],reason:'Fixture sortie incomplète',request_key:randomUUID()};
+   assert.equal((await writeLogistics(ops,incompleteDeparture)).status,409);
+   const destinationFrozen=await writeLogistics(ops,{resource:'assignment-change',order_id:unpreparedOrder.id,from_run_id:wrongRun,to_run_id:winnerRun,prior_seq:0,reason:'Fixture destination partie',request_key:randomUUID()});
+   assert.equal(destinationFrozen.status,409);
+   const wrongState=await readLogistics(ops,'assignment',wrongRun);assert.equal(wrongState.body.assignments[0].order_id,unpreparedOrder.id);
+   assert.equal((await readLogistics(ops,'departure',wrongRun)).status,404);
    const runState=await readLogistics(ops,'assignment',winnerRun);assert.equal(runState.body.run.status,'partie');assert.deepEqual(runState.body.order_options,[]);
    const removeDeparture=await ops.client.from('delivery_departures').delete().eq('id',departureId);assert.ok(removeDeparture.error);
    for(const user of [finance,admin,customer]){assert.equal((await readLogistics(user,'departure',winnerRun)).status,403);const hidden=await user.client.from('delivery_departures').select('*');assert.ok(!hidden.error);assert.deepEqual(hidden.data,[]);}
