@@ -60,13 +60,47 @@ const slides = [
   },
 ];
 
-export function NutritionHero() {
+const professionalSlides = [
+  {
+    id: 1,
+    eyebrow: 'MASSASSI-AGRO',
+    titleLinesA: ['Des produits frais'],
+    titleLinesB: ['de', 'qualité'],
+    subtitle: 'Pour vos achats professionnels, nous recherchons le bon équilibre entre qualité et prix, avec une sélection adaptée à vos besoins.',
+    cta: 'VOIR LE CATALOGUE',
+    href: '/grocery/shop',
+    image: '/massassi/heroHomeM.jpg',
+  },
+  {
+    id: 2,
+    eyebrow: 'POUR LES PROFESSIONNELS',
+    titleLinesA: ['Chaque activité'],
+    titleLinesB: ['a ses', 'besoins'],
+    subtitle: 'Grands acheteurs, grossistes et détaillants : centralisez vos demandes selon votre activité.',
+    cta: 'DÉCOUVRIR NOS OFFRES',
+    href: '/grocery/about#offres',
+    image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner4.webp',
+  },
+  {
+    id: 3,
+    eyebrow: 'DISTRIBUTION ORGANISÉE',
+    titleLinesA: ['Des commandes'],
+    titleLinesB: ['à', 'regrouper'],
+    subtitle: 'Le regroupement par secteur est en préparation. Découvrez notre fonctionnement.',
+    cta: 'COMMENT ÇA MARCHE',
+    href: '/grocery/about#fonctionnement',
+    image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner5.webp',
+  },
+];
+
+export function NutritionHero({ professional = false }: { professional?: boolean } = {}) {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [animKey, setAnimKey] = useState(0);
+  const displayedSlides = professional ? professionalSlides : slides;
 
   return (
-    <section className="nh-hero-section">
+    <section className={professional ? "nh-hero-section massassi-hero-v2" : "nh-hero-section"}>
       <div className="nh-hero-wrap">
         <Swiper
           modules={[EffectFade, Pagination]}
@@ -82,13 +116,13 @@ export function NutritionHero() {
           slidesPerView={1}
           style={{ width: '100%', height: '100%' }}
         >
-          {slides.map((slide, i) => (
+          {displayedSlides.map((slide, i) => (
             <SwiperSlide key={slide.id}>
               <div className="nh-slide">
-                <div className="nh-slide-image">
+                <div className={professional && i === 0 ? 'nh-slide-image massassi-photo' : 'nh-slide-image'}>
                   <Image
                     src={slide.image}
-                    alt={[...slide.titleLinesA, ...slide.titleLinesB].join(' ')}
+                    alt={professional && i === 0 ? 'Commerçante parmi des régimes de bananes' : professional ? '' : [...slide.titleLinesA, ...slide.titleLinesB].join(' ')}
                     fill
                     style={{ objectFit: 'cover', objectPosition: 'center right' }}
                     sizes="100vw"
@@ -123,8 +157,8 @@ export function NutritionHero() {
           ))}
         </Swiper>
 
-        {/* Side arrows */}
-        <button
+        {/* The selected professional hero uses dots and touch gestures without side arrows. */}
+        {!professional && <><button
           type="button"
           aria-label="Previous slide"
           className="nh-arrow nh-arrow-prev"
@@ -139,11 +173,11 @@ export function NutritionHero() {
           onClick={() => swiperInstance?.slideNext()}
         >
           <IconArrowRight size={24} />
-        </button>
+        </button></>}
 
         {/* Dot pagination */}
         <div className="nh-pagination">
-          {slides.map((_, i) => (
+          {displayedSlides.map((_, i) => (
             <button
               key={i}
               aria-label={`Go to slide ${i + 1}`}
@@ -333,7 +367,23 @@ export function NutritionHero() {
         .nh-dot.is-active { border-color: rgb(140, 255, 100); }
         .nh-dot.is-active span { background: rgb(140, 255, 100); transform: scale(0.85); }
 
+        .massassi-hero-v2 .massassi-photo::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          background: linear-gradient(90deg, rgba(0, 0, 0, .56), rgba(0, 0, 0, .08) 72%);
+          pointer-events: none;
+        }
+        .massassi-hero-v2 .nh-title-accent { color: #e0f0de; }
+        .massassi-hero-v2 .nh-cta { background: #206b49; color: #fff; box-shadow: none; }
+        .massassi-hero-v2 .nh-cta:hover { background: #174d36; color: #fff; }
+        .massassi-hero-v2 .nh-dot.is-active { border-color: #206b49; }
+        .massassi-hero-v2 .nh-dot.is-active span { background: #206b49; }
+
         @media (max-width: 749px) {
+          .massassi-hero-v2 .massassi-photo::after { display: none; }
+          .massassi-hero-v2 .nh-title-accent { color: #206b49; }
           .nh-hero-wrap {
             height: calc(clamp(280px, 58vw, 420px) + 280px);
             overflow: visible;

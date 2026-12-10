@@ -63,6 +63,10 @@ try {
   const manifest=await fetch(base+'/manifest.webmanifest');assert.equal(manifest.status,200);const m=await manifest.json();assert.equal(m.display,'standalone');assert.equal(m.start_url,'/home/grocery-shop');
   for(const size of [180,192,512]){const r=await fetch(base+'/pwa-icon/'+size);assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/image\/png/);const b=Buffer.from(await r.arrayBuffer());assert.equal(b.readUInt32BE(16),size);assert.equal(b.readUInt32BE(20),size);}
   const worker=await fetch(base+'/massassi-sw.js');assert.equal(worker.status,200);assert.match(worker.headers.get('cache-control'),/no-store/);
+  for(const path of ['/grocery/design-home-v2','/massassi/heroHomeM.jpg']){
+    const denied=await fetch(base+path,{redirect:'manual'});
+    assert.equal(denied.status,404,path+' must remain unavailable in production build');
+  }
   const robots = await fetch(base + '/robots.txt');
   assert.equal(robots.status, 200);
   assert.match(await robots.text(), /Disallow:\s*\//);

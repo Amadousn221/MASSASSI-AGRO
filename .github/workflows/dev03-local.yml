@@ -1,7 +1,7 @@
 name: DEV-03 local database
 on:
   push:
-    branches: [dev-03-local, dev-04-public, dev-05-catalogue, dev-06-requests, dev-07-procurement, dev-08-preparation, dev-09-finance-preparation, dev-10-pwa]
+    branches: [dev-03-local, dev-04-public, dev-05-catalogue, dev-06-requests, dev-07-procurement, dev-08-preparation, dev-09-finance-preparation, dev-10-pwa, rc1-design-integration]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,87 +43,87 @@ jobs:
           test -f supabase/migrations/20261210084416_staff_access.sql
           cmp docs/drafts/DEV-03-staff-access.sql supabase/migrations/20261210084416_staff_access.sql
       - name: Require committed DEV-05 migration
-        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210092130_catalogue_packaging_prices.sql
           cmp docs/drafts/DEV-05-catalogue.sql supabase/migrations/20261210092130_catalogue_packaging_prices.sql
       - name: Require committed DEV-06 migration
-        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210095210_order_requests.sql
           cmp docs/drafts/DEV-06-order-requests.sql supabase/migrations/20261210095210_order_requests.sql
       - name: Require committed DEV-07 procurement migration
-        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210102813_procurement.sql
           cmp docs/drafts/DEV-07-procurement.sql supabase/migrations/20261210102813_procurement.sql
       - name: Require committed DEV-07 receipts migration
-        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210104554_purchase_receipts.sql
           cmp docs/drafts/DEV-07-receipts.sql supabase/migrations/20261210104554_purchase_receipts.sql
       - name: Require committed DEV-07 stock loss migration
-        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210105111_stock_losses.sql
           cmp docs/drafts/DEV-07-stock-losses.sql supabase/migrations/20261210105111_stock_losses.sql
       - name: Require committed DEV-07 confirmation migration
-        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210113046_order_confirmations.sql
           cmp docs/drafts/DEV-07-order-confirmations.sql supabase/migrations/20261210113046_order_confirmations.sql
       - name: Require committed DEV-07 allocation migration
-        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210113713_stock_allocation.sql
           cmp docs/drafts/DEV-07-stock-allocation.sql supabase/migrations/20261210113713_stock_allocation.sql
       - name: Require committed DEV-08 planning migration
-        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210134946_delivery_planning.sql
           cmp docs/drafts/DEV-08-delivery-planning.sql supabase/migrations/20261210134946_delivery_planning.sql
       - name: Require committed DEV-08 preparation migration
-        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210140403_delivery_preparation.sql
           cmp docs/drafts/DEV-08-delivery-preparation.sql supabase/migrations/20261210140403_delivery_preparation.sql
       - name: Require committed DEV-08 assignment changes migration
-        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210142912_delivery_assignment_changes.sql
           cmp docs/drafts/DEV-08-assignment-changes.sql supabase/migrations/20261210142912_delivery_assignment_changes.sql
       - name: Require committed DEV-08 departure migration
-        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210150219_delivery_departure.sql
           cmp docs/drafts/DEV-08-delivery-departure.sql supabase/migrations/20261210150219_delivery_departure.sql
       - name: Require committed DEV-08 delivery migration
-        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210152056_delivery_ledger.sql
           cmp docs/drafts/DEV-08-delivery-ledger.sql supabase/migrations/20261210152056_delivery_ledger.sql
       - name: Require committed DEV-08 customer tracking migration
-        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         run: |
           test -f supabase/migrations/20261210155626_customer_delivery_tracking.sql
           cmp docs/drafts/DEV-08-customer-tracking.sql supabase/migrations/20261210155626_customer_delivery_tracking.sql
       - name: Require committed DEV-09 finance migration
-        if: (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa')
+        if: (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration'))
         run: |
           test -f supabase/migrations/20261210160950_finance_reconciliation.sql
           cmp docs/drafts/DEV-09A-finance-reconciliation.sql supabase/migrations/20261210160950_finance_reconciliation.sql
       - name: Require committed DEV-09 cost migration
-        if: (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa')
+        if: (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration'))
         run: |
           test -f supabase/migrations/20261210164825_finance_cost_margin.sql
           cmp docs/drafts/DEV-09B-cost-margin.sql supabase/migrations/20261210164825_finance_cost_margin.sql
       - name: Require committed DEV-09 dashboard migration
-        if: (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa')
+        if: (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration'))
         run: |
           test -f supabase/migrations/20261210181835_finance_dashboard.sql
           cmp docs/drafts/DEV-09C-finance-dashboard.sql supabase/migrations/20261210181835_finance_dashboard.sql
       - name: Require committed DEV-09 customer payment migration
-        if: (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa')
+        if: (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration'))
         run: |
           test -f supabase/migrations/20261210184617_customer_payment_balance.sql
           cmp docs/drafts/DEV-09D-customer-payment.sql supabase/migrations/20261210184617_customer_payment_balance.sql
@@ -170,26 +170,26 @@ jobs:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-05 catalogue SQL, read API and browser
-        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev05-catalogue-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-06 non-binding requests and browser
-        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         working-directory: 'ambaz-nextjs-v2-[Updated]'
         run: node scripts/dev06-order-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-07 procurement and explicit staff permissions
-        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa'))
+        if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')))
         env:
-          MASSASSI_CUSTOMER_PAYMENT_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
-          MASSASSI_FINAL_AUDIT: ${{ github.ref_name == 'dev-10-pwa' && '1' || '0' }}
-          MASSASSI_FINANCE_EXPORT_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
-          MASSASSI_DASHBOARD_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
-          MASSASSI_COST_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
-          MASSASSI_FINANCE_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa') && '1' || '0' }}
-          MASSASSI_LOGISTICS_ENABLED: ${{ (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || github.ref_name == 'dev-10-pwa')) && '1' || '0' }}
+          MASSASSI_CUSTOMER_PAYMENT_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')) && '1' || '0' }}
+          MASSASSI_FINAL_AUDIT: ${{ (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration') && '1' || '0' }}
+          MASSASSI_FINANCE_EXPORT_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')) && '1' || '0' }}
+          MASSASSI_DASHBOARD_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')) && '1' || '0' }}
+          MASSASSI_COST_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')) && '1' || '0' }}
+          MASSASSI_FINANCE_ENABLED: ${{ (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')) && '1' || '0' }}
+          MASSASSI_LOGISTICS_ENABLED: ${{ (github.ref_name == 'dev-08-preparation' || (github.ref_name == 'dev-09-finance-preparation' || (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration'))) && '1' || '0' }}
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         working-directory: 'ambaz-nextjs-v2-[Updated]'
         run: node scripts/dev07-procurement-test.mjs "$RUNNER_TEMP/massassi-status.json"
@@ -199,7 +199,7 @@ jobs:
           supabase db advisors --local
           supabase db advisors --local --type security --fail-on error
       - name: Verify synthetic database backup and isolated restore
-        if: github.ref_name == 'dev-10-pwa'
+        if: (github.ref_name == 'dev-10-pwa' || github.ref_name == 'rc1-design-integration')
         run: node scripts/dev10-restore-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Stop disposable stack
         if: always()
