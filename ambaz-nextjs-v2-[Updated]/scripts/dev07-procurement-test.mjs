@@ -772,6 +772,36 @@ try{
     await ctx.close();
    }finally{await browser.close();}
    assert.equal((await readBalance()).remaining_xof,0);
+   if(process.env.MASSASSI_DASHBOARD_ENABLED==='1'){
+     const day=new Date().toISOString().slice(0,10),q='?resource=dashboard&start='+day+'&end='+day;
+     const result=await httpFinance(finance,null,q);assert.equal(result.status,200);const d=result.body.dashboard;
+     assert.equal(d.integrity_ok,true);assert.equal(d.start,day);assert.equal(d.end,day);assert.equal(d.series.length,1);
+     assert.equal(d.flow.receipts_xof,'3500');assert.equal(d.flow.corrections_xof,'300');assert.equal(d.flow.net_xof,'3200');
+     assert.equal(d.economics.unknown_lines,'0');assert.equal(typeof d.cohort.confirmed_xof,'string');assert.equal(d.products.length,1);
+     assert.equal(BigInt(d.cohort.confirmed_xof),BigInt(d.cohort.reconciled_xof)+BigInt(d.cohort.remaining_xof));
+     assert.equal(BigInt(d.economics.delivered_value_xof)-BigInt(d.economics.delivered_cost_xof),BigInt(d.economics.goods_margin_xof));
+     const empty=await httpFinance(finance,null,'?resource=dashboard&start=2000-01-01&end=2000-01-02');assert.equal(empty.status,200);assert.equal(empty.body.dashboard.cohort.confirmed_xof,'0');assert.equal(empty.body.dashboard.products.length,0);
+     assert.equal((await httpFinance(finance,null,'?resource=dashboard&start=2026-02-30&end=2026-03-02')).status,400);
+     assert.equal((await httpFinance(finance,null,'?resource=dashboard&start=2020-01-01&end=2026-01-01')).status,400);
+     for(const user of [ops,admin,customer]){
+       assert.equal((await httpFinance(user,null,q)).status,403);
+       const denied=await user.client.rpc('finance_dashboard',{p_start:day,p_end:day});assert.equal(denied.error?.code,'42501');
+     }
+     const chartBrowser=await financeChromium.launch();try{
+       const ctx=await chartBrowser.newContext({viewport:{width:390,height:844}});
+       await ctx.addCookies([...finance.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
+       const page=await ctx.newPage();await page.goto(origin+'/staff/finance');
+       const dashboard=page.getByRole('region',{name:'Tableau de bord financier'});
+       await dashboard.getByRole('table',{name:'Rentabilité des produits'}).waitFor();
+       await dashboard.getByLabel('Début de période',{exact:true}).fill('2000-01-01');
+       await dashboard.getByLabel('Fin de période',{exact:true}).fill('2000-01-02');
+       await dashboard.getByRole('button',{name:'Appliquer la période',exact:true}).click();
+       await dashboard.getByText('Aucune ligne confirmée dans la période.',{exact:true}).waitFor();
+       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+       await ctx.close();
+     }finally{await chartBrowser.close();}
+     console.log('DEV09 DASHBOARD PASS — exact cohort/flow, period bounds, products, empty data, role isolation and mobile');
+   }
    console.log('DEV09 FINANCE API UI PASS — exact decimal strings, replay, origin, role, mobile receipt');
    const immutable=await finance.client.from('finance_payment_events').delete().eq('id',firstReceipt.data.id);assert.ok(immutable.error);
    assert.deepEqual(await stock(),financialStock);

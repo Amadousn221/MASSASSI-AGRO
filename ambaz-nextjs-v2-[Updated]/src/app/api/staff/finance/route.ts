@@ -20,6 +20,15 @@ export async function GET(request:Request){
  try{
   const a=await auth(cfg);if('error'in a)return a.error;
   const params=new URL(request.url).searchParams;const order=params.get('order');const resource=params.get('resource')??'balances';
+  if(resource==='dashboard'){
+   if(process.env.MASSASSI_DASHBOARD_ENABLED!=='1')return response({status:'unavailable'},503);
+   const start=params.get('start'),end=params.get('end');
+   const valid=(v:string|null):v is string=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v;
+   if(!valid(start)||!valid(end)||start<'2000-01-01'||end>'2100-12-31'||start>end||(Date.parse(end)-Date.parse(start))/86400000>365)return response({status:'invalid'},400);
+   const r=await a.client.rpc('finance_dashboard',{p_start:start,p_end:end});
+   if(r.error||!r.data)return response({status:r.error?.code==='42501'?'forbidden':'unavailable'},r.error?.code==='42501'?403:503);
+   return response({actor_id:a.user.id,dashboard:r.data},200);
+  }
   if(resource==='balances'){
    if(order!==null&&!isId(order))return response({status:'invalid'},400);
    let q=a.client.from('finance_order_balances').select(balances);

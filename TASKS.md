@@ -498,3 +498,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09B — Migration coûts intégrée
 - [x] CI 48597269911, 48597270098, 48597270007 SUCCESS sur bd26ba9. DEV09 COST MARGIN PASS, DEV09 FINANCE API UI PASS et DEV09 FINANCE SQL PASS. Export CLI vérifié octet par octet, migration 20261210164825_finance_cost_margin.sql intégrée.
 - [ ] Recette post-intégration, backfill peuplé et revue sécurité finale ; dashboard et projection financière client restent à réaliser. Aucun déploiement.
+
+### DEV-09C — Tableau de bord candidat
+- [x] RPC invoker finance AAL2, agrégats exacts sans troncature, cohorte actuelle séparée des flux de période, produits/conditionnements, graphiques légers et filtre date. API locale et UI intégrées sous flag désactivé par défaut, tests directs et navigateur ajoutés.
+- [ ] Recette complète, export migration et revue sécurité. Suivi client financier et exports restent distincts.

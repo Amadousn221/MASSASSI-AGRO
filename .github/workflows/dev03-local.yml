@@ -117,6 +117,15 @@ jobs:
         run: |
           test -f supabase/migrations/20261210164825_finance_cost_margin.sql
           cmp docs/drafts/DEV-09B-cost-margin.sql supabase/migrations/20261210164825_finance_cost_margin.sql
+      - name: Generate DEV-09 dashboard migration candidate
+        if: github.ref_name == 'dev-09-finance-preparation'
+        run: |
+          supabase migration new --help
+          supabase migration new finance_dashboard
+          migration="$(find supabase/migrations -maxdepth 1 -name '*_finance_dashboard.sql' -print)"
+          test -n "$migration" && test -f "$migration"
+          cp docs/drafts/DEV-09C-finance-dashboard.sql "$migration"
+          echo "DEV09_DASHBOARD_MIGRATION=$migration" >> "$GITHUB_ENV"
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -173,6 +182,7 @@ jobs:
       - name: Verify DEV-07 procurement and explicit staff permissions
         if: github.ref_name == 'dev-07-procurement' || (github.ref_name == 'dev-08-preparation' || github.ref_name == 'dev-09-finance-preparation')
         env:
+          MASSASSI_DASHBOARD_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_COST_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_FINANCE_ENABLED: ${{ github.ref_name == 'dev-09-finance-preparation' && '1' || '0' }}
           MASSASSI_LOGISTICS_ENABLED: ${{ (github.ref_name == 'dev-08-preparation' || github.ref_name == 'dev-09-finance-preparation') && '1' || '0' }}
@@ -183,6 +193,15 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
+      - name: Export validated DEV-09 dashboard migration
+        if: github.ref_name == 'dev-09-finance-preparation'
+        run: |
+          cmp docs/drafts/DEV-09C-finance-dashboard.sql "$DEV09_DASHBOARD_MIGRATION"
+          echo "DEV09_DASHBOARD_FILE=$DEV09_DASHBOARD_MIGRATION"
+          echo DEV09_DASHBOARD_EXPORT_BEGIN
+          base64 -w0 "$DEV09_DASHBOARD_MIGRATION"
+          echo
+          echo DEV09_DASHBOARD_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |

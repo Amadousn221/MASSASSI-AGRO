@@ -4,6 +4,7 @@ import { useEffect,useRef,useState,type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
+import { FinanceDashboard } from './FinanceDashboard';
 
 type Balance={order_id:string;total_xof:string;reconciled_xof:string;remaining_xof:string;confirmed_at:string;payment_status:string};
 type Event={id:string;action:'receipt'|'correction';amount_xof:string;method:string;internal_reference:string;corrects_id:string|null;reason:string;created_at:string};
@@ -16,7 +17,7 @@ const money=(v:string)=>/^[0-9]+$/.test(v)?new Intl.NumberFormat('fr-SN').format
 const date=(v:string)=>new Date(v).toLocaleString('fr-SN',{timeZone:'Africa/Dakar'});
 const states:Record<string,string>={non_rapproche:'Non rapproché',partiel:'Partiel',rapproche:'Rapproché'};
 const methods=[{value:'cash',label:'Espèces'},{value:'mobile_money',label:'Mobile Money'},{value:'bank_transfer',label:'Virement'},{value:'other',label:'Autre'}];
-export function FinanceContent({enabled}:{enabled:boolean}){
+export function FinanceContent({enabled,dashboardEnabled=false}:{enabled:boolean;dashboardEnabled?:boolean}){
  const [order,setOrder]=useState(''),[version,setVersion]=useState(0),[data,setData]=useState<Data|null>(null),[error,setError]=useState(''),[message,setMessage]=useState('');
  const [editing,setEditing]=useState<{actor:string;action:'receipt'|'correction';target?:Event}|null>(null);
  const [pending,setPending]=useState<Pending|null>(null),[busy,setBusy]=useState(false);
@@ -64,7 +65,7 @@ export function FinanceContent({enabled}:{enabled:boolean}){
    {message&&data&&(!pending||pending.actor===data.actor_id)&&<p role="status">{message}</p>}
    {error?<p role="alert">{error} <Link href="/login?espace=personnel" className="underline">Connexion</Link></p>:!data?<p role="status">Chargement…</p>:<>
     {pending&&pending.actor!==data.actor_id&&<p role="alert">Reconnectez-vous au compte initial pour vérifier l’opération.</p>}
-    {!order&&<><form onSubmit={e=>{e.preventDefault();const id=String(new FormData(e.currentTarget).get('order')??'').trim();if(uuid.test(id))navigate(id);}} className="flex flex-col sm:flex-row items-end gap-[1rem] mb-[2rem]"><Input id="finance-search" name="order" label="Référence exacte de commande" required pattern="[0-9a-f-]{36}" /><Button type="submit" variant="outline">Rechercher la commande</Button></form>
+    {!order&&<>{dashboardEnabled&&<FinanceDashboard key={data.actor_id+':'+version} actor={data.actor_id}/>}<form onSubmit={e=>{e.preventDefault();const id=String(new FormData(e.currentTarget).get('order')??'').trim();if(uuid.test(id))navigate(id);}} className="flex flex-col sm:flex-row items-end gap-[1rem] mb-[2rem]"><Input id="finance-search" name="order" label="Référence exacte de commande" required pattern="[0-9a-f-]{36}" /><Button type="submit" variant="outline">Rechercher la commande</Button></form>
      <h2 className="text-[2rem] font-semibold text-heading mb-[1rem]">Commandes confirmées</h2>
      {data.truncated&&<p>100 dernières commandes uniquement. Recherchez une référence exacte pour les autres.</p>}
      {!data.balances?.length?<p>Aucune commande confirmée.</p>:<div className="overflow-x-auto max-w-full"><table aria-label="Soldes des commandes" className="w-full text-left"><thead><tr>{['Commande','Montant confirmé','Rapproché','Solde','État','Action'].map(t=><th key={t} scope="col" className="p-[1rem] bg-bg-light">{t}</th>)}</tr></thead><tbody>{data.balances.map(b=><tr key={b.order_id} className="border-t border-border"><td className="p-[1rem] break-all">{b.order_id}</td><td className="p-[1rem] whitespace-nowrap">{money(b.total_xof)}</td><td className="p-[1rem] whitespace-nowrap">{money(b.reconciled_xof)}</td><td className="p-[1rem] whitespace-nowrap">{money(b.remaining_xof)}</td><td className="p-[1rem]">{states[b.payment_status]??'—'}</td><td className="p-[1rem]"><Button type="button" size="sm" variant="outline" onClick={()=>navigate(b.order_id)}>Voir le rapprochement</Button></td></tr>)}</tbody></table></div>}
