@@ -41,6 +41,7 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
   const [showPassword, setShowPassword] = useState(false);
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(enabled);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -48,13 +49,14 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
     const controller = new AbortController();
     fetch('/api/account/session', { cache: 'no-store', signal: controller.signal })
       .then(async (res) => { if (res.ok) { const data = await res.json(); setCustomers(data.customers); } })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => { if (!controller.signal.aborted) setChecking(false); });
     return () => controller.abort();
   }, [enabled]);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!enabled || busy) return;
+    if (!enabled || busy || checking) return;
     setBusy(true); setMessage('');
     try {
       const res = await fetch('/api/account/session', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, password }), cache: 'no-store' });
@@ -101,7 +103,7 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
                 placeholder="Adresse e-mail *"
                 aria-label="Adresse e-mail"
                 autoComplete="username"
-                disabled={!enabled || busy}
+                disabled={!enabled || busy || checking}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -113,7 +115,7 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
                   placeholder="Mot de passe *"
                   aria-label="Mot de passe"
                   autoComplete="current-password"
-                  disabled={!enabled || busy}
+                  disabled={!enabled || busy || checking}
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -136,7 +138,7 @@ export function LoginPageContent({ enabled = false }: { enabled?: boolean }) {
               </div>
 
               <div>
-                <button type="submit" className="li-submit" disabled={!enabled || busy}>{!enabled ? "Connexion indisponible" : busy ? "Connexion…" : "Se connecter"}</button>
+                <button type="submit" className="li-submit" disabled={!enabled || busy || checking}>{!enabled ? "Connexion indisponible" : checking ? "Vérification…" : busy ? "Connexion…" : "Se connecter"}</button>
               </div>
             </form>}
             {message && <p className="li-new-text" role="alert">{message}</p>}

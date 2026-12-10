@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { execFileSync, spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
 
 const status = JSON.parse(readFileSync(process.argv[2], 'utf8'));
 const base = status.API_URL;
@@ -197,4 +199,53 @@ try {
   assert.equal((await request(jarB)).code,401);
   assert.equal((await request(anonymous)).code,401);
   console.log('DEV03 APP AUTH PASS — login, isolation, invalid credentials/cookies, CSRF, revocation, logout and no-store');
+  // The same real application and synthetic accounts, now through Chromium.
+  sql(`update public.customer_memberships set active=true where user_id='${users.a.id}';`);
+  assert.ok(process.env.MASSASSI_BROWSER_ROOT, 'Chromium test tool required');
+  const requireBrowser = createRequire(resolve(process.env.MASSASSI_BROWSER_ROOT, 'package.json'));
+  const { chromium } = requireBrowser('playwright');
+  const browser = await chromium.launch({headless:true});
+  try {
+    const ctxA=await browser.newContext({viewport:{width:1280,height:900}});
+    const ctxB=await browser.newContext({viewport:{width:390,height:844}});
+    const pageA=await ctxA.newPage(), pageB=await ctxB.newPage();
+    const visible = async (page,text) => page.getByText(text,{exact:true}).waitFor({state:'visible',timeout:15000});
+    const login = async (page,label) => {
+      await page.goto(appOrigin+'/login');
+      await page.getByRole('textbox',{name:'Adresse e-mail',exact:true}).fill(credentials(label).email);
+      await page.getByLabel('Mot de passe',{exact:true}).fill(password);
+      await page.getByRole('button',{name:'Se connecter',exact:true}).click();
+      await visible(page,'Vous êtes connecté à votre espace professionnel.');
+    };
+    await login(pageA,'a');
+    await visible(pageA,'Test A');
+    assert.equal(await pageA.getByText('Test B',{exact:true}).count(),0);
+    await login(pageB,'b');
+    await visible(pageB,'Test B');
+    assert.equal(await pageB.getByText('Test A',{exact:true}).count(),0);
+    await pageA.reload();
+    await visible(pageA,'Test A');
+    const cookies=await ctxA.cookies(appOrigin);
+    const sessionCookies=cookies.filter(c=>c.name.startsWith('sb-'));
+    assert.ok(sessionCookies.length>0);
+    assert.ok(sessionCookies.every(c=>c.httpOnly&&c.sameSite==='Lax'));
+    sql(`update public.customer_memberships set active=false where user_id='${users.a.id}';`);
+    await pageA.reload();
+    await pageA.getByRole('button',{name:'Se connecter',exact:true}).waitFor({state:'visible'});
+    assert.equal(await pageA.getByText('Test A',{exact:true}).count(),0);
+    await pageB.reload();
+    await visible(pageB,'Test B');
+    await pageB.getByRole('button',{name:'Se déconnecter',exact:true}).click();
+    await pageB.getByRole('button',{name:'Se connecter',exact:true}).waitFor({state:'visible'});
+    await pageB.reload();
+    await pageB.getByRole('button',{name:'Se connecter',exact:true}).waitFor({state:'visible'});
+    assert.equal(await pageB.getByText('Test B',{exact:true}).count(),0);
+    await pageB.getByRole('textbox',{name:'Adresse e-mail',exact:true}).fill(credentials('b').email);
+    await pageB.getByLabel('Mot de passe',{exact:true}).fill('wrong-password');
+    await pageB.getByRole('button',{name:'Se connecter',exact:true}).click();
+    await pageB.getByRole('alert').filter({hasText:'Connexion impossible'}).waitFor({state:'visible'});
+    assert.equal(await pageB.getByText('Test B',{exact:true}).count(),0);
+    console.log('DEV03 BROWSER AUTH PASS — desktop/mobile login, isolation, reload, cookie flags, revocation, logout, wrong password');
+  } finally { await browser.close(); }
+
 } finally { app.kill(); }

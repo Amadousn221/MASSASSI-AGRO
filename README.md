@@ -13,10 +13,10 @@ npm run dev -- --hostname 127.0.0.1
 
 Ouvrir http://127.0.0.1:3000 (redirection vers /home/grocery-shop). Le script Windows `DEMARRER-AMBAZ.cmd` à la racine permet aussi d'installer les dépendances verrouillées et de lancer cette application. Il ne déploie rien.
 
-Catalogue et comptes : aperçu professionnel avec données fictives, pas de commande ni d'authentification réelle. Ne pas exposer ce serveur à Internet. Vérification dans le dossier Ambaz : `npm run build`, `node scripts/preview-smoke.mjs` et `npm run lint` ; la recette Chromium est disponible dans la CI Ambaz.
+Catalogue : données fictives, pas de commande réelle. Authentification réelle locale disponible après configuration Supabase ; voir [recette Windows DEV-03](docs/quality/DEV-03-RECETTE-WINDOWS.md). Ne pas exposer ce serveur à Internet. Vérification dans le dossier Ambaz : `npm run build`, `node scripts/preview-smoke.mjs` et `npm run lint` ; la recette Chromium est disponible dans la CI Ambaz.
 
 ## Socle technique historique DEV-01
 
 La racine contient encore l'application de référence DEV-01 (Node 24, pnpm 12.23.0, `pnpm install --frozen-lockfile`, `pnpm verify`). Elle n'est pas l'interface Ambaz et ne doit pas être lancée en même temps sur le port 3000. Les contrôles du socle sont séparés de ceux du template.
 
-Voir `docs/decisions/ADR-002-application-ambaz.md` pour la proposition de convergence vers une seule application. DEV-03 préparé sur une branche distincte ; aucun projet Supabase connecté. Voir CLAUDE.md, TASKS.md et docs/reports/DEV-02.md. Licence du template à vérifier avant mise en service ; finitions et règles métier en attente.
+Voir `docs/decisions/ADR-002-application-ambaz.md` pour la proposition de convergence vers une seule application. DEV-03 sur dev-03-local : migration et Auth SSR locales ; aucun projet Supabase distant connecté. Voir CLAUDE.md, TASKS.md et docs/reports/DEV-02.md. Licence du template à vérifier avant mise en service ; finitions et règles métier en attente.

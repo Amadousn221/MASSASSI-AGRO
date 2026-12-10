@@ -72,7 +72,13 @@ jobs:
           npm run build
           npm run lint
           npm audit --audit-level=high
-      - name: Verify real Auth and Data API isolation
+      - name: Install isolated Chromium test tool
+        run: |
+          npm install --prefix "$RUNNER_TEMP/massassi-browser" --no-save --package-lock=false playwright@1.64.1
+          "$RUNNER_TEMP/massassi-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify real Auth, Data API and browser isolation
+        env:
+          MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Local database advisors
         run: |

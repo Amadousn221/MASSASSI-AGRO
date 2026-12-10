@@ -245,3 +245,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] SDKs épinglés et lock exact intégré après CI 48504847301 SUCCESS.
 - [x] Route session serveur GET/POST/DELETE et formulaire de connexion Ambaz adapté (local uniquement, inscriptions fermées).
 - [ ] Valider CI combinée réelle Auth+DB+Ambaz : cookies, CSRF, isolation, révocation et logout. Recette navigateur, refresh session, MFA/personnel et durcissement production restent à faire.
+
+### DEV-03 — Recette navigateur et locale
+- [x] CI 48505832787 SUCCESS : Auth SSR HTTP réelle, isolation, cookies, CSRF, révocation, logout, build/lint/audit/advisors.
+- [x] Adapter état de chargement du formulaire existant ; ajouter recette Chromium desktop/mobile et guide Windows non destructif.
+- [ ] Confirmer nouvelle CI navigateur ; tester Windows physique, refresh explicite et permissions personnel. Pas de GO production.
