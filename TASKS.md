@@ -432,3 +432,5 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48564397663, 48564397252, 48564397279 SUCCESS sur 0c6d06a ; préparation et synthèse validées.
 - [x] Journal append-only de retrait/réaffectation/restauration sur tournées brouillon, révision attendue et unicité par ordre/séquence, projection d’affectation courante, API, UI et tests API. Stock inchangé.
 - [ ] CI et intégration migration candidate ; recette navigateur des nouveaux formulaires et départ atomique à réaliser. Aucun départ ni livraison autorisés.
+
+- [x] Recette navigateur DEV-08C étendue : retrait, restauration motivée, historique, mobile ; exécution à confirmer.

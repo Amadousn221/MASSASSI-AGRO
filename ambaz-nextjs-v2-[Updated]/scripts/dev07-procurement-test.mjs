@@ -495,8 +495,27 @@ try{
      await page.getByRole('heading',{name:'Préparation de la commande',exact:true}).waitFor();
      await page.getByRole('columnheader',{name:'À sortir',exact:true}).waitFor();
      await page.getByRole('button',{name:'Retour aux commandes',exact:true}).click();
+     await page.getByRole('button',{name:'Modifier l’affectation',exact:true}).click();
+     await page.getByLabel('Nouvelle affectation',{exact:true}).selectOption('withdraw');
+     await page.getByLabel('Motif du changement',{exact:true}).fill('Fixture retrait UI');
+     await page.getByRole('button',{name:'Confirmer la planification',exact:true}).click();
+     await page.getByText('Planification enregistrée.',{exact:true}).waitFor();
+     await page.getByText('Aucune donnée disponible.',{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Affecter une commande',exact:true}).click();
+     await page.getByLabel('Commande confirmée',{exact:true}).selectOption(remaining.data.id);
+     await page.getByLabel('Motif (obligatoire si réaffectation après retrait)',{exact:true}).fill('Fixture réaffectation UI');
+     await page.getByRole('button',{name:'Confirmer la planification',exact:true}).click();
+     await page.getByText('Planification enregistrée.',{exact:true}).waitFor();
+     await page.getByRole('table',{name:'Données logistiques'}).getByText(remaining.data.id,{exact:true}).waitFor();
+     await page.getByRole('button',{name:'Historique des affectations',exact:true}).click();
+     await page.getByRole('heading',{name:'Historique des affectations',exact:true}).waitFor();
+     await page.getByText('Fixture retrait UI',{exact:true}).waitFor();
+     await page.getByText('Fixture réaffectation UI',{exact:true}).waitFor();
+     assert.equal(await page.getByRole('table',{name:'Données logistiques'}).locator('tbody tr').count(),2);
+     await page.getByRole('button',{name:'Retour aux commandes',exact:true}).click();
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
      await context.close();
+     console.log('DEV08 ASSIGNMENT UI PASS — withdraw, restore, change history, mobile');
    }finally{await logisticsBrowser.close()}
    assert.deepEqual(await stock(),beforeStock);
    const move={resource:'assignment-change',order_id:order.id,from_run_id:winnerRun,to_run_id:wrongRun,prior_seq:0,reason:'Fixture déplacement',request_key:randomUUID()};
