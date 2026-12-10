@@ -66,7 +66,7 @@ const professionalSlides = [
     eyebrow: 'MASSASSI-AGRO',
     titleLinesA: ['Des produits frais'],
     titleLinesB: ['de', 'qualité'],
-    subtitle: 'Pour vos achats professionnels, nous recherchons le bon équilibre entre qualité et prix, avec une sélection adaptée à vos besoins.'
+    subtitle: 'Pour vos achats professionnels, nous recherchons le bon équilibre entre qualité et prix, avec une sélection adaptée à vos besoins.',
     cta: 'VOIR LE CATALOGUE',
     href: '/grocery/shop',
     image: '/massassi/heroHomeM.jpg',
