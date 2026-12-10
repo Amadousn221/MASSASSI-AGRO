@@ -36,7 +36,7 @@ function ArrowDiag() {
 
 type Customer = { id: string; business_name: string; segment: string };
 
-export function LoginPageContent({ enabled = false, staff = false, operationsEnabled = false }: { enabled?: boolean; staff?: boolean; operationsEnabled?: boolean }) {
+export function LoginPageContent({ enabled = false, staff = false, operationsEnabled = false, financeEnabled = false }: { enabled?: boolean; staff?: boolean; operationsEnabled?: boolean; financeEnabled?: boolean }) {
   const endpoint = staff ? '/api/staff/session' : '/api/account/session';
   const [roles, setRoles] = useState<string[]>([]);
   const [mfaPending, setMfaPending] = useState(false);
@@ -112,6 +112,7 @@ export function LoginPageContent({ enabled = false, staff = false, operationsEna
                 {roles.map(role => <p key={role} className="li-new-text">{role === "admin" ? "Administration" : role === "finance" ? "Finance" : "Opérations"}</p>)}
                 {customers.map(customer => <p key={customer.id} className="li-new-text">{customer.business_name}</p>)}
                 {staff && operationsEnabled && roles.includes("operations") && <Link href="/staff/operations" className="li-register-link">Ouvrir l’espace opérations</Link>}
+                {staff && financeEnabled && roles.includes('finance') && <Link href="/staff/finance" className="li-register-link">Ouvrir l’espace finance</Link>}
                 {!staff && <Link href="/cart" className="li-register-link">Panier et historique des demandes</Link>}
                 <button type="button" className="li-submit" disabled={busy} onClick={signOut}>Se déconnecter</button>
               </div>

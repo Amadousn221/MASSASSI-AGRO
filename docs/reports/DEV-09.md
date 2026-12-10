@@ -8,3 +8,6 @@ CI inclut toutes migrations DEV03–08 et tous tests de régression avec flag lo
 
 ## Validation du moteur DEV-09A
 CI 48589184539/job 149303999576, 48589184894, 48589184735 SUCCESS. DEV09 FINANCE SQL PASS : projection, rôles/AAL, partiel/complet, correction, plafond concurrent, immutabilité, stock inchangé. Export CLI comparé octet par octet ; migration 20261210160950_finance_reconciliation.sql intégrée. DEV-08 post-intégration 48588884665, 48588884550, 48588884556 SUCCESS. Backfill peuplé et autres cas de concurrence restent à couvrir. Aucun déploiement.
+
+## API et interface DEV-09A candidates
+GET balances et events, POST payment-event sous flag local et finance AAL2, Origin et acteur vérifiés ; colonnes monétaires castées en texte via PostgREST (https://docs.postgrest.org/en/stable/references/api/tables_views.html), montant positif entier transmis en chaîne, comparaison BigInt côté UI et plafond SQL. Recherche exacte au-delà des 100 dernières commandes ; journal limité à 100, pas de total sur listes tronquées. Encaissement/correction motivée avec confirmation et retry même clé en mémoire. Corrections ne sont pas des remboursements. Page /staff/finance et lien rôle finance. Tests API accès, origine, rejeu et format, navigateur mobile encaissement ; correction UI et backfill peuplé restent à tester. CI à confirmer ; aucun cloud ni paiement réel.

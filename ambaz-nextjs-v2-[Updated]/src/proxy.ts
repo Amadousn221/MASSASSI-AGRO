@@ -3,12 +3,12 @@ import { NextResponse, type NextRequest } from 'next/server';
 // Exposure guard for the current preview; authorization remains in route handlers and RLS.
 const pages = new Set([
   '/', '/home/grocery-shop', '/grocery/about', '/grocery/contact',
-  '/grocery/shop', '/staff/operations', '/staff/logistics', '/order-offer', '/cart', '/checkout', '/login', '/register', '/reset-password',
+  '/grocery/shop', '/staff/operations', '/staff/logistics', '/staff/finance', '/order-offer', '/cart', '/checkout', '/login', '/register', '/reset-password',
   '/robots.txt', '/favicon.ico',
 ]);
 const apis = new Set([
   '/api/grocery-products', '/api/grocery-search', '/api/account/session',
-  '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations', '/api/staff/logistics',
+  '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations', '/api/staff/logistics', '/api/staff/finance',
 ]);
 const assetDirectories = new Set([
   'active-wear','backpack','basketball','boutique-fashion','car-accessories','coffee',

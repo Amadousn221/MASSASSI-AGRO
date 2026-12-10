@@ -706,6 +706,38 @@ try{
    assert.equal(race.filter(r=>!r.error).length,1);assert.equal(race.filter(r=>r.error?.code==='22023').length,1);
    const full=await readBalance();assert.equal(full.reconciled_xof,3200);assert.equal(full.remaining_xof,0);assert.equal(full.payment_status,'rapproche');
    assert.equal(full.receipts_xof,3400);assert.equal(full.corrections_xof,200);
+   const httpFinance=async(user,body=null,query='?resource=balances',site=origin)=>{const r=await fetch(origin+'/api/staff/finance'+query,{method:body?'POST':'GET',headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):'',Origin:site,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});assert.match(r.headers.get('cache-control')??'',/no-store/);return {status:r.status,body:await r.json()};};
+   assert.equal((await httpFinance(null)).status,401);
+   for(const user of [ops,admin,customer])assert.equal((await httpFinance(user)).status,403);
+   const apiBalance=await httpFinance(finance,null,'?order='+order.id);assert.equal(apiBalance.status,200);assert.equal(apiBalance.body.balances[0].total_xof,'3200');assert.equal(apiBalance.body.balances[0].remaining_xof,'0');
+   const apiCorrection={...correction,resource:'payment-event',amount_xof:'100',internal_reference:'CI-API-CORRECTION',request_key:randomUUID()};
+   assert.equal((await httpFinance(finance,apiCorrection,'','http://evil.invalid')).status,403);
+   const apiPair=await Promise.all([httpFinance(finance,apiCorrection),httpFinance(finance,apiCorrection)]);assert.deepEqual(apiPair.map(x=>x.status).sort(),[200,201]);
+   assert.equal(apiPair[0].body.event.amount_xof,'100');assert.equal(apiPair[0].body.event.id,apiPair[1].body.event.id);
+   assert.equal((await httpFinance(finance,{...apiCorrection,amount_xof:'101'})).status,409);
+   assert.equal((await httpFinance(finance,{...apiCorrection,amount_xof:100})).status,400);
+   const financeChromium=createRequire(resolve(process.env.MASSASSI_BROWSER_ROOT,'package.json'))('playwright').chromium;
+   const browser=await financeChromium.launch();
+   try{
+    const ctx=await browser.newContext({viewport:{width:390,height:844}});
+    await ctx.addCookies([...finance.jar].map(([name,value])=>({name,value,url:origin,httpOnly:true,sameSite:'Lax'})));
+    const page=await ctx.newPage();await page.goto(origin+'/staff/finance');
+    await page.getByLabel('Référence exacte de commande',{exact:true}).fill(order.id);
+    await page.getByRole('button',{name:'Rechercher',exact:true}).click();
+    await page.getByRole('button',{name:'Enregistrer un encaissement',exact:true}).click();
+    await page.getByLabel('Montant entier (FCFA)',{exact:true}).fill('100');
+    await page.getByLabel('Moyen de règlement',{exact:true}).selectOption('cash');
+    await page.getByLabel('Référence interne unique',{exact:true}).fill('CI-UI-RECEIPT');
+    await page.getByLabel('Motif ou constat',{exact:true}).fill('Fixture encaissement UI');
+    await page.getByRole('checkbox',{name:'Je confirme avoir vérifié cette écriture.'}).check();
+    await page.getByRole('button',{name:'Confirmer l’écriture',exact:true}).click();
+    await page.getByRole('table',{name:'Historique des règlements'}).getByText('CI-UI-RECEIPT',{exact:true}).waitFor();
+    assert.equal(await page.getByRole('button',{name:'Enregistrer un encaissement',exact:true}).count(),0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
+    await ctx.close();
+   }finally{await browser.close();}
+   assert.equal((await readBalance()).remaining_xof,0);
+   console.log('DEV09 FINANCE API UI PASS — exact decimal strings, replay, origin, role, mobile receipt');
    const immutable=await finance.client.from('finance_payment_events').delete().eq('id',firstReceipt.data.id);assert.ok(immutable.error);
    assert.deepEqual(await stock(),financialStock);
    sql(`update private.staff_roles set active=false where user_id='${finance.id}' and role='finance';`);

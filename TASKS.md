@@ -480,3 +480,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09A — Migration financière intégrée
 - [x] CI 48589184539, 48589184894, 48589184735 SUCCESS sur 34790f0. DEV09 FINANCE SQL PASS ; migration CLI 20261210160950_finance_reconciliation.sql intégrée après comparaison octet par octet. DEV-08 post-intégration 48588884665, 48588884550, 48588884556 SUCCESS.
 - [ ] Recette post-intégration, backfill peuplé et tests de concurrence complémentaires ; API et UI à développer. Aucun GO pilote ni déploiement.
+
+### DEV-09A — API et interface de rapprochement
+- [x] API locale staff finance AAL2, soldes en texte décimal exact, recherche par référence, journal 100 dernières écritures, saisie encaissement/correction et confirmation, rejeu par acteur, lien depuis espace personnel. Tests API et navigateur ajoutés.
+- [ ] CI API/UI, correction navigateur, backfill peuplé et revue finale ; coûts et marges à traiter séparément. Aucun mouvement financier réel.
