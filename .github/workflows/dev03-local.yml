@@ -198,6 +198,9 @@ jobs:
           supabase db advisors --help
           supabase db advisors --local
           supabase db advisors --local --type security --fail-on error
+      - name: Verify synthetic database backup and isolated restore
+        if: github.ref_name == 'dev-10-pwa'
+        run: node scripts/dev10-restore-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Stop disposable stack
         if: always()
         run: |

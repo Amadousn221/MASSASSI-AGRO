@@ -533,3 +533,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] 17189f3 : CI 48623349702/job 149427286949 DEV10 PWA PASS ; 48623349993/job 149427289163 régressions DEV09 PASS ; DEV01 48623349948 SUCCESS. Advisors observés : 11 WARN performance, aucune entrée SECURITY/ERROR dans le log lu.
 - [x] Tests candidats no-store navigation, fallback privé, API/POST hors ligne, observation mobile réseau limité, CSV adversarial et contrôle SQL des projections. Gate Advisors sécurité erreur ajouté. CI à confirmer.
 - [ ] Mesures réelles, résolution WARN selon impact, audit complet, sauvegarde/restauration et backfill peuplé, tests physiques et GO pilote distinct. Aucun déploiement.
+
+### DEV-10C — Test de sauvegarde/restauration candidat
+- [x] Script CI jetable : sauvegarde logique PostgreSQL format custom, restauration dans base distincte sur instance locale, empreintes des tables public/private, contrôles propriétaires/ACL/RLS/politiques/fonctions, nombre utilisateurs et invariants financiers ; aucun dump publié. Source intacte, cible supprimée. CI à confirmer.
+- [ ] Compatibilité de restauration extensions Supabase, résultat effectif, scénario migration sur base peuplée (distinct de restauration), RPO/RTO et environnement réel. Aucun GO pilote.
