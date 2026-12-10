@@ -42,7 +42,7 @@ export function NutritionDesktopNav({ professional = false }: { professional?: b
   };
 
   return (
-    <nav aria-label={professional ? 'Navigation principale' : undefined} style={{ display: 'flex', alignItems: 'center', gap: professional ? 'clamp(12px, 1.4vw, 24px)' : '32px' }}>
+    <nav aria-label={professional ? 'Navigation principale' : undefined} style={{ display: 'flex', alignItems: 'center', gap: professional ? 'clamp(10px, calc(3.4vw - 24px), 32px)' : '32px' }}>
       {navItems.map((item) => (
         <div
           key={item.id}
@@ -56,8 +56,9 @@ export function NutritionDesktopNav({ professional = false }: { professional?: b
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              fontSize: professional ? '14px' : '16px',
+              fontSize: '16px',
               fontWeight: 500,
+              fontFamily: 'var(--font-sans)',
               color: '#222',
               textDecoration: 'none',
               padding: '8px 0',
