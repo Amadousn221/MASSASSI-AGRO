@@ -412,3 +412,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-08A — Interface de planification candidate
 - [x] Page /staff/logistics, création zone/créneau/tournée et affectation depuis choix de commandes confirmées non encore affectées ; lecture des listes et refus des rôles non Ops. Tests Chromium ajoutés. CI Ambaz déclenchée en DEV-08, runner 24.04.
 - [ ] Valider CI, intégrer migration CLI, puis réaffectation et préparation/livraison. Limites de 100 références et brouillons immuables maintenues.
+
+### DEV-08A — Validé
+- [x] CI 48560556907, 48560556872, 48560556780 SUCCESS ; logs DEV08 LOGISTICS UI PASS et DEV08 PLANNING PASS, Advisors OK. Migration CLI supabase/migrations/20261210134946_delivery_planning.sql intégrée par réutilisation du blob df6cf99181383b24dda690d396d067d688984a93, export base64 comparé à l'identique.
+- [ ] CI post-intégration ; DEV-08B préparation et transitions. Pas de cloud.

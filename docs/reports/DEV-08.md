@@ -3,3 +3,6 @@ Base DEV-07 01a7173, CI 48546981612 SUCCESS (y compris recette DEV-07 et Advisor
 
 ## Interface candidate
 Page /staff/logistics et accès depuis opérations, sous flag local. Réutilise Button/Input/Select Ambaz. Zone, tournée et créneau explicites en heure Dakar, affectations proposées uniquement depuis les 100 dernières commandes confirmées après exclusion des déjà affectées. RLS/contrainte unique arbitrent les courses. Rejeu explicite même clé/acteur en mémoire seulement. Tests Chromium création zone/tournée/affectation et refus autres rôles, comparaison soldes. Pas de retrait, départ, clôture, état client, promesse de livraison ni notification. CI Ambaz étendue à dev-08-preparation et runner fixé 24.04. CI non confirmée.
+
+## Validation DEV-08A
+CI 48560556907/job 149201426317, 48560556872 et 48560556780 SUCCESS. Tests DEV08 LOGISTICS UI PASS et DEV08 PLANNING PASS, Advisors terminés. Export CLI supabase/migrations/20261210134946_delivery_planning.sql comparé à l'identique au brouillon (blob df6cf99181383b24dda690d396d067d688984a93) et intégré ; workflow exige désormais fichier committé. Pas de déploiement. CI post-intégration requise.
