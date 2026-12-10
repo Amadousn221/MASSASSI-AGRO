@@ -28,6 +28,8 @@ try {
   const routes = [
     ['/home/grocery-shop', 'accueil'],
     ['/grocery/shop', 'catalogue'],
+    ['/grocery/about', 'a-propos'],
+    ['/grocery/contact', 'contact'],
     ['/grocery/product/' + first.slug, 'produit'],
     ['/cart', 'panier'],
     ['/login', 'connexion'],
@@ -45,6 +47,9 @@ try {
         const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200, route);
         await page.locator('main').waitFor({ state: 'visible' });
+        if (name === 'a-propos') await page.getByRole('heading', {name:'Une offre pour chaque professionnel'}).waitFor({state:'visible'});
+        if (name === 'contact') assert.ok(await page.getByRole('button', {name:'Envoi indisponible'}).isDisabled());
+        assert.match(response.headers()['x-robots-tag'] ?? '', /noindex/);
         if (name === 'catalogue') await page.locator('.gfp-card').first().waitFor({ state: 'visible' });
         if (name === 'produit') await page.getByText('Tarif à confirmer', { exact: true }).first().waitFor({ state: 'visible' });
         await page.evaluate(() => document.fonts.ready);
@@ -69,6 +74,24 @@ try {
       await page.goto(base + '/register');
       assert.ok(await page.getByRole('button', { name: 'Inscription indisponible' }).isDisabled());
       console.log('PASS preview guards ' + width);
+      await page.goto(base + '/home/grocery-shop');
+      const faq = page.getByRole('button', {name:'Comment fonctionnent les livraisons groupées ?'});
+      await faq.waitFor({state:'visible'});
+      await faq.click();
+      assert.equal(await faq.getAttribute('aria-expanded'),'true');
+      await faq.click();
+      assert.equal(await faq.getAttribute('aria-expanded'),'false');
+      await page.getByRole('link',{name:'Comprendre le fonctionnement',exact:true}).click();
+      await page.waitForURL('**/grocery/about#fonctionnement');
+      await page.getByRole('heading',{name:'Comment fonctionneront les commandes groupées ?'}).waitFor({state:'visible'});
+      for (const label of ['Grands acheteurs','Grossistes','Revendeurs et détaillants']) {
+        await page.getByRole('heading',{name:label,exact:true}).waitFor({state:'visible'});
+      }
+      await page.goto(base + '/grocery/contact');
+      assert.ok(await page.getByRole('button',{name:'Envoi indisponible'}).isDisabled());
+      assert.equal(await page.locator('main iframe').count(),0);
+      assert.doesNotMatch(await page.locator('main').innerText(),/ambaz\.com|SAN FRANCISCO|555-FRESH/);
+      console.log('PASS public content and navigation ' + width);
     } catch (error) {
       failures.push(width + ' interactions: ' + error.message);
       console.error('FAIL interactions ' + width + ': ' + error.message);
@@ -76,7 +99,7 @@ try {
     await page.close();
   }
   assert.deepEqual({ failures, errors }, { failures: [], errors: [] });
-  console.log('AMBAZ BROWSER PASS: 28 viewport checks, 4 preview guard flows');
+  console.log('AMBAZ BROWSER PASS: 36 viewport checks, 4 preview guard flows, 4 public content flows');
 } finally {
   if (browser) await browser.close();
   server.kill();

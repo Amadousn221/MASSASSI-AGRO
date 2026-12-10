@@ -44,12 +44,15 @@ try {
   assert.ok(Number.isFinite(invalid.pagination.totalPages));
   const search = await json('/api/grocery-search?q=' + encodeURIComponent(first.name));
   assert.ok(search.products.some((p) => p.id === first.id));
-  for (const route of ['/home/grocery-shop', '/grocery/shop', '/grocery/product/' + first.slug, '/cart', '/login', '/register', '/reset-password']) {
+  for (const route of ['/home/grocery-shop', '/grocery/shop', '/grocery/about', '/grocery/contact', '/grocery/product/' + first.slug, '/cart', '/login', '/register', '/reset-password']) {
     const response = await fetch(base + route, { signal: AbortSignal.timeout(20000) });
     assert.equal(response.status, 200, route);
     assert.match(await response.text(), /MASSASSI-AGRO/);
     console.log('PASS HTTP ' + route);
   }
+  const robots = await fetch(base + '/robots.txt');
+  assert.equal(robots.status, 200);
+  assert.match(await robots.text(), /Disallow:\s*\//);
   const checkout = await fetch(base + '/checkout');
   assert.equal(new URL(checkout.url).pathname, '/cart');
   console.log('AMBAZ SMOKE PASS: routes, category filters, search, pagination, checkout guard');

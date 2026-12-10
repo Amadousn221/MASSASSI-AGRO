@@ -1,7 +1,7 @@
 name: Ambaz template quality
 on:
   push:
-    branches: [dev-02-ambaz]
+    branches: [dev-02-ambaz, dev-04-public]
   workflow_dispatch:
 permissions:
   contents: read

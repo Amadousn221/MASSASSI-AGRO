@@ -153,7 +153,7 @@ export default function GroceryAboutPage() {
         .gr-ab-multi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 
         /* ── Video Banner ── */
-        .gr-ab-vb-outer { background: rgb(247, 248, 252); margin: 80px 0; }
+        .gr-ab-vb-outer { background: rgb(247, 248, 252); margin: 80px 0; scroll-margin-top: 160px; }
         .gr-ab-vb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; align-items: stretch; }
         .gr-ab-vb-content { display: flex; align-items: center; padding: 60px 80px 60px 100px; }
         .gr-ab-vb-h2 { font-size: 38px; font-weight: 700; color: #222; margin-bottom: 16px; }

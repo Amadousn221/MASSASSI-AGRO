@@ -51,25 +51,25 @@ export default function GroceryContactPage() {
               <p role="status" style={{ marginBottom: '20px', color: '#555', lineHeight: 1.6 }}>Le canal de contact n’est pas encore ouvert. Ce formulaire de présentation ne transmet aucune donnée.</p>
               <div className="gr-contact-form-row">
                 <div>
-                  <label className="gr-contact-label">Nom *</label>
-                  <input disabled type="text" placeholder="Nom" className="gr-contact-input" />
+                  <label htmlFor="contact-name" className="gr-contact-label">Nom *</label>
+                  <input disabled id="contact-name"  type="text" placeholder="Nom" className="gr-contact-input" />
                 </div>
                 <div>
-                  <label className="gr-contact-label">E-mail *</label>
-                  <input disabled type="email" placeholder="E-mail" className="gr-contact-input" />
+                  <label htmlFor="contact-email" className="gr-contact-label">E-mail *</label>
+                  <input disabled id="contact-email"  type="email" placeholder="E-mail" className="gr-contact-input" />
                 </div>
               </div>
               <div style={{ marginBottom: '20px' }}>
-                <label className="gr-contact-label">Téléphone *</label>
-                <input disabled type="tel" placeholder="Téléphone" className="gr-contact-input" />
+                <label htmlFor="contact-phone" className="gr-contact-label">Téléphone *</label>
+                <input disabled id="contact-phone"  type="tel" placeholder="Téléphone" className="gr-contact-input" />
               </div>
               <div style={{ marginBottom: '20px' }}>
-                <label className="gr-contact-label">Référence de demande</label>
-                <input disabled type="text" placeholder="Si disponible" className="gr-contact-input" />
+                <label htmlFor="contact-reference" className="gr-contact-label">Référence de demande</label>
+                <input disabled id="contact-reference"  type="text" placeholder="Si disponible" className="gr-contact-input" />
               </div>
               <div style={{ marginBottom: '28px' }}>
-                <label className="gr-contact-label">Votre besoin *</label>
-                <textarea disabled placeholder="Produits, volumes, activité et secteur de livraison" rows={5} className="gr-contact-input gr-contact-textarea" />
+                <label htmlFor="contact-message" className="gr-contact-label">Votre besoin *</label>
+                <textarea disabled id="contact-message"  placeholder="Produits, volumes, activité et secteur de livraison" rows={5} className="gr-contact-input gr-contact-textarea" />
               </div>
               <button type="submit" className="gr-contact-send-btn" disabled>Envoi indisponible</button>
             </form>

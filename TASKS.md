@@ -270,3 +270,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] DEV-03 : CI 48510391881 SUCCESS, parcours personnel MFA réel. GO PO pour poursuivre, réserves production, enrôlement/récupération et Windows maintenues.
 - [x] Adapter accueil, à propos, offres, fonctionnement, FAQ, contact et navigation à partir des composants/pages existants Ambaz. Aucun nouveau composant visuel. Envoi contact désactivé, données et visuels provisoires.
 - [ ] Recette responsive/navigation, métadonnées et garde d'indexation, inventaire routes de démo, choix canal contact et validation métier. Aucune publication.
+
+### DEV-04 — Recette publique
+- [x] Adapter navigation desktop, liens fonctionnement, labels contact et garde noindex (robots et en-tête).
+- [x] Ajouter recette 36 contrôles responsive et 8 parcours (dont 4 publics), captures 18 ; conserver CI DEV-03 sur nouvelle branche.
+- [ ] Vérifier CI, captures, isolation des routes démo et budget performance ; coordonnées/contact, images, SEO final et métier à valider.

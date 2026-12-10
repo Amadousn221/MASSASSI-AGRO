@@ -1,7 +1,7 @@
 name: DEV-03 local database
 on:
   push:
-    branches: [dev-03-local]
+    branches: [dev-03-local, dev-04-public]
   workflow_dispatch:
 permissions:
   contents: read

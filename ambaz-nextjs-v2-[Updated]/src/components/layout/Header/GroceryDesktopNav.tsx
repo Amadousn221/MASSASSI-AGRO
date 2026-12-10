@@ -27,7 +27,7 @@ const grocerySliderProducts: SliderProduct[] = [
 export function GroceryDesktopNav() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
-  const navItems = navigationData as NavigationItem[];
+  const navItems = (navigationData as NavigationItem[]).filter(item => item.id !== 'nav-cart' && item.id !== 'nav-account');
 
   const handleMouseEnter = (id: string) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
