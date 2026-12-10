@@ -122,7 +122,7 @@ function PaymentIcons() {
 /* ── Footer Component ── */
 export function Footer() {
   const pathname = usePathname();
-  const professional = getStorefrontFromPath(pathname) === 'grocery';
+  const professional = getStorefrontFromPath(pathname) === 'grocery' || pathname === '/' || ['/cart', '/login', '/register', '/reset-password', '/checkout', '/order-offer'].includes(pathname ?? '');
   const isPizza = pathname?.startsWith('/pizza') || pathname?.startsWith('/home/pizza-shop');
   const isRtlDemo = pathname?.startsWith('/home/rtl-demo-shop');
   const isMegastore = pathname?.startsWith('/megastore') || pathname?.startsWith('/home/megastore-shop');
@@ -140,15 +140,17 @@ export function Footer() {
     { Icon: IconLinkedIn, label: 'LinkedIn' },
   ];
 
-  const fc = isPizza
+  const fc = professional
+    ? { text: '#e5eee8', head: '#fff', icon: '#fff', divider: 'rgba(255,255,255,0.2)', newsletterBg: '#17392b', newsletterBorder: '#557568', mailIcon: '#e5eee8', linkHover: '#d5ed83' }
+    : isPizza
     ? { text: 'rgba(255,255,255,0.7)', head: '#fff', icon: 'rgba(255,255,255,0.75)', divider: 'rgba(255,255,255,0.1)', newsletterBg: 'rgb(30,30,30)', newsletterBorder: '#3a3a3a', mailIcon: 'rgba(255,255,255,0.4)', linkHover: '#e84d1c' }
     : { text: '#777', head: '#222', icon: '#222', divider: '#e0e0e0', newsletterBg: '#fff', newsletterBorder: '#ddd', mailIcon: '#999', linkHover: '#F15B41' };
 
   return (
     <footer
       dir={isRtlDemo ? 'rtl' : 'ltr'}
-      className={isRtlDemo ? cairo.variable : undefined}
-      style={{ backgroundColor: isPizza ? 'rgb(20,20,20)' : 'rgb(247, 248, 252)', fontFamily: isRtlDemo ? 'var(--font-cairo), sans-serif' : undefined }}
+      className={professional ? 'massassi-footer' : isRtlDemo ? cairo.variable : undefined}
+      style={{ backgroundColor: professional ? '#17392b' : isPizza ? 'rgb(20,20,20)' : 'rgb(247, 248, 252)', color: professional ? '#e5eee8' : undefined, fontFamily: isRtlDemo ? 'var(--font-cairo), sans-serif' : undefined }}
     >
       {/* ═══ TOP ═══ */}
       <div className="container-main" style={{ paddingTop: isPizza ? '80px' : '30px', paddingBottom: isPizza ? '80px' : '30px' }}>
@@ -342,6 +344,9 @@ export function Footer() {
             gap: 20px !important;
           }
         }
+
+        .massassi-footer .ft-col-head, .massassi-footer .ft-col-toggle { color: #fff; }
+        .massassi-footer a:focus-visible, .massassi-footer button:focus-visible { outline: 2px solid #d5ed83; outline-offset: 4px; }
 
         /* ── Bottom row (copyright + dropdowns + payment) — stacks on mobile ── */
         @media (max-width: 749px) {
