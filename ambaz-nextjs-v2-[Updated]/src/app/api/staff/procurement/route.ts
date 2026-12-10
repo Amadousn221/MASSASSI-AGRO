@@ -33,7 +33,23 @@ export async function GET(request:Request){
       let query=auth.client.from('stock_lot_balances').select('receipt_id,purchase_id,packaging_id,packaging_label,unit_code,pack_quantity,accepted_quantity,lost_quantity,physical_quantity,created_at,reserved_quantity,available_quantity,dispatched_quantity',{count:'exact'});
       if(packaging)query=query.eq('packaging_id',packaging);
       const result=await query.order('created_at',{ascending:false}).order('receipt_id').range((page-1)*limit,page*limit-1);
-      return result.error||!result.data||result.count===null?response({status:'unavailable'},503):response({actor_id:auth.user.id,source:'inventory_ledger',stock_lots:result.data,pagination:{page,limit,total:result.count}},200);
+      if(result.error||!result.data||result.count===null)return response({status:'unavailable'},503);
+      const orders=await auth.client.from('confirmed_orders').select('id,offer_id,accepted_at').order('accepted_at',{ascending:false}).order('id').limit(100);
+      if(orders.error||!orders.data)return response({status:'unavailable'},503);
+      const options:{id:string;packaging_id:string;quantity:number}[]=[];
+      if(orders.data.length){
+        const offers=await auth.client.from('order_offers').select('id,snapshot_items').in('id',orders.data.map(order=>order.offer_id));
+        if(offers.error||!offers.data)return response({status:'unavailable'},503);
+        const packs=new Set(result.data.map(lot=>lot.packaging_id));
+        for(const order of orders.data){
+          const items:unknown=offers.data.find(offer=>offer.id===order.offer_id)?.snapshot_items;
+          if(!Array.isArray(items))continue;
+          for(const item of items){
+            if(item&&typeof item.packaging_id==='string'&&packs.has(item.packaging_id)&&Number.isSafeInteger(item.quantity)&&item.quantity>0)options.push({id:order.id,packaging_id:item.packaging_id,quantity:item.quantity});
+          }
+        }
+      }
+      return response({actor_id:auth.user.id,source:'inventory_ledger',stock_lots:result.data,pagination:{page,limit,total:result.count},order_options:options},200);
     }
     if(resource==='received-lots'){
       // Read-only receipt origins; NOT physical or available inventory.
@@ -73,7 +89,11 @@ export async function GET(request:Request){
     }
     if(resource==='intentions'){
       const result=await auth.client.from('purchase_intentions').select(intentionFields).order('created_at',{ascending:false}).order('id').limit(100);
-      return result.error?response({status:'unavailable'},503):response({actor_id:auth.user.id,intentions:result.data},200);
+      if(result.error||!result.data)return response({status:'unavailable'},503);
+      const suppliers=await auth.client.from('suppliers').select('id,code,business_name').eq('active',true).order('code').limit(100);
+      const packagings=await auth.client.from('catalog_packagings').select('id,label,code,unit_code,quantity,catalog_products!inner(name)').eq('published',true).neq('availability','indisponible').order('label').order('id').limit(100);
+      if(suppliers.error||!suppliers.data||packagings.error||!packagings.data)return response({status:'unavailable'},503);
+      return response({actor_id:auth.user.id,intentions:result.data,supplier_options:suppliers.data,packaging_options:packagings.data},200);
     }
     return response({status:'invalid'},400);
   }catch{return response({status:'unavailable'},503);}

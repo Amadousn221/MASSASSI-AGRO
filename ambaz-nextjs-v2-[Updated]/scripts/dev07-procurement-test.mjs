@@ -263,6 +263,15 @@ try{
    await wp.getByRole('button',{name:'Confirmer l’enregistrement',exact:true}).click();
    await wt.getByText('CI_UI_SUPPLIER',{exact:true}).waitFor();
    await wp.getByRole('button',{name:'Intentions d’achat',exact:true}).click();
+   await wp.getByRole('button',{name:'Créer une intention d’achat',exact:true}).click();
+   await wp.getByLabel('Fournisseur',{exact:true}).selectOption(created.id);
+   await wp.getByLabel('Conditionnement',{exact:true}).selectOption(pkg);
+   await wp.getByLabel('Quantité (conditionnements)',{exact:true}).fill('7');
+   await wp.getByLabel('Coût unitaire estimé (FCFA, facultatif)',{exact:true}).fill('750');
+   await wp.getByRole('button',{name:'Confirmer l’enregistrement',exact:true}).click();
+   await wp.getByRole('status').filter({hasText:'Opération enregistrée.'}).waitFor();
+   const newIntentions=(await call(ops,null,200,'intentions')).body.intentions;
+   assert.equal(newIntentions.filter(x=>x.quantity===7&&x.proposed_unit_cost_xof===750).length,1);
    const intentionRow=wt.getByRole('row').filter({hasText:noCost.id});
    await intentionRow.getByRole('button',{name:'Enregistrer un achat',exact:true}).click();
    await wp.getByLabel('Coût unitaire (FCFA)',{exact:true}).fill('700');
@@ -298,6 +307,25 @@ try{
    await wp.getByRole('status').filter({hasText:'Opération enregistrée.'}).waitFor();
    const afterLoss=(await stock()).find(row=>row.receipt_id===committedReceipt.id);
    assert.equal(afterLoss.physical_quantity,1);
+   const newRequest=await customer.client.from('order_requests').insert({customer_id:company,request_key:randomUUID(),request_items:[{packaging_id:pkg,quantity:1,expected_amount_xof:current.data.amount_xof}]}).select('id').single();
+   assert.ok(!newRequest.error);
+   const newOffer=(await confirm(ops,{...proposal,order_request_id:newRequest.data.id,request_key:randomUUID()},201)).body.offer;
+   const newOrder=(await confirm(customer,{resource:'accept',offer_id:newOffer.id,request_key:randomUUID()},201)).body.order;
+   await wp.getByRole('button',{name:'Actualiser',exact:true}).click();
+   for(const movement of ['reserve','release','reserve','dispatch']){
+     await newLot.getByRole('button',{name:'Gérer une réservation ou sortie',exact:true}).click();
+     await wp.getByLabel('Commande confirmée',{exact:true}).selectOption(newOrder.id);
+     await wp.getByLabel('Type de mouvement',{exact:true}).selectOption(movement);
+     await wp.getByLabel('Quantité (conditionnements)',{exact:true}).fill('1');
+     await wp.getByLabel('Motif du mouvement',{exact:true}).fill('Fixture mouvement '+movement);
+     await wp.getByRole('button',{name:'Confirmer l’enregistrement',exact:true}).click();
+     await wp.getByRole('status').filter({hasText:'Opération enregistrée.'}).waitFor();
+   }
+   const finalLot=(await stock()).find(row=>row.receipt_id===committedReceipt.id);
+   assert.equal(finalLot.physical_quantity,0);
+   assert.equal(finalLot.reserved_quantity,0);
+   assert.equal(finalLot.dispatched_quantity,1);
+   console.log('DEV07 INTENTION AND ALLOCATION UI PASS — existing supplier/packaging, confirmed order, reserve/release/dispatch');
    await writeView.context.close();
    console.log('DEV07 OPERATIONS WRITES PASS — actor mismatch, supplier, purchase, lost receipt response/retry, loss');
    const revokedView=await open(ops,390);

@@ -380,3 +380,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI 48539302774, 48539302804, 48539302868 SUCCESS ; interface de consultation validée.
 - [x] Formulaires fournisseur, achat depuis intention existante, réception, perte. Réutilisation Input/Button, liaison acteur vérifié, tentative identique en mémoire si résultat incertain, aucune relance automatique.
 - [ ] Confirmer nouvelle CI, tester reprise inter-session (non disponible), puis saisie intentions, allocation, libération, sorties et confirmation client. Pas de DEV-08.
+
+### DEV-07 — Intentions et mouvements candidats
+- [x] Formulaire intention depuis fournisseur actif et conditionnement publié ; coût estimé facultatif. Formulaire mouvement sur lot et commande confirmée compatible, réutilise journal et contrôle de rejeu existants.
+- [ ] Confirmer CI précédente et CI combinée, puis liste historique des mouvements et interface offres/acceptation. Sélection limitée aux 100 premières références et 100 dernières commandes ; pas de FIFO/FEFO automatique. Pas de DEV-08.

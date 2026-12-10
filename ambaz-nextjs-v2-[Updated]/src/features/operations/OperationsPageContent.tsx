@@ -3,17 +3,18 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Input } from '@/components/ui/Input';
+import { Select } from '@/components/ui/Select';
 import { Button } from '@/components/ui/Button';
 import { Pagination } from '@/components/ui/Pagination';
 import { formatXof } from '@/lib/catalogue/presentation';
 
 type Resource = 'suppliers' | 'intentions' | 'purchases' | 'stock-lots' | 'receipts';
 type Row = Record<string, unknown>;
-type Result = { key: string; rows: Row[]; total: number; error: string; actor?: string };
-type Action = 'supplier' | 'purchase' | 'receipt' | 'stock-loss';
-type Selection = { action: Action; target: string; label: string; actor: string };
+type Result = { key: string; rows: Row[]; total: number; error: string; actor?: string; suppliers?: Row[]; packagings?: Row[]; orders?: Row[] };
+type Action = 'supplier' | 'intention' | 'purchase' | 'receipt' | 'stock-loss' | 'stock-event';
+type Selection = { action: Action; target: string; label: string; actor: string; packaging?: string };
 type Pending = { actor: string; payload: Record<string, string | number | null> };
-const actionLabels: Record<Action,string> = {supplier:'Créer un fournisseur',purchase:'Enregistrer un achat',receipt:'Enregistrer une réception','stock-loss':'Déclarer une perte'};
+const actionLabels: Record<Action,string> = {supplier:'Créer un fournisseur',intention:'Créer une intention d’achat','stock-event':'Gérer une réservation ou sortie',purchase:'Enregistrer un achat',receipt:'Enregistrer une réception','stock-loss':'Déclarer une perte'};
 type Column = [string, string, boolean?];
 const tabs = [
   { id:'suppliers', label:'Fournisseurs' },
@@ -94,7 +95,8 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
         const total=resource==='stock-lots'&&isRow(data.pagination)?data.pagination.total:rows.length;
         if(typeof total!=='number'||!Number.isSafeInteger(total)||total<0)throw Error('invalid count');
         if(typeof data.actor_id!=='string'||!data.actor_id)throw Error('invalid actor');
-        setResult({key,rows,total,error:'',actor:data.actor_id});
+        const options=(field:string)=>{const list=data[field];return Array.isArray(list)&&list.every(isRow)?list:[];};
+        setResult({key,rows,total,error:'',actor:data.actor_id,suppliers:options('supplier_options'),packagings:options('packaging_options'),orders:options('order_options')});
       }catch{if(!controller.signal.aborted)setResult({key,rows:[],total:0,error:'Service indisponible. Réessayez.'});}
     }
     void read();
@@ -106,9 +108,9 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
     setSelection(null);setFeedback(null);setResult(null);setResource(next);setPurchase(id);setPage(1);setRevision(value=>value+1);
   }
   function refresh(){setResult(null);setRevision(value=>value+1);}
-  function choose(action:Action,target='',label=''){
+  function choose(action:Action,target='',label='',packaging?:string){
     if(!current?.actor||pending||writing.current)return;
-    setFeedback(null);setSelection({action,target,label,actor:current.actor});
+    setFeedback(null);setSelection({action,target,label,actor:current.actor,packaging});
   }
   async function send(operation:Pending){
     if(writing.current||current?.actor!==operation.actor)return;
@@ -118,7 +120,7 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
       const response=await fetch('/api/staff/procurement',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json','X-Massassi-Actor':operation.actor},body:JSON.stringify(operation.payload)});
       if(response.status===200||response.status===201){
         const data:unknown=await response.json();
-        const field=operation.payload.resource==='stock-loss'?'loss':String(operation.payload.resource);
+        const field=operation.payload.resource==='stock-loss'?'loss':operation.payload.resource==='stock-event'?'event':String(operation.payload.resource);
         if(!isRow(data)||!isRow(data[field])||typeof data[field].id!=='string')throw Error('unconfirmed response');
         setPending(null);setSelection(null);notify('Opération enregistrée.',false);refresh();
       }else if([400,409,413,415].includes(response.status)){
@@ -141,6 +143,8 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
     const action=selection.action;
     let payload:Pending['payload'];
     if(action==='supplier')payload={resource:action,code:value('code').toUpperCase(),business_name:value('business_name')};
+    else if(action==='intention')payload={resource:action,supplier_id:value('supplier_id'),packaging_id:value('packaging_id'),quantity:amount('quantity'),proposed_unit_cost_xof:value('proposed_unit_cost_xof')?amount('proposed_unit_cost_xof'):null,request_key:crypto.randomUUID()};
+    else if(action==='stock-event')payload={resource:action,receipt_id:selection.target,order_id:value('order_id'),action:value('movement'),quantity:amount('quantity'),reason:value('reason'),request_key:crypto.randomUUID()};
     else if(action==='purchase')payload={resource:action,intention_id:selection.target,unit_cost_xof:amount('unit_cost_xof'),external_reference:value('external_reference'),request_key:crypto.randomUUID()};
     else if(action==='receipt'){
       const accepted=amount('accepted_quantity'),rejected=amount('rejected_quantity');
@@ -149,6 +153,9 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
     }else payload={resource:action,receipt_id:selection.target,quantity:amount('quantity'),reason:value('reason'),request_key:crypto.randomUUID()};
     void send({actor:selection.actor,payload});
   }
+  const supplierOptions=[{value:'',label:'Sélectionner un fournisseur'},...(current?.suppliers??[]).map(row=>({value:String(row.id),label:String(row.code)+' — '+String(row.business_name)}))];
+  const packagingOptions=[{value:'',label:'Sélectionner un conditionnement'},...(current?.packagings??[]).map(row=>({value:String(row.id),label:(isRow(row.catalog_products)?String(row.catalog_products.name)+' — ':'')+String(row.label)+' ('+String(row.quantity)+' '+String(row.unit_code)+')'}))];
+  const orderOptions=[{value:'',label:'Sélectionner une commande confirmée'},...(current?.orders??[]).filter(row=>row.packaging_id===selection?.packaging).map(row=>({value:String(row.id),label:String(row.id)+' — '+String(row.quantity)+' commandé(s)'}))];
   return <section className="container-main py-[4rem] min-w-0">
     <div className="flex flex-wrap items-center justify-between gap-[1.5rem] mb-[2rem]">
       <div><p>MASSASSI-AGRO / Espace interne</p><h1 className="text-[2.8rem] font-semibold text-heading">Espace opérations</h1><p>Gestion locale : les achats enregistrés ne sont pas transmis aux fournisseurs.</p></div>
@@ -163,6 +170,7 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
         <div className="flex flex-wrap gap-[0.8rem]">
           {resource==='receipts'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('purchases')}>Retour aux achats</Button>}
           {current?.actor&&resource==='suppliers'&&<Button type="button" size="sm" variant="dark" disabled={Boolean(pending)||busy} onClick={()=>choose('supplier')}>Créer un fournisseur</Button>}
+          {current?.actor&&resource==='intentions'&&<Button type="button" size="sm" variant="dark" disabled={Boolean(pending)||busy} onClick={()=>choose('intention')}>Créer une intention d’achat</Button>}
           {current?.actor&&resource==='receipts'&&<Button type="button" size="sm" variant="dark" disabled={Boolean(pending)||busy} onClick={()=>choose('receipt',purchase,purchase)}>Enregistrer une réception</Button>}
           <Button type="button" size="sm" variant="outline" onClick={refresh}>Actualiser</Button>
         </div>
@@ -179,6 +187,20 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
             {selection.action==='supplier'&&<>
               <Input id="op-code" name="code" label="Code fournisseur" required maxLength={32} pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,31}"/>
               <Input id="op-name" name="business_name" label="Nom du fournisseur" required maxLength={160}/>
+            </>}
+            {selection.action==='intention'&&<>
+              <Select id="op-supplier" name="supplier_id" label="Fournisseur" required options={supplierOptions}/>
+              <Select id="op-packaging" name="packaging_id" label="Conditionnement" required options={packagingOptions}/>
+              <Input id="op-quantity" name="quantity" label="Quantité (conditionnements)" type="number" required min={1} max={999999} step={1}/>
+              <Input id="op-estimate" name="proposed_unit_cost_xof" label="Coût unitaire estimé (FCFA, facultatif)" type="number" min={1} max={1000000000} step={1}/>
+              <p>Listes limitées aux 100 premières références actives/publiées. Une intention ne constitue pas un achat.</p>
+            </>}
+            {selection.action==='stock-event'&&<>
+              <Select id="op-order" name="order_id" label="Commande confirmée" required options={orderOptions}/>
+              <Select id="op-movement" name="movement" label="Type de mouvement" required options={[{value:'',label:'Sélectionner un mouvement'},{value:'reserve',label:'Réserver'},{value:'release',label:'Libérer une réservation'},{value:'dispatch',label:'Enregistrer une sortie physique'}]}/>
+              <Input id="op-quantity" name="quantity" label="Quantité (conditionnements)" type="number" required min={1} max={999999} step={1}/>
+              <Input id="op-reason" name="reason" label="Motif du mouvement" required maxLength={300}/>
+              <p>Commandes compatibles parmi les 100 dernières confirmées. Le serveur vérifie les reliquats, la disponibilité et les réservations existantes. Une sortie physique ne vaut pas preuve de livraison.</p>
             </>}
             {selection.action==='purchase'&&<>
               <Input id="op-cost" name="unit_cost_xof" label="Coût unitaire (FCFA)" type="number" required min={1} max={1000000000} step={1}/>
@@ -208,7 +230,10 @@ export function OperationsPageContent({ enabled }: { enabled: boolean }) {
               {columns[resource].map(([field,,money])=><td className="px-[1.2rem] py-[1rem] align-top break-words min-w-[8rem]" key={field}>{display(row[field],money)}</td>)}
               {resource==='purchases'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>navigate('receipts',String(row.id))}>Voir les réceptions</Button>}</td>}
               {resource==='intentions'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('purchase',String(row.id),'Intention '+String(row.id))}>Enregistrer un achat</Button>}</td>}
-              {resource==='stock-lots'&&<td className="px-[1.2rem] py-[1rem]">{typeof row.receipt_id==='string'&&typeof row.available_quantity==='number'&&row.available_quantity>0&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('stock-loss',String(row.receipt_id),'Lot '+String(row.receipt_id))}>Déclarer une perte</Button>}</td>}
+              {resource==='stock-lots'&&<td className="px-[1.2rem] py-[1rem]"><div className="flex flex-col gap-[0.6rem]">
+                {typeof row.receipt_id==='string'&&typeof row.available_quantity==='number'&&row.available_quantity>0&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('stock-loss',String(row.receipt_id),'Lot '+String(row.receipt_id))}>Déclarer une perte</Button>}
+                {typeof row.receipt_id==='string'&&typeof row.packaging_id==='string'&&<Button type="button" size="sm" variant="outline" disabled={Boolean(pending)||busy} onClick={()=>choose('stock-event',String(row.receipt_id),'Lot '+String(row.receipt_id),String(row.packaging_id))}>Gérer une réservation ou sortie</Button>}
+              </div></td>}
             </tr>)}</tbody>
           </table>
         </div>}
