@@ -88,8 +88,8 @@ try {
       assert.equal(await faq.getAttribute('aria-expanded'),'true');
       await faq.click();
       assert.equal(await faq.getAttribute('aria-expanded'),'false');
-      await page.getByRole('link',{name:'Comprendre le fonctionnement',exact:true}).click();
-      await page.waitForURL('**/grocery/about#fonctionnement');
+      await page.getByRole('link',{name:'Découvrir notre offre',exact:true}).click();
+      await page.waitForURL('**/grocery/about#offres');
       await page.getByRole('heading',{name:'Comment fonctionneront les commandes groupées ?'}).waitFor({state:'visible'});
       for (const label of ['Grands acheteurs','Grossistes','Revendeurs et détaillants']) {
         await page.getByRole('heading',{name:label,exact:true}).waitFor({state:'visible'});
