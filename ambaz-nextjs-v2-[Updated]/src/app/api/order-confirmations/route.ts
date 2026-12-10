@@ -43,7 +43,16 @@ export async function GET(request:Request){
    }
    tracking={status:!lines.length?'confirmed':lines.every(row=>row.delivered_quantity===row.dispatched_quantity)?'delivered':lines.some(row=>row.delivered_quantity>0)?'partial':'departed',lines};
   }
-  return response({actor_id:auth.data.user.id,request:original.data,can_offer:Boolean(role.data),can_accept:Boolean(member.data),offer:offer.data,order:order.data,tracking},200);
+  let payment:null|{total_xof:string;reconciled_xof:string;remaining_xof:string;status:'non_rapproche'|'partiel'|'rapproche'}=null;
+  if(process.env.MASSASSI_CUSTOMER_PAYMENT_ENABLED==='1'&&member.data&&order.data){
+   const r=await client.from('customer_payment_balances').select('total_xof::text,reconciled_xof::text,remaining_xof::text').eq('order_id',order.data.id).maybeSingle();
+   if(r.error||!r.data)return response({status:'unavailable'},503);
+   const {total_xof,reconciled_xof,remaining_xof}=r.data;
+   const valid=(v:unknown):v is string=>typeof v==='string'&&/^[0-9]+$/.test(v);
+   if(!valid(total_xof)||!valid(reconciled_xof)||!valid(remaining_xof)||BigInt(total_xof)<=BigInt(0)||BigInt(total_xof)!==BigInt(reconciled_xof)+BigInt(remaining_xof))return response({status:'unavailable'},503);
+   payment={total_xof,reconciled_xof,remaining_xof,status:remaining_xof==='0'?'rapproche':reconciled_xof==='0'?'non_rapproche':'partiel'};
+  }
+  return response({actor_id:auth.data.user.id,request:original.data,can_offer:Boolean(role.data),can_accept:Boolean(member.data),offer:offer.data,order:order.data,tracking,payment},200);
  }catch{return response({status:'unavailable'},503);}
 }
 export async function POST(request:Request){
