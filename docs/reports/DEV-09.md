@@ -29,3 +29,6 @@ RPC stable SECURITY INVOKER public.finance_dashboard(date,date) avec EXECUTE aut
 
 ## Correctif lint dashboard
 Build passé, lint bloqué par cinq apostrophes JSX dans FinanceDashboard (CI 48599400358 et 48599397290). Correction typographique sans désactiver la règle, nouvelle recette requise.
+
+## Validation DEV-09C
+CI 48614582582/job 149395811872, 48614582520, 48614582535 SUCCESS. DEV09 DASHBOARD PASS : cohorte/flux exacts, bornes période, produits, données vides, isolation et mobile. Export CLI comparé octet par octet ; migration 20261210181835_finance_dashboard.sql intégrée. Aucun déploiement. Recette post-intégration et revue finale requises.

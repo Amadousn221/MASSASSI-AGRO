@@ -117,15 +117,11 @@ jobs:
         run: |
           test -f supabase/migrations/20261210164825_finance_cost_margin.sql
           cmp docs/drafts/DEV-09B-cost-margin.sql supabase/migrations/20261210164825_finance_cost_margin.sql
-      - name: Generate DEV-09 dashboard migration candidate
+      - name: Require committed DEV-09 dashboard migration
         if: github.ref_name == 'dev-09-finance-preparation'
         run: |
-          supabase migration new --help
-          supabase migration new finance_dashboard
-          migration="$(find supabase/migrations -maxdepth 1 -name '*_finance_dashboard.sql' -print)"
-          test -n "$migration" && test -f "$migration"
-          cp docs/drafts/DEV-09C-finance-dashboard.sql "$migration"
-          echo "DEV09_DASHBOARD_MIGRATION=$migration" >> "$GITHUB_ENV"
+          test -f supabase/migrations/20261210181835_finance_dashboard.sql
+          cmp docs/drafts/DEV-09C-finance-dashboard.sql supabase/migrations/20261210181835_finance_dashboard.sql
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -193,15 +189,6 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
-      - name: Export validated DEV-09 dashboard migration
-        if: github.ref_name == 'dev-09-finance-preparation'
-        run: |
-          cmp docs/drafts/DEV-09C-finance-dashboard.sql "$DEV09_DASHBOARD_MIGRATION"
-          echo "DEV09_DASHBOARD_FILE=$DEV09_DASHBOARD_MIGRATION"
-          echo DEV09_DASHBOARD_EXPORT_BEGIN
-          base64 -w0 "$DEV09_DASHBOARD_MIGRATION"
-          echo
-          echo DEV09_DASHBOARD_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |

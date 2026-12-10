@@ -505,3 +505,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-09C — Correctif lint
 - [x] CI 48599400358/job 149341079956 et 48599397290/job 149341068049 : build réussi, 5 apostrophes JSX rejetées par react/no-unescaped-entities. Apostrophes typographiques corrigées, règle maintenue ; tests métier à rejouer.
+
+### DEV-09C — Migration dashboard intégrée
+- [x] CI 48614582582, 48614582520, 48614582535 SUCCESS sur 935f52e ; DEV09 DASHBOARD PASS. Migration 20261210181835_finance_dashboard.sql exportée par CLI, vérifiée octet par octet et intégrée.
+- [ ] Recette post-intégration, suivi client et exports ; revue sécurité finale avant pilote.
