@@ -1,7 +1,7 @@
 name: DEV-03 local database
 on:
   push:
-    branches: [dev-03-local, dev-04-public, dev-05-catalogue, dev-06-requests, dev-07-procurement]
+    branches: [dev-03-local, dev-04-public, dev-05-catalogue, dev-06-requests, dev-07-procurement, dev-08-preparation]
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,40 +43,49 @@ jobs:
           test -f supabase/migrations/20261210084416_staff_access.sql
           cmp docs/drafts/DEV-03-staff-access.sql supabase/migrations/20261210084416_staff_access.sql
       - name: Require committed DEV-05 migration
-        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         run: |
           test -f supabase/migrations/20261210092130_catalogue_packaging_prices.sql
           cmp docs/drafts/DEV-05-catalogue.sql supabase/migrations/20261210092130_catalogue_packaging_prices.sql
       - name: Require committed DEV-06 migration
-        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         run: |
           test -f supabase/migrations/20261210095210_order_requests.sql
           cmp docs/drafts/DEV-06-order-requests.sql supabase/migrations/20261210095210_order_requests.sql
       - name: Require committed DEV-07 procurement migration
-        if: github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         run: |
           test -f supabase/migrations/20261210102813_procurement.sql
           cmp docs/drafts/DEV-07-procurement.sql supabase/migrations/20261210102813_procurement.sql
       - name: Require committed DEV-07 receipts migration
-        if: github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         run: |
           test -f supabase/migrations/20261210104554_purchase_receipts.sql
           cmp docs/drafts/DEV-07-receipts.sql supabase/migrations/20261210104554_purchase_receipts.sql
       - name: Require committed DEV-07 stock loss migration
-        if: github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         run: |
           test -f supabase/migrations/20261210105111_stock_losses.sql
           cmp docs/drafts/DEV-07-stock-losses.sql supabase/migrations/20261210105111_stock_losses.sql
       - name: Require committed DEV-07 confirmation migration
-        if: github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         run: |
           test -f supabase/migrations/20261210113046_order_confirmations.sql
           cmp docs/drafts/DEV-07-order-confirmations.sql supabase/migrations/20261210113046_order_confirmations.sql
       - name: Require committed DEV-07 allocation migration
-        if: github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         run: |
           test -f supabase/migrations/20261210113713_stock_allocation.sql
           cmp docs/drafts/DEV-07-stock-allocation.sql supabase/migrations/20261210113713_stock_allocation.sql
+      - name: Generate DEV-08 planning migration candidate
+        if: github.ref_name == 'dev-08-preparation'
+        run: |
+          supabase migration new --help
+          supabase migration new delivery_planning
+          migration="$(find supabase/migrations -maxdepth 1 -name '*_delivery_planning.sql' -print)"
+          test -n "$migration" && test -f "$migration"
+          cp docs/drafts/DEV-08-delivery-planning.sql "$migration"
+          echo "MIGRATION_FILE=$migration" >> "$GITHUB_ENV"
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci
@@ -120,19 +129,20 @@ jobs:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev03-local-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-05 catalogue SQL, read API and browser
-        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-05-catalogue' || github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         run: node scripts/dev05-catalogue-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-06 non-binding requests and browser
-        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-06-requests' || github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         env:
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         working-directory: 'ambaz-nextjs-v2-[Updated]'
         run: node scripts/dev06-order-test.mjs "$RUNNER_TEMP/massassi-status.json"
       - name: Verify DEV-07 procurement and explicit staff permissions
-        if: github.ref_name == 'dev-07-procurement'
+        if: github.ref_name == 'dev-07-procurement' || github.ref_name == 'dev-08-preparation'
         env:
+          MASSASSI_LOGISTICS_ENABLED: ${{ github.ref_name == 'dev-08-preparation' && '1' || '0' }}
           MASSASSI_BROWSER_ROOT: ${{ runner.temp }}/massassi-browser
         working-directory: 'ambaz-nextjs-v2-[Updated]'
         run: node scripts/dev07-procurement-test.mjs "$RUNNER_TEMP/massassi-status.json"
@@ -140,6 +150,15 @@ jobs:
         run: |
           supabase db advisors --help
           supabase db advisors --local
+      - name: Export validated DEV-08 migration
+        if: github.ref_name == 'dev-08-preparation'
+        run: |
+          cmp docs/drafts/DEV-08-delivery-planning.sql "$MIGRATION_FILE"
+          echo "DEV08_MIGRATION_FILE=$MIGRATION_FILE"
+          echo DEV08_MIGRATION_EXPORT_BEGIN
+          base64 -w0 "$MIGRATION_FILE"
+          echo
+          echo DEV08_MIGRATION_EXPORT_END
       - name: Stop disposable stack
         if: always()
         run: |

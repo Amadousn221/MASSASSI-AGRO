@@ -1,0 +1,82 @@
+import { getLocalAuthConfig } from '@/lib/auth/local-config';
+import { localServerClient, privateResponse as response } from '@/lib/auth/local-server';
+
+export const dynamic='force-dynamic';
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const isId=(v:unknown):v is string=>typeof v==='string'&&uuid.test(v);
+const label=(v:unknown):v is string=>typeof v==='string'&&v.trim().length>=1&&v.trim().length<=120;
+const stamp=(v:unknown):v is string=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString()===v;
+const resources={
+ zone:{table:'delivery_zones',fields:'id,code,label,request_key,created_at',list:'zones'},
+ run:{table:'delivery_runs',fields:'id,zone_id,label,starts_at,ends_at,status,request_key,created_at',list:'runs'},
+ assignment:{table:'delivery_assignments',fields:'id,run_id,order_id,request_key,created_at',list:'assignments'},
+} as const;
+type Resource=keyof typeof resources;
+function validResource(v:unknown):v is Resource{return typeof v==='string'&&Object.prototype.hasOwnProperty.call(resources,v);}
+function config(){return process.env.MASSASSI_LOGISTICS_ENABLED==='1'?getLocalAuthConfig():null;}
+async function auth(cfg:NonNullable<ReturnType<typeof config>>){
+ const client=await localServerClient(cfg);
+ const session=await client.auth.getUser();
+ const user=session.data.user;
+ if(session.error||!user||user.is_anonymous)return {error:response({status:'unauthenticated'},401)} as const;
+ const role=await client.from('staff_access').select('role').eq('role','operations').maybeSingle();
+ if(role.error)return {error:response({status:'unavailable'},503)} as const;
+ if(!role.data)return {error:response({status:'forbidden'},403)} as const;
+ return {client,user} as const;
+}
+export async function GET(request:Request){
+ const cfg=config();if(!cfg)return response({status:'unavailable'},503);
+ try{
+  const a=await auth(cfg);if('error'in a)return a.error;
+  const params=new URL(request.url).searchParams;
+  const resource=params.get('resource');
+  if(!validResource(resource))return response({status:'invalid'},400);
+  const spec=resources[resource];
+  let query=a.client.from(spec.table).select(spec.fields);
+  if(resource==='assignment'){
+   const run=params.get('run');if(!isId(run))return response({status:'invalid'},400);
+   query=query.eq('run_id',run);
+  }
+  const result=await query.order('created_at',{ascending:false}).order('id').limit(100);
+  if(result.error||!result.data)return response({status:'unavailable'},503);
+  return response({actor_id:a.user.id,[spec.list]:result.data},200);
+ }catch{return response({status:'unavailable'},503);}
+}
+export async function POST(request:Request){
+ const cfg=config();if(!cfg)return response({status:'unavailable'},503);
+ if(request.headers.get('origin')!==cfg.origin)return response({status:'forbidden'},403);
+ if(!request.headers.get('content-type')?.startsWith('application/json'))return response({status:'invalid'},415);
+ try{
+  const a=await auth(cfg);if('error'in a)return a.error;
+  const actor=request.headers.get('X-Massassi-Actor');
+  if(actor!==null&&actor!==a.user.id)return response({status:'actor_changed'},403);
+  const raw=await request.text();if(raw.length>8192)return response({status:'invalid'},413);
+  let body;try{body=JSON.parse(raw);}catch{return response({status:'invalid'},400);}
+  if(!body||typeof body!=='object'||!validResource(body.resource)||!isId(body.request_key))return response({status:'invalid'},400);
+  const resource=body.resource as Resource,spec=resources[resource];
+  let payload:Record<string,string>;
+  if(resource==='zone'){
+   if(Object.keys(body).length!==4||typeof body.code!=='string'||! /^[A-Z0-9][A-Z0-9_-]{0,31}$/.test(body.code)||!label(body.label))return response({status:'invalid'},400);
+   payload={code:body.code,label:body.label.trim(),request_key:body.request_key};
+  }else if(resource==='run'){
+   if(Object.keys(body).length!==6||!isId(body.zone_id)||!label(body.label)||!stamp(body.starts_at)||!stamp(body.ends_at)||Date.parse(body.starts_at)>=Date.parse(body.ends_at))return response({status:'invalid'},400);
+   payload={zone_id:body.zone_id,label:body.label.trim(),starts_at:body.starts_at,ends_at:body.ends_at,request_key:body.request_key};
+  }else{
+   if(Object.keys(body).length!==4||!isId(body.run_id)||!isId(body.order_id))return response({status:'invalid'},400);
+   payload={run_id:body.run_id,order_id:body.order_id,request_key:body.request_key};
+  }
+  const existing=()=>a.client.from(spec.table).select(spec.fields).eq('created_by',a.user.id).eq('request_key',payload.request_key).maybeSingle();
+  function replay(row:unknown){
+   const data=row as Record<string,unknown>;
+   const same=Object.entries(payload).every(([key,val])=>key==='starts_at'||key==='ends_at'?typeof data[key]==='string'&&Date.parse(data[key] as string)===Date.parse(val):data[key]===val);
+   return same?response({[resource]:row,replayed:true},200):response({status:'idempotency_conflict'},409);
+  }
+  const before=await existing();if(before.error)return response({status:'unavailable'},503);if(before.data)return replay(before.data);
+  const inserted=await a.client.from(spec.table).insert(payload).select(spec.fields).single();
+  if(!inserted.error&&inserted.data)return response({[resource]:inserted.data,replayed:false},201);
+  const raced=await existing();if(!raced.error&&raced.data)return replay(raced.data);
+  if(inserted.error?.code==='42501')return response({status:'forbidden'},403);
+  if(['23505','23503','23514','22023'].includes(inserted.error?.code??''))return response({status:'conflict'},409);
+  return response({status:'unavailable'},503);
+ }catch{return response({status:'unavailable'},503);}
+}

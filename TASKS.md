@@ -401,3 +401,10 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Stabilisation de la recette
 - [x] CI 48546397707 bloquée à Playwright install --with-deps (Ubuntu 26.04, paquets de polices indisponibles), avant les tests DEV-07 ; build, lint et audit réussis. Épingler Ubuntu 24.04 pour la recette Supabase/navigateur, sans supprimer de contrôles.
 - [ ] Vérifier CI sur runner épinglé, et corriger tout échec réel. DEV-07 non clôturé.
+
+### DEV-07 — Clôture technique
+- [x] CI 48546981612, 48546981429, 48546981455 SUCCESS sur 01a7173 : intégration navigateur offres/acceptation, mouvements et historique, régressions et Advisors. GO technique pour DEV-08 en branche indépendante. Aucun GO production ; limites documentées.
+
+### DEV-08A — Planification candidate
+- [x] Zones, tournées brouillon avec créneaux explicites et affectations à commandes confirmées, unicité inter-tournées, RLS Ops AAL2, API locale flag désactivé par défaut. Tests d'accès et de concurrence ajoutés ; CI DEV-08 rejoue DEV-05/06/07.
+- [ ] Valider migration générée en CI et la versionner ; ajouter UI, retrait/réaffectation historisés, départ et preuve de livraison. Aucune mutation de stock par planification.

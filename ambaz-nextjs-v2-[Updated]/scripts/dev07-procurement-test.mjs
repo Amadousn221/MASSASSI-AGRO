@@ -380,6 +380,53 @@ try{
    console.log('DEV07 OPERATIONS UI PASS — real role checks, suppliers, purchases, receipts, stocks, revocation, mobile and desktop');
  }finally{await browser.close()}
  console.log('DEV07 ALLOCATION PASS — confirmed order only, lot/line concurrency, reserve/release/dispatch, immutable ledger and roles');
+ if(process.env.MASSASSI_LOGISTICS_ENABLED==='1'){
+   const logistics='/api/staff/logistics';
+   const readLogistics=async(user,resource,run='')=>{
+     const response=await fetch(origin+logistics+'?resource='+resource+(run?'&run='+run:''),{headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):''}});
+     assert.match(response.headers.get('cache-control')??'',/no-store/);return {status:response.status,body:await response.json()};
+   };
+   const writeLogistics=async(user,payload,site=origin,actor='')=>{
+     const response=await fetch(origin+logistics,{method:'POST',headers:{Cookie:user?[...user.jar].map(([k,v])=>k+'='+v).join('; '):'',Origin:site,'Content-Type':'application/json',...(actor?{'X-Massassi-Actor':actor}:{})},body:JSON.stringify(payload)});
+     assert.match(response.headers.get('cache-control')??'',/no-store/);return {status:response.status,body:await response.json()};
+   };
+   const zonePayload={resource:'zone',code:'CI_ZONE',label:'Zone fictive',request_key:randomUUID()};
+   assert.equal((await readLogistics(null,'zone')).status,401);
+   for(const user of [finance,admin,customer]){
+     assert.equal((await readLogistics(user,'zone')).status,403);
+     assert.equal((await writeLogistics(user,zonePayload)).status,403);
+     const direct=await user.client.from('delivery_zones').select('*');assert.ok(!direct.error);assert.deepEqual(direct.data,[]);
+   }
+   assert.equal((await writeLogistics(ops,zonePayload,'http://evil.invalid')).status,403);
+   assert.equal((await writeLogistics(ops,zonePayload,origin,customer.id)).status,403);
+   const zonePair=await Promise.all([writeLogistics(ops,zonePayload),writeLogistics(ops,zonePayload)]);
+   assert.deepEqual(zonePair.map(x=>x.status).sort(),[200,201]);
+   const zone=zonePair[0].body.zone;assert.equal(zonePair[1].body.zone.id,zone.id);
+   assert.equal((await writeLogistics(ops,{...zonePayload,label:'Different'})).status,409);
+   const runPayload={resource:'run',zone_id:zone.id,label:'Tournée fictive',starts_at:new Date(Date.now()+3600000).toISOString(),ends_at:new Date(Date.now()+7200000).toISOString(),request_key:randomUUID()};
+   assert.equal((await writeLogistics(ops,{...runPayload,ends_at:runPayload.starts_at})).status,400);
+   const runResult=await writeLogistics(ops,runPayload);assert.equal(runResult.status,201);
+   const run=runResult.body.run;assert.equal(run.status,'brouillon');
+   assert.equal((await writeLogistics(ops,runPayload)).status,200);
+   const otherResult=await writeLogistics(ops,{...runPayload,label:'Seconde tournée',request_key:randomUUID()});assert.equal(otherResult.status,201);
+   const otherRun=otherResult.body.run;
+   const beforeStock=await stock();
+   const assignment={resource:'assignment',run_id:run.id,order_id:order.id,request_key:randomUUID()};
+   assert.ok([403,409].includes((await writeLogistics(ops,{...assignment,order_id:rid})).status));
+   const race=await Promise.all([writeLogistics(ops,assignment),writeLogistics(ops,{...assignment,run_id:otherRun.id,request_key:randomUUID()})]);
+   assert.deepEqual(race.map(x=>x.status).sort(),[201,409]);
+   const winnerAssignment=race.find(x=>x.status===201).body.assignment;
+   const winnerRun=winnerAssignment.run_id;
+   assert.equal((await readLogistics(ops,'assignment',winnerRun)).body.assignments[0].id,winnerAssignment.id);
+   assert.equal((await readLogistics(ops,'run')).body.runs.length,2);
+   for(const user of [finance,admin,customer]){
+     const direct=await user.client.from('delivery_assignments').select('*');assert.ok(!direct.error);assert.deepEqual(direct.data,[]);
+   }
+   const prohibited=await ops.client.from('delivery_runs').update({status:'depart'}).eq('id',run.id);assert.ok(prohibited.error);
+   const remove=await ops.client.from('delivery_assignments').delete().eq('id',winnerAssignment.id);assert.ok(remove.error);
+   assert.deepEqual(await stock(),beforeStock);
+   console.log('DEV08 PLANNING PASS — zones, draft windows, confirmed-only assignment, concurrency, retry, role isolation, no stock mutation');
+ }
  const mutationOffer=await ops.client.from('order_offers').update({terms:'forged'}).eq('id',offer.id);assert.ok(mutationOffer.error);
  const forgedOrder=await customer.client.from('confirmed_orders').insert({offer_id:offer.id,customer_id:company,request_key:randomUUID()});assert.ok(forgedOrder.error);
  sql(`update public.customer_memberships set active=false where user_id='${customer.id}' and customer_id='${company}';`);
