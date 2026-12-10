@@ -10,17 +10,20 @@ const profiles = [
   {
     id: 'bulk',
     title: 'Grands acheteurs',
-    description: 'Anticipez vos besoins en volumes importants et coordonnez vos approvisionnements avec un interlocuteur unique.',
+    description: 'Structurez vos achats de gros volumes avec un interlocuteur unique.',
+    benefits: ['Planification des besoins et des volumes', 'Conditions d’achat adaptées aux quantités', 'Coordination des approvisionnements'],
   },
   {
     id: 'wholesale',
     title: 'Grossistes',
-    description: 'Préparez vos réassorts et accédez à une offre adaptée à vos besoins de revente en gros.',
+    description: 'Organisez vos réassorts pour mieux répondre à la demande de vos propres clients.',
+    benefits: ['Sélection de produits destinés à la revente', 'Conditionnements adaptés aux achats en gros', 'Anticipation des besoins de stock'],
   },
   {
     id: 'retail',
     title: 'Revendeurs et détaillants',
-    description: 'Mutualisez les achats avec les commerçants de votre secteur pour faciliter votre approvisionnement de proximité.',
+    description: 'Simplifiez vos achats grâce au regroupement des demandes des commerçants d’un même secteur.',
+    benefits: ['Achats mutualisés par zone', 'Quantités adaptées à votre commerce', 'Livraisons groupées selon un jour convenu'],
   },
 ] as const;
 
@@ -66,6 +69,9 @@ export function GroceryFullBanner() {
                 <div>
                   <h4>{profile.title}</h4>
                   <p>{profile.description}</p>
+                  <ul className="gfb-benefits">
+                    {profile.benefits.map(benefit => <li key={benefit}>{benefit}</li>)}
+                  </ul>
                 </div>
               </li>
             ))}
@@ -75,8 +81,8 @@ export function GroceryFullBanner() {
       </div>
       <style>{`
         .gfb-section { background: #17392b; padding-block: clamp(42px, 6vw, 80px); }
-        .gfb-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: center; }
-        .gfb-content { color: #fff; min-width: 0; }
+        .gfb-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
+        .gfb-content { color: #fff; min-width: 0; align-self: center; }
         .gfb-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #d5ed83; margin: 0 0 16px; }
         .gfb-title { color: #fff; font-size: clamp(29px, 3.6vw, 46px); font-weight: 700; line-height: 1.13; letter-spacing: -.025em; margin: 0 0 20px; }
         .gfb-description { max-width: 590px; font-size: 16px; line-height: 1.7; color: #ffffff; margin: 0 0 23px; }
@@ -90,13 +96,17 @@ export function GroceryFullBanner() {
         .gfb-card-eyebrow { color: #206b49; text-transform: uppercase; font-size: 11px; letter-spacing: .08em; font-weight: 700; margin: 0 0 9px; }
         .gfb-card h3 { color: #000000; font-size: clamp(23px, 2.5vw, 32px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 22px; }
         .gfb-profiles { list-style: none; padding: 0; margin: 0; }
-        .gfb-profiles li { display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: start; gap: 15px; padding: 19px 0; border-top: 1px solid #dce3d8; }
+        .gfb-profiles > li { display: grid; grid-template-columns: 48px minmax(0,1fr); align-items: start; gap: 15px; padding: 19px 0; border-top: 1px solid #dce3d8; }
         .gfb-profile-icon { width: 48px; height: 48px; border-radius: 50%; background: #e9f1e5; color: #206b49; display: grid; place-items: center; }
         .gfb-profiles h4 { color: #000000; font-size: 18px; line-height: 1.25; font-weight: 700; margin: 0 0 5px; }
         .gfb-profiles p { color: #000000; font-size: 14px; line-height: 1.6; margin: 0; }
+        .gfb-benefits { list-style: disc; padding-left: 17px; margin: 8px 0 0; display: grid; gap: 3px; }
+        .gfb-benefits li { color: #000000; font-size: 13px; line-height: 1.55; padding: 0; }
+        .gfb-benefits li::marker { color: #206b49; }
+        .gfb-card p:not(.gfb-card-eyebrow) { color: #000000; }
         .gfb-note { color: #000000; font-size: 12px; line-height: 1.55; border-top: 1px solid #dce3d8; padding-top: 16px; margin: 0; }
         @media (min-width: 992px) { .gfb-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(38px, 5vw, 76px); } }
-        @media (max-width: 480px) { .gfb-profiles li { grid-template-columns: 40px minmax(0,1fr); gap: 12px; } .gfb-profile-icon { width: 40px; height: 40px; } .gfb-profile-icon svg { width: 23px; height: 23px; } }
+        @media (max-width: 480px) { .gfb-profiles > li { grid-template-columns: 40px minmax(0,1fr); gap: 12px; } .gfb-profile-icon { width: 40px; height: 40px; } .gfb-profile-icon svg { width: 23px; height: 23px; } }
       `}</style>
     </section>
   );
