@@ -476,3 +476,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09A — Finance SQL en recette isolée
 - [x] Base DEV-08F 90a6848 validée et migration committée sur 5c1477e ; branche finance synchronisée sans fusion main. Déclenchement CI avec toutes régressions DEV03–08. Projection de confirmation et journal finance append-only, tests REST directs et plafonds concurrence.
 - [ ] CI, Advisors, backfill peuplé, cas d'isolation et contrôles interleavings supplémentaires ; API/rejeu HTTP et UI à réaliser. Aucun GO pilote ni cloud.
+
+### DEV-09A — Migration financière intégrée
+- [x] CI 48589184539, 48589184894, 48589184735 SUCCESS sur 34790f0. DEV09 FINANCE SQL PASS ; migration CLI 20261210160950_finance_reconciliation.sql intégrée après comparaison octet par octet. DEV-08 post-intégration 48588884665, 48588884550, 48588884556 SUCCESS.
+- [ ] Recette post-intégration, backfill peuplé et tests de concurrence complémentaires ; API et UI à développer. Aucun GO pilote ni déploiement.
