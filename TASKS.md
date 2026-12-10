@@ -502,3 +502,6 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-09C — Tableau de bord candidat
 - [x] RPC invoker finance AAL2, agrégats exacts sans troncature, cohorte actuelle séparée des flux de période, produits/conditionnements, graphiques légers et filtre date. API locale et UI intégrées sous flag désactivé par défaut, tests directs et navigateur ajoutés.
 - [ ] Recette complète, export migration et revue sécurité. Suivi client financier et exports restent distincts.
+
+### DEV-09C — Correctif lint
+- [x] CI 48599400358/job 149341079956 et 48599397290/job 149341068049 : build réussi, 5 apostrophes JSX rejetées par react/no-unescaped-entities. Apostrophes typographiques corrigées, règle maintenue ; tests métier à rejouer.

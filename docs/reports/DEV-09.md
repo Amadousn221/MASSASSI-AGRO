@@ -26,3 +26,6 @@ CI 48597270007/job 149333277990, 48597269911, 48597270098 SUCCESS. Coûts réels
 
 ## DEV-09C dashboard candidat
 RPC stable SECURITY INVOKER public.finance_dashboard(date,date) avec EXECUTE authentifié et contrôle finance AAL2, RLS source, aucun privilège élevé, bornes date Dakar inclusives 366 jours. Cohorte de commandes confirmées pendant la période (soldes et marge actuels), flux d'écritures période sur toutes commandes, séries jour <=31 jours sinon mois, groupes produit/conditionnement (au-delà de 200, détail non affiché, agrégats complets). Montants exacts en texte, marge NULL si coût inconnu, refus incohérence des lignes avec montant confirmé. UI Ambaz existante, diagramme circulaire CSS et barres sans nouvelle dépendance, table accessible des valeurs, données réelles uniquement. Tests flux/cohorte, dates, période vide, rôle direct RPC/API et mobile. Changelog Supabase non récupéré ; RPC invoker standard et protocole existant. CI non confirmée ; aucun déploiement.
+
+## Correctif lint dashboard
+Build passé, lint bloqué par cinq apostrophes JSX dans FinanceDashboard (CI 48599400358 et 48599397290). Correction typographique sans désactiver la règle, nouvelle recette requise.

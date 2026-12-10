@@ -42,7 +42,7 @@ export function FinanceDashboard({actor}:{actor:string}){
    <Input id="dashboard-end" name="end" label="Fin de période" type="date" defaultValue={period.end} required/>
    <Button type="submit" variant="dark">Appliquer la période</Button>
   </form>
-  <p className="mb-[1rem]">Période inclusive en heure de Dakar. Les soldes et marges de la cohorte des commandes confirmées pendant cette période sont leur état actuel. Les flux d'encaissement sont datés à l'enregistrement, toutes commandes confondues.</p>
+  <p className="mb-[1rem]">Période inclusive en heure de Dakar. Les soldes et marges de la cohorte des commandes confirmées pendant cette période sont leur état actuel. Les flux d’encaissement sont datés à l’enregistrement, toutes commandes confondues.</p>
   {error?<p role="alert">{error}</p>:!current||!c?<p role="status">Chargement des indicateurs…</p>:<>
    <h3 className="font-semibold text-heading mb-[1rem]">Commandes confirmées dans la période</h3>
    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1rem] mb-[2rem]">
@@ -59,7 +59,7 @@ export function FinanceDashboard({actor}:{actor:string}){
     <div className="min-w-0 border border-border rounded-[var(--radius-md)] p-[1.5rem]">
      <h3 className="font-semibold text-heading mb-[1rem]">Flux financiers de la période</h3>
      <p>Encaissements constatés : <strong>{money(current.flow.receipts_xof)}</strong></p><p>Corrections : <strong>{money(current.flow.corrections_xof)}</strong></p><p>Net : <strong>{money(current.flow.net_xof)}</strong></p>
-     <p className="mt-[1rem]">Les corrections ne sont pas des remboursements ; aucun solde bancaire n'est calculé.</p>
+     <p className="mt-[1rem]">Les corrections ne sont pas des remboursements ; aucun solde bancaire n’est calculé.</p>
     </div>
    </div>
    <div className="border border-border rounded-[var(--radius-md)] p-[1.5rem] mb-[2rem] min-w-0">
@@ -73,7 +73,7 @@ export function FinanceDashboard({actor}:{actor:string}){
    <h3 className="font-semibold text-heading mb-[1rem]">Rentabilité marchandise de la cohorte à date</h3>
    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1rem] mb-[1rem]">{[{label:'Coût des sorties',v:current.economics.dispatched_cost_xof},{label:'Valeur livrée',v:current.economics.delivered_value_xof},{label:'Coût livré attribuable',v:current.economics.delivered_cost_xof},{label:'Marge marchandise indicative',v:current.economics.goods_margin_xof}].map(x=><div key={x.label} className="border border-border rounded-[var(--radius-md)] p-[1.5rem] min-w-0"><p>{x.label}</p><p className="font-semibold text-[2rem] break-words">{money(x.v)}</p></div>)}</div>
    {current.economics.unknown_lines!=='0'&&<p role="status">Marge non calculable : {current.economics.unknown_lines} ligne(s) à coût livré non attribuable.</p>}
-   <p className="mb-[1rem]">Hors frais logistiques réels, fiscalité, pertes et retours ; ce n'est ni un chiffre d'affaires comptable ni une marge nette.</p>
+   <p className="mb-[1rem]">Hors frais logistiques réels, fiscalité, pertes et retours ; ce n’est ni un chiffre d’affaires comptable ni une marge nette.</p>
    <h3 className="font-semibold text-heading">Rentabilité par produit et conditionnement</h3>
    {current.products===null?<p>Plus de 200 groupes ({current.product_count}). Réduisez la période ; les indicateurs globaux restent complets.</p>:current.products.length===0?<p>Aucune ligne confirmée dans la période.</p>:<div className="overflow-x-auto max-w-full"><table aria-label="Rentabilité des produits" className="w-full text-left"><thead><tr>{['Produit','Conditionnement','Valeur livrée','Coût livré','Marge indicative'].map(t=><th key={t} scope="col" className="p-[1rem] bg-bg-light">{t}</th>)}</tr></thead><tbody>{current.products.map((row,i)=><tr key={row.packaging_id+':'+i} className="border-t border-border"><td className="p-[1rem]">{row.product_name}</td><td className="p-[1rem]">{row.packaging_label} · {row.pack_quantity} {row.unit_code}</td><td className="p-[1rem] whitespace-nowrap">{money(row.delivered_value_xof)}</td><td className="p-[1rem] whitespace-nowrap">{money(row.delivered_cost_xof)}</td><td className="p-[1rem] whitespace-nowrap">{money(row.goods_margin_xof)}</td></tr>)}</tbody></table></div>}
   </>}
