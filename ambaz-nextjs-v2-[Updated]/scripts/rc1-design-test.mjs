@@ -41,6 +41,16 @@ try{
   assert.ok(await hero.evaluate(el=>el.nextElementSibling?.classList.contains('gf-section')));
   assert.ok(await reassurance.evaluate(el=>el.nextElementSibling?.classList.contains('massassi-intro')));
   await page.getByRole('heading',{name:'Un maillon clé de la chaîne d’approvisionnement.'}).waitFor({state:'visible'});
+  const featured=page.locator('.gfp-section');
+  await featured.getByRole('heading',{name:'Nos produits',exact:true}).waitFor({state:'visible'});
+  await featured.locator('.gfp-card').first().waitFor({state:'visible'});
+  assert.equal(await page.locator('.gc-section').count(),0);
+  await featured.getByRole('button',{name:'Fruits',exact:true}).click();
+  await featured.locator('.gfp-card').first().waitFor({state:'visible'});
+  assert.equal(await featured.getByRole('button',{name:'Fruits',exact:true}).getAttribute('aria-pressed'),'true');
+  assert.equal(await featured.getByRole('link',{name:'Voir le catalogue'}).getAttribute('href'),'/grocery/shop?category=Fresh%20Fruits');
+  await featured.getByRole('button',{name:'Tous',exact:true}).click();
+  await featured.locator('.gfp-card').first().waitFor({state:'visible'});
   await page.getByRole('button',{name:'Comment fonctionnent les livraisons groupées ?'}).waitFor({state:'visible'});
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
