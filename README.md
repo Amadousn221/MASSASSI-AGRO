@@ -1,15 +1,22 @@
 # MASSASSI-AGRO
 
-## Démarrage local — DEV-01
-Node.js 24 LTS (version de référence .node-version), pnpm 12.23.0. Aucun compte Supabase ni variable d'environnement nécessaire.
+## Démarrer l'application MASSASSI-AGRO basée sur Ambaz (DEV-02)
+
+Depuis la racine du dépôt, avec Node.js 24 LTS :
 
 ```powershell
 node --version
-pnpm --version
-pnpm install --frozen-lockfile
-pnpm dev
+Set-Location -LiteralPath 'ambaz-nextjs-v2-[Updated]'
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
-Ouvrir http://127.0.0.1:3000 ; santé : http://127.0.0.1:3000/api/health.
-Vérification : pnpm verify (port 4317 libre pour smoke). Ne pas déclarer le lot validé avant lockfile versionné et CI verte. Voir CLAUDE.md, TASKS.md et docs/reports/DEV-01.md. Page provisoire, pas une boutique exploitable.
 
-Le dossier `ambaz-nextjs-v2-[Updated]/` est une référence UI indépendante. Ne pas le mélanger au code de production avant revue et intégration explicite. Les contrôles DEV-01 ciblent uniquement MASSASSI-AGRO.
+Ouvrir http://127.0.0.1:3000 (redirection vers /home/grocery-shop). Le script Windows `DEMARRER-AMBAZ.cmd` à la racine permet aussi d'installer les dépendances verrouillées et de lancer cette application. Il ne déploie rien.
+
+Catalogue et comptes : aperçu professionnel avec données fictives, pas de commande ni d'authentification réelle. Ne pas exposer ce serveur à Internet. Vérification dans le dossier Ambaz : `npm run build`, `node scripts/preview-smoke.mjs` et `npm run lint` ; la recette Chromium est disponible dans la CI Ambaz.
+
+## Socle technique historique DEV-01
+
+La racine contient encore l'application de référence DEV-01 (Node 24, pnpm 12.23.0, `pnpm install --frozen-lockfile`, `pnpm verify`). Elle n'est pas l'interface Ambaz et ne doit pas être lancée en même temps sur le port 3000. Les contrôles du socle sont séparés de ceux du template.
+
+Voir `docs/decisions/ADR-002-application-ambaz.md` pour la proposition de convergence vers une seule application. DEV-03 préparé sur une branche distincte ; aucun projet Supabase connecté. Voir CLAUDE.md, TASKS.md et docs/reports/DEV-02.md. Licence du template à vérifier avant mise en service ; finitions et règles métier en attente.

@@ -216,3 +216,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [ ] Lint global : 31 erreurs / 28 avertissements restants (44/31 initialement). Ne pas déclarer CI verte. Corriger ou isoler les anciennes démos avec décision d'architecture explicite et contrôles non contournés.
 - [ ] Finaliser choix application unique, visuels et contenu, recette physique/contraste et licence avant mise en service.
 - [x] Préparer DEV-03A sur branche dev-03-preparation, commit 8af2188 : brouillon SQL identité/catalogue, matrice RLS, plan Auth SSR. Aucun SQL exécuté, aucune migration créée/appliquée, aucun projet cloud modifié. DEV-02 reste actif ; DEV-03 non validé ni lancé en exécution.
+
+### DEV-02 — Clôture technique en cours
+- Corrections des 31 erreurs du dernier rapport sur 22 fichiers Ambaz existants : commits bc29919, 76050d4, 8246e92 ; résultat final de la CI 48502305474 à confirmer. Aucun changement de règles ESLint.
+- ADR-002 proposé : application cible Ambaz directement exécutable, socle racine temporaire, convergence avant intégration fonctionnelle DEV-03. README et lanceur local Windows ajoutés ; lanceur non testé sur Windows.
+- DEV-03A reste préparé séparément, aucune migration appliquée.
