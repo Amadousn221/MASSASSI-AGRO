@@ -84,7 +84,9 @@ try{
  const races=await Promise.all(contenders.map(body=>call(ops,body,null)));
  assert.deepEqual(races.map(r=>r.status).sort(),[201,409]);
  const final={...receipt,accepted_quantity:1,rejected_quantity:0,rejection_reason:null,request_key:randomUUID()};
- await call(ops,final,201);
+ const sameReceipt=await Promise.all([call(ops,final,null),call(ops,final,null)]);
+ assert.deepEqual(sameReceipt.map(r=>r.status).sort(),[200,201]);
+ assert.equal(sameReceipt[0].body.receipt.id,sameReceipt[1].body.receipt.id);
  await call(ops,{...final,request_key:randomUUID()},409);
  const summary=await ops.client.from('purchase_receipt_summary').select('*').eq('purchase_id',purchase.id).single();
  assert.ok(!summary.error);assert.equal(summary.data.purchased_quantity,10);assert.equal(summary.data.accepted_quantity,9);assert.equal(summary.data.rejected_quantity,1);assert.equal(summary.data.remaining_quantity,0);

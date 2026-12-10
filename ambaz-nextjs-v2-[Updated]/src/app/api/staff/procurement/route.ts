@@ -73,11 +73,16 @@ export async function POST(request:Request){
           !(body.rejected_quantity===0?body.rejection_reason===null:typeof body.rejection_reason==='string'&&body.rejection_reason.trim().length>=1&&body.rejection_reason.trim().length<=300))return response({status:'invalid'},400);
         payload={purchase_id:body.purchase_id,accepted_quantity:body.accepted_quantity,rejected_quantity:body.rejected_quantity,rejection_reason:body.rejection_reason?.trim()??null,request_key:body.request_key};
       }
-      const table=purchase?'recorded_purchases':'purchase_receipts',fields=purchase?purchaseFields:receiptFields,key=purchase?'purchase':'receipt';
-      const existing=()=>auth.client.from(table).select(fields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle();
+      const key=purchase?'purchase':'receipt';
+      // Keep literal select strings separate for PostgREST's compile-time parser.
+      const existing=()=>purchase
+        ? auth.client.from('recorded_purchases').select(purchaseFields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle()
+        : auth.client.from('purchase_receipts').select(receiptFields).eq('created_by',auth.user.id).eq('request_key',body.request_key).maybeSingle();
       const replay=(row:Record<string,unknown>)=>Object.entries(payload).every(([k,v])=>row[k]===v)?response({[key]:row,replayed:true},200):response({status:'idempotency_conflict'},409);
       const previous=await existing();if(previous.error)return response({status:'unavailable'},503);if(previous.data)return replay(previous.data);
-      const result=await auth.client.from(table).insert(payload).select(fields).single();
+      const result=await (purchase
+        ? auth.client.from('recorded_purchases').insert(payload).select(purchaseFields).single()
+        : auth.client.from('purchase_receipts').insert(payload).select(receiptFields).single());
       if(!result.error&&result.data)return response({[key]:result.data,replayed:false},201);
       const raced=await existing();if(!raced.error&&raced.data)return replay(raced.data);
       if(result.error?.code==='42501')return response({status:'forbidden'},403);

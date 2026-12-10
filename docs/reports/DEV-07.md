@@ -7,3 +7,6 @@ CI 48525262266/job 149078209074 SUCCESS : DEV07 PROCUREMENT PASS ; régression D
 
 ## Achats et réceptions candidats
 ADR-008 : achat enregistré à partir d'une intention et référence externe, coût réel saisi par opérateur, pas d'envoi fournisseur. Réceptions immuables, accepté/rejeté et reliquat, contrôle concurrent par séquence unique, API procurement étendue (purchase/receipt, purchases/receipts/receipt-summary). Cumul accepté seulement ; pas de stock disponible, sorties ou allocation. Tests réels prévus : coût, double achat, retry, réception partielle, rejet, concurrence et confidentialité, modification interdite. Migration CLI candidate non intégrée ; CI à confirmer. Aucun fichier accueil modifié.
+
+## Correctif TypeScript et cadrage stock
+CI 48527101274 et 48527101132 FAIL : PostgREST type parser TS2345 sur union de chaînes select achat/réception ; migrations candidates et reconstruction PASS, tests métier non exécutés. CI socle 48527101187 SUCCESS, lint Ambaz et audit PASS. Correction : requêtes littérales distinctes selon table (sans cast ni désactivation du typecheck), ajout test concurrence même clé de réception sur la dernière unité. Nouvelle CI nécessaire. ADR-009 stock proposé, pas de migration de stock avant recette achats/réceptions. Pas de modification graphique ni cloud.

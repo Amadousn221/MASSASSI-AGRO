@@ -330,3 +330,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Réception candidate
 - [x] Développer SQL et API achats enregistrés/réceptions, séquence unique, rapprochement accepté/rejeté/reliquat ; ADR-008 proposé.
 - [ ] Confirmer CI et intégrer la migration générée ; définir stock/sorties/allocation après confirmation client. Aucun DEV-08.
+
+### DEV-07 — Correctif recette et stock
+- [x] Identifier TS2345 dans CI 48527101132 et corriger les select littéraux séparés ; test concurrent de même clé renforcé.
+- [x] Documenter ADR-009 modèle stock/allocation proposé, règles ouvertes et critères de recette.
+- [ ] Confirmer CI achats/réceptions, intégrer migration générée uniquement après PASS ; ensuite implémenter stock. Ne pas démarrer DEV-08.
