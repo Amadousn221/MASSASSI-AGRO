@@ -25,14 +25,7 @@ jobs:
       - name: Install dependencies (frozen)
         run: pnpm install --frozen-lockfile
       - name: Format
-        run: |
-          if ! pnpm format:check; then
-            pnpm exec prettier --write scripts/dev03-local-test.mjs
-            echo FORMAT_EXPORT_BEGIN
-            base64 -w 120 scripts/dev03-local-test.mjs
-            echo FORMAT_EXPORT_END
-            pnpm format:check
-          fi
+        run: pnpm format:check
       - name: Lint
         run: pnpm lint
       - name: TypeScript
