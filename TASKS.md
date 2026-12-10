@@ -208,3 +208,11 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] Intégrer package.json et package-lock.json exacts de la CI candidate 48371596285 (commit c4d919d, audit candidat 0 vulnérabilité connue).
 - [x] Ajouter recette Chromium du véritable template : 7 pages × 4 largeurs, parcours de recherche/fiche et garde-fous, captures 390/1280 px. Résultats à confirmer.
 - [ ] Valider la CI après intégration, examiner captures, corriger anomalies et lint. DEV-03 reste conditionné à cette recette ; aucun environnement distant modifié.
+
+### DEV-02 — Contrôle du 10 décembre 2026
+- [x] Intégrer manifeste et lockfile candidat exacts (c4d919d).
+- [x] Valider npm ci, build, smoke HTTP/API, Chromium 28/28 et 4/4, audit 0 vulnérabilité connue, sur commit a275159 (CI 48500950796).
+- [x] Générer 14 captures à 390/1280 px ; premières captures (CI 48500629642) examinées : placeholders d'images, libellés anglais et accent orange résiduel, à compléter ultérieurement.
+- [ ] Lint global : 31 erreurs / 28 avertissements restants (44/31 initialement). Ne pas déclarer CI verte. Corriger ou isoler les anciennes démos avec décision d'architecture explicite et contrôles non contournés.
+- [ ] Finaliser choix application unique, visuels et contenu, recette physique/contraste et licence avant mise en service.
+- [x] Préparer DEV-03A sur branche dev-03-preparation, commit 8af2188 : brouillon SQL identité/catalogue, matrice RLS, plan Auth SSR. Aucun SQL exécuté, aucune migration créée/appliquée, aucun projet cloud modifié. DEV-02 reste actif ; DEV-03 non validé ni lancé en exécution.
