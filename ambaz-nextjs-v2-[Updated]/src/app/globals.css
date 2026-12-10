@@ -616,3 +616,285 @@ body.scroll-locked {
   .ms-sb-banner { height: 440px; }
   .ms-sb-slider-wrap { height: 440px; }
 }
+
+
+/* DEV-10D: existing grocery header and mobile navigation styles, delivered before hydration. */
+.grocery-main-header {
+  background-color: #fff;
+}
+
+@media (min-width: 992px) {
+  .grocery-main-header {
+    position: -webkit-sticky !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 200 !important;
+    will-change: transform;
+  }
+}
+
+.grocery-header-top {
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+/* ── Desktop top row ── */
+.gh-top-inner {
+  height: 70px;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+}
+
+.gh-col-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+}
+
+.gh-col-center {
+  width: 100%;
+}
+
+.gh-col-right {
+  justify-self: end;
+}
+
+/* Desktop: hide mobile-only elements */
+.grocery-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  color: #222;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: color 180ms ease;
+}
+.grocery-mobile-menu-btn:hover { color: #1B8057; }
+
+.gh-mobile-logo  { display: none; }
+.gh-mobile-icons { display: none; }
+
+/* ── Nav row ── */
+.grocery-header-nav {
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+/* ── Call Us link ── */
+.grocery-callus {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #222;
+  font-size: 17px;
+  font-weight: 500;
+  transition: color 200ms ease;
+}
+.grocery-callus-icon {
+  color: #222;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 250ms ease;
+}
+.grocery-callus:hover .grocery-callus-icon {
+  transform: rotate(-10deg) scale(1.05);
+}
+.grocery-callus-label { color: #222; font-weight: 500; }
+.grocery-callus-number {
+  font-weight: 700;
+  color: #222;
+  position: relative;
+}
+.grocery-callus-number::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 1.5px;
+  background-color: #222;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms ease;
+}
+.grocery-callus:hover .grocery-callus-number::after {
+  transform: scaleX(1);
+}
+
+/* ── Mobile icons (right side) ── */
+.gh-mobile-icons {
+  align-items: center;
+  gap: 10px;
+}
+.gh-mobile-icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  color: #222;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+.gh-mobile-icon-btn:hover { color: #1B8057; }
+
+.gh-mobile-cart-btn { position: relative; }
+.gh-mobile-badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background-color: #1B8057;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 2px solid #fff;
+}
+
+/* ─────────────────────────────────────────
+   Mobile header  ≤ 991px
+───────────────────────────────────────── */
+@media (max-width: 991px) {
+  /* Switch to 3-col: hamburger | logo | icons */
+  .gh-top-inner {
+    grid-template-columns: auto 1fr auto;
+    height: 64px;
+    gap: 0;
+  }
+
+  /* LEFT: show hamburger */
+  .grocery-mobile-menu-btn { display: flex !important; }
+  .gh-desktop-logo          { display: none; }
+
+  /* CENTER: centered logo */
+  .gh-col-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .grocery-search-wrap { display: none !important; }
+  .gh-mobile-logo {
+    display: inline-flex;
+    transform: scale(1.1);
+    transform-origin: center;
+  }
+
+  /* RIGHT: search + cart icons */
+  .gh-desktop-actions { display: none !important; }
+  .gh-mobile-icons    { display: flex !important; }
+
+  /* Hide desktop nav row */
+  .grocery-desktop-nav-wrapper,
+  .grocery-header-nav {
+    display: none !important;
+  }
+}
+
+.mbn-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--container-max);
+  height: 70px;
+  display: none;
+  background: #fff;
+  border-top: 1px solid #e4e6ea;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
+  z-index: 150;
+  overflow: hidden;
+}
+.mbn-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mbn-item {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--mbn-accent, #1B8057);
+  padding: 0 2px;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.mbn-item:active { transform: translateY(1px); }
+.mbn-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+  line-height: 1;
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mbn-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mbn-item svg {
+  display: block;
+  flex-shrink: 0;
+}
+.mbn-badge {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: var(--mbn-accent, #1B8057);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: 2px solid #fff;
+}
+
+/* Shown only at ≤ 749px */
+@media (max-width: 749px) {
+  .mbn-bar { display: flex; }
+}
+
+/* Hide the bottom nav while a full-height modal/drawer is open
+   (body.scroll-locked is set by useLockBodyScroll). Prevents the
+   nav from peeking through under a full-viewport drawer on
+   devices where 100dvh under-measures, and fixes the UX of a
+   background nav being visible under a modal. */
+body.scroll-locked .mbn-bar {
+  display: none !important;
+}
+
+/* Keep the footer out of the initial catalogue loading viewport. */
+.massassi-catalogue-shell { min-height: 100svh; }

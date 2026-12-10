@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/store/cartStore';
 import { useUIStore } from '@/store/uiStore';
@@ -310,7 +311,7 @@ export function MobileBottomNav() {
   const cartCount = cartCountForStorefront(cartItems, storefront);
 
   return (
-    <nav className="mbn-bar" aria-label="Navigation mobile">
+    <nav className="mbn-bar" aria-label="Navigation mobile" style={{'--mbn-accent':accent} as CSSProperties}>
       <div className="container-main mbn-inner">
         <Link href={homeHref} className="mbn-item" aria-label="Accueil">
           <IconHome />
@@ -351,101 +352,7 @@ export function MobileBottomNav() {
         </Link>
       </div>
 
-      <style jsx>{`
-        .mbn-bar {
-          position: fixed;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          margin: 0 auto;
-          width: 100%;
-          max-width: var(--container-max);
-          height: 70px;
-          display: none;
-          background: #fff;
-          border-top: 1px solid #e4e6ea;
-          box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.04);
-          z-index: 150;
-          overflow: hidden;
-        }
-        :global(.mbn-inner) {
-          height: 100%;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-        }
-        .mbn-item {
-          flex: 1 1 0;
-          min-width: 0;
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 6px;
-          background: transparent;
-          border: none;
-          cursor: pointer;
-          text-decoration: none;
-          color: ${accent};
-          padding: 0 2px;
-          transition: opacity 180ms ease, transform 180ms ease;
-        }
-        .mbn-item:active { transform: translateY(1px); }
-        .mbn-label {
-          font-size: 13px;
-          font-weight: 500;
-          color: inherit;
-          line-height: 1;
-          display: block;
-          max-width: 100%;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-        .mbn-icon-wrap {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .mbn-item :global(svg) {
-          display: block;
-          flex-shrink: 0;
-        }
-        .mbn-badge {
-          position: absolute;
-          top: -6px;
-          right: -10px;
-          min-width: 18px;
-          height: 18px;
-          padding: 0 5px;
-          border-radius: 9999px;
-          background: ${accent};
-          color: #fff;
-          font-size: 10px;
-          font-weight: 700;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          line-height: 1;
-          border: 2px solid #fff;
-        }
-
-        /* Shown only at ≤ 749px */
-        @media (max-width: 749px) {
-          .mbn-bar { display: flex; }
-        }
-
-        /* Hide the bottom nav while a full-height modal/drawer is open
-           (body.scroll-locked is set by useLockBodyScroll). Prevents the
-           nav from peeking through under a full-viewport drawer on
-           devices where 100dvh under-measures, and fixes the UX of a
-           background nav being visible under a modal. */
-        :global(body.scroll-locked) .mbn-bar {
-          display: none !important;
-        }
-      `}</style>
+      
     </nav>
   );
 }

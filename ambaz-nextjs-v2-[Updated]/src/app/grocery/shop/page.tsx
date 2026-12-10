@@ -9,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function GroceryShopPage() {
   return (
-    <Suspense fallback={<div className="container-main py-[4rem] text-center text-[1.6rem] text-body">Chargement…</div>}>
+    <div className="massassi-catalogue-shell">
+    <Suspense fallback={<div className="container-main py-[4rem] text-center text-[1.6rem] text-body" role="status">Chargement…</div>}>
       <ShopPageContent
         basePath="/grocery/shop"
         apiEndpoint="/api/grocery-products"
@@ -21,5 +22,6 @@ export default function GroceryShopPage() {
         cardVariant="grocery"
       />
     </Suspense>
+    </div>
   );
 }

@@ -542,3 +542,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] e523647 : trois CI SUCCESS, DEV10 PROJECTION SECURITY PASS, tests CSV et PWA PASS. 6c4e83f : Ambaz SUCCESS, mesure catalogue de démonstration 390px sous réseau limité : 556008 octets, TTFB 5ms, DOM 587ms, load 2951ms, LCP observé 3376ms, somme de shifts 0.7683348 (pas CLS officiel). DEV01 format FAIL, DB restauration FAIL propriétaire auth supabase_admin.
 - [x] Correctif candidat : format racine, restauration via rôle système préexistant vérifié sur socket du conteneur jetable (aucun grant, aucune modification des rôles/auth, pas de secret cloud) ; échec si non disponible. Trace des cinq shifts majeurs sans texte utilisateur. CI à rejouer.
 - [ ] Restauration effective, optimisation ciblée des shifts, migration base peuplée, tests physiques et GO distinct.
+
+### DEV-10D — Stabilité du rendu initial catalogue
+- [x] CI Ambaz 48634596425/job 149467428976 : PWA PASS, 556033 octets, LCP observé 3396 ms, somme shifts 0.7683348. Deux shifts dominants (0.34547 header/nav/main/footer puis 0.42180 footer) pendant hydratation. DEV01 48634596339 SUCCESS ; DB 48634596329 en cours au contrôle.
+- [x] Styles existants du header grocery et barre mobile déplacés dans globals.css (accent dynamique conservé via variable CSS), réserve de hauteur catalogue pendant Suspense. Aucun changement de contenu ni design intentionnel. Nouvelle mesure et régressions à confirmer.
+- [ ] Réévaluer LCP, déplacements, restauration, migration peuplée et appareils physiques avant GO recette/pilote.
