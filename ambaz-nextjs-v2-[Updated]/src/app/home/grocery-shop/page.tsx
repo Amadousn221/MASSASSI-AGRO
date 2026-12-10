@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 
 import { NutritionHero } from '@/features/nutrition/components/NutritionHero';
 import { GroceryIntroduction } from '@/features/grocery-shop/components/GroceryIntroduction';
+import { GroceryValuePromise } from '@/features/grocery-shop/components/GroceryValuePromise';
 import { GroceryProfessionalCTA } from '@/features/grocery-shop/components/GroceryProfessionalCTA';
 import { GroceryOrderProcess } from '@/features/grocery-shop/components/GroceryOrderProcess';
 const GroceryFeaturedProducts = dynamic(() => import('@/features/grocery-shop/components/GroceryFeaturedProducts').then((m) => ({ default: m.GroceryFeaturedProducts })));
@@ -25,6 +26,7 @@ export default function GroceryShopPage() {
         <NutritionHero professional showLocalPhoto={process.env.NODE_ENV === 'development'} />
         <GroceryFeatures />
         <GroceryIntroduction />
+        <GroceryValuePromise />
         <GroceryFeaturedProducts />
         <GroceryFullBanner />
         <GroceryOrderProcess />
