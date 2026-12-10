@@ -52,3 +52,6 @@ GET procurement?resource=stock-history&receipt=<uuid> vérifie lot accessible, r
 
 ## Interface commerciale candidate
 GET order-confirmations enrichi de la demande et des capacités de l'acteur, vérifiées par RLS (rôle Opérations et appartenance active distincts), POST refuse acteur divergent si fourni. Liste interne des 100 dernières demandes avec état dérivé des offres/commandes. Page /order-offer compose Input/Button existants, contrôles de rôle côté API, prix de chaque ligne, frais explicites, validité en heure Dakar, conditions, consentement par case à cocher et action volontaire. Aucun montant inventé ni réservation automatique ; offre unique immuable, pas de révision. Rejeu même clé en mémoire, pas de persistance après fermeture. Tests Chromium ajoutés pour offre opérateur et acceptation client avec vrais comptes ; résultat non confirmé. Aucun changement de migration, dépendances, accueil ou cloud. La recette DEV-07 reste ouverte.
+
+## Runner de recette
+CI 48546397707/job 149151567002 : échec d'installation de Chromium et de ses dépendances, apt code 100 (fonts-unifont, xfonts-cyrillic, etc. indisponibles sur runner Ubuntu 26.04). Build, lint 0 erreur/25 avertissements et audit 0 vulnérabilité passent. Épinglage ubuntu-24.04 du job local-database uniquement ; tous les tests conservés. Résultat à confirmer. Aucun déploiement.

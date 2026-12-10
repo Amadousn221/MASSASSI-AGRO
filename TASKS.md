@@ -397,3 +397,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 ### DEV-07 — Offres et confirmation UI candidates
 - [x] Liste interne des demandes, état commercial dérivé, page offre partagée opérateur/client avec contrôle rôle ou appartenance, prix et frais explicites, date Dakar et acceptation volontaire. Liens depuis opérations et historique panier.
 - [ ] CI complète (inclut navigateur opérateur et client), corrections éventuelles, recette DEV-07 globale. Offre unique non révisable, reprise en mémoire, aucun paiement, aucune notification. Pas de cloud.
+
+### DEV-07 — Stabilisation de la recette
+- [x] CI 48546397707 bloquée à Playwright install --with-deps (Ubuntu 26.04, paquets de polices indisponibles), avant les tests DEV-07 ; build, lint et audit réussis. Épingler Ubuntu 24.04 pour la recette Supabase/navigateur, sans supprimer de contrôles.
+- [ ] Vérifier CI sur runner épinglé, et corriger tout échec réel. DEV-07 non clôturé.
