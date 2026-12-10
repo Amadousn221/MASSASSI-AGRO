@@ -547,3 +547,8 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 - [x] CI Ambaz 48634596425/job 149467428976 : PWA PASS, 556033 octets, LCP observé 3396 ms, somme shifts 0.7683348. Deux shifts dominants (0.34547 header/nav/main/footer puis 0.42180 footer) pendant hydratation. DEV01 48634596339 SUCCESS ; DB 48634596329 en cours au contrôle.
 - [x] Styles existants du header grocery et barre mobile déplacés dans globals.css (accent dynamique conservé via variable CSS), réserve de hauteur catalogue pendant Suspense. Aucun changement de contenu ni design intentionnel. Nouvelle mesure et régressions à confirmer.
 - [ ] Réévaluer LCP, déplacements, restauration, migration peuplée et appareils physiques avant GO recette/pilote.
+
+### DEV-10D — Mesure après optimisation et normalisation ACL
+- [x] c9ad717 : CI Ambaz 48635444699/job 149470425502 SUCCESS, DEV10 PWA PASS. 390px réseau 1.6 Mbps, somme shifts 0.0004826179 contre 0.7683348 (-99.94 %), LCP observé 3368ms, 555886 octets. DEV01 48635444764 SUCCESS ; DB en cours au contrôle. Pas de CLS officiel ni mesure production.
+- [x] 17390b2 restauration : pg_restore et empreintes métier passent ; comparaison ACL brute échoue (private.staff_roles NULL vs ACL propriétaire explicite). Correction candidate : expansion ACL PostgreSQL avec defaults natifs et tri grantor/grantee/privilege/grantable, ajout ACL colonnes et schémas, comparaison empreinte sécurité ; aucun grant ni suppression des contrôles. Autres différences éventuelles non exclues, CI requise.
+- [ ] Restauration complète validée, test migration peuplée et appareils physiques ; LCP à améliorer. Aucun déploiement.

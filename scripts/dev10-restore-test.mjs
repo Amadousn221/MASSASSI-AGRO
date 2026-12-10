@@ -103,7 +103,7 @@ function fingerprints(database) {
   return result;
 }
 const metadataQuery =
-  "select jsonb_build_object('tables',(select jsonb_agg(jsonb_build_array(n.nspname,c.relname,c.relrowsecurity,c.relforcerowsecurity,c.relacl::text,pg_get_userbyid(c.relowner),c.reloptions) order by n.nspname,c.relname) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and c.relkind in ('r','p','v')),'policies',(select jsonb_agg(to_jsonb(p) order by p.schemaname,p.tablename,p.policyname) from pg_policies p where p.schemaname in ('public','private')),'functions',(select jsonb_agg(jsonb_build_array(n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),p.prosecdef,p.proconfig,p.proacl::text,pg_get_userbyid(p.proowner)) order by n.nspname,p.proname,pg_get_function_identity_arguments(p.oid)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' or (n.nspname='public' and p.proname='finance_dashboard')))::text";
+  "select jsonb_build_object('tables',(select jsonb_agg(jsonb_build_array(n.nspname,c.relname,c.relrowsecurity,c.relforcerowsecurity,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(c.relacl,acldefault('r',c.relowner))) z),pg_get_userbyid(c.relowner),c.reloptions) order by n.nspname,c.relname) from pg_class c join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and c.relkind in ('r','p','v')),'columns',(select jsonb_agg(jsonb_build_array(n.nspname,c.relname,a.attname,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(a.attacl,'{}'::aclitem[])) z)) order by n.nspname,c.relname,a.attnum) from pg_attribute a join pg_class c on c.oid=a.attrelid join pg_namespace n on n.oid=c.relnamespace where n.nspname in ('public','private') and c.relkind in ('r','p','v') and a.attnum>0 and not a.attisdropped),'schemas',(select jsonb_agg(jsonb_build_array(n.nspname,pg_get_userbyid(n.nspowner),(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(n.nspacl,acldefault('n',n.nspowner))) z)) order by n.nspname) from pg_namespace n where n.nspname in ('public','private')),'policies',(select jsonb_agg(to_jsonb(p) order by p.schemaname,p.tablename,p.policyname) from pg_policies p where p.schemaname in ('public','private')),'functions',(select jsonb_agg(jsonb_build_array(n.nspname,p.proname,pg_get_function_identity_arguments(p.oid),p.prosecdef,p.proconfig,(select coalesce(jsonb_agg(jsonb_build_array(z.grantor,z.grantee,z.privilege_type,z.is_grantable) order by z.grantor,z.grantee,z.privilege_type,z.is_grantable),'[]'::jsonb) from aclexplode(coalesce(p.proacl,acldefault('f',p.proowner))) z),pg_get_userbyid(p.proowner)) order by n.nspname,p.proname,pg_get_function_identity_arguments(p.oid)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='private' or (n.nspname='public' and p.proname='finance_dashboard')))::text";
 const before = fingerprints("postgres");
 const securityBefore = sql("postgres", metadataQuery);
 const usersBefore = sql("postgres", "select count(*) from auth.users");
@@ -146,7 +146,12 @@ try {
     { input: dump },
   );
   assert.deepEqual(fingerprints(target), before, "business data mismatch");
-  assert.equal(sql(target, metadataQuery), securityBefore);
+  const restoredSecurity = sql(target, metadataQuery);
+  assert.equal(
+    createHash("sha256").update(restoredSecurity).digest("hex"),
+    createHash("sha256").update(securityBefore).digest("hex"),
+    "normalized security metadata mismatch",
+  );
   assert.equal(sql(target, "select count(*) from auth.users"), usersBefore);
   for (const name of ["postgres", target]) {
     assert.equal(
