@@ -2,12 +2,11 @@
 Version 1.0 | 2026-12-09 | Responsable de validation : Product Owner
 
 ## Tableau de bord
-- État global : DESIGN SYSTEM — DEV-01 validé avec réserves acceptées ; DEV-02 autorisé.
-- Lot actif : DEV-07 ; poursuite PO 2026-12-10. Branche de travail : dev-07-procurement. Prototype indépendant dev-02-minimal archivé, non fusionné.
-- Lots validés : 6/12 (DEV-01 à DEV-06, périmètres et réserves documentés). DEV-01 validé avec réserves documentées ; DEV-00 non clôturé.
-- Gouvernance : CLAUDE.md et ce registre initialisés.
-- Dépôt public : ne publier aucune information confidentielle ; passage en privé à décider avant données sensibles.
-- Sources : CLAUDE.md, README.md et documents métier locaux à inventorier.
+- État global : DEV-01 à DEV-09 ont passé la recette fonctionnelle des périmètres réalisés, réserves documentées ; DEV-00 non clôturé.
+- Lot actif : DEV-10, branche dev-10-pwa ; correctif React 17189f3 en recette.
+- DEV-11 : préparation documentaire uniquement, pas de GO pilote ni de déploiement.
+- Dépôt public selon dernier inventaire ; confidentialité à arbitrer avant données sensibles.
+- Sources de référence : CLAUDE.md, 01-DISCOVERY.md, 10-KPI-ET-ROADMAP.md, docs/product/MVP.md et rapports techniques. Historique détaillé ci-dessous conservé.
 
 Statuts autorisés : À FAIRE, EN COURS, BLOQUÉ, EN REVUE, VALIDÉ, REPORTÉ.
 Une case cochée représente un résultat vérifié, pas une intention. Le PO valide la clôture. Un lot dépend du GO du précédent, sauf exception explicitement documentée.
@@ -528,3 +527,7 @@ Le PO demande une adaptation directe du template Ambaz existant, et non des comp
 
 ### DEV-10A — Correctif React et validation finance post-intégration
 - [x] DEV09 post-intégration be78fef : CI 48622245654, 48622245702, 48622245632 SUCCESS. DEV10 283c580 : build passé, lint react-hooks/set-state-in-effect bloquant (48622599403 et 48622599320). État navigateur lu avec useSyncExternalStore, SSR neutre, écoute des événements ; aucun lint désactivé, aucune dépendance. Nouvelle CI requise.
+
+### DEV-11 — Préparation documentaire (sans GO déploiement)
+- [x] Protocole pilote adaptable à une zone, entretiens et devis fournisseurs/transport, deux cycles, matrice de décision, préparation exploitation et critères de blocage : docs/pilot/DEV-11-PILOTE.md et docs/pilot/DEV-11-RECETTE-EXPLOITATION.md.
+- [ ] DEV-10 CI verte, appareils réels, recette sécurité et restauration, terrain, conditions commerciales, hébergement/budget/confidentialité, GO recette puis GO production distinct. Aucun accord fournisseur, aucune zone ni chiffre terrain inventés.
