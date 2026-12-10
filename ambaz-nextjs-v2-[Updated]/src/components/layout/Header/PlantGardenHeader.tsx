@@ -3,8 +3,10 @@
 import { GroceryAnnouncementBar } from './GroceryAnnouncementBar';
 import { Logo } from './Logo';
 import { PlantGardenDesktopNav } from './PlantGardenDesktopNav';
+import { GroceryDesktopNav } from './GroceryDesktopNav';
 import { PlantGardenHeaderActions } from './PlantGardenHeaderActions';
 import { PlantGardenMobileNav } from './PlantGardenMobileNav';
+import { MobileNav } from './MobileNav';
 import { useUIStore } from '@/store/uiStore';
 
 function IconMenu() {
@@ -15,12 +17,12 @@ function IconMenu() {
   );
 }
 
-export function PlantGardenHeader() {
+export function PlantGardenHeader({ professional = false }: { professional?: boolean } = {}) {
   const { openMobileMenu } = useUIStore();
 
   return (
     <>
-      <GroceryAnnouncementBar backgroundColor="#111" />
+      <GroceryAnnouncementBar backgroundColor="#111" professional={professional} announcements={professional ? ['Approvisionnement professionnel', 'Conditions commerciales à confirmer'] : undefined} />
 
       <header
         className="pg-main-header"
@@ -47,7 +49,7 @@ export function PlantGardenHeader() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', justifySelf: 'start' }}>
             <button
               onClick={openMobileMenu}
-              aria-label="Open menu"
+              aria-label={professional ? "Ouvrir le menu" : "Open menu"}
               className="pg-mobile-menu-btn"
               style={{
                 display: 'none',
@@ -63,26 +65,26 @@ export function PlantGardenHeader() {
               <IconMenu />
             </button>
             <div className="pg-logo-desktop">
-              <Logo href="/home/plant-garden-shop" />
+              <Logo href={professional ? "/grocery/design-home-v2" : "/home/plant-garden-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
             </div>
           </div>
 
           {/* Center: desktop nav */}
           <div className="pg-desktop-nav-wrapper">
-            <PlantGardenDesktopNav />
+            {professional ? <GroceryDesktopNav /> : <PlantGardenDesktopNav />}
           </div>
 
           {/* Mobile logo — absolutely centered, not a grid item */}
           <div className="pg-logo-mobile" style={{ display: 'none' }}>
-            <Logo href="/home/plant-garden-shop" />
+            <Logo href={professional ? "/grocery/design-home-v2" : "/home/plant-garden-shop"} src={professional ? null : undefined} alt={professional ? "MASSASSI-AGRO" : undefined} />
           </div>
 
           {/* Right: actions */}
-          <PlantGardenHeaderActions />
+          <PlantGardenHeaderActions professional={professional} />
         </div>
       </header>
 
-      <PlantGardenMobileNav />
+      {professional ? <MobileNav /> : <PlantGardenMobileNav />}
 
       <style jsx global>{`
         .pg-main-header {

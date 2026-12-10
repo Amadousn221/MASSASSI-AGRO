@@ -21,6 +21,9 @@ const assetDirectories = new Set([
 
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname.replace(/\/$/, '') || '/';
+  if (process.env.NODE_ENV === 'development' && request.nextUrl.hostname === '127.0.0.1' && pathname === '/grocery/design-home-v2') {
+    return NextResponse.next();
+  }
   if (pages.has(pathname) || apis.has(pathname) ||
       /^\/grocery\/product\/[a-zA-Z0-9_-]+$/.test(pathname) ||
       /^\/api\/grocery-products\/[a-zA-Z0-9_-]+$/.test(pathname)) {

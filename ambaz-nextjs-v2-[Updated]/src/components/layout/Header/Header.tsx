@@ -54,6 +54,10 @@ export function Header() {
   const pathname = usePathname();
   const { openMobileMenu } = useUIStore();
 
+  if (pathname === '/grocery/design-home-v2') {
+    return <PlantGardenHeader professional />;
+  }
+
   if (
     pathname?.startsWith('/home/nutrition-shop') ||
     pathname?.startsWith('/nutrition/')

@@ -60,13 +60,47 @@ const slides = [
   },
 ];
 
-export function NutritionHero() {
+const professionalSlides = [
+  {
+    id: 1,
+    eyebrow: 'MASSASSI-AGRO',
+    titleLinesA: ['Votre approvisionnement'],
+    titleLinesB: ['mieux', 'organisé'],
+    subtitle: 'Préparez vos besoins en produits agricoles depuis un seul catalogue.',
+    cta: 'VOIR LE CATALOGUE',
+    href: '/grocery/shop',
+    image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner3.webp',
+  },
+  {
+    id: 2,
+    eyebrow: 'POUR LES PROFESSIONNELS',
+    titleLinesA: ['Chaque activité'],
+    titleLinesB: ['a ses', 'besoins'],
+    subtitle: 'Grands acheteurs, grossistes et détaillants : centralisez vos demandes selon votre activité.',
+    cta: 'DÉCOUVRIR NOS OFFRES',
+    href: '/grocery/about#offres',
+    image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner4.webp',
+  },
+  {
+    id: 3,
+    eyebrow: 'DISTRIBUTION ORGANISÉE',
+    titleLinesA: ['Des commandes'],
+    titleLinesB: ['à', 'regrouper'],
+    subtitle: 'Le regroupement par secteur est en préparation. Découvrez notre fonctionnement.',
+    cta: 'COMMENT ÇA MARCHE',
+    href: '/grocery/about#fonctionnement',
+    image: '/grocery-shop/hero-slider-and-banner/hero-slider-and-banner5.webp',
+  },
+];
+
+export function NutritionHero({ professional = false }: { professional?: boolean } = {}) {
   const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [animKey, setAnimKey] = useState(0);
+  const displayedSlides = professional ? professionalSlides : slides;
 
   return (
-    <section className="nh-hero-section">
+    <section className={professional ? "nh-hero-section massassi-hero-v2" : "nh-hero-section"}>
       <div className="nh-hero-wrap">
         <Swiper
           modules={[EffectFade, Pagination]}
@@ -82,13 +116,13 @@ export function NutritionHero() {
           slidesPerView={1}
           style={{ width: '100%', height: '100%' }}
         >
-          {slides.map((slide, i) => (
+          {displayedSlides.map((slide, i) => (
             <SwiperSlide key={slide.id}>
               <div className="nh-slide">
                 <div className="nh-slide-image">
                   <Image
                     src={slide.image}
-                    alt={[...slide.titleLinesA, ...slide.titleLinesB].join(' ')}
+                    alt={professional ? '' : [...slide.titleLinesA, ...slide.titleLinesB].join(' ')}
                     fill
                     style={{ objectFit: 'cover', objectPosition: 'center right' }}
                     sizes="100vw"
@@ -143,7 +177,7 @@ export function NutritionHero() {
 
         {/* Dot pagination */}
         <div className="nh-pagination">
-          {slides.map((_, i) => (
+          {displayedSlides.map((_, i) => (
             <button
               key={i}
               aria-label={`Go to slide ${i + 1}`}

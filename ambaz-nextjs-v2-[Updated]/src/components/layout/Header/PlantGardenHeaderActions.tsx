@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCartStore } from '@/store/cartStore';
+import { useProfessionalCart } from '@/store/professionalCartStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCompareStore } from '@/store/compareStore';
 import { useUIStore } from '@/store/uiStore';
@@ -90,8 +91,9 @@ function hoverOut(e: React.MouseEvent<HTMLElement>) {
   e.currentTarget.style.transform = 'translateY(0)';
 }
 
-export function PlantGardenHeaderActions() {
+export function PlantGardenHeaderActions({ professional = false }: { professional?: boolean } = {}) {
   const openCartDrawer = useCartStore((s) => s.openDrawer);
+  const professionalCount = useProfessionalCart((s) => s.items.reduce((sum, item) => sum + item.quantity, 0));
   const openSearch = useUIStore((s) => s.openSearch);
   const cartItems = useCartStore((s) => s.items);
   const wishlistItems = useWishlistStore((s) => s.items);
@@ -107,7 +109,7 @@ export function PlantGardenHeaderActions() {
       <button
         onClick={openSearch}
         style={iconBtnStyle}
-        aria-label="Open search"
+        aria-label={professional ? "Rechercher" : "Open search"}
         onMouseEnter={hoverIn}
         onMouseLeave={hoverOut}
       >
@@ -116,13 +118,13 @@ export function PlantGardenHeaderActions() {
       <Link
         href="/login"
         style={{ ...iconBtnStyle, textDecoration: 'none' }}
-        aria-label="Account"
+        aria-label={professional ? "Mon compte" : "Account"}
         onMouseEnter={hoverIn}
         onMouseLeave={hoverOut}
       >
         <IconUser />
       </Link>
-      <Link
+      {!professional && <Link
         href="/plant-garden/wishlist"
         style={{ ...iconBtnStyle, textDecoration: 'none' }}
         aria-label="Wishlist"
@@ -131,16 +133,16 @@ export function PlantGardenHeaderActions() {
       >
         <IconHeart />
         {pgWishlistItems.length > 0 && <CountBadge count={pgWishlistItems.length} />}
-      </Link>
+      </Link>}
       <button
         onClick={openCartDrawer}
         style={iconBtnStyle}
-        aria-label="Open cart"
+        aria-label={professional ? "Ouvrir le panier professionnel" : "Open cart"}
         onMouseEnter={hoverIn}
         onMouseLeave={hoverOut}
       >
         <IconShoppingBag />
-        <CountBadge count={totalCartItems} />
+        <CountBadge count={professional ? professionalCount : totalCartItems} />
       </button>
     </div>
   );
