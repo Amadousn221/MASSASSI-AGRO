@@ -1,7 +1,7 @@
 name: DEV-03 local database
 on:
   push:
-    branches: [dev-03-local]
+    branches: [dev-03-local, dev-03-staff-candidate]
   workflow_dispatch:
 permissions:
   contents: read
@@ -38,6 +38,28 @@ jobs:
           assert data['storage']['enabled'] is False
           assert 'private' not in data['api']['schemas']
           PY
+      - name: Generate candidate staff migration using CLI
+        run: |
+          supabase migration new --help
+          if ! find supabase/migrations -name '*_staff_access.sql' | grep -q .; then
+            supabase migration new staff_access
+            migration=$(find supabase/migrations -name '*_staff_access.sql')
+            test -n "$migration"
+            cp docs/drafts/DEV-03-staff-access.sql "$migration"
+          fi
+          migration=$(find supabase/migrations -name '*_staff_access.sql')
+          mkdir -p "$RUNNER_TEMP/massassi-staff-generated"
+          cp "$migration" "$RUNNER_TEMP/massassi-staff-generated/"
+          echo "MIGRATION_FILE=$migration"
+          echo STAFF_MIGRATION_EXPORT_BEGIN
+          base64 -w 120 "$migration"
+          echo STAFF_MIGRATION_EXPORT_END
+      - name: Save staff migration candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: massassi-staff-migration
+          path: ${{ runner.temp }}/massassi-staff-generated/
+          if-no-files-found: error
       - name: Start disposable loopback-only Supabase
         run: |
           docker network create -o 'com.docker.network.bridge.host_binding_ipv4=127.0.0.1' massassi-ci

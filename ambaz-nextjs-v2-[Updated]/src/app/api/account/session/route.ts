@@ -1,30 +1,7 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
-import { NextResponse } from 'next/server';
+import { localServerClient as client, privateResponse as response } from '@/lib/auth/local-server';
 import { getLocalAuthConfig } from '@/lib/auth/local-config';
 
 export const dynamic = 'force-dynamic';
-
-function response(body: object, status: number) {
-  return NextResponse.json(body, {
-    status,
-    headers: { 'Cache-Control': 'private, no-store, max-age=0', Vary: 'Cookie' },
-  });
-}
-
-async function client(config: NonNullable<ReturnType<typeof getLocalAuthConfig>>) {
-  const jar = await cookies();
-  return createServerClient(config.url, config.key, {
-    cookies: {
-      getAll: () => jar.getAll(),
-      setAll: (values) => {
-        values.forEach(({ name, value, options }) => {
-          jar.set(name, value, { ...options, httpOnly: true, sameSite: 'lax', path: '/', secure: false });
-        });
-      },
-    },
-  });
-}
 
 async function account(supabase: Awaited<ReturnType<typeof client>>) {
   const { data: { user }, error: authError } = await supabase.auth.getUser();

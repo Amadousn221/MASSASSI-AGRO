@@ -460,6 +460,10 @@ try {
   } finally {
     await browser.close();
   }
+  const { runStaffTests } = await import(
+    "../ambaz-nextjs-v2-[Updated]/scripts/staff-access-test.mjs"
+  );
+  await runStaffTests({ status, users, password, sql, appOrigin });
 } finally {
   app.kill();
 }
