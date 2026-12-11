@@ -31,7 +31,7 @@ export function GroceryProductCard({
             src={img1}
             alt={product.name}
             fill
-            style={{ objectFit: 'contain' }}
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
             sizes="(min-width: 992px) 20vw, (min-width: 750px) 30vw, 45vw"
           /> : <Produce slug={product.slug}/>}
         </div>
@@ -66,7 +66,7 @@ export function GroceryProductCard({
         }
         .gfp-img-inner {
           position: absolute;
-          inset: 18px;
+          inset: 0;
         }
         .gfp-img-inner img { transition: transform 500ms ease; }
         .gfp-card:hover .gfp-img-inner img { transform: scale(1.05); }
