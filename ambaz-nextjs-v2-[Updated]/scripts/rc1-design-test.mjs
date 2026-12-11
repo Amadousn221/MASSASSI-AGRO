@@ -23,7 +23,7 @@ try{
   const response=await page.goto(origin+route,{waitUntil:'load',timeout:90000});assert.equal(response?.status(),200);assert.match(response.headers()['x-robots-tag']??'',/noindex/);
   await page.locator('header.nutrition-professional-header').waitFor({state:'visible'});
   assert.equal(await page.locator('header.plant-garden-main-header').count(),0);
-  if(width>=1000){
+  if(width>=1200){
    const nav=page.getByRole('navigation',{name:'Navigation principale'});
    await nav.waitFor({state:'visible'});
    assert.deepEqual(await nav.getByRole('link').allTextContents(),['Accueil','L’entreprise','Nos services','Nos produits','Contact','Demander un devis']);
@@ -43,9 +43,9 @@ try{
   assert.equal(await reassurance.locator('.gf-item').count(),4);
   assert.ok(await hero.evaluate(el=>el.nextElementSibling?.classList.contains('gf-section')));
   assert.ok(await reassurance.evaluate(el=>el.nextElementSibling?.classList.contains('home-presentation')));
-  await page.getByRole('heading',{name:'Du fournisseur à votre point de vente'}).waitFor({state:'visible'});
+  await page.getByRole('heading',{name:'Du fournisseur à votre commande'}).waitFor({state:'visible'});
   const featured=page.locator('.gfp-section');
-  await featured.getByRole('heading',{name:'Nos produits',exact:true}).waitFor({state:'visible'});
+  await featured.getByRole('heading',{name:'Des fruits et légumes pour votre activité',exact:true}).waitFor({state:'visible'});
   await featured.locator('.gfp-card').first().waitFor({state:'visible'});
   assert.equal(await page.locator('.gc-section').count(),0);
   await featured.getByRole('button',{name:'Fruits',exact:true}).click();
