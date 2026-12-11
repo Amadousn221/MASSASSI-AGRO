@@ -31,6 +31,7 @@ const FAQ_ITEMS = [
     "question": "Le service de commande est-il ouvert ?",
     "answer": "Le canal de contact et les commandes sont en préparation. Le formulaire permet uniquement de copier un brouillon ; aucun paiement ni envoi réel ne sont effectués."
   }
+  ,{ question: 'D’où viennent les produits ?', answer: 'L’origine dépend de chaque produit et vous est précisée lorsqu’elle est confirmée.' }
 ];
 
 function FaqAccordion({ items }: { items: { question: string; answer: string }[] }) {

@@ -3,7 +3,7 @@ import { Logo } from '../Header/Logo';
 const groups = [
   {
     title: 'Navigation',
-    links: [['Accueil','/'],['Nos produits','/grocery/shop'],['L’entreprise','/grocery/about'],['Nos services','/grocery/professionnels'],['Contact','/grocery/contact']],
+    links: [['Accueil','/'],['Nos produits','/grocery/shop'],['L’entreprise','/grocery/about'],['Nos services','/grocery/services'],['Contact','/grocery/contact']],
   },
   {
     title: 'Nos solutions',
@@ -18,7 +18,10 @@ const groups = [
     title: 'Informations utiles',
     links: [
       ['Mon compte', '/login'],
-      ['Comment commander ?', '/home/grocery-shop#commande'],
+      ['Comment commander ?', '/grocery/commande'],
+      ['Demander un devis', '/grocery/devis'],
+      ['Fournisseurs', '/grocery/partners'],
+      ['Conditions de commande', '/grocery/conditions-commande'],
       ['Enlèvement et transport', '/grocery/livraison'],
       ['Questions fréquentes', '/grocery/faq'],
       ['Nous contacter', '/grocery/contact'],
@@ -29,7 +32,7 @@ const groups = [
 const legal = [
   ['Mentions légales', 'mentions-legales'],
   ['Politique de confidentialité', 'privacy-policy'],
-  ['Conditions de commande', 'terms-of-service'],
+  ['Conditions générales d’utilisation', 'terms-of-service'],
   ['Enlèvement et transport', 'livraison'],
   ['Cookies', 'cookies'],
 ];

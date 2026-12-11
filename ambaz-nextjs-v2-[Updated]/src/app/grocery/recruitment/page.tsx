@@ -12,7 +12,7 @@ export default function Page() {
       rows={[
         [
           'Les métiers du projet',
-          'Nos activités couvrent la relation avec les fournisseurs, le regroupement des achats et la coordination des livraisons.',
+          'Nos activités couvrent la relation avec les fournisseurs, la préparation des commandes et la mise à disposition des marchandises.',
         ],
         [
           'Candidatures',

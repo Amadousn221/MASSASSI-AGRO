@@ -13,7 +13,7 @@ export function GroceryFullBanner() {
           <p className="field-label">Pour qui ?</p>
           <h2>Des commandes pensées pour les professionnels</h2>
           <p>Chaque activité a ses propres besoins. Que vous achetiez pour revendre ou pour approvisionner votre établissement, MASSASSI-AGRO vous aide à préparer votre commande en fonction des produits et des volumes recherchés.</p>
-          <Link className="field-link" href="/grocery/contact">Préparer ma demande <FieldIcon name="arrow"/></Link>
+          <Link className="field-link" href="/grocery/devis">Préparer ma demande <FieldIcon name="arrow"/></Link>
         </div>
         <div>
           {profiles.map(([icon, title, text, path]) => (

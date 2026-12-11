@@ -20,7 +20,7 @@ export function GroceryValuePromise() {
           <li><strong>Des modalités précisées à l’avance :</strong> paiement, lieu de mise à disposition et conditions d’enlèvement sont convenus avant confirmation.</li>
         </ul>
         <p>L’enlèvement et le transport restent organisés et pris en charge par le client.</p>
-        <Link className="field-btn" href="/grocery/contact">Demander les conditions de commande <FieldIcon name="arrow"/></Link>
+        <Link className="field-btn" href="/grocery/conditions-commande">Demander les conditions de commande <FieldIcon name="arrow"/></Link>
       </div>
       <figure className="field-network home-network" aria-label="MASSASSI-AGRO et ses trois catégories de clients professionnels">
         <strong>MASSASSI-AGRO</strong>

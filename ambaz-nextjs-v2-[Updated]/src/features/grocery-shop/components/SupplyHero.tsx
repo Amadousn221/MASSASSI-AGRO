@@ -39,7 +39,7 @@ export function SupplyHero() {
           <h1>Fruits et légumes en gros pour les professionnels du Sénégal</h1>
           <p>Grossiste revendeur, détaillant, restaurateur ou hôtelier : trouvez les produits dont vous avez besoin pour votre activité. MASSASSI-AGRO vous accompagne dans vos commandes en volume, avec la possibilité de réunir plusieurs produits dans une même demande.</p>
           <div className="home-actions">
-            <Link href="/grocery/contact" className="field-btn">Demander un devis <FieldIcon name="arrow" /></Link>
+            <Link href="/grocery/devis" className="field-btn">Demander un devis <FieldIcon name="arrow" /></Link>
             <Link href="/grocery/shop" className="field-btn home-secondary">Découvrir nos produits</Link>
           </div>
           <p className="home-note">Prix et disponibilités confirmés avant validation de la commande.</p>

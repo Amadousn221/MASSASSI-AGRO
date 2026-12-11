@@ -1,54 +1,12 @@
 'use client';
 import { useState, useRef } from 'react';
-export function Draft({ supplier, product }: { supplier: boolean; product: string }) {
-  const [kind, setKind] = useState(supplier ? 'Offre fournisseur' : 'Demande d’achat');
-  const [message, setMessage] = useState(product);
-  const [zone, setZone] = useState('');
-  const [status, setStatus] = useState('');
-  const [manual, setManual] = useState(false);
-  const fallback = useRef<HTMLTextAreaElement>(null);
-  const text = [kind, message.trim(), zone.trim() && 'Secteur • ' + zone.trim()]
-    .filter(Boolean)
-    .join('\n');
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(text);
-      setStatus('Brouillon copié. Aucun envoi effectué.');
-    } catch {
-      setManual(true);
-      setStatus('Sélectionnez le texte ci-dessous pour le copier.');
-      requestAnimationFrame(() => fallback.current?.select());
-    }
-  }
-  return (
-    <div
-      className="draft-fields"
-      onChange={() => {
-        setStatus('');
-        setManual(false);
-      }}
-    >
-      <label>
-        Objet
-        <select value={kind} onChange={(e) => setKind(e.target.value)}>
-          <option>Demande d’achat</option>
-          <option>Offre fournisseur</option>
-          <option>Partenariat</option>
-        </select>
-      </label>
-      <label>
-        Produits, volumes et précisions
-        <textarea rows={5} value={message} onChange={(e) => setMessage(e.target.value)} />
-      </label>
-      <label>
-        Secteur ou localité
-        <input value={zone} onChange={(e) => setZone(e.target.value)} />
-      </label>
-      <button className="field-btn" disabled={!message.trim()} type="button" onClick={copy}>
-        Copier mon brouillon
-      </button>
-      <p role="status">{status}</p>
-      {manual && <textarea ref={fallback} aria-label="Brouillon à copier" readOnly value={text} />}
-    </div>
-  );
+export function Draft({supplier,product}:{supplier:boolean;product:string}){
+ const [kind,setKind]=useState(supplier?'Offre fournisseur':'Demande d’achat');
+ const [fields,setFields]=useState({nom:'',entreprise:'',activite:'',telephone:'',email:'',message:product,date:'',zone:'',commentaire:''});
+ const [status,setStatus]=useState('');const [manual,setManual]=useState(false);const fallback=useRef<HTMLTextAreaElement>(null);
+ const labels={nom:'Nom',entreprise:'Entreprise',activite:'Type d’activité',telephone:'Téléphone',email:'E-mail (facultatif)',message:'Produits, quantités et conditionnements',date:'Date souhaitée',zone:'Ville ou région',commentaire:'Commentaire (facultatif)'};
+ const text=[kind,...(Object.keys(fields) as (keyof typeof fields)[]).filter(k=>fields[k].trim()).map(k=>labels[k]+' : '+fields[k].trim())].join('\n');
+ const change=(key:keyof typeof fields,value:string)=>{setFields(old=>({...old,[key]:value}));setStatus('');setManual(false);};
+ async function copy(){try{await navigator.clipboard.writeText(text);setStatus('Brouillon copié. Aucun envoi effectué.');}catch{setManual(true);setStatus('Sélectionnez le texte ci-dessous pour le copier.');requestAnimationFrame(()=>fallback.current?.select());}}
+ return <div className="draft-fields"><label>Objet<select value={kind} onChange={e=>{setKind(e.target.value);setStatus('');setManual(false);}}><option>Demande d’achat</option><option>Offre fournisseur</option><option>Partenariat</option><option>Demande générale</option></select></label><div className="editorial-form-grid">{(['nom','entreprise','activite','telephone','email','date','zone'] as const).map(k=><label key={k}>{labels[k]}<input type={k==='email'?'email':k==='telephone'?'tel':k==='date'?'date':'text'} value={fields[k]} onChange={e=>change(k,e.target.value)}/></label>)}</div><label>{labels.message}<textarea rows={5} value={fields.message} onChange={e=>change('message',e.target.value)}/></label><label>{labels.commentaire}<textarea rows={3} value={fields.commentaire} onChange={e=>change('commentaire',e.target.value)}/></label><p>Les données restent dans cette page jusqu’à la copie dans votre presse-papiers. Aucun envoi ni paiement n’est effectué.</p><button type="button" className="field-btn" disabled={!fields.message.trim()} onClick={copy}>Copier mon brouillon</button><p role="status">{status}</p>{manual&&<textarea ref={fallback} aria-label="Brouillon à copier" readOnly value={text}/>}</div>;
 }

@@ -26,7 +26,7 @@ try{
   if(width>=1000){
    const nav=page.getByRole('navigation',{name:'Navigation principale'});
    await nav.waitFor({state:'visible'});
-   assert.deepEqual(await nav.getByRole('link').allTextContents(),['Accueil','Nos produits','Qui sommes-nous ?','Actus','Contact']);
+   assert.deepEqual(await nav.getByRole('link').allTextContents(),['Accueil','L’entreprise','Nos services','Nos produits','Contact','Demander un devis']);
    assert.equal(await nav.getByRole('link').first().evaluate(el=>getComputedStyle(el).fontSize),'16px');
    const navBox=await nav.boundingBox();
    const headerBox=await page.locator('header.nutrition-professional-header').boundingBox();
@@ -34,7 +34,7 @@ try{
    assert.equal(Math.round((await page.locator('header.nutrition-professional-header').boundingBox()).height),76);
   }
   const hero=page.locator('.massassi-hero-v2');await hero.waitFor({state:'visible'});
-  assert.match(await hero.innerText(),/Des produits frais/);
+  assert.match(await hero.innerText(),/Fruits et légumes en gros/);
   assert.equal(await hero.getByRole('button',{name:'Previous slide',exact:true}).count(),0);assert.equal(await hero.getByRole('button',{name:'Next slide',exact:true}).count(),0);
   const image=hero.locator('img[alt="Commerçante parmi des régimes de bananes"]');
   await image.waitFor({state:'attached'});await page.waitForFunction(()=>{const i=document.querySelector('img[alt="Commerçante parmi des régimes de bananes"]');return i instanceof HTMLImageElement&&i.complete&&i.naturalWidth>0;});
@@ -42,7 +42,7 @@ try{
   const reassurance=page.getByRole('region',{name:'Nos engagements professionnels'});await reassurance.waitFor({state:'visible'});
   assert.equal(await reassurance.locator('.gf-item').count(),4);
   assert.ok(await hero.evaluate(el=>el.nextElementSibling?.classList.contains('gf-section')));
-  assert.ok(await reassurance.evaluate(el=>el.nextElementSibling?.classList.contains('massassi-intro')));
+  assert.ok(await reassurance.evaluate(el=>el.nextElementSibling?.classList.contains('home-presentation')));
   await page.getByRole('heading',{name:'Du fournisseur à votre point de vente'}).waitFor({state:'visible'});
   const featured=page.locator('.gfp-section');
   await featured.getByRole('heading',{name:'Nos produits',exact:true}).waitFor({state:'visible'});
@@ -54,11 +54,11 @@ try{
   assert.equal(await featured.getByRole('link',{name:'Voir les produits'}).getAttribute('href'),'/grocery/shop?category=Fresh%20Fruits');
   await featured.getByRole('button',{name:'Tous',exact:true}).click();
   await featured.locator('.gfp-card').first().waitFor({state:'visible'});
-  const processSection=page.getByRole('region',{name:'De votre demande à la livraison'});
+  const processSection=page.getByRole('region',{name:'Votre commande en quatre étapes'});
   await processSection.waitFor({state:'visible'});
   assert.equal(await processSection.locator('.gop-step').count(),4);
-  assert.ok(await processSection.evaluate(el=>el.nextElementSibling?.classList.contains('gvp-section') && el.nextElementSibling?.nextElementSibling?.classList.contains('gpc-section') && el.nextElementSibling?.nextElementSibling?.nextElementSibling?.classList.contains('gsf-section')));
-  await page.getByRole('button',{name:'Comment fonctionnent les livraisons groupées ?'}).waitFor({state:'visible'});
+  assert.ok(await processSection.evaluate(el=>el.nextElementSibling?.classList.contains('gsf-section') && el.nextElementSibling?.nextElementSibling?.classList.contains('gpc-section')));
+  await page.getByRole('button',{name:'MASSASSI-AGRO assure-t-elle la livraison ?'}).waitFor({state:'visible'});
   await page.evaluate(()=>document.fonts.ready);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
   if([390,1280].includes(width))await page.screenshot({path:output+'/rc1-design-'+width+'.png',fullPage:true,animations:'disabled'});

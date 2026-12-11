@@ -2,7 +2,19 @@
   {
     "id": "nav-home",
     "label": "Accueil",
-    "href": "/home/grocery-shop",
+    "href": "/",
+    "type": "link"
+  },
+  {
+    "id": "nav-about",
+    "label": "L’entreprise",
+    "href": "/grocery/about",
+    "type": "link"
+  },
+  {
+    "id": "nav-services",
+    "label": "Nos services",
+    "href": "/grocery/services",
     "type": "link"
   },
   {
@@ -12,21 +24,15 @@
     "type": "link"
   },
   {
-    "id": "nav-about",
-    "label": "Qui sommes-nous ?",
-    "href": "/grocery/about",
-    "type": "link"
-  },
-  {
-    "id": "nav-news",
-    "label": "Actus",
-    "href": "/grocery/blog",
-    "type": "link"
-  },
-  {
     "id": "nav-contact",
     "label": "Contact",
     "href": "/grocery/contact",
+    "type": "link"
+  },
+  {
+    "id": "nav-quote",
+    "label": "Demander un devis",
+    "href": "/grocery/devis",
     "type": "link"
   },
   {

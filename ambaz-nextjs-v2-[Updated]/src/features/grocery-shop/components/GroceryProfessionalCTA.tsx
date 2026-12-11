@@ -11,7 +11,7 @@ export function GroceryProfessionalCTA() {
           <p className="home-note">Le canal de contact est en préparation : vous pouvez enregistrer votre brouillon, sans envoi.</p>
         </div>
         <div>
-          <Link className="field-btn" href="/grocery/contact">
+          <Link className="field-btn" href="/grocery/devis">
             Demander un devis <FieldIcon name="arrow" />
           </Link>
           <Link className="field-link" href="/grocery/contact">

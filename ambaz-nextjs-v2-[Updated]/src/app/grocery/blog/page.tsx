@@ -14,7 +14,7 @@ export default function Page() {
       rows={[
         [
           'Annonces du pilote',
-          'Aucune annonce datée n’est publiée pour le moment. Les secteurs desservis et les modalités d’accès seront communiqués après validation.',
+          'Aucune annonce datée n’est publiée pour le moment. Les conditions de commande et les modalités d’accès seront communiqués après validation.',
         ],
         [
           'En attendant l’ouverture',

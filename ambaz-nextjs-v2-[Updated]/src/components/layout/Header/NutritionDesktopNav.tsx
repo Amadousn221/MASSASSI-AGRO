@@ -53,7 +53,7 @@ export function NutritionDesktopNav({ professional = false }: { professional?: b
           onMouseLeave={handleMouseLeave}
         >
           <Link
-            href={item.href} aria-current={professional && path === item.href ? 'page' : undefined}
+            href={item.href} className={professional && item.id === 'nav-quote' ? 'editorial-nav-quote' : undefined} aria-current={professional && path === item.href ? 'page' : undefined}
             style={{
               display: 'flex',
               alignItems: 'center',

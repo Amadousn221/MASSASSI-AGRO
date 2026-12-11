@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 // Exposure guard for the current preview; authorization remains in route handlers and RLS.
 const pages = new Set([
+  '/grocery/services', '/grocery/commande', '/grocery/devis', '/grocery/conditions-commande', '/massassi/notre-role.webp', '/massassi/nos-engagements.webp',
   '/grocery/professionnels', '/grocery/restauration', '/grocery/livraison', '/grocery/faq', '/grocery/mentions-legales', '/grocery/privacy-policy', '/grocery/terms-of-service', '/grocery/cookies',
   '/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/partners', '/grocery/blog', '/grocery/recruitment',
   '/grocery/shop', '/staff/operations', '/staff/logistics', '/staff/finance', '/order-offer', '/cart', '/checkout', '/login', '/register', '/reset-password',

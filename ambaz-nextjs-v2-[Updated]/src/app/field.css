@@ -1319,3 +1319,29 @@ body:has(.field-footer) .cp-empty-center {
 .grocery-sections.field .field-profile p { color:white; }
 @media (max-width:940px) { .grocery-sections.field .home-presentation { grid-template-columns:1fr; } }
 @media (max-width:700px) { .grocery-sections.field .field-hero .home-actions { gap:10px; } .grocery-sections.field .home-chain { min-height:330px; } .grocery-sections.field .home-network div { max-width:32%; font-size:12px; } }
+
+/* Editorial pages */
+.field .editorial-hero {background:var(--forest);color:white;padding-block:clamp(48px,7vw,100px)}
+.field .editorial-hero .field-label {color:var(--harvest)}
+.field .editorial-hero h1 {max-width:20ch;color:white;font-size:clamp(36px,4.6vw,64px)}
+.field .editorial-hero .field-btn {background:var(--harvest);color:var(--forest)}
+.field .editorial-hero .field-link {color:white}
+.editorial-actions {display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:26px}
+.editorial-sections {padding-block:clamp(20px,4vw,52px)}
+.editorial-section {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,80px);align-items:start;padding-block:clamp(32px,5vw,70px);border-bottom:1px solid var(--line)}
+.editorial-section:last-child {border-bottom:0}
+.field .editorial-copy p+p,.field .editorial-closing p+p {margin-top:14px}
+.field .editorial-copy ul {list-style:disc;padding-left:20px;margin-top:16px}
+.field .editorial-copy li {margin:8px 0}
+.field .editorial-copy li::marker {color:var(--brand)}
+.home-editorial-figure {margin:0;min-width:0}
+.home-editorial-figure img,.editorial-diagram {width:100%;height:auto;display:block;object-fit:contain}
+.editorial-diagram {margin-top:24px}
+.editorial-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.editorial-catalogue-intro {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-top:24px}
+.editorial-catalogue-intro p {max-width:65ch}
+.nutrition-professional-header nav .editorial-nav-quote {background:var(--brand);color:white!important;border-radius:5px;padding:9px 12px!important;font-size:13px!important;box-shadow:none!important}
+.nutrition-professional-header nav .editorial-nav-quote:hover {background:var(--forest)}
+@media(max-width:940px){.editorial-section{grid-template-columns:1fr}.editorial-section .field-label{margin-bottom:8px}}
+@media(max-width:520px){.editorial-form-grid{grid-template-columns:1fr}.editorial-actions{gap:12px}}
+@media(min-width:750px) and (max-width:1199px){.nutrition-professional-header .nutrition-desktop-nav-wrapper{display:none!important}.nutrition-professional-header .nutrition-mobile-menu-btn{display:flex!important}}

@@ -26,6 +26,7 @@ try {
   const first = catalogue.products[0];
   assert.ok(first);
   const routes = [
+    ['/grocery/services','services'], ['/grocery/commande','commande'], ['/grocery/devis','devis'], ['/grocery/conditions-commande','conditions'],
     ['/home/grocery-shop', 'accueil'],
     ['/grocery/shop', 'catalogue'],
     ['/grocery/about', 'a-propos'],
@@ -50,7 +51,7 @@ try {
         const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200, route);
         await page.locator('main').waitFor({ state: 'visible' });
-        if (name === 'accueil') { await page.locator('header.nutrition-professional-header').waitFor({state:'visible'}); await page.locator('.massassi-hero-v2').waitFor({state:'visible'}); assert.equal(await page.locator('img[src="/massassi/heroHomeM.jpg"]').count(),0); await page.getByRole('region',{name:'Nos engagements professionnels'}).waitFor({state:'visible'}); await page.getByRole('heading',{name:'Du fournisseur à votre point de vente'}).waitFor({state:'visible'}); assert.ok(await page.locator('.massassi-hero-v2').evaluate(el=>el.nextElementSibling?.classList.contains('gf-section'))); }
+        if (name === 'accueil') { await page.locator('header.nutrition-professional-header').waitFor({state:'visible'}); await page.locator('.massassi-hero-v2').waitFor({state:'visible'}); assert.equal(await page.locator('img[src="/massassi/heroHomeM.jpg"]').count(),0); await page.getByRole('region',{name:'Nos engagements professionnels'}).waitFor({state:'visible'}); await page.getByRole('heading',{name:'Du fournisseur à votre commande'}).waitFor({state:'visible'}); assert.ok(await page.locator('.massassi-hero-v2').evaluate(el=>el.nextElementSibling?.classList.contains('gf-section'))); }
         if (name === 'a-propos') await page.getByRole('heading', {name:'Une offre pour chaque professionnel'}).waitFor({state:'visible'});
         if (name === 'partenaires') await page.getByRole('heading', { name: 'Fournisseurs et partenaires', exact: true }).waitFor({ state: 'visible' });
         if (name === 'actus') await page.getByRole('heading', { name: 'Actualités', exact: true }).waitFor({ state: 'visible' });
@@ -82,7 +83,7 @@ try {
       assert.ok(await page.getByRole('button', { name: 'Inscription indisponible' }).isDisabled());
       console.log('PASS preview guards ' + width);
       await page.goto(base + '/home/grocery-shop');
-      const faq = page.getByRole('button', {name:'Comment fonctionnent les livraisons groupées ?'});
+      const faq = page.getByRole('button', {name:'MASSASSI-AGRO assure-t-elle la livraison ?'});
       await faq.waitFor({state:'visible'});
       await faq.click();
       assert.equal(await faq.getAttribute('aria-expanded'),'true');

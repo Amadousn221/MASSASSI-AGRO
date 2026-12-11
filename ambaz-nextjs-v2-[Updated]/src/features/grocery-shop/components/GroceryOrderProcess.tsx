@@ -17,7 +17,7 @@ export function GroceryOrderProcess() {
           <h3>{title}</h3><p>{text}</p>
         </li>
       ))}</ol>
-      <Link className="field-btn home-process-action" href="/grocery/contact">Commencer ma demande <FieldIcon name="arrow"/></Link>
+      <Link className="field-btn home-process-action" href="/grocery/devis">Commencer ma demande <FieldIcon name="arrow"/></Link>
     </section>
   );
 }
