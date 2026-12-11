@@ -51,7 +51,7 @@ try{
   await featured.getByRole('button',{name:'Fruits',exact:true}).click();
   await featured.locator('.gfp-card').first().waitFor({state:'visible'});
   assert.equal(await featured.getByRole('button',{name:'Fruits',exact:true}).getAttribute('aria-pressed'),'true');
-  assert.equal(await featured.getByRole('link',{name:'Voir le catalogue'}).getAttribute('href'),'/grocery/shop?category=Fresh%20Fruits');
+  assert.equal(await featured.getByRole('link',{name:'Voir les produits'}).getAttribute('href'),'/grocery/shop?category=Fresh%20Fruits');
   await featured.getByRole('button',{name:'Tous',exact:true}).click();
   await featured.locator('.gfp-card').first().waitFor({state:'visible'});
   const processSection=page.getByRole('region',{name:'De votre demande à la livraison'});

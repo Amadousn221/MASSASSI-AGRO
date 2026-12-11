@@ -1,18 +1,14 @@
 import Link from 'next/link';
 import { Logo } from '../Header/Logo';
-import navigation from '@/data/navigation-grocery.json';
 const groups = [
   {
     title: 'Navigation',
-    links: navigation
-      .slice(0, 5)
-      .map(({ label, href }) => [label === 'Actus' ? 'Actualités' : label, href]),
+    links: [['Accueil','/'],['Nos produits','/grocery/shop'],['L’entreprise','/grocery/about'],['Nos services','/grocery/professionnels'],['Contact','/grocery/contact']],
   },
   {
     title: 'Nos solutions',
     links: [
-      ['Fournisseurs et partenaires', '/grocery/partners'],
-      ['Grossistes et distributeurs', '/grocery/professionnels#gros'],
+      ['Grossistes revendeurs', '/grocery/professionnels#gros'],
       ['Commerçants et détaillants', '/grocery/professionnels#commerce'],
       ['Restaurants et hôtels', '/grocery/restauration'],
       ['Approvisionnement professionnel', '/grocery/professionnels'],
@@ -23,7 +19,7 @@ const groups = [
     links: [
       ['Mon compte', '/login'],
       ['Comment commander ?', '/home/grocery-shop#commande'],
-      ['Livraison et réception', '/grocery/livraison'],
+      ['Enlèvement et transport', '/grocery/livraison'],
       ['Questions fréquentes', '/grocery/faq'],
       ['Nous contacter', '/grocery/contact'],
       ['Recrutement', '/grocery/recruitment'],
@@ -32,9 +28,9 @@ const groups = [
 ];
 const legal = [
   ['Mentions légales', 'mentions-legales'],
-  ['Confidentialité', 'privacy-policy'],
-  ['Conditions générales d’utilisation', 'terms-of-service'],
-  ['Politique de livraison', 'livraison'],
+  ['Politique de confidentialité', 'privacy-policy'],
+  ['Conditions de commande', 'terms-of-service'],
+  ['Enlèvement et transport', 'livraison'],
   ['Cookies', 'cookies'],
 ];
 export function FieldFooter() {
@@ -45,9 +41,9 @@ export function FieldFooter() {
           <div>
             <Logo src={null} href="/home/grocery-shop" alt="MASSASSI-AGRO" />
             <p>
-              Distribution de produits agricoles et organisation des achats groupés pour les
-              professionnels à Dakar, au Sénégal.
+              Fruits et légumes en gros pour les professionnels du Sénégal.
             </p>
+            <p>Enlèvement et transport organisés par le client.</p>
           </div>
           {groups.map(({ title, links }) => (
             <nav key={title} aria-label={title}>

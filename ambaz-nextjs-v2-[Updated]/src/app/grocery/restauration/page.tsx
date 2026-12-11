@@ -22,8 +22,8 @@ export default function Page() {
           'Pour chaque produit, notez le calibre, la maturité et le format souhaités. Mentionnez les substitutions que vous pourriez accepter.',
         ],
         [
-          'Préparer la réception',
-          'Indiquez les horaires d’accès, le point de déchargement et les contraintes de stockage. Le créneau nécessite une confirmation.',
+          'Préparer l’enlèvement',
+          'Organisez votre transport et vérifiez vos contraintes de stockage. Le lieu et les modalités de mise à disposition sont convenus avant confirmation.',
         ],
       ]}
       action={['Préparer mes achats', '/grocery/contact']}

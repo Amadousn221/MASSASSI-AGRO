@@ -1298,3 +1298,24 @@ body:has(.field-footer) .cp-empty-center {
 .grocery-sections.field :is(.massassi-intro, .gvp-section) h2 + p {
   color: #000;
 }
+
+/* Homepage commercial copy — retain the approved visual system. */
+.grocery-sections.field .home-copy > p + p { margin-top: 12px; }
+.grocery-sections.field .home-presentation { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(28px,5vw,72px); align-items:start; padding-block:var(--section); }
+.grocery-sections.field .home-presentation .field-btn { margin-top:24px; }
+.grocery-sections.field .home-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:24px; }
+.grocery-sections.field .field-hero .home-actions .field-btn { margin-top:0; }
+.grocery-sections.field .field-hero .home-secondary { background:transparent; border:1px solid white; color:white; }
+.grocery-sections.field .field-hero .home-secondary:hover { background:white; color:var(--forest); }
+.grocery-sections.field .home-note { margin-top:14px; font-size:13px; }
+.grocery-sections.field .gfp-preview-note { max-width:80ch; color:#000; margin:0 0 24px; font-size:15px; }
+.grocery-sections.field .home-chain { padding-bottom:62px; }
+.grocery-sections.field .home-chain figcaption { position:absolute; bottom:18px; inset-inline:12px; text-align:center; color:var(--forest); font-weight:600; font-size:13px; }
+.grocery-sections.field .home-network div:nth-of-type(1) { left:50%; top:14%; }
+.grocery-sections.field .home-network div:nth-of-type(2) { left:78%; top:80%; }
+.grocery-sections.field .home-network div:nth-of-type(3) { left:22%; top:80%; }
+.grocery-sections.field .home-process-action { margin-top:32px; }
+.grocery-sections.field .gpc-section p + p { margin-top:12px; }
+.grocery-sections.field .field-profile p { color:white; }
+@media (max-width:940px) { .grocery-sections.field .home-presentation { grid-template-columns:1fr; } }
+@media (max-width:700px) { .grocery-sections.field .field-hero .home-actions { gap:10px; } .grocery-sections.field .home-chain { min-height:330px; } .grocery-sections.field .home-network div { max-width:32%; font-size:12px; } }

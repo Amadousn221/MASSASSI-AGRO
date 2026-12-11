@@ -21,7 +21,7 @@ export default function Page() {
         ],
         [
           'Demandes et achats',
-          'Un brouillon ne crée aucune commande. Les règles de vente, de paiement, de livraison et de réclamation doivent être validées avant l’ouverture commerciale.',
+          'Un brouillon ne crée aucune commande. L’enlèvement et le transport sont organisés et payés par le client. Les règles de vente, de paiement, d’enlèvement et de réclamation doivent être validées avant l’ouverture commerciale.',
         ],
       ]}
       legal

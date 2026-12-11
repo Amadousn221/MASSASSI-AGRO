@@ -29,7 +29,7 @@ export function GroceryFeaturedProducts() {
       <div className="field-wrap">
         <div className="gfp-heading-row">
           <h2 className="gfp-heading" id="gfp-title">
-            Nos produits
+            Des fruits et légumes pour votre activité
           </h2>
           <div className="gfp-tabs" role="group" aria-label="Filtrer par catégorie">
             {tabs.map((tab) => (
@@ -45,9 +45,11 @@ export function GroceryFeaturedProducts() {
             ))}
           </div>
         </div>
-        <p className="gfp-preview-note">
-          Tarifs, formats et disponibilités à confirmer pour chaque demande.
-        </p>
+        <div className="gfp-preview-note home-copy">
+          <p>Oignons, pommes de terre, fruits et autres produits : consultez notre catalogue pour préparer votre prochain approvisionnement.</p>
+          <p>Selon les produits, les marchandises sont proposées en sacs, caisses ou autres conditionnements disponibles auprès de nos fournisseurs. Vous pouvez réunir plusieurs produits dans une même demande.</p>
+          <p>Les prix et les disponibilités évoluent selon le marché. Ils vous sont confirmés dans notre proposition avant toute validation.</p>
+        </div>
         <div className="gfp-grid" aria-live="polite" aria-busy={isLoading} key={activeTab}>
           {isLoading ? (
             <p className="gfp-empty" role="status">
@@ -74,7 +76,7 @@ export function GroceryFeaturedProducts() {
         </div>
         <div className="gfp-view-all-wrap">
           <Link href={catalogueHref} className="gfp-view-all">
-            Voir le catalogue <span aria-hidden="true">↗</span>
+            Voir les produits <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </div>

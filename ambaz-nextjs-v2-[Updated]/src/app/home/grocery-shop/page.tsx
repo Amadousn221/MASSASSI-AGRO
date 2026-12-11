@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 
 import { SupplyHero } from '@/features/grocery-shop/components/SupplyHero';
-import { GroceryIntroduction } from '@/features/grocery-shop/components/GroceryIntroduction';
+import { GroceryIntroduction, GroceryPresentation } from '@/features/grocery-shop/components/GroceryIntroduction';
 import { GroceryValuePromise } from '@/features/grocery-shop/components/GroceryValuePromise';
 import { GroceryProfessionalCTA } from '@/features/grocery-shop/components/GroceryProfessionalCTA';
 import { GroceryOrderProcess } from '@/features/grocery-shop/components/GroceryOrderProcess';
@@ -31,7 +31,7 @@ const GroceryShopFAQ = dynamic(() =>
 export const metadata: Metadata = {
   title: 'Approvisionnement professionnel',
   description:
-    'Préparez vos achats de produits agricoles à Dakar. Consultez le catalogue et découvrez le principe des achats groupés par secteur.',
+    'Fruits et légumes en gros pour les professionnels du Sénégal. Préparez votre demande et organisez votre enlèvement après confirmation.',
   robots: { index: false, follow: false },
 };
 
@@ -40,13 +40,14 @@ export default function GroceryShopPage() {
     <div className="grocery-sections field">
       <SupplyHero />
       <GroceryFeatures />
-      <GroceryIntroduction />
+      <GroceryPresentation />
       <GroceryFeaturedProducts />
+      <GroceryIntroduction />
       <GroceryFullBanner />
-      <GroceryOrderProcess />
       <GroceryValuePromise />
-      <GroceryProfessionalCTA />
+      <GroceryOrderProcess />
       <GroceryShopFAQ />
+      <GroceryProfessionalCTA />
     </div>
   );
 }

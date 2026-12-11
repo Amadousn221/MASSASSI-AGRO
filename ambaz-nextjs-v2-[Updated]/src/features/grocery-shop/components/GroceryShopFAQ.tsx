@@ -4,60 +4,33 @@ import { useId, useState } from 'react';
 
 const FAQ_ITEMS = [
   {
-    question: 'Quelles sont les conditions d’achat ?',
-    answer:
-      'Avant de vous engager, vérifiez le prix par conditionnement, la quantité disponible, les frais éventuels et le mode de réception. Ces éléments restent à confirmer pour chaque demande.',
+    "question": "À qui s’adresse MASSASSI-AGRO ?",
+    "answer": "Nous nous adressons aux professionnels qui achètent des fruits et légumes en gros : grossistes revendeurs, détaillants, commerçants, restaurants et hôtels au Sénégal."
   },
   {
-    question: 'Y a-t-il une quantité minimale pour acheter en gros ?',
-    answer:
-      'Aucun minimum général n’est publié. Précisez le nombre de sacs, de caisses ou de kilos souhaité et la fréquence de vos achats.',
+    "question": "Puis-je commander plusieurs produits à la fois ?",
+    "answer": "Oui. Vous pouvez réunir plusieurs produits dans une même commande, sous réserve des disponibilités et des conditions de commande applicables."
   },
   {
-    question: 'Comment vérifier la disponibilité d’un produit ?',
-    answer:
-      'Une fiche au catalogue ne réserve aucun stock. La disponibilité du produit et de son format doit être vérifiée auprès du fournisseur pour la date demandée.',
+    "question": "Y a-t-il un minimum de commande ?",
+    "answer": "Oui. Les conditions minimales de commande vous sont précisées lors de l’étude de votre demande. Plusieurs produits peuvent être regroupés pour atteindre ce minimum."
   },
   {
-    question: 'À qui s’adresse MASSASSI-AGRO ?',
-    answer:
-      'Aux commerces, restaurants, hôtels et acheteurs en gros qui souhaitent organiser leur approvisionnement en produits agricoles.',
+    "question": "Comment connaître les prix ?",
+    "answer": "Transmettez-nous les produits et les quantités souhaités. Nous vous communiquerons une proposition tenant compte des disponibilités et des conditions du marché."
   },
   {
-    question: 'Comment passer commande ?',
-    answer:
-      'Le parcours prévu consiste à consulter le catalogue, préparer les quantités souhaitées et transmettre une demande. Les conditions sont ensuite confirmées avant engagement. Les commandes ne sont pas encore ouvertes.',
+    "question": "MASSASSI-AGRO assure-t-elle la livraison ?",
+    "answer": "L’enlèvement et le transport des marchandises sont organisés et payés par le client. Le lieu et les modalités de mise à disposition sont précisés avant confirmation de la commande."
   },
   {
-    question: 'Comment fonctionnent les livraisons groupées ?',
-    answer:
-      'Le modèle prévoit de réunir plusieurs demandes d’une même zone pour organiser une tournée commune, tout en conservant une référence distincte pour chaque commande.',
+    "question": "Comment régler ma commande ?",
+    "answer": "La commande peut être confirmée par un paiement intégral ou un acompte, selon les conditions convenues. Les modalités vous sont précisées avec votre proposition."
   },
   {
-    question: 'Quels sont les jours de livraison ?',
-    answer:
-      'Les jours et secteurs de livraison à Dakar seront définis à l’issue de la préparation du pilote. Aucun calendrier de livraison n’est encore confirmé.',
-  },
-  {
-    question: 'Les prix et les quantités sont-ils confirmés ?',
-    answer:
-      'Le catalogue actuel est un aperçu. Les tarifs, conditionnements, quantités et disponibilités seront confirmés avant tout engagement.',
-  },
-  {
-    question: 'Comment ouvrir un compte professionnel ?',
-    answer:
-      'Les comptes sont actuellement réservés aux tests et aux invitations. Les inscriptions publiques seront ouvertes lorsque le service sera prêt. Les paiements ne sont pas encore disponibles.',
-  },
-  {
-    question: 'Comment préparer les achats d’un restaurant ou d’un hôtel ?',
-    answer:
-      'Indiquez le nombre de couverts, le rythme des services et vos besoins par produit. Signalez les calibres ou degrés de maturité importants pour votre cuisine.',
-  },
-  {
-    question: 'Comment proposer mes produits comme fournisseur ?',
-    answer:
-      'Préparez une liste des produits, leur provenance, les formats, les volumes et les périodes de récolte. La rubrique Fournisseurs et partenaires détaille les informations utiles. Le dépôt des offres n’est pas ouvert.',
-  },
+    "question": "Le service de commande est-il ouvert ?",
+    "answer": "Le canal de contact et les commandes sont en préparation. Le formulaire permet uniquement de copier un brouillon ; aucun paiement ni envoi réel ne sont effectués."
+  }
 ];
 
 function FaqAccordion({ items }: { items: { question: string; answer: string }[] }) {
@@ -122,7 +95,7 @@ export function GroceryShopFAQ() {
         <div className="gsf-heading">
           <p className="gsf-eyebrow">Questions fréquentes</p>
           <h2 id="gsf-title">Vos questions sur les achats</h2>
-          <p className="gsf-lead">Quantités, tarifs, livraison et accès au compte professionnel.</p>
+          <p className="gsf-lead">Volumes, prix, paiement et enlèvement des marchandises.</p>
         </div>
         <FaqAccordion items={FAQ_ITEMS} />
       </div>

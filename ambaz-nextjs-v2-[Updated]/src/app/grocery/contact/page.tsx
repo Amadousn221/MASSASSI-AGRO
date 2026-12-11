@@ -24,7 +24,7 @@ export default async function Contact({
             Indiquez les produits, les quantités par format et la fréquence souhaitée. Pour une offre
             fournisseur, ajoutez la provenance et les périodes de disponibilité.
           </p>
-          <p>Zone du projet · Dakar, Sénégal. Les secteurs de livraison restent à confirmer.</p>
+          <p>Sénégal · L’enlèvement et le transport sont organisés et payés par le client.</p>
         </div>
         <Draft
           key={String(profil) + produit}

@@ -4,7 +4,7 @@ import Link from 'next/link';
 export const metadata = {
   title: 'Qui sommes-nous ?',
   description:
-    'Le rôle de MASSASSI-AGRO dans la distribution de produits agricoles et les achats groupés à Dakar.',
+    'Le rôle de MASSASSI-AGRO dans la distribution de produits agricoles et les achats en gros au Sénégal.',
 };
 export default function About() {
   return (
@@ -12,7 +12,7 @@ export default function About() {
       <header>
         <div className="field-wrap">
           <p className="field-label">Qui sommes-nous ?</p>
-          <h1>La distribution agricole à Dakar</h1>
+          <h1>La distribution agricole au Sénégal</h1>
           <p>
             MASSASSI-AGRO rapproche les fournisseurs agricoles des professionnels qui achètent pour
             revendre, cuisiner ou approvisionner plusieurs sites.
@@ -24,8 +24,7 @@ export default function About() {
           <h2>Un point de contact pour plusieurs fournisseurs</h2>
           <p>
             Plutôt que de multiplier les déplacements, vous préparez une seule liste. MASSASSI-AGRO
-            rapproche les volumes demandés des lots proposés et étudie les possibilités de regroupement
-            dans votre secteur.
+            recherche les produits auprès de fournisseurs grossistes et vous communique une proposition.
           </p>
         </section>
       </div>
@@ -50,15 +49,13 @@ export default function About() {
       <section className="gpc-section">
         <div className="field-wrap">
           <div>
-            <h2>Comment fonctionneront les commandes groupées ?</h2>
+            <h2>Plusieurs produits, une seule commande</h2>
             <p>
-              Deux commerces du même secteur pourront signaler des besoins distincts. L’équipe étudiera
-              un achat commun et une tournée partagée. Chaque commerce gardera sa propre liste de
-              produits et de quantités.
+              Une même commande peut réunir plusieurs produits selon les disponibilités et les conditions applicables. Après accord et paiement selon les modalités convenues, MASSASSI-AGRO s’approvisionne. Le client organise et paie l’enlèvement et le transport.
             </p>
           </div>
           <Link className="field-btn" href="/grocery/livraison">
-            Livraison et réception
+            Enlèvement et transport
           </Link>
         </div>
       </section>

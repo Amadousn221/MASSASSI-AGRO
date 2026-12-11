@@ -1,9 +1,9 @@
 import { FieldIcon } from './FieldIcon';
 const items = [
   ['leaf', 'Qualité des produits', 'Selon vos critères de sélection'],
-  ['scale', 'Prix compétitifs', 'Grâce aux volumes regroupés'],
-  ['box', 'Achats adaptés', 'Du détail aux achats en gros'],
-  ['truck', 'Livraisons organisées', 'Par secteur, sur accord préalable'],
+  ['scale', 'Prix confirmés', 'Avant validation de la commande'],
+  ['box', 'Achats adaptés', 'Plusieurs produits par demande'],
+  ['truck', 'Enlèvement par le client', 'Transport à sa charge'],
 ] as const;
 export function GroceryFeatures() {
   return (

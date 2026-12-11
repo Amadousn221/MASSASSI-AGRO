@@ -2,7 +2,7 @@ import { GroceryShopFAQ } from '@/features/grocery-shop/components/GroceryShopFA
 export const metadata = {
   title: 'Questions fréquentes',
   description:
-    'Réponses aux questions des acheteurs et fournisseurs sur les volumes, les tarifs, les comptes et la livraison.',
+    'Réponses aux questions des acheteurs et fournisseurs sur les volumes, les tarifs, le paiement et l’enlèvement.',
 };
 export default function FAQ() {
   return (

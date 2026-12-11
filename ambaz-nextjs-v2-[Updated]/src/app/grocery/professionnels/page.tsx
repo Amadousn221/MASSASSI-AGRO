@@ -19,12 +19,12 @@ export default function Page() {
         ],
         [
           'Grossistes et distributeurs',
-          'Relevez les sorties de stock, les formats de revente et les dates de réassort. Comparez les propositions à poids égal, frais de réception compris.',
+          'Relevez les sorties de stock, les formats de revente et les dates de réassort. Comparez les propositions à poids égal, coûts de transport à votre charge compris.',
           'gros',
         ],
         [
           'Commerçants et détaillants',
-          'Indiquez ce que vous pouvez écouler avant le prochain réassort. Les demandes proches peuvent être étudiées ensemble pour éviter de surcharger votre réserve.',
+          'Indiquez ce que vous pouvez écouler avant le prochain réassort. Vous pouvez réunir plusieurs produits dans une même demande, selon les conditions de commande applicables.',
           'commerce',
         ],
       ]}

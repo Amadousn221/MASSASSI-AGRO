@@ -5,18 +5,17 @@ export function GroceryProfessionalCTA() {
     <section className="gpc-section">
       <div className="field-wrap">
         <div>
-          <h2>Préparez votre prochain achat</h2>
-          <p>
-            Repérez les produits et notez vos besoins. L’envoi des demandes reste fermé pendant la
-            préparation du service.
-          </p>
+          <h2>Préparons votre prochaine commande</h2>
+          <p>Vous recherchez des fruits et légumes en gros pour votre activité ? Envoyez-nous votre liste de produits et les quantités souhaitées.</p>
+          <p>Nous étudierons votre demande et reviendrons vers vous avec les disponibilités et les conditions de commande.</p>
+          <p className="home-note">Le canal de contact est en préparation : vous pouvez enregistrer votre brouillon, sans envoi.</p>
         </div>
         <div>
           <Link className="field-btn" href="/grocery/contact">
-            Préparer ma demande <FieldIcon name="arrow" />
+            Demander un devis <FieldIcon name="arrow" />
           </Link>
-          <Link className="field-link" href="/grocery/partners">
-            Proposer mes produits
+          <Link className="field-link" href="/grocery/contact">
+            Nous contacter
           </Link>
         </div>
       </div>
