@@ -1,3 +1,4 @@
+import { EditorialDiagram } from './EditorialDiagram';
 import Link from 'next/link';
 import { FieldIcon } from './FieldIcon';
 const network = [
@@ -22,11 +23,11 @@ export function GroceryValuePromise() {
         <p>L’enlèvement et le transport restent organisés et pris en charge par le client.</p>
         <Link className="field-btn" href="/grocery/conditions-commande">Demander les conditions de commande <FieldIcon name="arrow"/></Link>
       </div>
-      <figure className="field-network home-network" aria-label="MASSASSI-AGRO et ses trois catégories de clients professionnels">
+      <EditorialDiagram kind="commitments"><figure className="field-network home-network" aria-label="MASSASSI-AGRO et ses trois catégories de clients professionnels">
         <strong>MASSASSI-AGRO</strong>
         <svg viewBox="0 0 500 320" preserveAspectRatio="none" aria-hidden="true"><path d="M250 160V45M250 160 390 256M250 160 110 256"/></svg>
         {network.map(([icon,label]) => <div key={label}><FieldIcon name={icon}/>{label}</div>)}
-      </figure>
+      </figure></EditorialDiagram>
     </section>
   );
 }

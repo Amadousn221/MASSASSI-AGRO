@@ -29,7 +29,8 @@ export default function Page(){return <EditorialPage {...{
       "paragraphs": [
         "Nous recevons votre demande, consultons nos fournisseurs et vous communiquons une proposition. Après votre accord et selon les conditions de paiement convenues, nous nous approvisionnons et convenons avec vous de la mise à disposition. Vous organisez et payez le transport."
       ],
-      "id": "fonctionnement"
+      "id": "fonctionnement",
+      "diagram": "role"
     },
     {
       "title": "Pourquoi travailler avec nous ?",
@@ -50,6 +51,7 @@ export default function Page(){return <EditorialPage {...{
     },
     {
       "title": "Nos engagements",
+      "diagram": "commitments",
       "paragraphs": [
         "Écouter les besoins, vérifier les disponibilités, présenter une proposition claire et préciser les conditions de paiement et d'enlèvement. Chaque commande est étudiée selon les produits et volumes demandés."
       ]

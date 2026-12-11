@@ -1,3 +1,4 @@
+import { EditorialDiagram } from './EditorialDiagram';
 import Link from 'next/link';
 import { FieldIcon } from './FieldIcon';
 
@@ -34,7 +35,7 @@ export function GroceryIntroduction() {
         </ul>
         <Link className="field-btn" href="/grocery/about">Qui sommes-nous ? <FieldIcon name="arrow" /></Link>
       </div>
-      <figure className="supply-chain home-chain" aria-label="Fournisseurs grossistes, MASSASSI-AGRO, acheteurs professionnels">
+      <EditorialDiagram kind="role"><figure className="supply-chain home-chain" aria-label="Fournisseurs grossistes, MASSASSI-AGRO, acheteurs professionnels">
         {([
           ['farm', 'Fournisseurs grossistes', 'Produits et disponibilités'],
           ['basket', 'MASSASSI-AGRO', 'Proposition et approvisionnement'],
@@ -43,7 +44,7 @@ export function GroceryIntroduction() {
           <div key={name}><FieldIcon name={icon}/><strong>{name}</strong><span>{detail}</span></div>
         ))}
         <figcaption>Enlèvement organisé par le client</figcaption>
-      </figure>
+      </figure></EditorialDiagram>
     </section>
   );
 }
