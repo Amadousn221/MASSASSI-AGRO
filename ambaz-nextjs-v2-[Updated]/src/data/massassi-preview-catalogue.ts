@@ -96,7 +96,9 @@ const rows: PreviewRow[] = [
     "price": 11000,
     "category": "Fresh Fruits",
     "qty": 16,
-    "unit": "kg"
+    "unit": "kg",
+    "photo": "https://www.agronostrumsl.com/images/variedades/mandarinas/ENCAJADO-IFCO-6413.jpg",
+    "source": "https://www.agronostrumsl.com/es/variedades/mandarinas/item/43-encajado-ifco-6413.html"
   },
   {
     "sku": "MA-008",
@@ -178,7 +180,9 @@ const rows: PreviewRow[] = [
     "price": 22000,
     "category": "Fresh Fruits",
     "qty": 20,
-    "unit": "kg"
+    "unit": "kg",
+    "photo": "https://www.freshanatolia.com/storage/product_gallery/pomegranate/product_gallery/zAJpA4R2KSrndau1vs5w.png",
+    "source": "https://www.freshanatolia.com/en/blog/130-why-pomegranate-eren-company-leads-fresh-pomegranate-eksporter/"
   },
   {
     "sku": "MA-015",
@@ -200,7 +204,9 @@ const rows: PreviewRow[] = [
     "price": 11000,
     "category": "Vegetables",
     "qty": 5,
-    "unit": "kg"
+    "unit": "kg",
+    "photo": "https://baykat.sn/wp-content/uploads/2025/10/WhatsApp-Image-2025-07-15-a-12.24.36_5fc7a0bb.jpg",
+    "source": "https://baykat.sn/annonce/poivrons-jaunes-rouges-disponibles-a-13-000f-cageot-de-30kg/"
   },
   {
     "sku": "MA-017",
@@ -222,7 +228,9 @@ const rows: PreviewRow[] = [
     "price": 13000,
     "category": "Vegetables",
     "qty": 10,
-    "unit": "kg"
+    "unit": "kg",
+    "photo": "https://www.onedayonefruit.nl/web/image/288-37f7b26c/020.jpg",
+    "source": "https://www.onedayonefruit.nl/ginger"
   },
   {
     "sku": "MA-019",
@@ -232,7 +240,9 @@ const rows: PreviewRow[] = [
     "price": 13000,
     "category": "Fresh Fruits",
     "qty": 10,
-    "unit": "kg"
+    "unit": "kg",
+    "photo": "https://tropicalfruitbox.com/cdn/shop/products/Tamarind3lbs2.jpg?v=1762458707",
+    "source": "https://tropicalfruitbox.com/products/sweet-tamarind-box"
   },
   {
     "sku": "MA-020",
@@ -254,7 +264,9 @@ const rows: PreviewRow[] = [
     "price": 4000,
     "category": "Grocery",
     "qty": 1,
-    "unit": "L"
+    "unit": "L",
+    "photo": "https://www.paysanducayor.com/web/image/product.template/401/image_1024?unique=ad77031",
+    "source": "https://www.paysanducayor.com/shop/miel-sauvage-de-casamance-401"
   },
   {
     "sku": "MA-022",
@@ -264,7 +276,9 @@ const rows: PreviewRow[] = [
     "price": 20000,
     "category": "Grocery",
     "qty": 5,
-    "unit": "L"
+    "unit": "L",
+    "photo": "https://www.sawki.net/images/produits/miel....jpg",
+    "source": "https://www.sawki.net/miel-naturel-de-gourma-bidon-de-5l-PR0000000227.html"
   },
   {
     "sku": "MA-023",
@@ -274,7 +288,9 @@ const rows: PreviewRow[] = [
     "price": 6000,
     "category": "Grocery",
     "qty": 1,
-    "unit": "L"
+    "unit": "L",
+    "photo": "https://midi.sn/wp-content/uploads/2026/11/huile-olive-vierge-terra-delyssa-1l-21553.jpg.webp",
+    "source": "https://midi.sn/product/huile-olive-vierge-terra-delyssa-1l-auc-0317/"
   },
   {
     "sku": "MA-024",
@@ -284,7 +300,9 @@ const rows: PreviewRow[] = [
     "price": 25000,
     "category": "Grocery",
     "qty": 5,
-    "unit": "L"
+    "unit": "L",
+    "photo": "https://www.cuisineaddict.com/43688-home_default/huile-d-olive-vierge-extra-bidon-5l-huilerie-gid.jpg",
+    "source": "https://www.cuisineaddict.com/achat-huile-d-olive-vierge-extra-bidon-5l-huilerie-gid-33030.htm"
   },
   {
     "sku": "MA-025",
@@ -294,7 +312,9 @@ const rows: PreviewRow[] = [
     "price": 6000,
     "category": "Grocery",
     "qty": 1,
-    "unit": "L"
+    "unit": "L",
+    "photo": "https://i0.wp.com/baobab-des-saveurs.com/wp-content/uploads/2024/04/Touloucouna-huile.png?fit=2048%2C2048&ssl=1",
+    "source": "https://baobab-des-saveurs.com/produits-ingredients-naturels/huiles/huile-de-touloucouna/"
   },
   {
     "sku": "MA-026",
