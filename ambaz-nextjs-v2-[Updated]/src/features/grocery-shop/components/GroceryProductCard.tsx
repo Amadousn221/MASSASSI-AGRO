@@ -1,5 +1,6 @@
 'use client';
 
+import { Produce, isTemplateImage } from '@/features/grocery-shop/components/Produce';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/types/product';
@@ -24,15 +25,15 @@ export function GroceryProductCard({
 
   return (
     <div className="gfp-card">
-      <Link href={productHref} className="gfp-card-img-wrap" aria-label={product.name}>
+      <Link href={productHref} tabIndex={-1} className="gfp-card-img-wrap" aria-label={product.name}>
         <div className="gfp-img-inner">
-          {img1 ? <Image
+          {!isTemplateImage(img1) ? <Image
             src={img1}
             alt={product.name}
             fill
             style={{ objectFit: 'contain' }}
             sizes="(min-width: 992px) 20vw, (min-width: 750px) 30vw, 45vw"
-          /> : <span style={{display:'grid',placeItems:'center',height:'100%',color:'#777',fontSize:'13px'}}>Photo à venir</span>}
+          /> : <Produce slug={product.slug}/>}
         </div>
       </Link>
 
@@ -41,7 +42,7 @@ export function GroceryProductCard({
         <div className="gfp-card-price">
           <span className="gfp-price-new">{cataloguePriceLabel(product)}</span>
         </div>
-        <Link href={productHref} className="gfp-quick-add">Voir le produit</Link>
+        <Link href={productHref} className="gfp-quick-add" aria-label={"Voir le produit • "+product.name}>Voir le produit</Link>
       </div>
 
       <style>{`

@@ -3,12 +3,61 @@
 import { useId, useState } from 'react';
 
 const FAQ_ITEMS = [
-  { question: 'À qui s’adresse MASSASSI-AGRO ?', answer: 'Aux grands acheteurs, grossistes, revendeurs et détaillants qui souhaitent organiser leur approvisionnement en produits agricoles.' },
-  { question: 'Comment passer commande ?', answer: 'Le parcours prévu consiste à consulter le catalogue, préparer les quantités souhaitées et transmettre une demande. Les conditions sont ensuite confirmées avant engagement. Les commandes ne sont pas encore ouvertes.' },
-  { question: 'Comment fonctionnent les livraisons groupées ?', answer: 'Le modèle prévoit de réunir plusieurs demandes d’une même zone pour organiser une tournée commune, tout en conservant une référence distincte pour chaque commande.' },
-  { question: 'Quels sont les jours de livraison ?', answer: 'Les jours et secteurs de livraison à Dakar seront définis à l’issue de la préparation du pilote. Aucun calendrier de livraison n’est encore confirmé.' },
-  { question: 'Les prix et les quantités sont-ils confirmés ?', answer: 'Le catalogue actuel est un aperçu. Les tarifs, conditionnements, quantités et disponibilités seront confirmés avant tout engagement.' },
-  { question: 'Comment ouvrir un compte professionnel ?', answer: 'Les comptes sont actuellement réservés aux tests et aux invitations. Les inscriptions publiques seront ouvertes lorsque le service sera prêt. Les paiements ne sont pas encore disponibles.' },
+  {
+    question: 'Quelles sont les conditions d’achat ?',
+    answer:
+      'Avant de vous engager, vérifiez le prix par conditionnement, la quantité disponible, les frais éventuels et le mode de réception. Ces éléments restent à confirmer pour chaque demande.',
+  },
+  {
+    question: 'Y a-t-il une quantité minimale pour acheter en gros ?',
+    answer:
+      'Aucun minimum général n’est publié. Précisez le nombre de sacs, de caisses ou de kilos souhaité et la fréquence de vos achats.',
+  },
+  {
+    question: 'Comment vérifier la disponibilité d’un produit ?',
+    answer:
+      'Une fiche au catalogue ne réserve aucun stock. La disponibilité du produit et de son format doit être vérifiée auprès du fournisseur pour la date demandée.',
+  },
+  {
+    question: 'À qui s’adresse MASSASSI-AGRO ?',
+    answer:
+      'Aux commerces, restaurants, hôtels et acheteurs en gros qui souhaitent organiser leur approvisionnement en produits agricoles.',
+  },
+  {
+    question: 'Comment passer commande ?',
+    answer:
+      'Le parcours prévu consiste à consulter le catalogue, préparer les quantités souhaitées et transmettre une demande. Les conditions sont ensuite confirmées avant engagement. Les commandes ne sont pas encore ouvertes.',
+  },
+  {
+    question: 'Comment fonctionnent les livraisons groupées ?',
+    answer:
+      'Le modèle prévoit de réunir plusieurs demandes d’une même zone pour organiser une tournée commune, tout en conservant une référence distincte pour chaque commande.',
+  },
+  {
+    question: 'Quels sont les jours de livraison ?',
+    answer:
+      'Les jours et secteurs de livraison à Dakar seront définis à l’issue de la préparation du pilote. Aucun calendrier de livraison n’est encore confirmé.',
+  },
+  {
+    question: 'Les prix et les quantités sont-ils confirmés ?',
+    answer:
+      'Le catalogue actuel est un aperçu. Les tarifs, conditionnements, quantités et disponibilités seront confirmés avant tout engagement.',
+  },
+  {
+    question: 'Comment ouvrir un compte professionnel ?',
+    answer:
+      'Les comptes sont actuellement réservés aux tests et aux invitations. Les inscriptions publiques seront ouvertes lorsque le service sera prêt. Les paiements ne sont pas encore disponibles.',
+  },
+  {
+    question: 'Comment préparer les achats d’un restaurant ou d’un hôtel ?',
+    answer:
+      'Indiquez le nombre de couverts, le rythme des services et vos besoins par produit. Signalez les calibres ou degrés de maturité importants pour votre cuisine.',
+  },
+  {
+    question: 'Comment proposer mes produits comme fournisseur ?',
+    answer:
+      'Préparez une liste des produits, leur provenance, les formats, les volumes et les périodes de récolte. La rubrique Fournisseurs et partenaires détaille les informations utiles. Le dépôt des offres n’est pas ouvert.',
+  },
 ];
 
 function FaqAccordion({ items }: { items: { question: string; answer: string }[] }) {
@@ -24,18 +73,40 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
         return (
           <div className={'gsf-item' + (isOpen ? ' gsf-item-open' : '')} key={item.question}>
             <h3 className="gsf-question">
-              <button id={questionId} aria-expanded={isOpen} aria-controls={answerId} onClick={() => setOpenIndex(isOpen ? null : i)} type="button">
+              <button
+                id={questionId}
+                aria-expanded={isOpen}
+                aria-controls={answerId}
+                onClick={() => setOpenIndex(isOpen ? null : i)}
+                type="button"
+              >
                 <span>{item.question}</span>
                 <span className="gsf-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                  >
                     <path d="M5 12h14" />
                     {!isOpen && <path d="M12 5v14" />}
                   </svg>
                 </span>
               </button>
             </h3>
-            <div id={answerId} aria-labelledby={questionId} role="region" hidden={!isOpen} className="gsf-answer">
-              <p>{item.answer}</p>
+            <div
+              id={answerId}
+              aria-labelledby={questionId}
+              role="region"
+              aria-hidden={!isOpen}
+              className="gsf-answer"
+            >
+              <div>
+                <p>{item.answer}</p>
+              </div>
             </div>
           </div>
         );
@@ -46,12 +117,12 @@ function FaqAccordion({ items }: { items: { question: string; answer: string }[]
 
 export function GroceryShopFAQ() {
   return (
-    <section className="gsf-section" aria-labelledby="gsf-title">
-      <div className="container-main gsf-layout">
+    <section className="gsf-section field" id="faq" aria-labelledby="gsf-title">
+      <div className="field-wrap gsf-layout">
         <div className="gsf-heading">
           <p className="gsf-eyebrow">Questions fréquentes</p>
-          <h2 id="gsf-title">Avant votre première commande.</h2>
-          <p className="gsf-lead">Tout savoir sur les achats professionnels, les conditions commerciales et les livraisons groupées.</p>
+          <h2 id="gsf-title">Vos questions sur les achats</h2>
+          <p className="gsf-lead">Quantités, tarifs, livraison et accès au compte professionnel.</p>
         </div>
         <FaqAccordion items={FAQ_ITEMS} />
       </div>

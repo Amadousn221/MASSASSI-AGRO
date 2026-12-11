@@ -1,0 +1,1269 @@
+/* MASSASSI-AGRO storefront */
+:root {
+  --forest: #103e30;
+  --brand: #116443;
+  --line: #d7e1d9;
+  --paper: #f3f6ed;
+  --harvest: #ffce64;
+  --section: clamp(44px, 5.6vw, 88px);
+}
+html {
+  scroll-padding-top: 92px;
+}
+body :focus-visible {
+  outline: 3px solid #ac5100;
+  outline-offset: 4px;
+}
+.field-skip {
+  position: fixed;
+  left: 12px;
+  top: -120px;
+  background: white;
+  padding: 12px;
+  z-index: 9999;
+}
+.field-skip:focus {
+  top: 8px;
+}
+.field-wrap,
+header.nutrition-professional-header .nutrition-header-inner {
+  width: min(89%, 1280px);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.field-status {
+  text-align: center;
+  background: var(--forest);
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 8px;
+}
+.field-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: -0.045em;
+  color: var(--forest) !important;
+}
+.nutrition-professional-header {
+  border-bottom: 1px solid var(--line);
+}
+.nutrition-professional-header nav a:is(:hover, [aria-current]) {
+  color: var(--brand) !important;
+  box-shadow: inset 0 -2px var(--brand);
+}
+.nutrition-professional-header :is(button, .nutrition-professional-account) {
+  min-width: 42px;
+  min-height: 44px;
+}
+.nutrition-professional-header .nutrition-professional-actions {
+  gap: 4px !important;
+}
+.field,
+.field-footer,
+.massassi-catalogue-shell,
+.field-product {
+  font-size: 16px;
+  line-height: 1.55;
+  color: black;
+  overflow-wrap: anywhere;
+}
+.field :is(h1, h2, h3, h4, p, li),
+.field-footer :is(h2, p) {
+  color: inherit;
+  margin: 0;
+}
+.field :is(h1, h2, h3) {
+  text-wrap: balance;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+.field h1 {
+  font-size: clamp(36px, 4.7vw, 72px);
+}
+.field h2,
+.field .gfp-heading,
+.field .gsf-heading h2 {
+  font-size: clamp(30px, 3.2vw, 48px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: inherit;
+}
+.field h3 {
+  font-size: clamp(19px, 1.5vw, 22px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.field :is(h1, h2) + p {
+  margin-top: 20px;
+  font-size: clamp(16px, 1.27vw, 19px);
+  max-width: 56ch;
+}
+.field .field-label,
+.field .gsf-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+  text-transform: none;
+}
+.field-label:before,
+.gsf-eyebrow:before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: currentColor;
+}
+.field .field-btn,
+.field .field-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  min-height: 48px;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.field .field-btn {
+  background: var(--brand);
+  color: white;
+  padding: 13px 22px;
+  border-radius: 5px;
+}
+.field .field-btn:hover {
+  background: var(--forest);
+}
+.field .field-link {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.field :is(.field-link, .field-btn) svg,
+.field-profile > svg:last-child {
+  width: 21px;
+  height: 21px;
+  transition: transform 0.22s;
+}
+.field :is(.field-btn, .field-link, .field-profile):hover svg:last-child {
+  transform: translateX(4px);
+}
+.field p + :is(.field-link, .field-btn) {
+  margin-top: 24px;
+}
+.field-hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--forest);
+  color: white;
+}
+.field-hero img {
+  object-position: 61% 6%;
+  z-index: -2;
+}
+.field-hero.local:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(5, 29, 17, 0.94),
+    rgba(6, 28, 14, 0.77) 35%,
+    rgba(5, 24, 12, 0.04) 72%
+  );
+}
+.field-hero .field-wrap {
+  display: flex;
+  align-items: center;
+  min-height: clamp(450px, 39vw, 610px);
+  padding-block: 60px;
+}
+.field-hero .field-wrap > div {
+  width: 52%;
+  max-width: 690px;
+}
+.field-hero h1 {
+  font-size: clamp(48px, 5vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.field-hero h1 + p {
+  max-width: 44ch;
+}
+.field-hero .field-label,
+.field-offer .field-label {
+  color: var(--harvest);
+}
+.field-hero .field-btn {
+  background: var(--harvest);
+  color: #142b20;
+  margin-top: 32px;
+}
+.field-hero .field-btn:hover {
+  background: #ffdf98;
+}
+.field-landscape {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 47%;
+  height: 100%;
+  z-index: -1;
+}
+@media (max-width: 940px) {
+  .field-landscape {
+    opacity: 0.28;
+  }
+}
+@media (max-width: 700px) {
+  .field-landscape {
+    display: none;
+  }
+}
+.nutrition-professional-header .nutrition-professional-actions button > span {
+  background: var(--forest) !important;
+  top: 0 !important;
+  right: 0 !important;
+  color: white !important;
+}
+.nutrition-professional-header .nutrition-professional-actions :is(a, button):hover {
+  color: var(--brand) !important;
+}
+.field .gfp-preview-note {
+  margin: 0 0 24px;
+}
+
+.field-footer :focus-visible,
+.field-hero :focus-visible,
+.field-offer :focus-visible {
+  outline-color: var(--harvest);
+}
+html:has(.field-footer) {
+  scroll-padding-bottom: 88px;
+}
+.massassi-catalogue-shell .container-main,
+.field-product .container-main {
+  width: min(89%, 1280px);
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.massassi-catalogue-shell .container-main:first-child > div:first-child:has(h1) {
+  background: var(--paper) !important;
+  border-radius: 0 !important;
+  padding: 20px 24px !important;
+  height: auto !important;
+}
+@media (max-width: 700px) {
+  .massassi-catalogue-shell .container-main,
+  .field-product .container-main {
+    width: calc(100% - 40px);
+  }
+}
+
+.gf-section {
+  border-bottom: 1px solid var(--line);
+}
+.gf-section .field-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding-block: 32px;
+}
+.gf-section .gf-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gf-item svg,
+.field-process svg,
+.field-profile svg {
+  flex: none;
+  color: var(--brand);
+}
+.gf-item p {
+  font-size: 14px;
+}
+.field-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: center;
+}
+.massassi-intro,
+.field-process,
+.gvp-section,
+.field-offer,
+.field .gfp-section,
+.field.gsf-section {
+  padding-block: var(--section);
+}
+.supply-chain,
+.field-network {
+  margin: 0;
+  position: relative;
+  display: flex;
+  justify-content: space-around;
+  background: var(--paper);
+  min-height: 300px;
+  align-items: center;
+  padding: 16px;
+}
+.supply-chain div,
+.field-network div {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  font-size: 14px;
+  position: relative;
+}
+.supply-chain div {
+  width: 33%;
+}
+.supply-chain svg,
+.field-network div svg {
+  width: 42px;
+  height: 42px;
+  color: var(--brand);
+  margin-bottom: 8px;
+  stroke-width: 1.3;
+}
+.supply-chain div + div:before {
+  position: absolute;
+  content: '';
+  height: 10px;
+  width: calc(100% - 72px);
+  left: 0;
+  top: 16px;
+  transform: translateX(-50%);
+  background: var(--brand);
+  clip-path: polygon(0 44%, 92% 44%, 88% 0, 100% 50%, 88% 100%, 92% 56%, 0 56%);
+}
+.field .gfp-section,
+.field-process {
+  border-top: 1px solid var(--line);
+}
+.field .gfp-heading-row {
+  margin-bottom: 16px;
+}
+.field .gfp-preview-note {
+  font-size: 15px;
+  color: black;
+}
+.field .gfp-tabs {
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.field .gfp-tab {
+  min-height: 44px;
+  color: var(--brand);
+  font-size: 16px;
+}
+.field .gfp-tab.is-active {
+  color: black;
+  font-weight: 650;
+}
+.field .gfp-empty {
+  color: black;
+  border-radius: 0;
+}
+.field .gfp-view-all {
+  border-radius: 5px;
+  font-size: 16px;
+  min-height: 48px;
+}
+main .gfp-grid {
+  animation: field-enter 0.25s ease-out;
+}
+main .gfp-card {
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+main .gfp-card .gfp-img-inner {
+  background: var(--paper);
+  aspect-ratio: 1.38;
+  overflow: hidden;
+}
+main .gfp-card .gfp-card-info {
+  padding: 14px 0 0;
+  text-align: left;
+  align-items: start;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+main .gfp-card .gfp-card-name {
+  font-size: 17px;
+  line-height: 1.3;
+  color: black;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+main .gfp-card .gfp-price-new {
+  color: black;
+  font-weight: 400;
+  font-size: 14px;
+}
+main .gfp-card .gfp-card-price {
+  justify-content: start;
+  align-items: start;
+  flex: 1;
+}
+main .gfp-card .gfp-quick-add {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  color: var(--brand);
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+}
+main .gfp-card .gfp-quick-add:hover {
+  color: black;
+}
+.field-offer,
+.field-footer {
+  background: var(--forest);
+  color: white;
+}
+.field-offer .field-split {
+  align-items: start;
+}
+.field-offer .field-link,
+.field-profile svg {
+  color: var(--harvest);
+}
+.field-profile {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #ffffff50;
+  color: white;
+}
+.field-profile:first-child {
+  padding-top: 0;
+}
+.field-profile:hover,
+.field-footer a:hover {
+  color: var(--harvest);
+}
+.field-profile p {
+  color: white;
+  font-size: 15px;
+  margin-top: 5px;
+}
+.field-profile svg:last-child {
+  margin-left: auto;
+}
+.field-process ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 44px;
+  gap: 32px;
+}
+.gop-step div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.gop-step:not(:last-child) div:after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed #87a897;
+}
+.gop-step h3 {
+  margin: 22px 0 10px;
+}
+.gvp-section {
+  border-top: 1px solid var(--line);
+}
+.gvp-section ul {
+  margin-top: 20px;
+  list-style: disc;
+  padding-left: 20px;
+}
+.gvp-section li {
+  margin-top: 10px;
+}
+.gvp-section li::marker {
+  color: var(--brand);
+}
+.field-network {
+  height: 360px;
+}
+.field-network > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #66977f;
+  stroke-width: 1.25;
+}
+.field-network strong {
+  background: var(--forest);
+  color: white;
+  padding: 14px 18px;
+  z-index: 1;
+  font-size: 15px;
+}
+.field-network div {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  font-weight: 600;
+  padding: 4px;
+  line-height: 1.2;
+  max-width: 27%;
+}
+.field-network div svg {
+  margin: 0;
+  width: 32px;
+  height: 32px;
+}
+.field-network div:nth-of-type(1) {
+  left: 50%;
+  top: 14%;
+}
+.field-network div:nth-of-type(2) {
+  left: 85%;
+  top: 36%;
+}
+.field-network div:nth-of-type(3) {
+  left: 71%;
+  top: 84%;
+}
+.field-network div:nth-of-type(4) {
+  left: 29%;
+  top: 84%;
+}
+.field-network div:nth-of-type(5) {
+  left: 15%;
+  top: 36%;
+}
+.gpc-section {
+  background: #f8efda;
+  padding-block: 52px;
+}
+.gpc-section .field-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.gpc-section .field-wrap > div:last-child {
+  display: grid;
+  gap: 4px;
+  flex: none;
+}
+.field .gsf-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+  padding: 0;
+}
+.field .gsf-answer > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.field .gsf-answer p {
+  padding: 0 24px 20px 0;
+  color: black;
+  font-size: 16px;
+}
+.field .gsf-item-open .gsf-answer {
+  grid-template-rows: 1fr;
+}
+.field .gsf-question button {
+  letter-spacing: normal;
+  color: black;
+}
+.field .gsf-question button:hover {
+  color: var(--brand);
+}
+.field :is(.gsf-icon, .field-network div svg, .gop-step svg) {
+  transition: transform 0.24s;
+}
+.field .gsf-item-open .gsf-icon {
+  transform: rotate(180deg);
+}
+.field :is(.field-network div, .gop-step):hover svg {
+  transform: translateY(-3px);
+}
+@keyframes field-enter {
+  from {
+    opacity: 0.25;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  .field :is(.supply-chain, .field-network, .gop-step, .field-profile) {
+    animation: field-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+@media (max-width: 1100px) {
+  .gf-section .field-wrap {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .field-split {
+    gap: 32px;
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+  .field-wrap,
+  header.nutrition-professional-header .nutrition-header-inner {
+    width: 92%;
+  }
+}
+@media (max-width: 940px) {
+  .field-split {
+    grid-template-columns: 1fr;
+  }
+  .field-process ol {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .field-hero .field-wrap > div {
+    width: 60%;
+  }
+  .gpc-section .field-wrap {
+    flex-direction: column;
+    align-items: start;
+  }
+  .field-hero.local:before {
+    background: linear-gradient(90deg, #061e14f5, #061e14b8 48%, transparent 90%);
+  }
+}
+@media (max-width: 700px) {
+  .field-wrap,
+  header.nutrition-professional-header .nutrition-header-inner {
+    width: calc(100% - 40px);
+  }
+  .field-hero .field-wrap {
+    align-items: end;
+    min-height: 0;
+    padding-block: 48px 36px;
+  }
+  .field-hero.local .field-wrap {
+    padding-top: clamp(220px, 60vw, 330px);
+  }
+  .field-hero .field-wrap > div {
+    width: 100%;
+  }
+  .field-hero.local:before {
+    background: linear-gradient(0deg, #06261c 3%, #06261cf5 36%, #06261cb0 60%, transparent 85%);
+  }
+  .field-hero img {
+    object-position: 72% 25%;
+    height: 75% !important;
+  }
+  .field-hero h1 {
+    font-size: clamp(38px, 9.7vw, 52px);
+    max-width: 16ch;
+  }
+  .field-hero h1 + p {
+    margin-top: 14px;
+  }
+  .field-hero .field-btn {
+    margin-top: 20px;
+  }
+  .gf-section .field-wrap {
+    gap: 22px 14px;
+    padding-block: 24px;
+  }
+  .gf-section .gf-item {
+    flex-direction: column;
+    align-items: start;
+    gap: 8px;
+    line-height: 1.35;
+    font-size: 15px;
+  }
+  .gf-item p {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .field-profile {
+    gap: 12px;
+  }
+  .field-profile > svg:first-child {
+    width: 26px;
+  }
+  .field-process ol {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 28px;
+  }
+  .gop-step {
+    position: relative;
+    padding: 0 0 28px 56px;
+  }
+  .gop-step:last-child {
+    padding-bottom: 0;
+  }
+  .gop-step svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .gop-step:not(:last-child) div:after {
+    position: absolute;
+    top: 42px;
+    bottom: 10px;
+    left: 16px;
+    border-left: 1px dashed #87a897;
+  }
+  .gop-step h3 {
+    margin: 3px 0 6px;
+  }
+  .gop-step div {
+    font-size: 15px;
+  }
+  .supply-chain {
+    flex-direction: column;
+    align-items: start;
+    padding: 24px;
+    gap: 40px;
+  }
+  .supply-chain div {
+    width: 100%;
+    grid-template-columns: 48px 1fr;
+    justify-items: start;
+    gap: 2px 18px;
+  }
+  .supply-chain svg {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .supply-chain div + div:before {
+    width: 30px;
+    left: 21px;
+    top: -25px;
+    transform: translateX(-50%) rotate(90deg);
+  }
+  .field-network div {
+    font-size: 12px;
+    max-width: 32%;
+    padding: 1px;
+  }
+  .field-network strong {
+    font-size: 13px;
+    padding: 12px;
+  }
+  .field-network {
+    height: 310px;
+  }
+  .field .gfp-heading-row {
+    align-items: start;
+    text-align: left;
+    gap: 8px;
+  }
+  .field .gfp-tabs {
+    gap: 16px;
+  }
+  .field .gfp-tab {
+    font-size: 15px;
+  }
+  main .gfp-card .gfp-card-name {
+    font-size: 16px;
+  }
+  .field .gfp-preview-note {
+    font-size: 14px;
+  }
+  .field-logo {
+    gap: 4px;
+  }
+  .field-logo svg {
+    width: 20px;
+  }
+  .nutrition-professional-header .nutrition-professional-actions {
+    gap: 0 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body *,
+  body *::before,
+  body *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+main .gfp-card .gfp-card-img-wrap {
+  aspect-ratio: 1.38;
+}
+main .gfp-card .gfp-img-inner {
+  inset: 0;
+}
+.produce {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+}
+.produce svg {
+  height: 72%;
+  max-width: 90%;
+  transition: transform 0.25s;
+}
+.gfp-card:hover .produce svg {
+  transform: scale(1.06);
+}
+.field-product .produce {
+  aspect-ratio: 1.25;
+  height: auto;
+}
+.field-product .pdp-info-vendor {
+  color: var(--brand) !important;
+}
+.field-product :is(.pdp-info-description, .pdp-info-title),
+.massassi-catalogue-shell :is(h1, h2, h3, p, label) {
+  color: black !important;
+}
+.field-product .pdp-add-to-cart-btn:disabled {
+  background: #42554c !important;
+  cursor: not-allowed !important;
+}
+.field-product .pdp-add-to-cart-btn {
+  border-radius: 5px !important;
+}
+.field-product .pdp-product-grid > * {
+  min-width: 0;
+}
+.field-product .pdp-info-title {
+  overflow-wrap: anywhere;
+}
+
+.field-footer {
+  padding: 60px 0 28px;
+}
+.field-footer .field-logo {
+  color: white !important;
+  font-size: 22px !important;
+}
+.field-columns {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr 1.15fr 1fr;
+  gap: 36px;
+}
+.field-columns h2 {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 0 0 14px;
+}
+.field-columns p {
+  max-width: 34ch;
+  margin-top: 16px;
+  font-size: 15px;
+}
+.field-columns nav a,
+.field-legal a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+  width: fit-content;
+}
+.field-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.field-legal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 40px;
+  border-top: 1px solid #ffffff55;
+  padding-top: 20px;
+}
+.field-legal span {
+  margin-right: auto;
+}
+.field-legal,
+.field-legal a {
+  font-size: 14px;
+}
+.guide > header {
+  padding-block: var(--section);
+  background: var(--paper);
+}
+.guide > header h1 {
+  max-width: 23ch;
+}
+.guide > header p:last-child {
+  max-width: 64ch;
+}
+.guide-body,
+.draft,
+.about-links {
+  padding-block: var(--section);
+  align-items: start;
+}
+.guide-body {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 48px;
+}
+.guide-body aside {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 20px;
+  color: var(--brand);
+  font-weight: 600;
+  max-width: 30ch;
+}
+.guide-body section {
+  display: flex;
+  gap: 24px;
+  padding-block: 32px;
+  border-top: 1px solid var(--line);
+}
+.guide-body section:first-child {
+  padding-top: 0;
+  border: 0;
+}
+.guide-body section span {
+  flex: none;
+  white-space: nowrap;
+  color: var(--brand);
+  font-size: 18px;
+  font-weight: 600;
+}
+.guide-body section h2 {
+  font-size: clamp(23px, 2.2vw, 32px);
+}
+.guide-body section p {
+  margin-top: 12px;
+  max-width: 62ch;
+}
+.legal-guide > header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.legal-guide .guide-body section span {
+  display: none;
+}
+.about-links {
+  border-top: 1px solid var(--line);
+}
+.about-links .field-profile {
+  color: var(--brand);
+  border-color: var(--line);
+}
+.about-links .field-profile svg {
+  color: inherit;
+}
+.draft-fields,
+.draft-fields label {
+  display: grid;
+  gap: 16px;
+}
+.draft-fields label {
+  gap: 6px;
+  font-weight: 600;
+}
+.draft-fields :is(select, input, textarea) {
+  display: block;
+  font: inherit;
+  font-weight: 400;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #78857c;
+  padding: 12px;
+  border-radius: 4px;
+  color: black;
+  background: white;
+}
+.draft-fields .field-btn {
+  justify-self: start;
+}
+.draft-fields .field-btn:disabled {
+  cursor: not-allowed;
+  background: #485c52;
+}
+.draft-fields p {
+  color: var(--brand);
+}
+.draft p + p {
+  margin-top: 16px;
+}
+@media (max-width: 1000px) {
+  .field-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .guide-body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .guide-body aside {
+    order: 2;
+  }
+  .legal-guide aside {
+    order: 0;
+  }
+}
+@media (max-width: 600px) {
+  .field-footer {
+    padding: 40px 0 96px;
+  }
+  .field-columns {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .field-columns nav a,
+  .field-legal a {
+    min-height: 42px;
+  }
+  .field-columns h2 {
+    margin-bottom: 6px;
+  }
+  .field-legal span {
+    width: 100%;
+  }
+  .guide-body section {
+    gap: 12px;
+  }
+  .draft-fields,
+  .draft-fields label {
+    min-width: 0;
+  }
+}
+
+.nutrition-professional-header .nutrition-logo-desktop a > span {
+  font-size: clamp(16px, 1.6vw, 22px) !important;
+}
+.nutrition-professional-header .nutrition-desktop-nav-wrapper {
+  flex-shrink: 0;
+}
+.nutrition-professional-header .nutrition-professional-actions {
+  flex-shrink: 0;
+}
+@media (min-width: 1000px) {
+  .nutrition-professional-header .nutrition-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: clamp(12px, 1.5vw, 24px) !important;
+  }
+  .nutrition-professional-header .nutrition-header-left {
+    display: contents !important;
+  }
+  .nutrition-professional-header .nutrition-logo-desktop {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .nutrition-professional-header .nutrition-desktop-nav-wrapper {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    margin-left: 0 !important;
+  }
+  .nutrition-professional-header .nutrition-professional-actions {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+}
+/* Preserve the original 76px Nutrition header; compact only when necessary. */
+@media (max-width: 999px) {
+  .nutrition-professional-header .nutrition-header-inner {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    gap: 0 !important;
+  }
+  .nutrition-professional-header .nutrition-mobile-menu-btn {
+    display: flex !important;
+  }
+  .nutrition-professional-header .nutrition-desktop-nav-wrapper,
+  .nutrition-professional-header .nutrition-logo-desktop {
+    display: none !important;
+  }
+  .nutrition-professional-header .nutrition-logo-mobile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+@media (max-width: 520px) {
+  .nutrition-professional-header .nutrition-professional-actions {
+    gap: 0 !important;
+  }
+  .nutrition-professional-header .nutrition-professional-account {
+    display: none !important;
+  }
+}
+
+.field-product .pdp-info-qty-block .pdp-add-to-cart-btn:not(:disabled) {
+  background: var(--brand) !important;
+}
+.field-product .pdp-qty-stepper button:focus-visible {
+  outline-offset: -3px;
+}
+.field-product .pdp-info-accordion-wrap p {
+  color: black !important;
+}
+.field-product .pdp-qty-stepper button {
+  min-width: 40px;
+}
+.field-hero h1,
+.field-offer h2,
+.field-offer h3,
+.field-footer h2 {
+  color: white;
+}
+.field-footer a:focus-visible {
+  outline-offset: 1px;
+}
+@media (max-width: 520px) {
+  .nutrition-professional-header .nutrition-header-left {
+    justify-self: start;
+  }
+  .nutrition-professional-header .nutrition-professional-actions {
+    justify-self: end;
+  }
+}
+
+.guide-supplier > header {
+  background: var(--forest);
+  color: white;
+}
+.guide-supplier .field-label {
+  color: var(--harvest);
+}
+.guide-supplier .guide-body {
+  grid-template-columns: 1fr;
+  gap: 36px;
+}
+.guide-supplier .guide-body aside {
+  order: 2;
+  gap: 0;
+}
+.guide-supplier .guide-body > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+.guide-supplier .guide-body section {
+  padding: 24px 0 0;
+  border-top: 2px solid var(--brand);
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.guide-buyers aside nav {
+  display: grid;
+}
+.guide-buyers aside .field-link {
+  justify-content: start;
+  text-align: left;
+}
+.guide-buyers section:target {
+  border-color: var(--brand);
+}
+.guide-journal .guide-body {
+  display: flex;
+  flex-direction: column-reverse;
+  max-width: 820px;
+  gap: 4px;
+}
+.guide-journal .guide-body section span {
+  display: none;
+}
+.guide-kitchen .guide-body {
+  grid-template-columns: minmax(320px, 2fr) 3fr;
+}
+.guide-kitchen aside {
+  max-width: none;
+}
+.portions {
+  color: black;
+  padding: clamp(20px, 3vw, 36px);
+  background: #f8efda;
+  width: 100%;
+}
+.field .portions h2 {
+  font-size: 28px;
+}
+.portions output {
+  color: var(--forest);
+  font-size: 17px;
+}
+@media (max-width: 850px) {
+  .guide-supplier .guide-body > div,
+  .guide-kitchen .guide-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guide-kitchen aside {
+    order: 0;
+  }
+}
+body:has(.field-footer) :is(.cp-return-btn, .li-submit, .rg-submit, .rp-submit) {
+  background: var(--brand);
+  border-radius: 5px;
+  color: white;
+  min-height: 48px;
+}
+body:has(.field-footer)
+  :is(
+    .cp-empty-center p,
+    .li-new-text,
+    .rp-new-text,
+    .li-heading,
+    .rg-heading,
+    .rp-heading,
+    .cp-page-title
+  ) {
+  color: black;
+}
+body:has(.field-footer) :is(.li-hero-title, .rg-hero-title, .rp-hero-title, .cp-page-title) {
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  color: black;
+}
+body:has(.field-footer) :is(.li-submit, .rg-submit, .rp-submit):disabled {
+  background: #42554c;
+  cursor: not-allowed;
+}
+body:has(.field-footer) .au-input::placeholder {
+  color: #48564f;
+}
+body:has(.field-footer) .cp-page-title {
+  margin-bottom: 32px;
+}
+body:has(.field-footer) .cp-empty-center {
+  gap: 20px;
+  background: var(--paper);
+}

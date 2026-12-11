@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { PwaRegistration } from '@/features/pwa/PwaRegistration';
 import { Albert_Sans } from 'next/font/google';
 import './globals.css';
+import './field.css';
 import { Providers } from '@/lib/providers';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -11,7 +12,6 @@ import { SearchDrawer } from '@/features/search/components/SearchDrawer';
 import { QuickViewModal } from '@/features/quickview/components/QuickViewModal';
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants';
 import { ScrollToTop } from '@/components/shared/ScrollToTop';
-import { PageLoader } from '@/components/shared/PageLoader';
 
 const albertSans = Albert_Sans({
   subsets: ['latin'],
@@ -47,10 +47,9 @@ export default function RootLayout({
   return (
     <html lang="fr" dir="ltr" className={albertSans.variable}>
       <body className="min-h-screen flex flex-col">
-        <PageLoader />
         <Providers>
-          <Header />
-          <main className="flex-1">{children}</main>
+          <a className="field-skip" href="#contenu">Aller au contenu</a><Header />
+          <main id="contenu" tabIndex={-1} className="flex-1">{children}</main>
           <Footer />
           <PwaRegistration />
 

@@ -14,39 +14,68 @@ const tabs = [
 
 export function GroceryFeaturedProducts() {
   const [activeTab, setActiveTab] = useState<(typeof tabs)[number]['id']>('all');
-  const category = tabs.find(tab => tab.id === activeTab)?.category;
-  const { data, isLoading, isError } = useProducts({ page: 1, limit: 8, category }, { endpoint: '/api/grocery-products' });
+  const category = tabs.find((tab) => tab.id === activeTab)?.category;
+  const { data, isLoading, isError, refetch } = useProducts(
+    { page: 1, limit: 8, category },
+    { endpoint: '/api/grocery-products' },
+  );
   const products = data?.products ?? [];
-  const catalogueHref = category ? '/grocery/shop?category=' + encodeURIComponent(category) : '/grocery/shop';
+  const catalogueHref = category
+    ? '/grocery/shop?category=' + encodeURIComponent(category)
+    : '/grocery/shop';
 
   return (
     <section className="gfp-section" aria-labelledby="gfp-title">
-      <div className="container-main">
+      <div className="field-wrap">
         <div className="gfp-heading-row">
-          <h2 className="gfp-heading" id="gfp-title">Nos produits</h2>
+          <h2 className="gfp-heading" id="gfp-title">
+            Nos produits
+          </h2>
           <div className="gfp-tabs" role="group" aria-label="Filtrer par catégorie">
-            {tabs.map(tab => (
-              <button key={tab.id} type="button" aria-pressed={activeTab === tab.id}
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                aria-pressed={activeTab === tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`gfp-tab ${activeTab === tab.id ? 'is-active' : ''}`}>
+                className={`gfp-tab ${activeTab === tab.id ? 'is-active' : ''}`}
+              >
                 {tab.label}
               </button>
             ))}
           </div>
         </div>
-        <p className="gfp-preview-note">Catalogue en préparation · conditions commerciales à confirmer.</p>
-        <div className="gfp-grid" aria-busy={isLoading}>
-          {isLoading ? <p className="gfp-empty" role="status">Chargement des produits…</p>
-            : isError ? <p className="gfp-empty" role="status">Le catalogue est temporairement indisponible.</p>
-            : products.length === 0 ? <p className="gfp-empty" role="status">Aucun produit dans cette catégorie pour le moment.</p>
-            : products.map(product => (
+        <p className="gfp-preview-note">
+          Tarifs, formats et disponibilités à confirmer pour chaque demande.
+        </p>
+        <div className="gfp-grid" aria-live="polite" aria-busy={isLoading} key={activeTab}>
+          {isLoading ? (
+            <p className="gfp-empty" role="status">
+              Chargement des produits…
+            </p>
+          ) : isError ? (
+            <p className="gfp-empty" role="status">
+              Le catalogue est temporairement indisponible.{' '}
+              <button className="field-link" onClick={() => void refetch()}>
+                Réessayer
+              </button>
+            </p>
+          ) : products.length === 0 ? (
+            <p className="gfp-empty" role="status">
+              Aucun produit dans cette catégorie pour le moment.
+            </p>
+          ) : (
+            products.map((product) => (
               <div className="gfp-featured-item" key={product.id}>
-                <GroceryProductCard product={{ ...product, images: product.images.filter(img => !img.src.startsWith('/grocery-shop/products/products')) }} />
+                <GroceryProductCard product={product} />
               </div>
-            ))}
+            ))
+          )}
         </div>
         <div className="gfp-view-all-wrap">
-          <Link href={catalogueHref} className="gfp-view-all">Voir le catalogue <span aria-hidden="true">↗</span></Link>
+          <Link href={catalogueHref} className="gfp-view-all">
+            Voir le catalogue <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </div>
       <style>{`

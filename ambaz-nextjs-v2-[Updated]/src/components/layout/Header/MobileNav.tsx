@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -340,7 +340,12 @@ export function MobileNav() {
     subItems?: Array<{ label: string; href: string; children?: Array<{ label: string; href: string }> }>;
   };
   const categoriesData: AnyCategoryEntry[] =
-    storefront === 'megastore' ? (MEGASTORE_CATEGORIES as AnyCategoryEntry[]) : (ALL_CATEGORIES as AnyCategoryEntry[]);
+    storefront === 'grocery' ? [
+      {id:'fruits',label:'Fruits',href:'/grocery/shop?category=Fresh%20Fruits'},
+      {id:'vegetables',label:'Légumes',href:'/grocery/shop?category=Vegetables'},
+      {id:'grocery',label:'Épicerie',href:'/grocery/shop?category=Grocery'},
+      {id:'all',label:'Tous les produits',href:'/grocery/shop'},
+    ] : storefront === 'megastore' ? (MEGASTORE_CATEGORIES as AnyCategoryEntry[]) : (ALL_CATEGORIES as AnyCategoryEntry[]);
   const catTheme = categoriesTheme(storefront);
 
   /* Build flat L2 list from a category entry */
@@ -606,12 +611,12 @@ export function MobileNav() {
                 <div style={{ display: 'flex', alignItems: 'stretch' }}>
                   {hasChildren ? (
                     <span style={innerStyle}>
-                      {iconCell}
+                      {storefront !== 'grocery' && iconCell}
                       {labelCell}
                     </span>
                   ) : (
                     <Link href={cat.href} onClick={close} style={innerStyle}>
-                      {iconCell}
+                      {storefront !== 'grocery' && iconCell}
                       {labelCell}
                     </Link>
                   )}

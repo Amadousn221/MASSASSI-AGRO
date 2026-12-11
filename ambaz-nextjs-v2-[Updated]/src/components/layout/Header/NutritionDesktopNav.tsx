@@ -1,10 +1,11 @@
-﻿'use client';
+'use client';
 
 import { useState, useRef } from 'react';
 import Link from 'next/link';
 import { MegaMenu, type SliderProduct } from './MegaMenu';
 import { DropdownMenu } from './DropdownMenu';
 import navigationData from '@/data/navigation-nutrition.json';
+import { usePathname } from 'next/navigation';
 import professionalNavigation from '@/data/navigation-grocery.json';
 import type { NavigationItem } from '@/types/common';
 
@@ -28,6 +29,7 @@ const nutritionSliderProducts: SliderProduct[] = [
 export function NutritionDesktopNav({ professional = false }: { professional?: boolean } = {}) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
+  const path = usePathname();
   const navItems = professional
     ? (professionalNavigation as NavigationItem[]).filter(item => !['nav-cart', 'nav-account'].includes(item.id))
     : navigationData as NavigationItem[];
@@ -51,7 +53,7 @@ export function NutritionDesktopNav({ professional = false }: { professional?: b
           onMouseLeave={handleMouseLeave}
         >
           <Link
-            href={item.href}
+            href={item.href} aria-current={professional && path === item.href ? 'page' : undefined}
             style={{
               display: 'flex',
               alignItems: 'center',

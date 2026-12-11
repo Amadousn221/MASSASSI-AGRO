@@ -1,8 +1,9 @@
-﻿'use client';
+'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import { Produce, isTemplateImage } from '@/features/grocery-shop/components/Produce';
 import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation } from 'swiper/modules';
@@ -625,7 +626,7 @@ export function ProductDetailContent({
     }
   }, []);
 
-  if (isError || (!isLoading && !product)) return <div className="container-main" role="alert" style={{padding:'60px 0'}}>Produit indisponible. Réessayez ou revenez au catalogue.</div>;
+  if (isError || (!isLoading && !product)) return <div className="container-main" role="alert" style={{padding:'60px 0'}}>Produit indisponible. <Link href={cardVariant === 'grocery' ? '/grocery/shop' : '/shop'}>Revenir au catalogue</Link></div>;
   if (isLoading || !product) {
     return (<div className="container-main" style={{ padding: '60px 0', textAlign: 'center', fontSize: '16px', color: '#888' }}>Chargement du produit…</div>);
   }
@@ -683,7 +684,7 @@ export function ProductDetailContent({
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
           <Link href="/" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{professionalPreview ? 'Accueil' : 'Home'}</Link>
           <span style={{ color: '#bbb', fontSize: '11px' }}>›</span>
-          <span style={{ color: '#222' }}>{product.name}</span>
+          {professionalPreview && <><Link href="/grocery/shop">Catalogue</Link><span aria-hidden="true">›</span></>}<span style={{ color: '#222' }}>{product.name}</span>
         </div>
       </div>
 
@@ -694,7 +695,7 @@ export function ProductDetailContent({
           {/* ═══ LEFT: Gallery (sticky on desktop, dropped ≤991) ═══ */}
           <div className="pdp-product-gallery-col">
             <div className="pdp-gallery-sticky">
-              {product.images.length ? <ProductGallery images={professionalPreview ? product.images.slice(0, 1) : product.images} onActiveChange={setActiveGalleryIndex} /> : <div style={{display:'grid',placeItems:'center',minHeight:'280px',background:'#f7f7f7',color:'#777'}}>Photo à venir</div>}
+              {professionalPreview && isTemplateImage(product.images[0]?.src) ? <Produce slug={product.slug}/> : product.images.length ? <ProductGallery images={professionalPreview ? product.images.slice(0, 1) : product.images} onActiveChange={setActiveGalleryIndex} /> : <div style={{display:'grid',placeItems:'center',minHeight:'280px',background:'#f7f7f7',color:'#777'}}>Photo à venir</div>}
             </div>
           </div>
 
@@ -766,9 +767,9 @@ export function ProductDetailContent({
                 <p className="pdp-info-field-label" style={{ fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' }}>{professionalPreview ? 'Nombre de conditionnements (indicatif)' : 'Quantity'}</p>
                 <div className="pdp-info-qty-row" style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
                   <div className="pdp-qty-stepper" style={{ display: 'inline-flex', border: '1px solid #e5e5e5', borderRadius: '4px' }}>
-                    <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>−</button>
+                    <button aria-label={professionalPreview ? "Réduire la quantité" : "Decrease quantity"} onClick={() => setQuantity(Math.max(1, quantity - 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>−</button>
                     <span className="pdp-qty-value" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 500, borderLeft: '1px solid #e5e5e5', borderRight: '1px solid #e5e5e5' }}>{quantity}</span>
-                    <button onClick={() => setQuantity(Math.min(999, quantity + 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>+</button>
+                    <button aria-label={professionalPreview ? "Augmenter la quantité" : "Increase quantity"} onClick={() => setQuantity(Math.min(999, quantity + 1))} className="pdp-qty-step-btn" style={{ width: '40px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>+</button>
                   </div>
                   <button onClick={handleAddToCart} disabled={addingToCart || (professionalPreview && !canRequest)} className="pdp-add-to-cart-btn" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', padding: '14px 0', backgroundColor: addingToCart ? '#555' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', borderRadius: '0', cursor: addingToCart ? 'wait' : 'pointer', transition: 'background-color 250ms ease', opacity: addingToCart ? 0.8 : 1 }}
                     onMouseEnter={(e) => { if (!addingToCart) e.currentTarget.style.backgroundColor = '#F15B41'; }}
@@ -776,6 +777,7 @@ export function ProductDetailContent({
                   >{professionalPreview ? (canRequest ? 'Ajouter au panier' : 'Commande indisponible') : addingToCart ? 'Adding...' : <><IconBag size={18} /> Add to cart</>}</button>
                 </div>
               </div>
+              {professionalPreview && !canRequest && <Link className="field-link" href={'/grocery/contact?produit='+encodeURIComponent(product.name + ' • ' + quantity + ' × ' + (selectedPack?.label ?? 'format à préciser'))}>Préparer une demande pour ce produit</Link>}
               {professionalPreview && cartMessage && <p role="status" style={{marginBottom:'16px'}}>{cartMessage} <Link href="/cart" style={{textDecoration:'underline'}}>Voir le panier</Link></p>}
 
 {!professionalPreview && (<>
@@ -959,7 +961,7 @@ export function ProductDetailContent({
               <div className="pdp-info-accordion-wrap" style={{ marginTop: '16px' }}>
                 <ProductInfoAccordion items={professionalPreview ? [
                   { title: 'Conditionnement', content: <p>{selectedPack ? selectedPack.label + ' — ' + selectedPack.quantity + ' ' + selectedPack.unit : 'À confirmer selon la référence et le fournisseur.'}</p> },
-                  { title: 'Livraison', content: <p>Zones, créneaux et conditions à confirmer.</p> },
+                  { title: 'Livraison', content: <p>Zones, créneaux et conditions à confirmer. <Link className="field-link" href="/grocery/livraison">Préparer la réception</Link></p> },
                 ] : [
                   {
                     title: 'Description',

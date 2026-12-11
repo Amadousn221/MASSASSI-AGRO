@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { FieldFooter } from './FieldFooter';
 import { Cairo } from 'next/font/google';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { FOOTER_LINKS } from '@/lib/constants';
@@ -139,6 +140,8 @@ export function Footer() {
     { Icon: IconTikTok, label: 'TikTok' },
     { Icon: IconLinkedIn, label: 'LinkedIn' },
   ];
+
+  if (professional) return <FieldFooter />;
 
   const fc = professional
     ? { text: '#e5eee8', head: '#fff', icon: '#fff', divider: 'rgba(255,255,255,0.2)', newsletterBg: '#17392b', newsletterBorder: '#557568', mailIcon: '#e5eee8', linkHover: '#d5ed83' }

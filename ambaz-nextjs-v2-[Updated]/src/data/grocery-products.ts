@@ -1,4 +1,4 @@
-﻿import type { Product } from '@/types/product';
+import type { Product } from '@/types/product';
 
 /**
  * Grocery products shaped as full Product objects so they work with every
@@ -78,7 +78,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-1',
     slug: 'mangosteen-green-food',
-    name: 'Mangosteen Green Food',
+    name: 'Mangoustan',
     vendor: 'Ambaz Grocery',
     price: 11,
     compareAtPrice: 16,
@@ -108,7 +108,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-2',
     slug: 'fresh-green-kale-leaves',
-    name: 'Fresh green kale leaves',
+    name: 'Chou kale',
     vendor: 'Ambaz Grocery',
     price: 4,
     compareAtPrice: null,
@@ -138,7 +138,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-3',
     slug: 'bunch-bananas-fruits',
-    name: 'Bunch bananas fruits',
+    name: 'Bananes en régime',
     vendor: 'Ambaz Grocery',
     price: 3,
     compareAtPrice: null,
@@ -198,7 +198,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-5',
     slug: 'tomato-sauce-jar',
-    name: 'Tomato sauce jar',
+    name: 'Sauce tomate en bocal',
     vendor: 'Ambaz Grocery',
     price: 8,
     compareAtPrice: null,
@@ -228,7 +228,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-6',
     slug: 'recron-seeds-guava',
-    name: 'Recron Seeds Guava',
+    name: 'Goyave',
     vendor: 'Ambaz Grocery',
     price: 5,
     compareAtPrice: 11,
@@ -258,7 +258,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-7',
     slug: 'organic-seedless-grapes',
-    name: 'Organic Seedless Grapes',
+    name: 'Raisin sans pépins',
     vendor: 'Ambaz Grocery',
     price: 10,
     compareAtPrice: null,
@@ -288,7 +288,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-8',
     slug: 'halved-sapodilla-fruit',
-    name: 'Halved Sapodilla Fruit',
+    name: 'Sapotille',
     vendor: 'Ambaz Grocery',
     price: 3,
     compareAtPrice: 7,
@@ -378,7 +378,7 @@ const templateGroceryProducts: Product[] = [
   {
     id: 'gp-11',
     slug: 'red-bell-peppers',
-    name: 'Red Bell Peppers',
+    name: 'Poivrons rouges',
     vendor: 'Ambaz Grocery',
     price: 4,
     compareAtPrice: null,

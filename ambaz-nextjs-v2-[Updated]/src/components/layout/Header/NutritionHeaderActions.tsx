@@ -110,7 +110,7 @@ export function NutritionHeaderActions({ professional = false }: { professional?
       </Link>}
       <button onClick={openCartDrawer} style={iconBtnStyle} aria-label={professional ? "Ouvrir le panier professionnel" : "Open cart"} onMouseEnter={hoverIn} onMouseLeave={hoverOut}>
         <IconShoppingBag />
-        <CountBadge count={professional ? professionalCount : totalCartItems} />
+        {(!professional || professionalCount > 0) && <CountBadge count={professional ? professionalCount : totalCartItems} />}
       </button>
       {/* Hidden placeholder to keep compare reachable (not in header per screenshot) */}
       {!professional && <Link href="/nutrition/compare" aria-label="Compare" style={{ display: 'none' }}>

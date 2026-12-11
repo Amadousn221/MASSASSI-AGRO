@@ -20,7 +20,7 @@ export const SORT_OPTIONS = [
 
 export const POPULAR_SEARCHES = ['T-Shirt', 'Blue', 'Jacket', 'Dress', 'Shorts'];
 
-export const GROCERY_POPULAR_SEARCHES = ['Fruits', 'Vegetables', 'Dairy', 'Organic', 'Meat'];
+export const GROCERY_POPULAR_SEARCHES = ['Bananes', 'Chou', 'Poivrons', 'Goyave'];
 
 export const PET_FOOD_POPULAR_SEARCHES = ['Dog food', 'Cat food', 'Kitten', 'Puppy', 'Treats'];
 

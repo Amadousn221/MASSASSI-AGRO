@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Produce, isTemplateImage } from '@/features/grocery-shop/components/Produce';
 import Image from 'next/image';
 import Link from 'next/link';
 import { cataloguePriceLabel } from '@/lib/catalogue/presentation';
@@ -332,7 +333,7 @@ export function SearchDrawer() {
                     }}
                   >
                     <div style={{ width: '60px', height: '70px', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#f5f5f5', flexShrink: 0, position: 'relative' }}>
-                      {product.images[0]?.src ? <Image src={product.images[0].src} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" /> : <span style={{fontSize:'10px',color:'#777'}}>Photo à venir</span>}
+                      {!isTemplateImage(product.images[0]?.src) ? <Image src={product.images[0].src} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" /> : <Produce slug={product.slug}/>}
                     </div>
                     <div>
                       <p style={{ fontSize: '16px', fontWeight: 600, color: '#222', marginBottom: '5px' }}>
@@ -431,7 +432,7 @@ export function SearchDrawer() {
                     }}
                   >
                     <div style={{ width: '60px', height: '70px', borderRadius: '4px', overflow: 'hidden', backgroundColor: '#f5f5f5', flexShrink: 0, position: 'relative' }}>
-                      {product.images[0]?.src ? <Image src={product.images[0].src} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" /> : <span style={{fontSize:'10px',color:'#777'}}>Photo à venir</span>}
+                      {!isTemplateImage(product.images[0]?.src) ? <Image src={product.images[0].src} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="60px" /> : <Produce slug={product.slug}/>}
                     </div>
                     <div>
                       <p style={{ fontSize: '12px', fontWeight: 600, color: '#888', letterSpacing: '1.5px', textTransform: 'uppercase', marginBottom: '4px' }}>

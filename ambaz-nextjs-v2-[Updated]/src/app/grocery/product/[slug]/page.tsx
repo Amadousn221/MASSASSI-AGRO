@@ -46,7 +46,7 @@ export default async function GroceryProductPage({ params }: ProductPageProps) {
   }
 
   return (
-    <>
+    <div className="field-product field">
       <ProductDetailContent
         slug={slug}
         apiEndpoint="/api/grocery-products"
@@ -54,7 +54,6 @@ export default async function GroceryProductPage({ params }: ProductPageProps) {
         cardVariant="grocery"
         requestsEnabled={orderRequestsEnabled()}
       />
-    </>
+    </div>
   );
 }
-

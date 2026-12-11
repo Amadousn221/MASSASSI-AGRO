@@ -528,7 +528,7 @@ export function ShopPageContent({
               { cols: 4 as const, Icon: IconCol4 },
             ]).map(({ cols, Icon }) => (
               <button
-                key={cols}
+                key={cols} aria-pressed={viewCols === cols} aria-label={professional ? cols + " colonnes" : cols + " columns"}
                 onClick={() => setViewCols(cols)}
                 style={{
                   width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center',

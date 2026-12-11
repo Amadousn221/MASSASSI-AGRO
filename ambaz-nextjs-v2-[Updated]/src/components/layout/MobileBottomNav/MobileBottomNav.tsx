@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import { usePathname } from 'next/navigation';
+import { useProfessionalCart } from '@/store/professionalCartStore';
 import { useCartStore } from '@/store/cartStore';
 import { useUIStore } from '@/store/uiStore';
 import {
@@ -308,7 +309,8 @@ export function MobileBottomNav() {
   const openCart = useCartStore((s) => s.openDrawer);
   const cartItems = useCartStore((s) => s.items);
   const openSearch = useUIStore((s) => s.openSearch);
-  const cartCount = cartCountForStorefront(cartItems, storefront);
+  const draftCount = useProfessionalCart(state => state.items.reduce((sum, item) => sum + item.quantity, 0));
+  const cartCount = storefront === 'grocery' ? draftCount : cartCountForStorefront(cartItems, storefront);
 
   return (
     <nav className="mbn-bar" aria-label="Navigation mobile" style={{'--mbn-accent':accent} as CSSProperties}>
@@ -341,7 +343,7 @@ export function MobileBottomNav() {
         >
           <span className="mbn-icon-wrap">
             <IconCart />
-            <span className="mbn-badge">{cartCount}</span>
+            {(storefront !== 'grocery' || cartCount > 0) && <span className="mbn-badge">{cartCount}</span>}
           </span>
           <span className="mbn-label">Panier</span>
         </button>
