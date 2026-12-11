@@ -185,7 +185,7 @@ header.nutrition-professional-header .nutrition-header-inner {
 .field-hero .field-wrap {
   display: flex;
   align-items: center;
-  min-height: clamp(450px, 39vw, 610px);
+  min-height: clamp(495px, 42.9vw, 671px);
   padding-block: 60px;
 }
 .field-hero .field-wrap > div {
@@ -668,10 +668,10 @@ main .gfp-card .gfp-quick-add:hover {
   .field-hero .field-wrap {
     align-items: end;
     min-height: 0;
-    padding-block: 48px 36px;
+    padding-block: 53px 40px;
   }
   .field-hero.local .field-wrap {
-    padding-top: clamp(220px, 60vw, 330px);
+    padding-top: clamp(242px, 66vw, 363px);
   }
   .field-hero .field-wrap > div {
     width: 100%;
@@ -1266,4 +1266,35 @@ body:has(.field-footer) .cp-page-title {
 body:has(.field-footer) .cp-empty-center {
   gap: 20px;
   background: var(--paper);
+}
+
+/* RC2 homepage polish: compact, consistent CTAs and readable benefits. */
+.grocery-sections.field .field-btn {
+  min-height: 44px;
+  padding: 9px 16px;
+  font-size: 14px;
+  gap: 8px;
+  border-radius: 5px;
+}
+.grocery-sections.field .field-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.grocery-sections.field .field-benefits {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 16px 0 22px;
+  max-width: 56ch;
+  color: #000;
+}
+.grocery-sections.field .field-benefits li {
+  margin-top: 8px;
+  padding-left: 2px;
+  line-height: 1.5;
+}
+.grocery-sections.field .field-benefits li::marker {
+  color: var(--brand);
+}
+.grocery-sections.field :is(.massassi-intro, .gvp-section) h2 + p {
+  color: #000;
 }
