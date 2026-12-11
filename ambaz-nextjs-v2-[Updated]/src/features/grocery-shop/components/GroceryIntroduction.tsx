@@ -7,11 +7,14 @@ export function GroceryIntroduction() {
         <p className="field-label">Notre rôle</p>
         <h2>Du fournisseur à votre point de vente</h2>
         <p>
-          Un grossiste achète par lots. Un restaurant ajuste ses achats au menu. Pour réunir ces besoins,
-          MASSASSI-AGRO regroupe les demandes et recherche des conditions d’achat adaptées auprès des
-          fournisseurs agricoles.
+          MASSASSI-AGRO rapproche les fournisseurs agricoles des grossistes, commerçants, restaurants et hôtels. Nous regroupons les besoins pour rechercher des conditions d’approvisionnement avantageuses.
         </p>
-        <Link className="field-link" href="/grocery/about">
+        <ul className="field-benefits">
+          <li>Des achats centralisés pour simplifier vos démarches.</li>
+          <li>Des quantités adaptées à votre activité.</li>
+          <li>Une distribution organisée par secteur.</li>
+        </ul>
+        <Link className="field-btn" href="/grocery/about">
           Qui sommes-nous ? <FieldIcon name="arrow" />
         </Link>
       </div>
