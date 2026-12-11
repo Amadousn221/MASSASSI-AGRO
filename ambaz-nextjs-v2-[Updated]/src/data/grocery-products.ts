@@ -468,4 +468,56 @@ const templateGroceryProducts: Product[] = [
 ];
 
 // Démonstration : seules les familles agricoles retenues pour la maquette.
-export const groceryProducts = templateGroceryProducts.filter((product) => ['Fresh Fruits', 'Vegetables', 'Grocery'].includes(product.category));
+// Approved visual reference for the private development preview only.
+// Source: https://baykat.sn/annonce/des-sacs-doignons-disponibles-a-5-000f-sac-de-25kg/
+// Original listing OG image. Local asset download and commercial permission pending.
+const onionPreview: Product = {
+  id: 'ma-001',
+  sku: 'MA-001',
+  slug: 'oignons-1er-choix-sac-25-kg',
+  name: 'Oignons 1er choix — sac de 25 kg',
+  vendor: 'MASSASSI-AGRO',
+  brand: '',
+  currency: 'XOF',
+  category: 'Vegetables',
+  description: 'Sac de 25 kg. Bulletin indicatif du 7 au 13 décembre 2026 : 12 000 FCFA. Tarif de vente et disponibilité à confirmer. Photo illustrative provenant de BayKat.',
+  price: 0,
+  compareAtPrice: null,
+  availability: 'out-of-stock',
+  images: process.env.NODE_ENV === 'development' ? [{
+    id: 'ma-001-image',
+    src: 'https://baykat.sn/wp-content/uploads/2025/05/WhatsApp-Image-2025-05-06-a-12.01.07_e162ded0.jpg',
+    alt: 'Sacs d’oignons — photographie illustrative BayKat',
+  }] : [],
+  variants: [],
+  colors: [],
+  sizes: [],
+  tags: ['oignons', 'sac', '25 kg'],
+  badge: null,
+  features: [],
+  rating: 0,
+  reviewCount: 0,
+  reviews: [],
+  relatedProducts: [],
+  pairsWellWith: [],
+  createdAt: '2026-12-11T00:00:00Z',
+  countdownEnd: null,
+  catalogue: {
+    categorySlug: 'legumes',
+    packagings: [{
+      id: 'ma-001-sac-25kg',
+      code: 'MA-001',
+      label: 'Sac 25 kg, 1er choix',
+      unit: 'kg',
+      quantity: 25,
+      availability: 'indisponible',
+      amountXof: null,
+      validFrom: null,
+      validUntil: null,
+    }],
+  },
+};
+export const groceryProducts = [
+  ...(process.env.NODE_ENV === 'development' ? [onionPreview] : []),
+  ...templateGroceryProducts.filter((product) => ['Fresh Fruits', 'Vegetables', 'Grocery'].includes(product.category)),
+];
