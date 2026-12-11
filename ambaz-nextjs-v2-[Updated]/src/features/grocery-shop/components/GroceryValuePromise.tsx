@@ -13,13 +13,12 @@ export function GroceryValuePromise() {
         <p className="field-label">Nos engagements</p>
         <h2>Le bon volume pour chaque acheteur</h2>
         <p>
-          Réunir plusieurs demandes permet de négocier sur un volume plus important, tout en gardant une
-          quantité adaptée à chaque commerce.
+          Du fournisseur au particulier, chaque acheteur a des besoins différents. En mutualisant les commandes, nous cherchons à rendre les produits de qualité plus accessibles et à proposer des prix compétitifs.
         </p>
-        <ul>
-          <li>Comparer les prix à conditionnement équivalent.</li>
-          <li>Préciser les critères de qualité avant l’achat.</li>
-          <li>Étudier les petits volumes selon les offres disponibles.</li>
+        <ul className="field-benefits">
+          <li>Des prix étudiés en fonction du marché et des volumes.</li>
+          <li>Des critères de qualité et des conditions d’achat clairs.</li>
+          <li>Des quantités adaptées, selon les offres disponibles.</li>
         </ul>
       </div>
       <figure className="field-network" aria-label="Le réseau de MASSASSI-AGRO">
