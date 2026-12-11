@@ -81,7 +81,7 @@ try {
     }
     return routes;
   }
-  const allowed = new Set(['/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/staff/operations', '/staff/logistics', '/staff/finance', '/order-offer', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations', '/api/staff/logistics', '/api/staff/finance']);
+  const allowed = new Set(['/grocery/professionnels', '/grocery/restauration', '/grocery/livraison', '/grocery/faq', '/grocery/mentions-legales', '/grocery/privacy-policy', '/grocery/terms-of-service', '/grocery/cookies', '/grocery/blog', '/grocery/partners', '/grocery/recruitment', '/', '/home/grocery-shop', '/grocery/about', '/grocery/contact', '/grocery/shop', '/grocery/product/demo-fixture', '/cart', '/checkout', '/staff/operations', '/staff/logistics', '/staff/finance', '/order-offer', '/login', '/register', '/reset-password', '/api/grocery-products', '/api/grocery-products/demo-fixture', '/api/grocery-search', '/api/account/session', '/api/staff/access', '/api/staff/session', '/api/catalogue', '/api/order-requests', '/api/staff/procurement', '/api/order-confirmations', '/api/staff/logistics', '/api/staff/finance']);
   const blocked = [...new Set(await inventory('src/app'))].filter(route => !allowed.has(route));
   assert.ok(blocked.length > 100, 'Demo inventory incomplete');
   for (let i=0;i<blocked.length;i+=12) {

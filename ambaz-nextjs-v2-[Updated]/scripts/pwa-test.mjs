@@ -9,7 +9,7 @@ const app=spawn(process.execPath,['node_modules/next/dist/bin/next','start','-H'
 let browser;
 try{
  let ready=false;for(let i=0;i<80;i++){if(app.exitCode!==null)throw Error('app exited');try{if((await fetch(origin+'/manifest.webmanifest')).ok){ready=true;break;}}catch{}await delay(500);}assert.ok(ready);
- browser=await chromium.launch();const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});const ctx=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'allow'});
  const page=await ctx.newPage();await page.goto(origin+'/home/grocery-shop');await page.evaluate(()=>navigator.serviceWorker.ready.then(r=>r.scope));await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
  assert.equal(await page.evaluate(()=>document.querySelector('link[rel=manifest]')?.getAttribute('href')),'/manifest.webmanifest');
  for(const route of ['/cart','/login','/staff/finance','/order-offer?request=00000000-0000-4000-8000-000000000001']){

@@ -41,7 +41,7 @@ try {
   ];
   const errors = [];
   const failures = [];
-  browser = await chromium.launch();
+  browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   for (const width of [360, 390, 768, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: width < 700 ? 844 : 900 }, reducedMotion: 'reduce' });
     page.on('pageerror', (error) => errors.push(width + ': ' + error.message));
@@ -50,12 +50,12 @@ try {
         const response = await page.goto(base + route, { waitUntil: 'domcontentloaded' });
         assert.equal(response.status(), 200, route);
         await page.locator('main').waitFor({ state: 'visible' });
-        if (name === 'accueil') { await page.locator('header.nutrition-professional-header').waitFor({state:'visible'}); await page.locator('.massassi-hero-v2').waitFor({state:'visible'}); assert.equal(await page.locator('img[src="/massassi/heroHomeM.jpg"]').count(),0); await page.getByRole('region',{name:'Nos engagements professionnels'}).waitFor({state:'visible'}); await page.getByRole('heading',{name:'Un maillon clé de la chaîne d’approvisionnement.'}).waitFor({state:'visible'}); assert.ok(await page.locator('.massassi-hero-v2').evaluate(el=>el.nextElementSibling?.classList.contains('gf-section'))); }
+        if (name === 'accueil') { await page.locator('header.nutrition-professional-header').waitFor({state:'visible'}); await page.locator('.massassi-hero-v2').waitFor({state:'visible'}); assert.equal(await page.locator('img[src="/massassi/heroHomeM.jpg"]').count(),0); await page.getByRole('region',{name:'Nos engagements professionnels'}).waitFor({state:'visible'}); await page.getByRole('heading',{name:'Du fournisseur à votre point de vente'}).waitFor({state:'visible'}); assert.ok(await page.locator('.massassi-hero-v2').evaluate(el=>el.nextElementSibling?.classList.contains('gf-section'))); }
         if (name === 'a-propos') await page.getByRole('heading', {name:'Une offre pour chaque professionnel'}).waitFor({state:'visible'});
-        if (name === 'partenaires') await page.getByRole('heading', { name: 'Nos partenaires', exact: true }).waitFor({ state: 'visible' });
-        if (name === 'actus') await page.getByRole('heading', { name: 'Actus', exact: true }).waitFor({ state: 'visible' });
+        if (name === 'partenaires') await page.getByRole('heading', { name: 'Fournisseurs et partenaires', exact: true }).waitFor({ state: 'visible' });
+        if (name === 'actus') await page.getByRole('heading', { name: 'Actualités', exact: true }).waitFor({ state: 'visible' });
         if (name === 'recrutement') await page.getByRole('heading', { name: 'Recrutement', exact: true }).waitFor({ state: 'visible' });
-        if (name === 'contact') assert.ok(await page.getByRole('button', {name:'Envoi indisponible'}).isDisabled());
+        if (name === 'contact') assert.ok(await page.getByRole('button', {name:'Copier mon brouillon'}).isDisabled());
         assert.match(response.headers()['x-robots-tag'] ?? '', /noindex/);
         if (name === 'catalogue') await page.locator('.gfp-card').first().waitFor({ state: 'visible' });
         if (name === 'produit') await page.getByText('Tarif à confirmer', { exact: true }).first().waitFor({ state: 'visible' });
@@ -91,11 +91,11 @@ try {
       await page.getByRole('link',{name:'Découvrir notre offre',exact:true}).click();
       await page.waitForURL('**/grocery/about#offres');
       await page.getByRole('heading',{name:'Comment fonctionneront les commandes groupées ?'}).waitFor({state:'visible'});
-      for (const label of ['Grands acheteurs','Grossistes','Revendeurs et détaillants']) {
+      for (const label of ['Grands acheteurs','Grossistes et distributeurs','Revendeurs et détaillants']) {
         await page.getByRole('heading',{name:label,exact:true}).waitFor({state:'visible'});
       }
       await page.goto(base + '/grocery/contact');
-      assert.ok(await page.getByRole('button',{name:'Envoi indisponible'}).isDisabled());
+      assert.ok(await page.getByRole('button',{name:'Copier mon brouillon'}).isDisabled());
       assert.equal(await page.locator('main iframe').count(),0);
       assert.doesNotMatch(await page.locator('main').innerText(),/ambaz\.com|SAN FRANCISCO|555-FRESH/);
       console.log('PASS public content and navigation ' + width);
