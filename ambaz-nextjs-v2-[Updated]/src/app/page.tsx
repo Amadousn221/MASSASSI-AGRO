@@ -1,5 +1,1 @@
-import { redirect } from 'next/navigation';
-
-export default function HomePage() {
-  redirect('/home/grocery-shop');
-}
+export { default, metadata } from './home/grocery-shop/page';

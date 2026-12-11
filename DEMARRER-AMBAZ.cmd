@@ -1,6 +1,13 @@
 @echo off
 setlocal
-cd /d "%~dp0ambaz-nextjs-v2-[Updated]" || exit /b 1
+set "APP_DIR=%~dp0ambaz-nextjs-v2-[Updated]"
+if not exist "%APP_DIR%\src\features\grocery-shop\components\SupplyHero.tsx" (
+  echo Cette copie ne contient pas la refonte RC2. Mettre a jour la branche rc1-design-integration.
+  echo Repertoire : %~dp0
+  pause
+  exit /b 1
+)
+cd /d "%APP_DIR%" || exit /b 1
 where node >nul 2>nul || (
   echo Node.js 24 LTS est requis.
   pause
@@ -23,7 +30,9 @@ if errorlevel 1 goto failed
 node scripts/install-state.mjs mark
 if errorlevel 1 goto failed
 :start
-echo Application Ambaz : http://127.0.0.1:3000
+echo Repertoire : %CD%
+for /f %%H in ('git rev-parse --short HEAD 2^>nul') do echo Commit : %%H
+echo Accueil MASSASSI-AGRO : http://127.0.0.1:3000/
 call npm run dev -- --hostname 127.0.0.1 --port 3000
 if errorlevel 1 goto failed
 exit /b 0
