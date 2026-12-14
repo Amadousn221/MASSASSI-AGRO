@@ -133,7 +133,7 @@
   .hm-card-photo { border-radius: 12px; }
   .hm-card-form { grid-column: auto; }
 }
-@media (min-width: 900px) { .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .hm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; } }
 @media (min-width: 1200px) { .hm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 639px) {
   .hm-tools-right { width: 100%; }
@@ -271,3 +271,45 @@
 
 /* Le bouton « retour en haut » du thème recouvrait la barre de devis : inutile ici (en-tête fixe + ancres). */
 body:has(.hm) .scroll-top-btn { display: none !important; }
+
+.hm-card-packs { margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; color: var(--hm-muted); }
+.hm-card-price span { margin-right: 6px; }
+.hm-card-order { width: 100%; }
+@media (min-width: 560px) {
+  .hm-card { display: flex; flex-direction: column; }
+  .hm-card-info { flex: 1 1 auto; }
+}
+
+.hm-card-order { width: auto; height: 36px; padding: 0 16px; font-size: 14px; }
+.hm-card-form { align-items: flex-start; }
+@media (max-width: 639px) { .hm-card-order { height: 44px; } }
+.hm-card-order { background: transparent; border-color: var(--hm-accent); color: var(--hm-accent); }
+.hm-card-order:hover:not([disabled]) { background: var(--hm-accent-soft); border-color: var(--hm-accent-hover); color: var(--hm-accent-hover); }
+
+.hm-card-order { width: auto; padding: 0 14px; gap: 8px; }
+.hm-card-order svg { transition: transform 150ms var(--hm-ease); }
+.hm-card-order:hover svg { transform: translateX(2px); }
+@media (max-width: 639px) { .hm-card-order { height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .hm-card-order svg { transition: none; } }
+
+/* Conditionnement sur la carte du catalogue */
+.hm-card-pack { display: grid; gap: 6px; margin-top: 12px; }
+.hm-card-pack-label { font-size: 13px; color: var(--hm-muted); }
+.hm-card-pack .hm-select { width: 100%; height: 40px; }
+.hm-card-pack-one { margin: 0; display: flex; align-items: center; height: 40px; padding: 0 12px; border: 1px solid var(--hm-line); border-radius: 8px; font-size: 14px; color: var(--hm-ink-2); }
+@media (max-width: 639px) { .hm-card-pack .hm-select, .hm-card-pack-one { height: 44px; } }
+
+/* Conditionnements en pastilles (sans liste déroulante) */
+.hm-card-packs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.hm-pack { min-height: 32px; padding: 4px 10px; border: 1px solid var(--hm-line-strong); border-radius: 8px; background: #fff; font: inherit; font-size: 13px; line-height: 1.3; color: var(--hm-ink-2); text-align: left; cursor: pointer; transition: background-color 150ms var(--hm-ease), border-color 150ms var(--hm-ease), color 150ms var(--hm-ease); }
+.hm-pack:hover { border-color: var(--hm-accent); }
+.hm-pack.is-on { border-color: var(--hm-accent); background: var(--hm-accent-soft); color: var(--hm-accent-hover); }
+.hm-pack:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
+.hm-card-pack-text { margin: 12px 0 0; font-size: 13px; color: var(--hm-muted); }
+@media (max-width: 639px) { .hm-pack { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .hm-pack { transition: none; } }
+
+/* Listes déroulantes du formulaire de devis */
+.hm-form .hm-form-select { width: 100%; height: 44px; font-size: 16px; }
+.hm-form .hm-form-select:focus { outline: none; border-color: var(--hm-accent); box-shadow: 0 0 0 3px var(--hm-accent-soft); }
+.hm-form .hm-form-select:invalid, .hm-form .hm-form-select option[value=""] { color: #737b75; }

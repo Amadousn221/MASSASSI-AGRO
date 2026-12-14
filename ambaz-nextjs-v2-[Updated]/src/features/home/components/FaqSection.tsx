@@ -11,15 +11,11 @@ const faqs = [
   },
   {
     q: 'Les prix affichés sont-ils définitifs ?',
-    a: 'Non, ce sont des prix de référence par conditionnement. Le devis confirme le prix selon les volumes demandés et la disponibilité chez nos fournisseurs.',
+    a: 'Non, ce sont des prix de référence par conditionnement. Le prix est confirmé avec votre commande, selon les volumes demandés et la disponibilité chez nos fournisseurs.',
   },
   {
     q: 'Y a-t-il un minimum de commande ?',
-    a: 'Il dépend du produit et du conditionnement. Le minimum applicable est indiqué sur votre devis.',
-  },
-  {
-    q: 'Puis-je regrouper plusieurs produits ?',
-    a: 'Oui. Une seule demande peut contenir tous vos produits, chacun avec son conditionnement et sa quantité.',
+    a: 'Oui. Nous vendons uniquement en gros, par volume : pas de vente au détail ni à l’unité. Le minimum dépend du produit et du conditionnement, il vous est communiqué avec la confirmation de commande.',
   },
   {
     q: 'Livrez-vous ?',
@@ -27,11 +23,7 @@ const faqs = [
   },
   {
     q: 'Comment régler ma commande ?',
-    a: 'Selon les conditions écrites sur le devis : paiement intégral ou acompte, avant l’approvisionnement.',
-  },
-  {
-    q: 'Comment les produits sont-ils choisis ?',
-    a: 'Pour chaque demande, nous consultons nos fournisseurs selon la disponibilité, la qualité demandée et le volume. Pour l’oignon, vous choisissez entre 1er et 2e choix.',
+    a: 'Selon les conditions confirmées avec votre commande : paiement intégral ou acompte, avant l’approvisionnement.',
   },
   {
     q: 'Puis-je passer des commandes régulières ?',
@@ -97,7 +89,7 @@ export function FaqSection() {
         <div className="faq-contact">
           <p className="faq-contact-title">Une autre question ?</p>
           <p className="faq-contact-text">
-            Écrivez-la dans le champ « Message » du formulaire de devis, ou passez par la page Contact.
+            Écrivez-la dans le champ « Message » du formulaire de commande, ou passez par la page Contact.
           </p>
           <Link href="/pages/contact" className="faq-contact-link">
             Page Contact

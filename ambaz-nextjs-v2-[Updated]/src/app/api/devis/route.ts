@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAgroCatalog } from '@/lib/massassi/catalog';
 import { formatFcfa, packCount } from '@/lib/massassi/format';
-import { validateQuote, type QuotePayload } from '@/lib/massassi/quote';
+import { validateQuote, labelOf, PROFILES, NEEDS, type QuotePayload } from '@/lib/massassi/quote';
 
 /*
   Demande de devis.
@@ -50,6 +50,8 @@ export async function POST(req: NextRequest) {
     company: str(body.company, 200),
     phone: str(body.phone, 40),
     email: str(body.email, 200),
+    profile: str(body.profile, 40),
+    need: str(body.need, 40),
     other: str(body.other),
     message: str(body.message),
   };
@@ -76,12 +78,14 @@ export async function POST(req: NextRequest) {
   const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
 
   const text = [
-    `Demande de devis ${ref}`,
+    `Commande ${ref}`,
     '',
     `Nom : ${fields.name.trim()}`,
     `Société : ${fields.company.trim()}`,
     `Téléphone / WhatsApp : ${fields.phone.trim()}`,
     `E-mail : ${fields.email.trim() || 'non renseigné'}`,
+    `Activité : ${labelOf(PROFILES, fields.profile)}`,
+    `Besoin : ${labelOf(NEEDS, fields.need)}`,
     '',
     'Produits :',
     ...(lines.length
@@ -89,7 +93,7 @@ export async function POST(req: NextRequest) {
       : ['- aucun produit du catalogue']),
     ...(lines.length ? [`Total aux prix de référence : ${formatFcfa(total)}`] : []),
     '',
-    `Autres produits ou précisions : ${fields.other.trim() || '—'}`,
+    `Produits et quantités : ${fields.other.trim() || '—'}`,
     `Message : ${fields.message.trim() || '—'}`,
   ].join('\n');
 
@@ -102,7 +106,7 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         from: DEVIS_EMAIL_FROM,
         to: DEVIS_EMAIL_TO.split(',').map((s) => s.trim()).filter(Boolean),
-        subject: `Demande de devis ${ref} : ${fields.company.trim()}`,
+        subject: `Commande ${ref} : ${fields.company.trim()}`,
         text,
         ...(fields.email.trim() ? { reply_to: fields.email.trim() } : {}),
       }),

@@ -1,10 +1,30 @@
 /* Règles de la demande de devis, partagées entre le formulaire et la route /api/devis. */
 
+export const PROFILES = [
+  ['grossiste', 'Grossiste ou revendeur'],
+  ['commercant', 'Détaillant ou commerçant'],
+  ['restaurant', 'Restaurant'],
+  ['hotel', 'Hôtel'],
+  ['autre', 'Autre activité'],
+] as const;
+
+export const NEEDS = [
+  ['ponctuel', 'Commande ponctuelle'],
+  ['regulier', 'Approvisionnement régulier'],
+  ['prix', 'Demande de prix'],
+  ['autre', 'Autre demande'],
+] as const;
+
+export const labelOf = (list: readonly (readonly [string, string])[], key: string) =>
+  list.find(([k]) => k === key)?.[1] ?? '';
+
 export type QuoteFields = {
   name: string;
   company: string;
   phone: string;
   email: string;
+  profile: string;
+  need: string;
   other: string;
   message: string;
 };
@@ -19,7 +39,7 @@ export type FieldErrors = Partial<Record<keyof QuoteFields | 'products', string>
 
 const digits = (s: string) => s.replace(/\D/g, '');
 
-export function validateQuote(f: QuoteFields, lineCount: number): FieldErrors {
+export function validateQuote(f: QuoteFields, _lineCount = 0): FieldErrors {
   const e: FieldErrors = {};
   const name = f.name.trim();
   const company = f.company.trim();
@@ -32,7 +52,7 @@ export function validateQuote(f: QuoteFields, lineCount: number): FieldErrors {
   if (company.length < 2) e.company = 'Indiquez le nom de votre société ou de votre commerce.';
   else if (company.length > 120) e.company = 'Le nom de la société est trop long : 120 caractères au maximum.';
 
-  if (!phone) e.phone = 'Indiquez un numéro pour vous rappeler avec le devis.';
+  if (!phone) e.phone = 'Indiquez un numéro pour confirmer votre commande.';
   else if (!/^[\d\s+().-]+$/.test(phone)) e.phone = 'Utilisez uniquement des chiffres, des espaces et le signe +.';
   else if (digits(phone).length < 9 || digits(phone).length > 15)
     e.phone = 'Ce numéro semble incomplet. Exemple : 77 123 45 67 ou +221 77 123 45 67.';
@@ -40,8 +60,9 @@ export function validateQuote(f: QuoteFields, lineCount: number): FieldErrors {
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
     e.email = 'Cette adresse e-mail n’est pas valide. Exemple : nom@societe.sn';
 
-  if (lineCount === 0 && f.other.trim().length < 3)
-    e.products = 'Ajoutez au moins un produit depuis le catalogue, ou décrivez vos besoins dans le champ « Autres produits ».';
+  if (!labelOf(PROFILES, f.profile)) e.profile = 'Choisissez votre activité.';
+  if (!labelOf(NEEDS, f.need)) e.need = 'Choisissez le type de demande.';
+
 
   if (f.other.length > 2000) e.other = 'Ce champ est limité à 2 000 caractères.';
   if (f.message.length > 2000) e.message = 'Le message est limité à 2 000 caractères.';

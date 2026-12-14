@@ -13,11 +13,11 @@ export function QuoteHeaderLink() {
 
   return (
     <Link
-      href="/#devis"
+      href="/#commande"
       className="hm-btn hm-btn-ghost mh-quote"
-      aria-label={n > 0 ? `Demande de devis, ${n} produit${n > 1 ? 's' : ''}` : 'Demande de devis'}
+      aria-label={n > 0 ? `Ma commande, ${n} produit${n > 1 ? 's' : ''}` : 'Ma commande'}
     >
-      Devis
+      Commande
       {n > 0 && <span className="mh-quote-count" aria-hidden="true">{n}</span>}
     </Link>
   );

@@ -13,7 +13,7 @@ import { QuoteForm } from '@/features/home/massassi/QuoteForm';
 export const metadata: Metadata = {
   title: { absolute: 'MASSASSI-AGRO | Fruits et légumes en gros au Sénégal, prix au sac et au carton' },
   description:
-    'Oignons, pommes de terre, agrumes, mil, miel et huiles en gros pour les professionnels du Sénégal. Prix en FCFA par conditionnement, devis confirmé, enlèvement par l’acheteur.',
+    'Oignons, pommes de terre, agrumes, mil, miel et huiles en gros pour les professionnels du Sénégal. Prix en FCFA par conditionnement, commande confirmée, enlèvement par l’acheteur.',
   alternates: { canonical: '/' },
 };
 
@@ -31,7 +31,7 @@ export default function HomePage() {
       <OrderSteps />
       <FaqSection />
       <div className="hm hm-quote-wrap">
-        <QuoteForm products={products} />
+        <QuoteForm />
       </div>
       <style>{`
         .home-sections { padding-bottom: 0; }

@@ -1,24 +1,27 @@
-import { formatNumber } from '@/lib/massassi/format';
+import { Sprout, Package, ClipboardCheck, Store } from 'lucide-react';
 
-/* Repères : bandeau compact en 4 colonnes séparées par des filets. Les chiffres viennent des données produits. */
-/* Sans données (fiche produit, pages démo du thème) : repères non chiffrés. */
-export function TrustBadges({ productCount, minPrice, maxPrice }: { productCount?: number; minPrice?: number; maxPrice?: number } = {}) {
-  const hasData = productCount !== undefined && minPrice !== undefined && maxPrice !== undefined;
-  const badges = [
-    { title: hasData ? `${productCount} produits en gros` : 'Vente en gros', description: 'Légumes, fruits, céréales, miel et huiles' },
-    { title: hasData ? `${formatNumber(minPrice!)} à ${formatNumber(maxPrice!)} FCFA` : 'Prix en FCFA', description: 'Prix affichés par sac, carton, caisse ou bouteille' },
-    { title: 'Un seul devis', description: 'Pour tous les produits de votre liste' },
-    { title: 'Réservé aux professionnels', description: 'Enlèvement et transport à la charge de l’acheteur' },
-  ];
+/* Réassurance : bandeau compact en 4 colonnes, un seul jeu d'icônes (Lucide, 24 px, trait 1,5, couleur du texte secondaire).
+   Les props sont acceptées pour compatibilité mais non utilisées. */
+const badges = [
+  { Icon: Sprout, title: 'Qualité des produits', description: 'Choisie avec nos fournisseurs selon votre demande' },
+  { Icon: Package, title: 'Vente en gros', description: 'Par volume, au sac, au carton ou à la caisse' },
+  { Icon: ClipboardCheck, title: 'Disponibilité vérifiée', description: 'Auprès de nos fournisseurs avant chaque confirmation' },
+  { Icon: Store, title: 'Exclusivement B2B', description: 'Grossistes, détaillants, restaurants, hôtels' },
+];
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function TrustBadges(_props: { productCount?: number; minPrice?: number; maxPrice?: number } = {}) {
   return (
-    <section className="tb-section m-section m-white" aria-label="Repères">
+    <section className="tb-section m-section m-white" aria-label="Nos engagements">
       <div className="container-main">
         <ul className="tb-grid">
-          {badges.map(({ title, description }) => (
+          {badges.map(({ Icon, title, description }) => (
             <li key={title} className="tb-item">
-              <p className="tb-title">{title}</p>
-              <p className="tb-desc">{description}</p>
+              <Icon className="tb-icon" size={24} strokeWidth={1.5} aria-hidden="true" />
+              <div className="tb-text">
+                <p className="tb-title">{title}</p>
+                <p className="tb-desc">{description}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -27,10 +30,12 @@ export function TrustBadges({ productCount, minPrice, maxPrice }: { productCount
       <style>{`
         .tb-section { padding-block: 0; border-bottom: 1px solid var(--m-line); }
         .tb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
-        .tb-item { display: flex; flex-direction: column; gap: 4px; padding: 24px; border-left: 1px solid var(--m-line); }
+        .tb-item { display: flex; align-items: flex-start; gap: 12px; padding: 24px; border-left: 1px solid var(--m-line); }
         .tb-item:first-child { border-left: 0; padding-left: 0; }
         .tb-item:last-child { padding-right: 0; }
-        .tb-title { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--m-ink); font-variant-numeric: tabular-nums; }
+        .tb-icon { flex: none; width: 24px; height: 24px; color: var(--m-ink-2); }
+        .tb-text { padding-top: 1px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .tb-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--m-ink); }
         .tb-desc { margin: 0; font-size: var(--m-fs-small); line-height: 1.45; color: var(--m-ink-2); }
 
         @media (max-width: 991px) {
@@ -40,11 +45,9 @@ export function TrustBadges({ productCount, minPrice, maxPrice }: { productCount
           .tb-item:nth-child(odd) { border-left: 0; padding-left: 0; }
           .tb-item:nth-child(even) { padding-right: 0; }
         }
-        @media (max-width: 479px) {
-          .tb-grid { grid-template-columns: 1fr; }
-          .tb-item, .tb-item:nth-child(even) { padding: 16px 0; border-left: 0; }
-          .tb-item:nth-child(2) { border-top: 1px solid var(--m-line); }
-          .tb-title { font-size: 16px; }
+        @media (max-width: 599px) {
+          .tb-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+          .tb-title { font-size: 15px; }
         }
       `}</style>
     </section>

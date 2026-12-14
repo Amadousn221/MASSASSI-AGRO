@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 
 export function HeroSlider() {
   return (
@@ -16,25 +15,21 @@ export function HeroSlider() {
 
       <div className="massassi-hero-inner container-main">
         <div className="massassi-hero-text">
-          <p className="massassi-hero-eyebrow m-rise">Grossiste en fruits et légumes au Sénégal</p>
+          <p className="massassi-hero-eyebrow m-rise">Grossiste au Sénégal</p>
           <h1 id="hero-title" className="massassi-hero-title m-rise-2">
-            Fruits et légumes en gros, au prix du sac et du carton
+            Fruits et légumes en gros, du sac au carton.
           </h1>
           <p className="massassi-hero-lead m-rise-2">
-            Grossistes, détaillants, restaurants et hôtels : choisissez vos produits et vos
-            quantités, recevez un devis en FCFA, puis enlevez la marchandise.
+            Composez votre liste de produits. Nous vérifions les disponibilités et confirmons votre commande avant l’enlèvement.
           </p>
           <div className="massassi-hero-actions m-rise-3">
-            <a href="#devis" className="m-btn m-btn-light massassi-hero-cta">
-              Demander un devis
+            <a href="#catalogue" className="m-btn m-btn-light massassi-hero-cta">
+              Choisir mes produits <span aria-hidden="true">↗</span>
             </a>
-            <Link href="/shop" className="massassi-hero-link">
-              Voir le catalogue
-            </Link>
+            <a href="#commande" className="massassi-hero-link">
+              Passer commande
+            </a>
           </div>
-          <p className="massassi-hero-note m-rise-3">
-            Vente réservée aux professionnels. Prix confirmés sur devis selon la disponibilité.
-          </p>
         </div>
       </div>
 
@@ -42,7 +37,7 @@ export function HeroSlider() {
         .massassi-hero {
           position: relative;
           width: 100%;
-          min-height: 600px;
+          min-height: 480px;
           display: flex;
           align-items: center;
           overflow: hidden;
@@ -55,7 +50,7 @@ export function HeroSlider() {
           inset: 0;
           background: linear-gradient(90deg, rgba(14,52,22,0.86) 0%, rgba(14,52,22,0.62) 42%, rgba(14,52,22,0.08) 75%, rgba(14,52,22,0) 100%);
         }
-        .massassi-hero-inner { position: relative; z-index: 1; width: 100%; padding-block: 56px; }
+        .massassi-hero-inner { position: relative; z-index: 1; width: 100%; padding-block: 40px; }
         .massassi-hero-text { max-width: 600px; }
         .massassi-hero-eyebrow { margin: 0 0 14px; font-size: var(--m-fs-eyebrow); font-weight: 600; color: var(--m-green-accent); }
         .massassi-hero-title {
@@ -76,7 +71,7 @@ export function HeroSlider() {
         .massassi-hero-note { margin: 0; font-size: var(--m-fs-small); color: rgba(255,255,255,0.85); }
 
         @media (max-width: 900px) {
-          .massassi-hero { min-height: 500px; }
+          .massassi-hero { min-height: 440px; }
           .massassi-hero-bg { object-position: 75% center; }
           .massassi-hero-overlay { background: rgba(14,52,22,0.8); }
           .massassi-hero-inner { padding-block: 40px; }

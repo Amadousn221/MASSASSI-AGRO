@@ -5,23 +5,23 @@ import { useEffect, useRef, useState } from 'react';
 const steps = [
   {
     n: '01',
-    title: 'Envoyez votre liste',
-    text: 'Produits, conditionnements et quantités, depuis le catalogue ou le formulaire en bas de page. Plusieurs produits par demande.',
+    title: 'Préparez votre liste',
+    text: 'Sélectionnez vos produits, leurs conditionnements et le nombre de colis.',
   },
   {
     n: '02',
-    title: 'Recevez le devis',
-    text: 'Nous vérifions la disponibilité chez nos fournisseurs, puis confirmons par écrit prix, conditionnements et quantités.',
+    title: 'Recevez la confirmation',
+    text: 'Nous vérifions les quantités disponibles et confirmons par écrit les prix en FCFA.',
   },
   {
     n: '03',
-    title: 'Validez et payez',
-    text: 'Paiement intégral ou acompte, selon les conditions écrites sur le devis. Nous lançons ensuite l’approvisionnement.',
+    title: 'Validez la commande',
+    text: 'Validez la confirmation et réglez selon les conditions convenues.',
   },
   {
     n: '04',
-    title: 'Enlevez la marchandise',
-    text: 'Au lieu et selon les modalités indiqués. L’enlèvement et le transport sont organisés et payés par l’acheteur.',
+    title: 'Organisez l’enlèvement',
+    text: 'Vous choisissez et payez votre transporteur. Le lieu et les modalités sont indiqués à la confirmation.',
   },
 ];
 
@@ -62,15 +62,15 @@ export function OrderSteps() {
           <div>
             <p className="m-eyebrow">Comment commander</p>
             <h2 id="ord-title" className="m-h2 ord-title">
-              De votre demande à l&apos;enlèvement, en quatre étapes
+              De votre liste<br />à l’enlèvement
             </h2>
           </div>
           <div className="ord-side">
             <p className="m-lead ord-desc">
-              Vous ne payez rien avant d&apos;avoir reçu le devis écrit.
+              Vous ne payez rien avant la confirmation écrite de votre commande.
             </p>
-            <a href="#devis" className="m-btn m-btn-auto">
-              Demander un devis
+            <a href="#commande" className="m-btn m-btn-auto">
+              Passer commande
             </a>
           </div>
         </div>
