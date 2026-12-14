@@ -1,0 +1,49 @@
+/* Règles de la demande de devis, partagées entre le formulaire et la route /api/devis. */
+
+export type QuoteFields = {
+  name: string;
+  company: string;
+  phone: string;
+  email: string;
+  other: string;
+  message: string;
+};
+
+export type QuotePayload = QuoteFields & {
+  lines: { variantId: string; qty: number }[];
+  website?: string; // piège à robots, doit rester vide
+  elapsed?: number; // ms passées sur le formulaire
+};
+
+export type FieldErrors = Partial<Record<keyof QuoteFields | 'products', string>>;
+
+const digits = (s: string) => s.replace(/\D/g, '');
+
+export function validateQuote(f: QuoteFields, lineCount: number): FieldErrors {
+  const e: FieldErrors = {};
+  const name = f.name.trim();
+  const company = f.company.trim();
+  const phone = f.phone.trim();
+  const email = f.email.trim();
+
+  if (name.length < 2) e.name = 'Indiquez votre nom.';
+  else if (name.length > 80) e.name = 'Le nom est trop long : 80 caractères au maximum.';
+
+  if (company.length < 2) e.company = 'Indiquez le nom de votre société ou de votre commerce.';
+  else if (company.length > 120) e.company = 'Le nom de la société est trop long : 120 caractères au maximum.';
+
+  if (!phone) e.phone = 'Indiquez un numéro pour vous rappeler avec le devis.';
+  else if (!/^[\d\s+().-]+$/.test(phone)) e.phone = 'Utilisez uniquement des chiffres, des espaces et le signe +.';
+  else if (digits(phone).length < 9 || digits(phone).length > 15)
+    e.phone = 'Ce numéro semble incomplet. Exemple : 77 123 45 67 ou +221 77 123 45 67.';
+
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))
+    e.email = 'Cette adresse e-mail n’est pas valide. Exemple : nom@societe.sn';
+
+  if (lineCount === 0 && f.other.trim().length < 3)
+    e.products = 'Ajoutez au moins un produit depuis le catalogue, ou décrivez vos besoins dans le champ « Autres produits ».';
+
+  if (f.other.length > 2000) e.other = 'Ce champ est limité à 2 000 caractères.';
+  if (f.message.length > 2000) e.message = 'Le message est limité à 2 000 caractères.';
+  return e;
+}

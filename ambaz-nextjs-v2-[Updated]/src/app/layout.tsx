@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" className={albertSans.variable}>
+    <html lang="fr" dir="ltr" className={albertSans.variable}>
       <body className="min-h-screen flex flex-col">
         <PageLoader />
         <Providers>

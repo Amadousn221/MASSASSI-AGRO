@@ -1,0 +1,190 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import Link from 'next/link';
+import { Plus } from 'lucide-react';
+
+const faqs = [
+  {
+    q: 'Qui peut acheter chez MASSASSI-AGRO ?',
+    a: 'Les professionnels uniquement : grossistes, revendeurs, détaillants, commerçants, restaurants et hôtels.',
+  },
+  {
+    q: 'Les prix affichés sont-ils définitifs ?',
+    a: 'Non, ce sont des prix de référence par conditionnement. Le devis confirme le prix selon les volumes demandés et la disponibilité chez nos fournisseurs.',
+  },
+  {
+    q: 'Y a-t-il un minimum de commande ?',
+    a: 'Il dépend du produit et du conditionnement. Le minimum applicable est indiqué sur votre devis.',
+  },
+  {
+    q: 'Puis-je regrouper plusieurs produits ?',
+    a: 'Oui. Une seule demande peut contenir tous vos produits, chacun avec son conditionnement et sa quantité.',
+  },
+  {
+    q: 'Livrez-vous ?',
+    a: 'Non. Nous vous indiquons le lieu et les modalités d’enlèvement. Le transport est organisé et payé par l’acheteur.',
+  },
+  {
+    q: 'Comment régler ma commande ?',
+    a: 'Selon les conditions écrites sur le devis : paiement intégral ou acompte, avant l’approvisionnement.',
+  },
+  {
+    q: 'Comment les produits sont-ils choisis ?',
+    a: 'Pour chaque demande, nous consultons nos fournisseurs selon la disponibilité, la qualité demandée et le volume. Pour l’oignon, vous choisissez entre 1er et 2e choix.',
+  },
+  {
+    q: 'Puis-je passer des commandes régulières ?',
+    a: 'Oui, indiquez dans votre demande les produits, les quantités et la fréquence voulue. Nous étudions la demande avec nos fournisseurs et vous répondons.',
+  },
+];
+
+export function FaqSection() {
+  /* Un seul élément ouvert ; flèches haut/bas, Début et Fin pour passer d'une question à l'autre */
+  const [open, setOpen] = useState<number | null>(0);
+  const toggle = (i: number) => setOpen((o) => (o === i ? null : i));
+  const btns = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (e: React.KeyboardEvent, i: number) => {
+    const last = faqs.length - 1;
+    const to = e.key === 'ArrowDown' ? (i === last ? 0 : i + 1)
+      : e.key === 'ArrowUp' ? (i === 0 ? last : i - 1)
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? last
+      : null;
+    if (to === null) return;
+    e.preventDefault();
+    btns.current[to]?.focus();
+  };
+
+  return (
+    <section className="faq m-section m-soft" aria-labelledby="faq-title">
+      <div className="container-main faq-grid">
+        <div className="faq-head">
+          <p className="m-eyebrow">Questions fréquentes</p>
+          <h2 id="faq-title" className="m-h2 faq-title">Prix, minimum, paiement, enlèvement</h2>
+          <p className="m-lead faq-desc">Les réponses aux questions que posent les acheteurs avant leur première commande.</p>
+        </div>
+
+        <div className="faq-list">
+          {faqs.map(({ q, a }, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={q} className={`faq-item${isOpen ? ' is-open' : ''}`}>
+                <h3 className="faq-q">
+                  <button
+                    type="button"
+                    ref={(el) => { btns.current[i] = el; }}
+                    onKeyDown={(e) => onKey(e, i)}
+                    id={`faq-q-${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-a-${i}`}
+                    onClick={() => toggle(i)}
+                  >
+                    <span>{q}</span>
+                    <Plus size={22} strokeWidth={1.5} aria-hidden="true" className="faq-icon" />
+                  </button>
+                </h3>
+                <div id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`} className="faq-a">
+                  <div className="faq-a-inner">
+                    <p>{a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="faq-contact">
+          <p className="faq-contact-title">Une autre question ?</p>
+          <p className="faq-contact-text">
+            Écrivez-la dans le champ « Message » du formulaire de devis, ou passez par la page Contact.
+          </p>
+          <Link href="/pages/contact" className="faq-contact-link">
+            Page Contact
+          </Link>
+        </div>
+      </div>
+
+      <style>{`
+        .faq {
+          --faq-green: #2f6b2f;
+          --faq-ink: #1a1a1a;
+          --faq-line: rgba(47, 107, 47, 0.28);
+        }
+        .faq-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+          grid-template-areas: 'head list' 'contact list';
+          grid-template-rows: auto 1fr;
+          column-gap: 80px;
+        }
+        .faq-head { grid-area: head; }
+        .faq-list { grid-area: list; border-bottom: 1px solid var(--faq-line); }
+        .faq-contact { grid-area: contact; align-self: start; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--faq-line); max-width: 360px; }
+
+        .faq-title { margin: 12px 0 16px; }
+        .faq-desc { margin: 0; }
+
+        .faq-item { border-top: 1px solid var(--faq-line); }
+        .faq-q { margin: 0; }
+        .faq-q button {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 24px;
+          width: 100%;
+          padding: 20px 0;
+          border: 0;
+          background: none;
+          text-align: left;
+          font: inherit;
+          font-size: 17px;
+          font-weight: 600;
+          line-height: 1.35;
+          color: var(--faq-ink);
+          cursor: pointer;
+          transition: color 200ms ease;
+        }
+        .faq-q button:hover { color: var(--faq-green); }
+        .faq-q button:focus-visible { outline: 3px solid var(--faq-ink); outline-offset: 2px; }
+        .faq-icon { flex: none; color: var(--faq-green); transition: transform 250ms ease; }
+        .faq-item.is-open .faq-icon { transform: rotate(45deg); }
+        .faq-item.is-open .faq-q button { color: var(--faq-green); }
+
+        /* Ouverture fluide : la hauteur s'anime via la grille, sans saut */
+        .faq-a { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 280ms ease, visibility 0s linear 280ms; }
+        .faq-item.is-open .faq-a { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 280ms ease, visibility 0s; }
+        .faq-a-inner { overflow: hidden; min-height: 0; }
+        .faq-a-inner p { margin: 0; padding: 0 48px 22px 0; font-size: 15px; line-height: 1.65; color: var(--faq-ink); }
+
+        .faq-contact-title { margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--faq-ink); }
+        .faq-contact-text { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--faq-ink); }
+        .faq-contact-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--faq-green);
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+        .faq-contact-link svg { transition: transform 200ms ease; }
+        .faq-contact-link:hover svg { transform: translateX(3px); }
+        .faq-contact-link:focus-visible { outline: 3px solid var(--faq-ink); outline-offset: 3px; }
+
+        @media (max-width: 900px) {
+          .faq-grid { grid-template-columns: 1fr; grid-template-areas: 'head' 'list' 'contact'; grid-template-rows: auto; }
+          .faq-head { padding-bottom: 28px; }
+          .faq-q button { font-size: 16px; padding: 16px 0; }
+          .faq-a-inner p { padding-right: 0; }
+          .faq-contact { max-width: none; margin-top: 32px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .faq-a, .faq-item.is-open .faq-a, .faq-icon { transition: none; }
+        }
+      `}</style>
+    </section>
+  );
+}

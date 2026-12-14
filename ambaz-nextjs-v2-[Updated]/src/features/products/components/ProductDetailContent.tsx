@@ -623,6 +623,8 @@ export function ProductDetailContent({
 
   const activeColor = selectedColor || product.colors[0]?.name || '';
   const activeSize = selectedSize || product.sizes[0] || '';
+  /* Prix de la variante choisie (conditionnement), à défaut le prix du produit */
+  const currentPrice = product.variants.find(v => v.color === activeColor && v.size === activeSize)?.price ?? product.price;
   const discount = calculateDiscount(product.price, product.compareAtPrice);
   const inWishlist = isInWishlist(product.id);
   const inCompare = isInCompare(product.id);
@@ -649,7 +651,7 @@ export function ProductDetailContent({
     if (!variant) return;
     setAddingToCart(true);
     setTimeout(() => {
-      addItem({ productId: product.id, variantId: variant.id, name: product.name, slug: product.slug, image: variant.image, color: activeColor, size: activeSize, price: product.price, compareAtPrice: product.compareAtPrice, quantity, vendor: product.vendor });
+      addItem({ productId: product.id, variantId: variant.id, name: product.name, slug: product.slug, image: variant.image, color: activeColor, size: activeSize, price: variant.price ?? product.price, compareAtPrice: product.compareAtPrice, quantity, vendor: product.vendor });
       setAddingToCart(false);
     }, 800);
   };
@@ -697,7 +699,7 @@ export function ProductDetailContent({
               {/* Price */}
               <div className="pdp-info-price-row" style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
                 {product.compareAtPrice && <span className="pdp-info-compare-at" style={{ fontSize: '18px', color: '#999', textDecoration: 'line-through' }}>{formatPrice(product.compareAtPrice)}</span>}
-                <span className="pdp-info-price" style={{ fontSize: '24px', fontWeight: 700, color: '#222' }}>{formatPrice(product.price)}</span>
+                <span className="pdp-info-price" style={{ fontSize: '24px', fontWeight: 700, color: '#222' }}>{formatPrice(currentPrice)}</span>
                 {product.badge === 'sale' && <span style={{ backgroundColor: '#F15B41', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>Sale</span>}
                 {discount > 0 && <span style={{ backgroundColor: '#222', color: '#fff', fontSize: '12px', fontWeight: 600, padding: '4px 10px', borderRadius: '3px' }}>-{discount}%</span>}
               </div>
@@ -865,7 +867,7 @@ export function ProductDetailContent({
                         <Image src={product.images[0]?.src || ''} alt={product.name} fill style={{ objectFit: 'cover' }} sizes="44px" />
                       </div>
                       <div style={{ minWidth: 0 }}>
-                        <p style={{ fontSize: '13px', fontWeight: 600, color: '#222', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.name} - {formatPrice(product.price)}</p>
+                        <p style={{ fontSize: '13px', fontWeight: 600, color: '#222', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{product.name} - {formatPrice(currentPrice)}</p>
                         <p style={{ fontSize: '11px', color: '#888', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{typeof window !== 'undefined' ? window.location.href : ''}</p>
                       </div>
                     </div>
@@ -1147,7 +1149,7 @@ export function ProductDetailContent({
             onChange={() => {}}
             style={{ padding: 'clamp(9px, 1vw, 12px) clamp(24px, 2.5vw, 34px) clamp(9px, 1vw, 12px) clamp(12px, 1.3vw, 16px)', fontSize: 'clamp(12px, 1.1vw, 13px)', border: '1px solid #e0e0e0', borderRadius: '6px', color: '#222', backgroundColor: '#fff', cursor: 'pointer', appearance: 'none', backgroundImage: 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'10\' height=\'6\' viewBox=\'0 0 10 6\'%3E%3Cpath fill=\'%23555\' d=\'M5 6L0 0h10z\'/%3E%3C/svg%3E")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 14px center', backgroundSize: '10px 6px' }}
           >
-            <option>{activeColor.toLowerCase()} / {activeSize.toLowerCase()} - {formatPrice(product.price)}</option>
+            <option>{activeColor.toLowerCase()} / {activeSize.toLowerCase()} - {formatPrice(currentPrice)}</option>
           </select>
 
           {/* Quantity stepper */}

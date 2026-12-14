@@ -1,5 +1,1098 @@
 [
   {
+    "id": "agro-oignons",
+    "slug": "oignons",
+    "name": "Oignons",
+    "vendor": "MASSASSI-AGRO",
+    "price": 10500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-oignons-img-1",
+        "src": "/massassi/products/oignons-sac-25kg.webp",
+        "alt": "Oignons, Sac de 25 Kg (1er choix) / Sac de 25 Kg (2ème choix)"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-oignons-v1",
+        "color": "",
+        "size": "Sac de 25 Kg (1er choix)",
+        "price": 12500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/oignons-sac-25kg.webp",
+        "available": true,
+        "sku": "MA-01-1"
+      },
+      {
+        "id": "agro-oignons-v2",
+        "color": "",
+        "size": "Sac de 25 Kg (2ème choix)",
+        "price": 10500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/oignons-sac-25kg.webp",
+        "available": true,
+        "sku": "MA-01-2"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Sac de 25 Kg (1er choix)",
+      "Sac de 25 Kg (2ème choix)"
+    ],
+    "category": "Légumes",
+    "tags": [
+      "vente en gros",
+      "oignon"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Oignons en vente en gros. Conditionnements : Sac de 25 Kg (1er choix) ; Sac de 25 Kg (2ème choix). Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Sac de 25 Kg (1er choix)",
+      "Sac de 25 Kg (2ème choix)"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-01",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-pomme-de-terre",
+    "slug": "pomme-de-terre",
+    "name": "Pomme de terre",
+    "vendor": "MASSASSI-AGRO",
+    "price": 12500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-pomme-de-terre-img-1",
+        "src": "/massassi/products/pommes-de-terre-sac-25kg.webp",
+        "alt": "Pomme de terre, Sac de 25 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-pomme-de-terre-v1",
+        "color": "",
+        "size": "Sac de 25 Kg",
+        "price": 12500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/pommes-de-terre-sac-25kg.webp",
+        "available": true,
+        "sku": "MA-02-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Sac de 25 Kg"
+    ],
+    "category": "Légumes",
+    "tags": [
+      "vente en gros",
+      "pomme de terre"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Pomme de terre en vente en gros. Conditionnements : Sac de 25 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Sac de 25 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-02",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-clementine",
+    "slug": "clementine",
+    "name": "Clémentine",
+    "vendor": "MASSASSI-AGRO",
+    "price": 11500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-clementine-img-1",
+        "src": "/massassi/products/clementines-carton.webp",
+        "alt": "Clémentine, Carton de 11 Kg / Carton de 10 Kg calibre 1/2/3/4 / Carton de 10 Kg calibre 5/6 / Caisse de 16 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-clementine-v1",
+        "color": "",
+        "size": "Carton de 11 Kg",
+        "price": 13000,
+        "compareAtPrice": null,
+        "image": "/massassi/products/clementines-carton.webp",
+        "available": true,
+        "sku": "MA-03-1"
+      },
+      {
+        "id": "agro-clementine-v2",
+        "color": "",
+        "size": "Carton de 10 Kg calibre 1/2/3/4",
+        "price": 12500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/clementines-carton.webp",
+        "available": true,
+        "sku": "MA-03-2"
+      },
+      {
+        "id": "agro-clementine-v3",
+        "color": "",
+        "size": "Carton de 10 Kg calibre 5/6",
+        "price": 11500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/clementines-carton.webp",
+        "available": true,
+        "sku": "MA-03-3"
+      },
+      {
+        "id": "agro-clementine-v4",
+        "color": "",
+        "size": "Caisse de 16 Kg",
+        "price": 11500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/clementines-carton.webp",
+        "available": true,
+        "sku": "MA-03-4"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 11 Kg",
+      "Carton de 10 Kg calibre 1/2/3/4",
+      "Carton de 10 Kg calibre 5/6",
+      "Caisse de 16 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "agrumes"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Clémentine en vente en gros. Conditionnements : Carton de 11 Kg ; Carton de 10 Kg calibre 1/2/3/4 ; Carton de 10 Kg calibre 5/6 ; Caisse de 16 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 11 Kg",
+      "Carton de 10 Kg calibre 1/2/3/4",
+      "Carton de 10 Kg calibre 5/6",
+      "Caisse de 16 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-03",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-mandarine",
+    "slug": "mandarine",
+    "name": "Mandarine",
+    "vendor": "MASSASSI-AGRO",
+    "price": 12500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-mandarine-img-1",
+        "src": "/massassi/products/mandarines-carton.webp",
+        "alt": "Mandarine, Carton de 11 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-mandarine-v1",
+        "color": "",
+        "size": "Carton de 11 Kg",
+        "price": 12500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/mandarines-carton.webp",
+        "available": true,
+        "sku": "MA-04-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 11 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "agrumes"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Mandarine en vente en gros. Conditionnements : Carton de 11 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 11 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-04",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-orange",
+    "slug": "orange",
+    "name": "Orange",
+    "vendor": "MASSASSI-AGRO",
+    "price": 12500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-orange-img-1",
+        "src": "/massassi/products/oranges-carton.webp",
+        "alt": "Orange, Carton de 15 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-orange-v1",
+        "color": "",
+        "size": "Carton de 15 Kg",
+        "price": 12500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/oranges-carton.webp",
+        "available": true,
+        "sku": "MA-05-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 15 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "agrumes"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Orange en vente en gros. Conditionnements : Carton de 15 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 15 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-05",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-pomme",
+    "slug": "pomme",
+    "name": "Pomme",
+    "vendor": "MASSASSI-AGRO",
+    "price": 23500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-pomme-img-1",
+        "src": "/massassi/products/pommes-carton.webp",
+        "alt": "Pomme, Carton de 19 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-pomme-v1",
+        "color": "",
+        "size": "Carton de 19 Kg",
+        "price": 23500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/pommes-carton.webp",
+        "available": true,
+        "sku": "MA-06-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 19 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "pomme"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Pomme en vente en gros. Conditionnements : Carton de 19 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 19 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-06",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-raisin-rouge-vert-sans-pepins",
+    "slug": "raisin-rouge-vert-sans-pepins",
+    "name": "Raisin rouge/vert sans pépins",
+    "vendor": "MASSASSI-AGRO",
+    "price": 13500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-raisin-rouge-vert-sans-pepins-img-1",
+        "src": "/massassi/products/raisins-rouges-verts.webp",
+        "alt": "Raisin rouge/vert sans pépins, Carton de 11 boîtes"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-raisin-rouge-vert-sans-pepins-v1",
+        "color": "",
+        "size": "Carton de 11 boîtes",
+        "price": 13500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/raisins-rouges-verts.webp",
+        "available": true,
+        "sku": "MA-07-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 11 boîtes"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "raisin"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Raisin rouge/vert sans pépins en vente en gros. Conditionnements : Carton de 11 boîtes. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 11 boîtes"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-07",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-raisin-rouge",
+    "slug": "raisin-rouge",
+    "name": "Raisin rouge",
+    "vendor": "MASSASSI-AGRO",
+    "price": 24500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-raisin-rouge-img-1",
+        "src": "/massassi/products/raisins-rouges-carton.webp",
+        "alt": "Raisin rouge, Carton de 16 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-raisin-rouge-v1",
+        "color": "",
+        "size": "Carton de 16 Kg",
+        "price": 24500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/raisins-rouges-carton.webp",
+        "available": true,
+        "sku": "MA-08-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 16 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "raisin"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Raisin rouge en vente en gros. Conditionnements : Carton de 16 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 16 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-08",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-kiwi",
+    "slug": "kiwi",
+    "name": "Kiwi",
+    "vendor": "MASSASSI-AGRO",
+    "price": 15500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-kiwi-img-1",
+        "src": "/massassi/products/kiwis-carton.webp",
+        "alt": "Kiwi, Carton de 6 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-kiwi-v1",
+        "color": "",
+        "size": "Carton de 6 Kg",
+        "price": 15500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/kiwis-carton.webp",
+        "available": true,
+        "sku": "MA-09-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 6 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "kiwi"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Kiwi en vente en gros. Conditionnements : Carton de 6 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 6 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-09",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-grenade",
+    "slug": "grenade",
+    "name": "Grenade",
+    "vendor": "MASSASSI-AGRO",
+    "price": 22500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-grenade-img-1",
+        "src": "/massassi/products/grenades-caisse.webp",
+        "alt": "Grenade, Caisse de 20 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-grenade-v1",
+        "color": "",
+        "size": "Caisse de 20 Kg",
+        "price": 22500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/grenades-caisse.webp",
+        "available": true,
+        "sku": "MA-10-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Caisse de 20 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "grenade"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Grenade en vente en gros. Conditionnements : Caisse de 20 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Caisse de 20 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-10",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-prune",
+    "slug": "prune",
+    "name": "Prune",
+    "vendor": "MASSASSI-AGRO",
+    "price": 20500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-prune-img-1",
+        "src": "/massassi/products/prunes-carton.webp",
+        "alt": "Prune, Carton de 10 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-prune-v1",
+        "color": "",
+        "size": "Carton de 10 Kg",
+        "price": 20500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/prunes-carton.webp",
+        "available": true,
+        "sku": "MA-11-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 10 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "prune"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Prune en vente en gros. Conditionnements : Carton de 10 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 10 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-11",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-poivron-jaune-rouge",
+    "slug": "poivron-jaune-rouge",
+    "name": "Poivron jaune/rouge",
+    "vendor": "MASSASSI-AGRO",
+    "price": 11500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-poivron-jaune-rouge-img-1",
+        "src": "/massassi/products/poivrons-caisse.webp",
+        "alt": "Poivron jaune/rouge, Caisse de 5 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-poivron-jaune-rouge-v1",
+        "color": "",
+        "size": "Caisse de 5 Kg",
+        "price": 11500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/poivrons-caisse.webp",
+        "available": true,
+        "sku": "MA-12-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Caisse de 5 Kg"
+    ],
+    "category": "Légumes",
+    "tags": [
+      "vente en gros",
+      "poivron"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Poivron jaune/rouge en vente en gros. Conditionnements : Caisse de 5 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Caisse de 5 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-12",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-carotte",
+    "slug": "carotte",
+    "name": "Carotte",
+    "vendor": "MASSASSI-AGRO",
+    "price": 12500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-carotte-img-1",
+        "src": "/massassi/products/carottes-sac.webp",
+        "alt": "Carotte, Sac de 25 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-carotte-v1",
+        "color": "",
+        "size": "Sac de 25 Kg",
+        "price": 12500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/carottes-sac.webp",
+        "available": true,
+        "sku": "MA-13-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Sac de 25 Kg"
+    ],
+    "category": "Légumes",
+    "tags": [
+      "vente en gros",
+      "carotte"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Carotte en vente en gros. Conditionnements : Sac de 25 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Sac de 25 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-13",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-gingembre",
+    "slug": "gingembre",
+    "name": "Gingembre",
+    "vendor": "MASSASSI-AGRO",
+    "price": 13500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-gingembre-img-1",
+        "src": "/massassi/products/gingembre-visuel-provisoire.webp",
+        "alt": "Gingembre, Carton de 10 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-gingembre-v1",
+        "color": "",
+        "size": "Carton de 10 Kg",
+        "price": 13500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/gingembre-visuel-provisoire.webp",
+        "available": true,
+        "sku": "MA-14-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 10 Kg"
+    ],
+    "category": "Légumes",
+    "tags": [
+      "vente en gros",
+      "gingembre"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Gingembre en vente en gros. Conditionnements : Carton de 10 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 10 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-14",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-tamarin",
+    "slug": "tamarin",
+    "name": "Tamarin",
+    "vendor": "MASSASSI-AGRO",
+    "price": 13500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-tamarin-img-1",
+        "src": "/massassi/products/tamarin-visuel-provisoire.webp",
+        "alt": "Tamarin, Carton de 10 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-tamarin-v1",
+        "color": "",
+        "size": "Carton de 10 Kg",
+        "price": 13500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/tamarin-visuel-provisoire.webp",
+        "available": true,
+        "sku": "MA-15-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Carton de 10 Kg"
+    ],
+    "category": "Fruits",
+    "tags": [
+      "vente en gros",
+      "tamarin"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Tamarin en vente en gros. Conditionnements : Carton de 10 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Carton de 10 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-15",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-mil",
+    "slug": "mil",
+    "name": "Mil",
+    "vendor": "MASSASSI-AGRO",
+    "price": 17500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-mil-img-1",
+        "src": "/massassi/products/mil-sac.webp",
+        "alt": "Mil, Sac de 50 Kg"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-mil-v1",
+        "color": "",
+        "size": "Sac de 50 Kg",
+        "price": 17500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/mil-sac.webp",
+        "available": true,
+        "sku": "MA-16-1"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Sac de 50 Kg"
+    ],
+    "category": "Céréales",
+    "tags": [
+      "vente en gros",
+      "mil",
+      "céréale"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Mil en vente en gros. Conditionnements : Sac de 50 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Sac de 50 Kg"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-16",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-miel",
+    "slug": "miel",
+    "name": "Miel",
+    "vendor": "MASSASSI-AGRO",
+    "price": 4500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-miel-img-1",
+        "src": "/massassi/products/miel-visuel-provisoire.webp",
+        "alt": "Miel, Bouteille 1 L / Bouteille 5 L"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-miel-v1",
+        "color": "",
+        "size": "Bouteille 1 L",
+        "price": 4500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/miel-visuel-provisoire.webp",
+        "available": true,
+        "sku": "MA-17-1"
+      },
+      {
+        "id": "agro-miel-v2",
+        "color": "",
+        "size": "Bouteille 5 L",
+        "price": 20500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/miel-visuel-provisoire.webp",
+        "available": true,
+        "sku": "MA-17-2"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Bouteille 1 L",
+      "Bouteille 5 L"
+    ],
+    "category": "Miel et huiles",
+    "tags": [
+      "vente en gros",
+      "miel"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Miel en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Bouteille 1 L",
+      "Bouteille 5 L"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-17",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-huile-d-olive",
+    "slug": "huile-d-olive",
+    "name": "Huile d'olive",
+    "vendor": "MASSASSI-AGRO",
+    "price": 6500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-huile-d-olive-img-1",
+        "src": "/massassi/products/huile-olive-bouteilles.webp",
+        "alt": "Huile d'olive, Bouteille 1 L / Bouteille 5 L"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-huile-d-olive-v1",
+        "color": "",
+        "size": "Bouteille 1 L",
+        "price": 6500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/huile-olive-bouteilles.webp",
+        "available": true,
+        "sku": "MA-18-1"
+      },
+      {
+        "id": "agro-huile-d-olive-v2",
+        "color": "",
+        "size": "Bouteille 5 L",
+        "price": 25500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/huile-olive-bouteilles.webp",
+        "available": true,
+        "sku": "MA-18-2"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Bouteille 1 L",
+      "Bouteille 5 L"
+    ],
+    "category": "Miel et huiles",
+    "tags": [
+      "vente en gros",
+      "huile"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Huile d'olive en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Bouteille 1 L",
+      "Bouteille 5 L"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-18",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
+    "id": "agro-touloucouna",
+    "slug": "touloucouna",
+    "name": "Touloucouna",
+    "vendor": "MASSASSI-AGRO",
+    "price": 6500,
+    "compareAtPrice": null,
+    "currency": "XOF",
+    "images": [
+      {
+        "id": "agro-touloucouna-img-1",
+        "src": "/massassi/products/placeholder.svg",
+        "alt": "Touloucouna (photo à venir)"
+      }
+    ],
+    "variants": [
+      {
+        "id": "agro-touloucouna-v1",
+        "color": "",
+        "size": "Bouteille 1 L",
+        "price": 6500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/placeholder.svg",
+        "available": true,
+        "sku": "MA-19-1"
+      },
+      {
+        "id": "agro-touloucouna-v2",
+        "color": "",
+        "size": "Bouteille 5 L",
+        "price": 25500,
+        "compareAtPrice": null,
+        "image": "/massassi/products/placeholder.svg",
+        "available": true,
+        "sku": "MA-19-2"
+      }
+    ],
+    "colors": [],
+    "sizes": [
+      "Bouteille 1 L",
+      "Bouteille 5 L"
+    ],
+    "category": "Miel et huiles",
+    "tags": [
+      "vente en gros",
+      "huile",
+      "touloucouna"
+    ],
+    "brand": "MASSASSI-AGRO",
+    "availability": "in-stock",
+    "badge": null,
+    "description": "Touloucouna en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix et disponibilités confirmés avant validation de la commande.",
+    "features": [
+      "Bouteille 1 L",
+      "Bouteille 5 L"
+    ],
+    "rating": 0,
+    "reviewCount": 0,
+    "reviews": [],
+    "relatedProducts": [],
+    "pairsWellWith": [],
+    "createdAt": "2026-12-14T15:57:13.186Z",
+    "sku": "MA-19",
+    "countdownEnd": null,
+    "collections": []
+  },
+  {
     "id": "1",
     "slug": "casual-chambray-shirt",
     "name": "Casual Chambray Shirt",
@@ -197,7 +1290,10 @@
     "createdAt": "2024-01-15",
     "sku": "CS-001",
     "countdownEnd": null,
-    "collections": ["basketball", "backpack-fashion"]
+    "collections": [
+      "basketball",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "2",
@@ -403,7 +1499,10 @@
     "createdAt": "2024-02-20",
     "sku": "RMD-001",
     "countdownEnd": null,
-    "collections": ["beauty", "backpack-fashion"]
+    "collections": [
+      "beauty",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "3",
@@ -557,7 +1656,10 @@
     "createdAt": "2024-03-05",
     "sku": "CWD-001",
     "countdownEnd": null,
-    "collections": ["beauty", "backpack-fashion"]
+    "collections": [
+      "beauty",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "4",
@@ -702,7 +1804,10 @@
     "createdAt": "2024-03-10",
     "sku": "SSK-001",
     "countdownEnd": null,
-    "collections": ["glasses", "backpack-fashion"]
+    "collections": [
+      "glasses",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "5",
@@ -863,7 +1968,9 @@
     "createdAt": "2024-04-01",
     "sku": "AGS-001",
     "countdownEnd": null,
-    "collections": ["basketball"]
+    "collections": [
+      "basketball"
+    ]
   },
   {
     "id": "6",
@@ -991,7 +2098,10 @@
     "createdAt": "2024-02-01",
     "sku": "BSWS-001",
     "countdownEnd": null,
-    "collections": ["glasses", "backpack-fashion"]
+    "collections": [
+      "glasses",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "7",
@@ -1135,7 +2245,10 @@
     "createdAt": "2024-04-15",
     "sku": "BMD-001",
     "countdownEnd": null,
-    "collections": ["beauty", "backpack-fashion"]
+    "collections": [
+      "beauty",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "8",
@@ -1277,7 +2390,10 @@
     "createdAt": "2024-05-01",
     "sku": "SD-001",
     "countdownEnd": null,
-    "collections": ["beauty", "jewelry"]
+    "collections": [
+      "beauty",
+      "jewelry"
+    ]
   },
   {
     "id": "9",
@@ -1422,7 +2538,10 @@
     "createdAt": "2024-04-10",
     "sku": "RST-001",
     "countdownEnd": null,
-    "collections": ["basketball", "socks"]
+    "collections": [
+      "basketball",
+      "socks"
+    ]
   },
   {
     "id": "10",
@@ -1567,7 +2686,10 @@
     "createdAt": "2024-03-20",
     "sku": "STP-001",
     "countdownEnd": null,
-    "collections": ["basketball", "socks"]
+    "collections": [
+      "basketball",
+      "socks"
+    ]
   },
   {
     "id": "11",
@@ -1683,7 +2805,10 @@
     "createdAt": "2024-05-05",
     "sku": "RRB-001",
     "countdownEnd": null,
-    "collections": ["basketball", "jewelry"]
+    "collections": [
+      "basketball",
+      "jewelry"
+    ]
   },
   {
     "id": "12",
@@ -1812,7 +2937,10 @@
     "createdAt": "2024-04-25",
     "sku": "FTG-001",
     "countdownEnd": null,
-    "collections": ["basketball", "jewelry"]
+    "collections": [
+      "basketball",
+      "jewelry"
+    ]
   },
   {
     "id": "13",
@@ -1956,7 +3084,10 @@
     "createdAt": "2024-05-10",
     "sku": "RSB-001",
     "countdownEnd": null,
-    "collections": ["basketball", "socks"]
+    "collections": [
+      "basketball",
+      "socks"
+    ]
   },
   {
     "id": "14",
@@ -2099,7 +3230,9 @@
     "createdAt": "2024-05-15",
     "sku": "EFTD-001",
     "countdownEnd": null,
-    "collections": ["beauty"]
+    "collections": [
+      "beauty"
+    ]
   },
   {
     "id": "15",
@@ -2243,7 +3376,10 @@
     "createdAt": "2024-06-01",
     "sku": "TTD-001",
     "countdownEnd": null,
-    "collections": ["beauty", "backpack-fashion"]
+    "collections": [
+      "beauty",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "16",
@@ -2399,7 +3535,10 @@
     "createdAt": "2024-06-10",
     "sku": "SSD-001",
     "countdownEnd": null,
-    "collections": ["beauty", "jewelry"]
+    "collections": [
+      "beauty",
+      "jewelry"
+    ]
   },
   {
     "id": "17",
@@ -2528,7 +3667,9 @@
     "createdAt": "2024-01-01",
     "sku": "ANB-001",
     "countdownEnd": null,
-    "collections": ["basketball"]
+    "collections": [
+      "basketball"
+    ]
   },
   {
     "id": "18",
@@ -2655,7 +3796,9 @@
     "createdAt": "2024-02-15",
     "sku": "ANB2-001",
     "countdownEnd": null,
-    "collections": ["basketball"]
+    "collections": [
+      "basketball"
+    ]
   },
   {
     "id": "19",
@@ -2796,7 +3939,10 @@
     "createdAt": "2024-03-01",
     "sku": "AXS-001",
     "countdownEnd": null,
-    "collections": ["glasses", "jewelry"]
+    "collections": [
+      "glasses",
+      "jewelry"
+    ]
   },
   {
     "id": "20",
@@ -2966,7 +4112,10 @@
     "createdAt": "2024-04-05",
     "sku": "ASG-001",
     "countdownEnd": null,
-    "collections": ["glasses", "jewelry"]
+    "collections": [
+      "glasses",
+      "jewelry"
+    ]
   },
   {
     "id": "21",
@@ -3106,7 +4255,10 @@
     "createdAt": "2024-05-20",
     "sku": "APB-001",
     "countdownEnd": null,
-    "collections": ["glasses", "jewelry"]
+    "collections": [
+      "glasses",
+      "jewelry"
+    ]
   },
   {
     "id": "22",
@@ -3235,7 +4387,9 @@
     "createdAt": "2024-01-20",
     "sku": "BCS-001",
     "countdownEnd": null,
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "23",
@@ -3347,7 +4501,9 @@
     "createdAt": "2024-02-10",
     "sku": "BFB-001",
     "countdownEnd": null,
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "24",
@@ -3493,7 +4649,9 @@
     "createdAt": "2024-03-15",
     "sku": "BFPS-001",
     "countdownEnd": null,
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "25",
@@ -3620,7 +4778,9 @@
     "createdAt": "2024-04-20",
     "sku": "BRT-001",
     "countdownEnd": "2025-12-31T23:59:59",
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "26",
@@ -3766,7 +4926,9 @@
     "createdAt": "2024-05-25",
     "sku": "BGB-001",
     "countdownEnd": null,
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "27",
@@ -3912,7 +5074,9 @@
     "createdAt": "2024-06-05",
     "sku": "BKS-001",
     "countdownEnd": null,
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "28",
@@ -4038,7 +5202,9 @@
     "createdAt": "2024-06-15",
     "sku": "BWB-001",
     "countdownEnd": null,
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "29",
@@ -4164,7 +5330,9 @@
     "createdAt": "2024-07-01",
     "sku": "BWP-001",
     "countdownEnd": null,
-    "collections": ["socks"]
+    "collections": [
+      "socks"
+    ]
   },
   {
     "id": "30",
@@ -4291,7 +5459,9 @@
     "createdAt": "2024-07-10",
     "sku": "BBS-001",
     "countdownEnd": null,
-    "collections": ["basketball"]
+    "collections": [
+      "basketball"
+    ]
   },
   {
     "id": "31",
@@ -4421,7 +5591,9 @@
     "createdAt": "2024-07-20",
     "sku": "CMD-001",
     "countdownEnd": null,
-    "collections": ["beauty"]
+    "collections": [
+      "beauty"
+    ]
   },
   {
     "id": "32",
@@ -4563,7 +5735,10 @@
     "createdAt": "2024-08-01",
     "sku": "SHB-001",
     "countdownEnd": null,
-    "collections": ["beauty", "backpack-fashion"]
+    "collections": [
+      "beauty",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "33",
@@ -4703,7 +5878,10 @@
     "createdAt": "2024-08-10",
     "sku": "VCT-001",
     "countdownEnd": null,
-    "collections": ["beauty", "backpack-fashion"]
+    "collections": [
+      "beauty",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "34",
@@ -4836,7 +6014,11 @@
     "createdAt": "2024-08-20",
     "sku": "SCCT-001",
     "countdownEnd": null,
-    "collections": ["basketball", "beauty", "backpack-fashion"]
+    "collections": [
+      "basketball",
+      "beauty",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "35",
@@ -4949,7 +6131,9 @@
     "createdAt": "2024-09-01",
     "sku": "CCS-001",
     "countdownEnd": null,
-    "collections": ["basketball"]
+    "collections": [
+      "basketball"
+    ]
   },
   {
     "id": "36",
@@ -5079,7 +6263,9 @@
     "createdAt": "2024-09-10",
     "sku": "CLD-001",
     "countdownEnd": null,
-    "collections": ["beauty"]
+    "collections": [
+      "beauty"
+    ]
   },
   {
     "id": "37",
@@ -5208,7 +6394,10 @@
     "createdAt": "2024-09-15",
     "sku": "ARB-001",
     "countdownEnd": null,
-    "collections": ["glasses", "backpack-fashion"]
+    "collections": [
+      "glasses",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "38",
@@ -5368,7 +6557,10 @@
     "createdAt": "2024-10-01",
     "sku": "EKS-001",
     "countdownEnd": null,
-    "collections": ["glasses", "socks"]
+    "collections": [
+      "glasses",
+      "socks"
+    ]
   },
   {
     "id": "39",
@@ -5501,7 +6693,10 @@
     "createdAt": "2024-10-15",
     "sku": "ESWC-001",
     "countdownEnd": null,
-    "collections": ["glasses", "backpack-fashion"]
+    "collections": [
+      "glasses",
+      "backpack-fashion"
+    ]
   },
   {
     "id": "40",
@@ -5632,6 +6827,9 @@
     "createdAt": "2024-11-01",
     "sku": "TAS-001",
     "countdownEnd": null,
-    "collections": ["glasses", "jewelry"]
+    "collections": [
+      "glasses",
+      "jewelry"
+    ]
   }
 ]

@@ -201,7 +201,7 @@ export function DesktopNav() {
               display: 'flex',
               alignItems: 'center',
               gap: '4px',
-              fontSize: '17px',
+              fontSize: '15px',
               fontWeight: 500,
               color: activeMenu === item.id ? navAccent : navColor,
               textDecoration: 'none',

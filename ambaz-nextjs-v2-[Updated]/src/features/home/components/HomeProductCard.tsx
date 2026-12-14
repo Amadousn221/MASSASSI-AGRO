@@ -155,8 +155,9 @@ export function HomeProductCard({
   const inWishlist = isInWishlist(product.id);
   const defaultImg1 = product.images[0]?.src || '';
   const defaultImg2 = product.images[1]?.src || defaultImg1;
-  const hasCountdown = showCountdown ?? index === 0;
-  const hasScrollText = showScrollText ?? index === 2;
+  const isAgro = product.id.startsWith('agro-'); /* pas de promo fictive sur les produits MASSASSI-AGRO */
+  const hasCountdown = showCountdown ?? (index === 0 && !isAgro);
+  const hasScrollText = showScrollText ?? (index === 2 && !isAgro);
   const productHref = `${hrefBase}/${product.slug}`;
 
   // Build unique color images for smooth transitions
@@ -287,6 +288,9 @@ export function HomeProductCard({
         </Link>
         <div style={{ marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
           {product.compareAtPrice && <span style={{ fontSize: '14px', color: '#999', textDecoration: 'line-through' }}>{formatPrice(product.compareAtPrice)}</span>}
+          {new Set(product.variants.map((v) => v.price)).size > 1 && (
+            <span style={{ fontSize: '13px', color: '#666' }}>À partir de</span>
+          )}
           <span style={{ fontSize: '15px', fontWeight: 600, color: priceColor }}>{formatPrice(product.price)}</span>
         </div>
         {product.colors.length > 0 && (

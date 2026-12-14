@@ -20,7 +20,7 @@ import { SITE_NAME, SITE_DESCRIPTION } from '@/lib/constants';
 
 const HeroSlider = dynamic(() => import('@/features/home/components/HeroSlider').then(m => ({ default: m.HeroSlider })));
 const PromotionalGrid = dynamic(() => import('@/features/home/components/PromotionalGrid').then(m => ({ default: m.PromotionalGrid })));
-const FeaturedCollection = dynamic(() => import('@/features/home/components/FeaturedCollection').then(m => ({ default: m.FeaturedCollection })));
+const FeaturedCollection = dynamic(() => import('@/features/home/components/FeaturedCollectionTemplate').then(m => ({ default: m.FeaturedCollection })));
 const LimitedTimeOffer = dynamic(() => import('@/features/home/components/LimitedTimeOffer').then(m => ({ default: m.LimitedTimeOffer })));
 const ShopByCategories = dynamic(() => import('@/features/home/components/ShopByCategories').then(m => ({ default: m.ShopByCategories })));
 const ShopTheLook = dynamic(() => import('@/features/home/components/ShopTheLook').then(m => ({ default: m.ShopTheLook })));

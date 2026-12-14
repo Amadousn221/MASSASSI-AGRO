@@ -1,374 +1,86 @@
-﻿'use client';
-
-import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, EffectFade } from 'swiper/modules';
-import type { Swiper as SwiperType } from 'swiper';
-
-import 'swiper/css';
-import 'swiper/css/effect-fade';
-import 'swiper/css/pagination';
-
-/* ── Remix Icon Arrows ── */
-
-function IconArrowLeftS({ size = 22 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
-      <path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z" />
-    </svg>
-  );
-}
-
-function IconArrowRightS({ size = 22 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
-      <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" />
-    </svg>
-  );
-}
-
-function IconArrowRight({ size = 16 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" width={size} height={size}>
-      <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z" />
-    </svg>
-  );
-}
-
-/* ── Slide Data ── */
-
-const slides = [
-  {
-    id: 1,
-    title: 'Women Summer\nTrend Style',
-    subtitle: "Introducing the Ambuz women's autumn / summer Fashion",
-    cta: 'Shop Collection',
-    href: '/shop',
-    image: '/fashion/hero-slider/hero-slider1.png',
-  },
-  {
-    id: 2,
-    title: 'New Arrivals\nCollection',
-    subtitle: 'Discover the latest fashion trends curated just for you',
-    cta: 'Shop Collection',
-    href: '/shop',
-    image: '/fashion/hero-slider/hero-slider2.png',
-  },
-  {
-    id: 3,
-    title: 'Autumn Winter\nFashion',
-    subtitle: 'The best styles for the colder season ahead',
-    cta: 'Shop Collection',
-    href: '/shop',
-    image: '/fashion/hero-slider/hero-slider3.png',
-  },
-];
-
-/* ── Hero Slider Component ── */
 
 export function HeroSlider() {
-  const [swiperInstance, setSwiperInstance] = useState<SwiperType | null>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [animKey, setAnimKey] = useState(0);
-
   return (
-    <section className="hero-slider-section" style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
-      <Swiper
-        modules={[Navigation, Pagination, EffectFade]}
-        onSwiper={setSwiperInstance}
-        onSlideChange={(swiper) => {
-          setActiveIndex(swiper.realIndex);
-          setAnimKey((k) => k + 1);
-        }}
-        effect="fade"
-        fadeEffect={{ crossFade: true }}
-        loop
-        speed={800}
-        slidesPerView={1}
-        style={{ width: '100%', height: '730px' }}
-      >
-        {slides.map((slide, i) => (
-          <SwiperSlide key={slide.id}>
-            <div className="hero-slide-wrap">
-              {/* Background Image */}
-              <div className="hero-slide-img-wrap">
-                <Image
-                  src={slide.image}
-                  alt={slide.title.replace('\n', ' ')}
-                  fill
-                  style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                  sizes="100vw"
-                  priority={i === 0}
-                />
-              </div>
+    <section className="massassi-hero m-on-dark" aria-labelledby="hero-title">
+      <Image
+        src="/massassi/hero-home.jpg"
+        alt="Une commerçante souriante au milieu de régimes de bananes plantain sur un marché"
+        fill
+        priority
+        sizes="100vw"
+        className="massassi-hero-bg"
+      />
+      <div className="massassi-hero-overlay" aria-hidden="true" />
 
-              {/* Content overlay — left aligned */}
-              <div className="hero-slide-content container-main">
-                <div
-                  key={`content-${animKey}-${i}`}
-                  className="hero-slide-text"
-                  style={{
-                    animation: activeIndex === i ? 'heroFadeInDown 800ms ease-out forwards' : 'none',
-                    opacity: activeIndex === i ? 1 : 0,
-                  }}
-                >
-                  <h1 className="hero-slide-title">
-                    {slide.title}
-                  </h1>
-                  <p className="hero-slide-subtitle">
-                    {slide.subtitle}
-                  </p>
-                  <Link
-                    href={slide.href}
-                    className="hero-slide-cta"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      backgroundColor: '#000',
-                      color: '#fff',
-                      fontSize: '15px',
-                      fontWeight: 500,
-                      padding: '14px 28px',
-                      borderRadius: '40px',
-                      textDecoration: 'none',
-                      transition: 'background-color 200ms ease',
-                    }}
-                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#fc5732'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#000'; }}
-                  >
-                    {slide.cta}
-                    <IconArrowRight size={14} />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-
-      {/* Navigation Arrows — hidden by default, slide in on section hover */}
-      <button
-        onClick={() => swiperInstance?.slidePrev()}
-        aria-label="Previous slide"
-        className="hero-nav-prev"
-      >
-        <IconArrowRightS size={24} />
-      </button>
-
-      <button
-        onClick={() => swiperInstance?.slideNext()}
-        aria-label="Next slide"
-        className="hero-nav-next"
-      >
-        <IconArrowRightS size={24} />
-      </button>
-
-      {/* Custom Pagination — dot inside thin circle for active */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '28px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          zIndex: 10,
-        }}
-      >
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => swiperInstance?.slideToLoop(i)}
-            aria-label={`Go to slide ${i + 1}`}
-            style={{
-              width: activeIndex === i ? '18px' : '10px',
-              height: activeIndex === i ? '18px' : '10px',
-              borderRadius: '50%',
-              border: activeIndex === i ? '1.5px solid #222' : 'none',
-              backgroundColor: 'transparent',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: 0,
-              cursor: 'pointer',
-              transition: 'all 300ms ease',
-            }}
-          >
-            <span
-              style={{
-                width: activeIndex === i ? '8px' : '10px',
-                height: activeIndex === i ? '8px' : '10px',
-                borderRadius: '50%',
-                backgroundColor: activeIndex === i ? '#222' : '#bbb',
-                display: 'block',
-                transition: 'all 300ms ease',
-              }}
-            />
-          </button>
-        ))}
+      <div className="massassi-hero-inner container-main">
+        <div className="massassi-hero-text">
+          <p className="massassi-hero-eyebrow m-rise">Grossiste en fruits et légumes au Sénégal</p>
+          <h1 id="hero-title" className="massassi-hero-title m-rise-2">
+            Fruits et légumes en gros, au prix du sac et du carton
+          </h1>
+          <p className="massassi-hero-lead m-rise-2">
+            Grossistes, détaillants, restaurants et hôtels : choisissez vos produits et vos
+            quantités, recevez un devis en FCFA, puis enlevez la marchandise.
+          </p>
+          <div className="massassi-hero-actions m-rise-3">
+            <a href="#devis" className="m-btn m-btn-light massassi-hero-cta">
+              Demander un devis
+            </a>
+            <Link href="/shop" className="massassi-hero-link">
+              Voir le catalogue
+            </Link>
+          </div>
+          <p className="massassi-hero-note m-rise-3">
+            Vente réservée aux professionnels. Prix confirmés sur devis selon la disponibilité.
+          </p>
+        </div>
       </div>
 
-      {/* Hero slider styles */}
       <style>{`
-        @keyframes heroFadeInDown {
-          0% { opacity: 0; transform: translateY(-30px); }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInDown {
-          from { opacity: 0; transform: translate3d(0, -22px, 0); }
-          to   { opacity: 1; transform: translate3d(0, 0, 0); }
-        }
-        .swiper-slide-active .hero-slide-text > * {
-          -webkit-animation-name: fadeInDown;
-          animation-name: fadeInDown;
-          -webkit-animation-duration: 1.2s;
-          animation-duration: 1.2s;
-          -webkit-animation-fill-mode: both;
-          animation-fill-mode: both;
-        }
-        .swiper-slide-active .hero-slide-text > .hero-slide-title {
-          -webkit-animation-delay: 0.6s;
-          animation-delay: 0.6s;
-        }
-
-        /* ── Slide inner structure (desktop base) ── */
-        .hero-slide-wrap {
+        .massassi-hero {
           position: relative;
           width: 100%;
-          height: 730px;
-          background-color: #f5f0eb;
+          min-height: 600px;
+          display: flex;
+          align-items: center;
           overflow: hidden;
-        }
-        .hero-slide-img-wrap {
-          position: absolute;
-          inset: 0;
-        }
-        .hero-slide-content {
-          position: absolute;
-          inset: 0;
-          display: flex;
-          align-items: center;
-          z-index: 2;
-        }
-        .hero-slide-text {
-          max-width: 520px;
-        }
-        .hero-slide-title {
-          font-size: 50px;
-          font-weight: 700;
-          color: #222;
-          line-height: 1.2;
-          margin-bottom: 16px;
-          white-space: pre-line;
-        }
-        .hero-slide-subtitle {
-          font-size: 20px;
-          color: #555;
-          line-height: 1.6;
-          margin-bottom: 28px;
-        }
-
-        /* ── Mobile: image on top, content below ── */
-        @media (max-width: 749px) {
-          .hero-slider-section .swiper {
-            height: calc(clamp(240px, 58vw, 420px) + 260px) !important;
-          }
-          .hero-slider-section .swiper-wrapper,
-          .hero-slider-section .swiper-slide {
-            height: 100% !important;
-          }
-          .hero-slide-wrap {
-            height: 100%;
-            overflow: visible;
-            display: flex;
-            flex-direction: column;
-          }
-          .hero-slide-img-wrap {
-            position: relative;
-            inset: auto;
-            width: 100%;
-            height: clamp(240px, 58vw, 420px);
-            flex-shrink: 0;
-            overflow: hidden;
-          }
-          .hero-slide-content {
-            position: static;
-            width: 100%;
-            flex: 1;
-            padding-top: 24px;
-            padding-bottom: 56px;
-            align-items: flex-start;
-            justify-content: center;
-            z-index: auto;
-          }
-          .hero-slide-text {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            max-width: 100%;
-            width: 100%;
-          }
-          .hero-slide-title {
-            font-size: clamp(22px, 5.5vw, 32px);
-            margin-bottom: clamp(10px, 2.5vw, 16px);
-            text-align: center;
-            white-space: pre-line;
-          }
-          .hero-slide-subtitle {
-            font-size: clamp(13px, 3.2vw, 15px);
-            margin-bottom: clamp(16px, 4vw, 22px);
-            text-align: center;
-          }
-          .hero-nav-prev,
-          .hero-nav-next {
-            display: none !important;
-          }
-        }
-
-        /* ── Nav buttons — desktop only ── */
-        .hero-nav-prev,
-        .hero-nav-next {
-          position: absolute;
-          top: 50%;
-          z-index: 10;
-          width: 50px;
-          height: 50px;
-          border-radius: 50%;
-          border: none;
+          background: var(--m-green-deep);
           color: #fff;
-          cursor: pointer;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          transition: transform 400ms ease, opacity 400ms ease, background-color 250ms ease;
-          opacity: 0;
-          font-size: 24px;
         }
-        .hero-nav-prev {
-          left: 40px;
-          transform: translateY(-50%) translateX(-50px) rotate(180deg);
-          background-color: rgba(0, 0, 0, 0.35);
+        .massassi-hero-bg { object-fit: cover; object-position: 70% center; }
+        .massassi-hero-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(90deg, rgba(14,52,22,0.86) 0%, rgba(14,52,22,0.62) 42%, rgba(14,52,22,0.08) 75%, rgba(14,52,22,0) 100%);
         }
-        .hero-nav-next {
-          right: 40px;
-          transform: translateY(-50%) translateX(50px);
-          background-color: #000;
+        .massassi-hero-inner { position: relative; z-index: 1; width: 100%; padding-block: 56px; }
+        .massassi-hero-text { max-width: 600px; }
+        .massassi-hero-eyebrow { margin: 0 0 14px; font-size: var(--m-fs-eyebrow); font-weight: 600; color: var(--m-green-accent); }
+        .massassi-hero-title {
+          margin: 0 0 18px;
+          font-size: clamp(36px, 4.4vw, 60px);
+          letter-spacing: -0.02em;
+          font-weight: 600;
+          line-height: 1.06;
+          color: #fff;
+          text-wrap: balance;
         }
-        .hero-slider-section:hover .hero-nav-prev {
-          opacity: 1;
-          transform: translateY(-50%) translateX(0) rotate(180deg);
-        }
-        .hero-slider-section:hover .hero-nav-next {
-          opacity: 1;
-          transform: translateY(-50%) translateX(0);
-        }
-        .hero-nav-prev:hover,
-        .hero-nav-next:hover {
-          background-color: #fc5732 !important;
+        .massassi-hero-lead { margin: 0 0 32px; font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.92); max-width: 56ch; }
+        .massassi-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 24px; }
+        .massassi-hero-cta { height: 40px; padding: 0 18px; }
+        .massassi-hero-link { font-size: 15px; font-weight: 500; color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.5); text-underline-offset: 5px; transition: text-decoration-color 150ms var(--m-ease); }
+        .massassi-hero-link:hover { text-decoration-color: #fff; }
+        .massassi-hero-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px; }
+        .massassi-hero-note { margin: 0; font-size: var(--m-fs-small); color: rgba(255,255,255,0.85); }
+
+        @media (max-width: 900px) {
+          .massassi-hero { min-height: 500px; }
+          .massassi-hero-bg { object-position: 75% center; }
+          .massassi-hero-overlay { background: rgba(14,52,22,0.8); }
+          .massassi-hero-inner { padding-block: 40px; }
+          .massassi-hero-actions .m-btn { flex: 0 0 auto; width: auto; height: 44px; }
         }
       `}</style>
     </section>

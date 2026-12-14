@@ -309,6 +309,9 @@ export function MobileBottomNav() {
   const openSearch = useUIStore((s) => s.openSearch);
   const cartCount = cartCountForStorefront(cartItems, storefront);
 
+  /* Pages MASSASSI-AGRO (vitrine par défaut) : pas de barre panier/compte du thème, le parcours passe par le devis. */
+  if (storefront === 'fashion') return null;
+
   return (
     <nav className="mbn-bar" aria-label="Primary mobile navigation">
       <div className="container-main mbn-inner">

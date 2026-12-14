@@ -616,3 +616,147 @@ body.scroll-locked {
   .ms-sb-banner { height: 440px; }
   .ms-sb-slider-wrap { height: 440px; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   MASSASSI-AGRO · système de design (accueil)
+   Typographie moyenne, B2B institutionnel, blanc dominant
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --m-green: #2f6b2f;
+  --m-green-dark: #245524;
+  --m-green-deep: #14341a;
+  --m-green-accent: #b9e0a5;
+  --m-soft: #f5f8f2;
+  --m-ink: #1a1a1a;
+  --m-ink-2: #404040;
+  --m-line: rgba(26, 26, 26, 0.12);
+  --m-line-green: rgba(47, 107, 47, 0.28);
+
+  --m-fs-h1: clamp(32px, 3.3vw, 48px);
+  --m-fs-h2: clamp(26px, 2.4vw, 34px);
+  --m-fs-h3: clamp(20px, 1.7vw, 24px);
+  --m-fs-h4: 18px;
+  --m-fs-body: 16px;
+  --m-fs-small: 14px;
+  --m-fs-eyebrow: 13.5px;
+  --m-fs-btn: 14.5px;
+
+  --m-section-y: clamp(40px, 5vw, 56px);
+  --m-radius: 6px;
+  --m-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Section : rythme vertical commun, fonds blanc / gris-vert très clair */
+.m-section { padding-block: var(--m-section-y); margin-top: 0 !important; }
+.m-white { background: #fff; }
+.m-soft { background: var(--m-soft); }
+.m-white + .m-white { padding-top: 0; }
+
+/* Titres et textes */
+.m-eyebrow { margin: 0 0 12px; font-size: var(--m-fs-eyebrow); font-weight: 600; line-height: 1.3; color: var(--m-green); }
+.m-h2 { margin: 0; font-size: var(--m-fs-h2); font-weight: 600; line-height: 1.25; color: var(--m-ink); text-wrap: balance; max-width: 26ch; }
+.m-h3 { margin: 0; font-size: var(--m-fs-h3); font-weight: 600; line-height: 1.3; color: var(--m-ink); }
+.m-h4 { margin: 0; font-size: var(--m-fs-h4); font-weight: 600; line-height: 1.35; color: var(--m-ink); }
+.m-lead { margin: 0; font-size: var(--m-fs-body); line-height: 1.65; color: var(--m-ink); max-width: 62ch; }
+.m-small { margin: 0; font-size: var(--m-fs-small); line-height: 1.55; color: var(--m-ink); }
+
+/* Boutons : principal, secondaire, lien. Fins, arrondi léger, 44 px */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border: 1px solid var(--m-green);
+  border-radius: var(--m-radius);
+  background: var(--m-green);
+  color: #fff;
+  font-family: inherit;
+  font-size: var(--m-fs-btn);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 160ms var(--m-ease), color 160ms var(--m-ease), border-color 160ms var(--m-ease);
+}
+.m-btn:hover { background: var(--m-green-dark); border-color: var(--m-green-dark); }
+.m-btn:focus-visible { outline: 2px solid var(--m-ink); outline-offset: 3px; }
+.m-btn-secondary { background: #fff; color: var(--m-green); }
+.m-btn-secondary:hover { background: var(--m-soft); color: var(--m-green-dark); border-color: var(--m-green-dark); }
+.m-btn-light { background: #fff; border-color: #fff; color: var(--m-green-deep); }
+.m-btn-light:hover { background: #eaf4e3; border-color: #eaf4e3; color: var(--m-green-deep); }
+.m-btn-outline-light { background: transparent; border-color: rgba(255,255,255,0.7); color: #fff; }
+.m-btn-outline-light:hover { background: rgba(255,255,255,0.12); border-color: #fff; color: #fff; }
+.m-on-dark .m-btn:focus-visible, .m-btn-light:focus-visible, .m-btn-outline-light:focus-visible { outline-color: #fff; }
+
+.m-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--m-fs-btn);
+  font-weight: 600;
+  color: var(--m-green);
+  text-decoration: underline;
+  text-decoration-color: rgba(47, 107, 47, 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--m-ease), color 160ms var(--m-ease);
+}
+.m-link:hover { color: var(--m-green-dark); text-decoration-color: currentColor; }
+.m-link:focus-visible { outline: 2px solid var(--m-ink); outline-offset: 3px; }
+
+/* Apparition légère à l'arrivée (jamais de contenu masqué en attente) */
+@keyframes mRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.m-rise { animation: mRise 520ms var(--m-ease) both; }
+.m-rise-2 { animation: mRise 520ms var(--m-ease) 80ms both; }
+.m-rise-3 { animation: mRise 520ms var(--m-ease) 160ms both; }
+
+@media (max-width: 599px) { .m-btn { width: 100%; } .m-btn-auto { width: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .m-rise, .m-rise-2, .m-rise-3 { animation: none; }
+  .m-btn, .m-link { transition: none; }
+}
+
+/* ============================================
+   MASSASSI-AGRO — tokens v2 (accueil + en-tête)
+   Blanc dominant, un seul accent vert, échelle 4 px.
+   ============================================ */
+:root {
+  --hm-ink: #18201b;
+  --hm-ink-2: #464f49;
+  --hm-muted: #5c655f;
+  --hm-line: #e3e7e2;
+  --hm-line-strong: #c9d0c8;
+  --hm-surface: #f6f7f5;
+  --hm-photo: #f8f8f8;
+  --hm-accent: #2f6b2f;
+  --hm-accent-hover: #245524;
+  --hm-accent-soft: #edf4e9;
+  --hm-danger: #b42318;
+  --hm-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.hm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 40px; padding: 0 16px; border: 1px solid transparent; border-radius: 8px;
+  font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  transition: background-color 150ms var(--hm-ease), border-color 150ms var(--hm-ease), color 150ms var(--hm-ease), transform 100ms var(--hm-ease);
+}
+.hm-btn:active:not([disabled]) { transform: scale(0.98); }
+.hm-btn:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
+.hm-btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+.hm-btn-primary { background: var(--hm-accent); color: #fff; }
+.hm-btn-primary:hover:not([disabled]) { background: var(--hm-accent-hover); }
+.hm-btn-ghost { background: #fff; border-color: var(--hm-line-strong); color: var(--hm-ink); }
+.hm-btn-ghost:hover:not([disabled]) { border-color: var(--hm-ink); }
+.hm-link {
+  font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--hm-accent);
+  text-decoration: underline; text-decoration-color: rgba(47, 107, 47, 0.35); text-underline-offset: 4px;
+  transition: text-decoration-color 150ms var(--hm-ease), color 150ms var(--hm-ease);
+}
+.hm-link:hover { color: var(--hm-accent-hover); text-decoration-color: currentColor; }
+.hm-link:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 3px; border-radius: 2px; }
+.hm-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (max-width: 639px) { .hm-btn { height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .hm-btn, .hm-link { transition: none; } }
+/* Pas de barre de navigation mobile du thème sur les pages MASSASSI-AGRO : on libère l'espace réservé. */
+@media (max-width: 749px) { body:not(:has(.mbn-bar)) { padding-bottom: 0; } }

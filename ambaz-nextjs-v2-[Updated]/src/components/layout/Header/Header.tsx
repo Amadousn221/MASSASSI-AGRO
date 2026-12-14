@@ -1,10 +1,8 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { AnnouncementBar } from './AnnouncementBar';
-import { Logo } from './Logo';
 import { DesktopNav } from './DesktopNav';
-import { HeaderActions } from './HeaderActions';
+import { QuoteHeaderLink, Wordmark } from './QuoteHeaderLink';
 import { MobileNav } from './MobileNav';
 import { GroceryHeader } from './GroceryHeader';
 import { PetFoodHeader } from './PetFoodHeader';
@@ -231,8 +229,6 @@ export function Header() {
 
   return (
     <>
-      <AnnouncementBar />
-
       <header
         className="main-header"
         style={{
@@ -240,7 +236,7 @@ export function Header() {
           top: 0,
           zIndex: 200,
           backgroundColor: '#fff',
-          height: '90px',
+          height: '72px',
           overflow: 'visible',
         }}
       >
@@ -255,15 +251,15 @@ export function Header() {
         >
           {/* Column 1: Hamburger (mobile) + Logo (desktop) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', justifySelf: 'start' }}>
-            {/* Mobile hamburger — hidden at desktop, shown at ≤715px */}
+            {/* Mobile hamburger — hidden at desktop, shown at ≤1023px */}
             <button
               onClick={openMobileMenu}
-              aria-label="Open menu"
+              aria-label="Ouvrir le menu"
               style={{
                 display: 'none',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#222',
+                color: 'var(--hm-ink)', width: '44px', height: '44px', marginLeft: '-10px',
                 cursor: 'pointer',
                 background: 'none',
                 border: 'none',
@@ -274,24 +270,24 @@ export function Header() {
               <IconMenu />
             </button>
 
-            {/* Desktop logo — hides at ≤715px */}
+            {/* Desktop logo — hides at ≤1023px */}
             <div className="fashion-logo-desktop">
-              <Logo />
+              <Wordmark />
             </div>
           </div>
 
-          {/* Column 2: Desktop Navigation — hides at ≤715px, freeing column 2 for mobile logo */}
+          {/* Column 2: Desktop Navigation — hides at ≤1023px, freeing column 2 for mobile logo */}
           <div className="desktop-nav-wrapper">
             <DesktopNav />
           </div>
 
-          {/* Mobile-only centered logo — hidden at desktop, becomes column 2 at ≤715px */}
+          {/* Mobile-only centered logo — hidden at desktop, becomes column 2 at ≤1023px */}
           <div className="fashion-logo-mobile">
-            <Logo />
+            <Wordmark />
           </div>
 
           {/* Column 3: Action Icons */}
-          <HeaderActions />
+          <div style={{ justifySelf: 'end' }}><QuoteHeaderLink /></div>
         </div>
       </header>
 
@@ -301,8 +297,19 @@ export function Header() {
       {/* Responsive + header border animation styles */}
       <style jsx global>{`
         .main-header {
-          border-bottom: 1px solid #e5e5e5;
+          border-bottom: 1px solid var(--hm-line);
         }
+        .mh-wordmark {
+          font-family: var(--font-sans); font-size: 18px; font-weight: 600; letter-spacing: 0.02em;
+          color: var(--hm-ink); text-decoration: none; white-space: nowrap;
+        }
+        .mh-wordmark:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 4px; border-radius: 2px; }
+        .mh-quote { height: 36px; padding: 0 12px; gap: 8px; }
+        .mh-quote-count {
+          min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--hm-accent); color: #fff;
+          font-size: 12px; font-weight: 500; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums;
+        }
+        @media (max-width: 1023px) { .mh-wordmark { font-size: 16px; } .mh-quote { height: 40px; } }
         /* Desktop-only sticky reinforcement. Inline style already sets
            position: sticky; this explicit rule guarantees it beats any
            future cascade (framework resets, feature CSS) and keeps the
@@ -319,7 +326,7 @@ export function Header() {
         .fashion-logo-mobile {
           display: none;
         }
-        @media (max-width: 715px) {
+        @media (max-width: 1023px) {
           .mobile-menu-btn {
             display: flex !important;
           }
