@@ -2,7 +2,6 @@
 
 export const PROFILES = [
   ['grossiste', 'Grossiste ou revendeur'],
-  ['commercant', 'Détaillant ou commerçant'],
   ['restaurant', 'Restaurant'],
   ['hotel', 'Hôtel'],
   ['autre', 'Autre activité'],

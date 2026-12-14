@@ -7,7 +7,7 @@ import { Plus } from 'lucide-react';
 const faqs = [
   {
     q: 'Qui peut acheter chez MASSASSI-AGRO ?',
-    a: 'Les professionnels uniquement : grossistes, revendeurs, détaillants, commerçants, restaurants et hôtels.',
+    a: 'Les professionnels uniquement : grossistes, revendeurs, restaurants et hôtels. Nous ne vendons ni aux particuliers ni au détail.',
   },
   {
     q: 'Les prix affichés sont-ils définitifs ?',

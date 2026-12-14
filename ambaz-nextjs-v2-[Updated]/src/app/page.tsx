@@ -8,7 +8,6 @@ import { FeaturedCollection } from '@/features/home/components/FeaturedCollectio
 import { AudienceSection } from '@/features/home/components/AudienceSection';
 import { OrderSteps } from '@/features/home/components/OrderSteps';
 import { FaqSection } from '@/features/home/components/FaqSection';
-import { QuoteForm } from '@/features/home/massassi/QuoteForm';
 
 export const metadata: Metadata = {
   title: { absolute: 'MASSASSI-AGRO | Fruits et légumes en gros au Sénégal, prix au sac et au carton' },
@@ -30,14 +29,10 @@ export default function HomePage() {
       <AudienceSection />
       <OrderSteps />
       <FaqSection />
-      <div className="hm hm-quote-wrap">
-        <QuoteForm />
-      </div>
       <style>{`
         .home-sections { padding-bottom: 0; }
         .home-sections > .tb-section { margin-top: 0; }
         .home-sections > * + * { margin-top: 80px; }
-        .home-sections > .hm-quote-wrap { margin-top: 0; }
       `}</style>
     </div>
   );

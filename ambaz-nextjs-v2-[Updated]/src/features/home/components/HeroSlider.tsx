@@ -37,7 +37,7 @@ export function HeroSlider() {
         .massassi-hero {
           position: relative;
           width: 100%;
-          min-height: 480px;
+          min-height: 482px;
           display: flex;
           align-items: center;
           overflow: hidden;
@@ -71,7 +71,7 @@ export function HeroSlider() {
         .massassi-hero-note { margin: 0; font-size: var(--m-fs-small); color: rgba(255,255,255,0.85); }
 
         @media (max-width: 900px) {
-          .massassi-hero { min-height: 440px; }
+          .massassi-hero { min-height: 442px; }
           .massassi-hero-bg { object-position: 75% center; }
           .massassi-hero-overlay { background: rgba(14,52,22,0.8); }
           .massassi-hero-inner { padding-block: 40px; }

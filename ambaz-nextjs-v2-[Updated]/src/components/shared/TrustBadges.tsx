@@ -1,12 +1,12 @@
-import { Sprout, Package, ClipboardCheck, Store } from 'lucide-react';
+import { Package, MousePointerClick, ClipboardCheck, MapPin } from 'lucide-react';
 
 /* Réassurance : bandeau compact en 4 colonnes, un seul jeu d'icônes (Lucide, 24 px, trait 1,5, couleur du texte secondaire).
    Les props sont acceptées pour compatibilité mais non utilisées. */
 const badges = [
-  { Icon: Sprout, title: 'Qualité des produits', description: 'Choisie avec nos fournisseurs selon votre demande' },
-  { Icon: Package, title: 'Vente en gros', description: 'Par volume, au sac, au carton ou à la caisse' },
-  { Icon: ClipboardCheck, title: 'Disponibilité vérifiée', description: 'Auprès de nos fournisseurs avant chaque confirmation' },
-  { Icon: Store, title: 'Exclusivement B2B', description: 'Grossistes, détaillants, restaurants, hôtels' },
+  { Icon: Package, title: 'Vente en gros', description: 'Par volume, avec un minimum de commande par produit' },
+  { Icon: MousePointerClick, title: 'Commande en ligne', description: 'Produits, conditionnements et quantités choisis sur le site' },
+  { Icon: ClipboardCheck, title: 'Disponibilité vérifiée', description: 'Auprès de nos fournisseurs pour chaque commande' },
+  { Icon: MapPin, title: 'Enlèvement par l’acheteur', description: 'Transport organisé et payé par vous, lieu indiqué à la confirmation' },
 ];
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

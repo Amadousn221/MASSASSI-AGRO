@@ -10,7 +10,7 @@ const EMPTY: QuoteFields = { name: '', company: '', phone: '', email: '', profil
 const ORDER: (keyof FieldErrors)[] = ['name', 'company', 'phone', 'email', 'profile', 'need', 'other', 'message'];
 
 /* Profil choisi dans la section « Pour qui » → valeur du champ Activité */
-const FROM_OFFER: Record<string, string> = { grossiste: 'grossiste', commercant: 'commercant', restauration: 'restaurant' };
+const FROM_OFFER: Record<string, string> = { grossiste: 'grossiste', restaurant: 'restaurant', hotel: 'hotel' };
 
 type Status =
   | { kind: 'idle' }
