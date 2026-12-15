@@ -4,5 +4,6 @@
   { "id": "nav-products", "label": "Nos produits", "href": "/shop", "type": "link" },
   { "id": "nav-solutions", "label": "Nos services", "href": "/solutions", "type": "link" },
   { "id": "nav-news", "label": "Actualités", "href": "/blog", "type": "link" },
+  { "id": "nav-careers", "label": "Carrières", "href": "/pages/careers", "type": "link" },
   { "id": "nav-contact", "label": "Contact", "href": "/pages/contact", "type": "link" }
 ]

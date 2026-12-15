@@ -2,7 +2,8 @@
 
 import { usePathname } from 'next/navigation';
 import { DesktopNav } from './DesktopNav';
-import { QuoteHeaderLink, Wordmark } from './QuoteHeaderLink';
+import { Wordmark } from './QuoteHeaderLink';
+import { TopBar } from './TopBar';
 import { MobileNav } from './MobileNav';
 import { GroceryHeader } from './GroceryHeader';
 import { PetFoodHeader } from './PetFoodHeader';
@@ -229,6 +230,7 @@ export function Header() {
 
   return (
     <>
+      <TopBar />
       <header
         className="main-header"
         style={{
@@ -287,7 +289,7 @@ export function Header() {
           </div>
 
           {/* Column 3: Action Icons */}
-          <div style={{ justifySelf: 'end' }}><QuoteHeaderLink /></div>
+          <div style={{ justifySelf: 'end' }} />
         </div>
       </header>
 

@@ -31,13 +31,29 @@ const faqs = [
   },
 ];
 
-export function FaqSection() {
+type FaqProps = {
+  items?: { q: string; a: string }[];
+  eyebrow?: string;
+  title?: string;
+  desc?: string;
+  contactText?: string;
+  white?: boolean;
+};
+
+export function FaqSection({
+  items = faqs,
+  eyebrow = 'Questions fréquentes',
+  title = 'Prix, minimum, paiement, enlèvement',
+  desc = 'Les réponses aux questions que posent les acheteurs avant leur première commande.',
+  contactText = 'Écrivez-la dans le champ « Message » du formulaire de commande, ou passez par la page Contact.',
+  white = false,
+}: FaqProps) {
   /* Un seul élément ouvert ; flèches haut/bas, Début et Fin pour passer d'une question à l'autre */
   const [open, setOpen] = useState<number | null>(0);
   const toggle = (i: number) => setOpen((o) => (o === i ? null : i));
   const btns = useRef<(HTMLButtonElement | null)[]>([]);
   const onKey = (e: React.KeyboardEvent, i: number) => {
-    const last = faqs.length - 1;
+    const last = items.length - 1;
     const to = e.key === 'ArrowDown' ? (i === last ? 0 : i + 1)
       : e.key === 'ArrowUp' ? (i === 0 ? last : i - 1)
       : e.key === 'Home' ? 0
@@ -49,16 +65,16 @@ export function FaqSection() {
   };
 
   return (
-    <section className="faq m-section m-soft" aria-labelledby="faq-title">
+    <section className={`faq m-section ${white ? "m-white" : "m-soft"}`} aria-labelledby="faq-title">
       <div className="container-main faq-grid">
         <div className="faq-head">
-          <p className="m-eyebrow">Questions fréquentes</p>
-          <h2 id="faq-title" className="m-h2 faq-title">Prix, minimum, paiement, enlèvement</h2>
-          <p className="m-lead faq-desc">Les réponses aux questions que posent les acheteurs avant leur première commande.</p>
+          <p className="m-eyebrow">{eyebrow}</p>
+          <h2 id="faq-title" className="m-h2 faq-title">{title}</h2>
+          <p className="m-lead faq-desc">{desc}</p>
         </div>
 
         <div className="faq-list">
-          {faqs.map(({ q, a }, i) => {
+          {items.map(({ q, a }, i) => {
             const isOpen = open === i;
             return (
               <div key={q} className={`faq-item${isOpen ? ' is-open' : ''}`}>
@@ -89,7 +105,7 @@ export function FaqSection() {
         <div className="faq-contact">
           <p className="faq-contact-title">Une autre question ?</p>
           <p className="faq-contact-text">
-            Écrivez-la dans le champ « Message » du formulaire de commande, ou passez par la page Contact.
+            {contactText}
           </p>
           <Link href="/pages/contact" className="faq-contact-link">
             Page Contact
