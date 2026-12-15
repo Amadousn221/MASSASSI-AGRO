@@ -33,5 +33,5 @@ const items: Record<string, string> = {
 };
 
 export const agroDescriptions: Record<string, { short: string; long: string }> = Object.fromEntries(
-  Object.entries(items).map(([slug, text]) => [slug, { short: text, long: `${text} ${QUALITY}` }]),
+  Object.entries(items).map(([slug, text]) => [slug, { short: text, long: QUALITY }]),
 );

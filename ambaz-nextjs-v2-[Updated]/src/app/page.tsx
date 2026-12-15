@@ -3,7 +3,6 @@ import '@/features/home/massassi/home.css';
 import { getAgroCatalog } from '@/lib/massassi/catalog';
 import { HeroSlider } from '@/features/home/components/HeroSlider';
 import { TrustBadges } from '@/components/shared/TrustBadges';
-import { DistributionChain } from '@/features/home/components/DistributionChain';
 import { FeaturedCollection } from '@/features/home/components/FeaturedCollection';
 import { AudienceSection } from '@/features/home/components/AudienceSection';
 import { OrderSteps } from '@/features/home/components/OrderSteps';
@@ -24,7 +23,6 @@ export default function HomePage() {
     <div className="home-sections">
       <HeroSlider />
       <TrustBadges productCount={products.length} minPrice={Math.min(...prices)} maxPrice={Math.max(...prices)} />
-      <DistributionChain />
       <FeaturedCollection products={products} />
       <AudienceSection />
       <OrderSteps />

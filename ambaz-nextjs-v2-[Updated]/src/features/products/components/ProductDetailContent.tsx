@@ -662,7 +662,7 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
         <style>{`.agro-bul li::marker { color: #2f6b2f; }`}</style>
         <ProductInfoAccordion items={[
           {
-            title: 'Description',
+            title: 'Qualité et disponibilité',
             content: (
               <p>{agroDescriptions[product.slug]?.long ?? product.description}</p>
             ),
