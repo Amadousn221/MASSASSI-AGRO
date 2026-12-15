@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef, createContext, useContext } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useProducts } from '@/features/products/hooks/useProducts';
 import { HomeProductCard } from '@/features/home/components/HomeProductCard';
@@ -11,7 +12,7 @@ import { MobileFilterDrawer, IconFilter } from './MobileFilterDrawer';
 import { PriceRangeSlider } from './PriceRangeSlider';
 import { GroceryFeaturedSlider } from '@/features/grocery-shop/components/GroceryFeaturedSlider';
 import { GroceryShopFAQ } from '@/features/grocery-shop/components/GroceryShopFAQ';
-import { SORT_OPTIONS, PRODUCTS_PER_PAGE } from '@/lib/constants';
+import { SORT_OPTIONS } from '@/lib/constants';
 import type { FiltersData } from '@/types/common';
 import type { Product } from '@/types/product';
 
@@ -173,7 +174,9 @@ function FilterTag({ label, onRemove }: { label: string; onRemove: () => void })
 
 /* ── Filter Sidebar ── */
 
-function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, onPriceChange, onRemoveAll }: {
+function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, onPriceChange, onRemoveAll, sort, onSortChange }: {
+  sort: string;
+  onSortChange: (v: string) => void;
   filters: FiltersData | undefined;
   selectedFilters: Record<string, string>;
   onFilterChange: (key: string, value: string) => void;
@@ -193,19 +196,17 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
 
   const activeFilterTags: { label: string; key: string }[] = [];
   if (priceRange[0] > filters.priceRange.min || priceRange[1] < filters.priceRange.max) {
-    activeFilterTags.push({ label: `$${priceRange[0].toFixed(2)} –$${priceRange[1].toFixed(2)}`, key: 'price' });
+    activeFilterTags.push({ label: `${Math.round(priceRange[0]).toLocaleString('fr-FR')} – ${Math.round(priceRange[1]).toLocaleString('fr-FR')} FCFA`, key: 'price' });
   }
-  if (selectedFilters.availability) activeFilterTags.push({ label: `Availability: ${selectedFilters.availability}`, key: 'availability' });
-  if (selectedFilters.brand) activeFilterTags.push({ label: `More filters: ${selectedFilters.brand}`, key: 'brand' });
-  if (selectedFilters.color) activeFilterTags.push({ label: `Color: ${selectedFilters.color}`, key: 'color' });
-  if (selectedFilters.size) activeFilterTags.push({ label: `Size: ${selectedFilters.size}`, key: 'size' });
-  if (selectedFilters.category) activeFilterTags.push({ label: `Category: ${selectedFilters.category}`, key: 'category' });
+  if (selectedFilters.availability) activeFilterTags.push({ label: `Disponibilité : ${selectedFilters.availability === 'in-stock' ? 'En stock' : 'Rupture de stock'}`, key: 'availability' });
+  if (selectedFilters.size) activeFilterTags.push({ label: `Conditionnement : ${selectedFilters.size}`, key: 'size' });
+  if (selectedFilters.category) activeFilterTags.push({ label: `Catégorie : ${selectedFilters.category}`, key: 'category' });
 
   return (
     <div style={{ backgroundColor: theme.sidebarBg, borderRadius: '8px', padding: '28px', overflow: 'hidden' }}>
       {/* Header with Remove all */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-        <h3 className="filter-group-title" style={{ fontSize: '20px', fontWeight: 700, color: theme.textColor, margin: 0 }}>Filter:</h3>
+        <h3 className="filter-group-title" style={{ fontSize: '20px', fontWeight: 700, color: theme.textColor, margin: 0 }}>Filtrer :</h3>
         {hasActiveFilters && (
           <button className="filter-remove-all" onClick={onRemoveAll} style={{ fontSize: '14px', color: '#F15B41', background: 'none', border: 'none', cursor: 'pointer', fontWeight: 500 }}>
             Remove all
@@ -229,12 +230,12 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
         </div>
       )}
 
-      <FilterGroup title="Availability">
-        <FilterCheckbox label="In stock" count={filters.categories.reduce((s, c) => s + c.count, 0)} checked={selectedFilters.availability === 'in-stock'} onChange={() => onFilterChange('availability', selectedFilters.availability === 'in-stock' ? '' : 'in-stock')} />
-        <FilterCheckbox label="Out of stock" count={0} checked={selectedFilters.availability === 'out-of-stock'} onChange={() => onFilterChange('availability', selectedFilters.availability === 'out-of-stock' ? '' : 'out-of-stock')} />
+      <FilterGroup title="Disponibilité">
+        <FilterCheckbox label="En stock" count={filters.categories.reduce((s, c) => s + c.count, 0)} checked={selectedFilters.availability === 'in-stock'} onChange={() => onFilterChange('availability', selectedFilters.availability === 'in-stock' ? '' : 'in-stock')} />
+        <FilterCheckbox label="Rupture de stock" count={0} checked={selectedFilters.availability === 'out-of-stock'} onChange={() => onFilterChange('availability', selectedFilters.availability === 'out-of-stock' ? '' : 'out-of-stock')} />
       </FilterGroup>
 
-      <FilterGroup title="Price">
+      <FilterGroup title="Prix">
         <PriceRangeSlider
           min={filters.priceRange.min}
           max={filters.priceRange.max}
@@ -246,48 +247,22 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
         />
       </FilterGroup>
 
-      <FilterGroup title="More filters">
-        {(showMoreFilters ? filters.brands : filters.brands.slice(0, 10)).map((b) => (
-          <FilterCheckbox key={`mf-${b.name}`} label={b.name} count={b.count} checked={selectedFilters.brand === b.name} onChange={() => onFilterChange('brand', selectedFilters.brand === b.name ? '' : b.name)} />
+      <FilterGroup title="Catégorie">
+        {filters.categories.map((c) => (
+          <FilterCheckbox key={c.name} label={c.name} count={c.count} checked={selectedFilters.category === c.name} onChange={() => onFilterChange('category', selectedFilters.category === c.name ? '' : c.name)} />
         ))}
-        {filters.brands.length > 10 && (
-          <button onClick={() => setShowMoreFilters(!showMoreFilters)} className="filter-show-more" style={{ fontSize: '14px', color: theme.textColor, background: 'none', border: 'none', cursor: 'pointer', marginTop: '8px', fontWeight: 500 }}>
-            {showMoreFilters ? '- Show less' : '+ Show more'}
-          </button>
-        )}
       </FilterGroup>
 
-      <FilterGroup title="Brand">
-        {(showMoreBrand ? filters.brands : filters.brands.slice(0, 10)).map((b) => (
-          <FilterCheckbox key={`br-${b.name}`} label={b.name} count={b.count} checked={selectedFilters.brand === b.name} onChange={() => onFilterChange('brand', selectedFilters.brand === b.name ? '' : b.name)} />
-        ))}
-        {filters.brands.length > 10 && (
-          <button onClick={() => setShowMoreBrand(!showMoreBrand)} className="filter-show-more" style={{ fontSize: '14px', color: theme.textColor, background: 'none', border: 'none', cursor: 'pointer', marginTop: '8px', fontWeight: 500 }}>
-            {showMoreBrand ? '- Show less' : '+ Show more'}
-          </button>
-        )}
-      </FilterGroup>
-
-      <FilterGroup title="Color">
-        {(showMoreColor ? filters.colors : filters.colors.slice(0, 8)).map((c) => (
-          <FilterCheckbox key={c.name} label={c.name} count={c.count} checked={selectedFilters.color === c.name} onChange={() => onFilterChange('color', selectedFilters.color === c.name ? '' : c.name)} />
-        ))}
-        {filters.colors.length > 8 && (
-          <button onClick={() => setShowMoreColor(!showMoreColor)} className="filter-show-more" style={{ fontSize: '14px', color: theme.textColor, background: 'none', border: 'none', cursor: 'pointer', marginTop: '8px', fontWeight: 500 }}>
-            {showMoreColor ? '- Show less' : '+ Show more'}
-          </button>
-        )}
-      </FilterGroup>
-
-      <FilterGroup title="Size">
-        {(showMoreSize ? filters.sizes : filters.sizes.slice(0, 8)).map((s) => (
+      <FilterGroup title="Conditionnement">
+        {filters.sizes.map((s) => (
           <FilterCheckbox key={s.name} label={s.name} count={s.count} checked={selectedFilters.size === s.name} onChange={() => onFilterChange('size', selectedFilters.size === s.name ? '' : s.name)} />
         ))}
-        {filters.sizes.length > 8 && (
-          <button onClick={() => setShowMoreSize(!showMoreSize)} className="filter-show-more" style={{ fontSize: '14px', color: theme.textColor, background: 'none', border: 'none', cursor: 'pointer', marginTop: '8px', fontWeight: 500 }}>
-            {showMoreSize ? '- Show less' : '+ Show more'}
-          </button>
-        )}
+      </FilterGroup>
+
+      <FilterGroup title="Trier par">
+        {SORT_OPTIONS.map((o) => (
+          <FilterCheckbox key={o.value} label={o.label} checked={sort === o.value} onChange={() => onSortChange(o.value)} />
+        ))}
       </FilterGroup>
     </div>
   );
@@ -350,7 +325,7 @@ function ShopPagination({ currentPage, totalPages, onPageChange }: { currentPage
         <button
           onClick={() => onPageChange(currentPage + 1)}
           style={{ width: '44px', height: '44px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', border: 'none', background: 'none', cursor: 'pointer', fontSize: '18px', color: theme.textColor }}
-          aria-label="Next page"
+          aria-label="Page suivante"
         >
           ›
         </button>
@@ -403,6 +378,9 @@ interface ShopPageContentProps {
   shopTheme?: Partial<ShopPageTheme>;
   /** Custom card renderer — when provided, replaces the built-in HomeProductCard / GroceryProductCard. */
   renderCard?: (product: Product, index: number) => React.ReactNode;
+  /** Bandeau vert façon page À propos (titre = title, texte = heroText, photo = heroImage). */
+  heroText?: string;
+  heroImage?: string;
 }
 
 export function ShopPageContent({
@@ -417,6 +395,8 @@ export function ShopPageContent({
   cardTheme,
   shopTheme,
   renderCard,
+  heroText,
+  heroImage,
 }: ShopPageContentProps = {}) {
   const theme: ShopPageTheme = { ...DEFAULT_THEME, ...shopTheme };
   const router = useRouter();
@@ -427,8 +407,7 @@ export function ShopPageContent({
     const stored = localStorage.getItem('shop-view-cols');
     if (stored === '2' || stored === '3' || stored === '4') setSavedView(Number(stored) as 2 | 3 | 4);
   }, []);
-  const viewCols: 2 | 3 | 4 = viewParam === '2' ? 2 : viewParam === '3' ? 3 : viewParam === '4' ? 4 : savedView;
-  const [sortOpen, setSortOpen] = useState(false);
+  const viewCols: 2 | 3 | 4 = heroText ? 4 : viewParam === '2' ? 2 : viewParam === '3' ? 3 : viewParam === '4' ? 4 : savedView;
   const [filterLoading, setFilterLoading] = useState(false);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const filterTimerRef = useRef<ReturnType<typeof setTimeout>>(null);
@@ -476,7 +455,7 @@ export function ShopPageContent({
 
   const { data, isLoading } = useProducts({
     page: currentPage,
-    limit: PRODUCTS_PER_PAGE,
+    limit: 100, // tout le catalogue sur une seule page, sans pagination
     sort,
     category: category || undefined,
     collection: collection || undefined,
@@ -515,6 +494,38 @@ export function ShopPageContent({
   return (
     <ShopThemeCtx.Provider value={theme}>
       {/* Page Header */}
+      {heroText ? (
+        <section className="shp-hero" aria-labelledby="shp-h1">
+          <div className="shp-hero-text container-main">
+            <div className="shp-hero-copy">
+              <h1 id="shp-h1" className="shp-h1">{title}</h1>
+              <p>{heroText}</p>
+            </div>
+          </div>
+          {heroImage && (
+            <div className="shp-hero-photo">
+              <Image src={heroImage} alt="" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: 'cover', objectPosition: '70% 50%' }} />
+            </div>
+          )}
+          <style>{`
+            .shp-hero { position: relative; display: grid; min-height: 380px; overflow: hidden; background: #1b4d28; }
+            .shp-hero-text { position: relative; z-index: 2; display: flex; align-items: center; padding-block: 48px; margin-inline: 0; max-width: none; width: 100%; }
+            .shp-hero-copy { width: 50%; padding-right: 40px; padding-left: max(20px, calc((100vw - 1320px) / 2)); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+            .shp-h1 { margin: 0; font-size: var(--m-fs-h1); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; color: #fff; max-width: 20ch; }
+            .shp-h1::after { content: ''; display: block; width: 160px; height: 2px; margin-top: 20px; background: #fff; }
+            .shp-hero-copy p { margin: 0; font-size: 18px; line-height: 1.65; max-width: 52ch; color: rgba(255,255,255,0.92); }
+            .shp-hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; z-index: 0; }
+            .shp-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #1b4d28 0%, rgba(27,77,40,0.6) 18%, rgba(27,77,40,0) 55%), rgba(22, 78, 34, 0.25); }
+            @media (max-width: 900px) {
+              .shp-hero { min-height: 0; }
+              .shp-hero-text { padding-block: 32px; }
+              .shp-hero-copy { padding: 0 20px; width: 100%; }
+              .shp-hero-photo { width: 100%; }
+              .shp-hero-photo::before { background: rgba(22, 78, 34, 0.78); }
+            }
+          `}</style>
+        </section>
+      ) : (
       <div className="container-main" style={{ paddingTop: '30px' }}>
         <div style={{ backgroundColor: theme.headerBg, borderRadius: '10px', height: '120px', display: 'flex', alignItems: 'center', padding: '0 40px' }}>
           <div>
@@ -527,10 +538,11 @@ export function ShopPageContent({
           </div>
         </div>
       </div>
+      )}
 
       <div className="container-main">
         {/* Toolbar */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '70px', backgroundColor: theme.toolbarBg, borderRadius: '0', padding: '0 20px', marginBottom: '30px', marginTop: '20px' }}>
+        <div className={heroText ? 'shop-toolbar-mobile-only' : undefined} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '70px', backgroundColor: theme.toolbarBg, borderRadius: '0', padding: '0 20px', marginBottom: '30px', marginTop: '20px' }}>
           {/* Left: Desktop view toggles — hidden at <=749px */}
           <div className="shop-view-toggles" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             {([
@@ -559,72 +571,11 @@ export function ShopPageContent({
             type="button"
             onClick={() => setMobileFilterOpen(true)}
             className="shop-mobile-filter-btn"
-            aria-label="Open filter and sort"
+            aria-label="Filtrer et trier"
           >
             <IconFilter size={18} />
-            <span>Filter and sort</span>
+            <span>Filtrer et trier</span>
           </button>
-
-          {/* Right: Sort + count (desktop).
-              On mobile the Sort dropdown is hidden and only the count remains. */}
-          <div className="shop-sort-group" style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-            {/* Sort By dropdown — hidden at <=749px via .shop-sort-dropdown */}
-            <div className="shop-sort-dropdown" style={{ position: 'relative' }}>
-              <button
-                onClick={() => setSortOpen(!sortOpen)}
-                style={{
-                  display: 'flex', alignItems: 'center', gap: '10px',
-                  background: 'none', border: 'none', cursor: 'pointer',
-                  fontSize: '15px', fontWeight: 600, color: theme.textColor, letterSpacing: '0.5px',
-                }}
-              >
-                <IconSort />
-                SORT BY
-              </button>
-
-              {sortOpen && (
-                <div
-                  style={{
-                    position: 'absolute', top: 'calc(100% + 28px)', right: 0,
-                    minWidth: '260px', backgroundColor: theme.inputBg, border: `1px solid ${theme.borderColor}`,
-                    borderRadius: '8px',
-                    boxShadow: '0 8px 30px rgba(0,0,0,0.12)', padding: '10px 0', zIndex: 50,
-                    animation: 'slideUp 200ms ease-out',
-                  }}
-                >
-                  {SORT_OPTIONS.map((o) => (
-                    <label
-                      key={o.value}
-                      className="sort-dropdown-item"
-                      style={{
-                        display: 'flex', alignItems: 'center', gap: '12px', padding: '8px 20px',
-                        fontSize: '15px', color: theme.textColor, cursor: 'pointer',
-                      }}
-                      onClick={() => { updateParams({ sort: o.value }); setSortOpen(false); }}
-                    >
-                      <span style={{
-                        width: '18px', height: '18px', borderRadius: '50%',
-                        border: sort === o.value ? `5px solid ${theme.accentColor}` : `2px solid ${theme.borderColor}`,
-                        display: 'inline-block', transition: 'all 200ms ease',
-                      }} />
-                      {o.label}
-                    </label>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Product count — hidden during loading, spinner shown instead */}
-            <span style={{ fontSize: '15px', fontWeight: 500, color: theme.textColor, minWidth: '90px', textAlign: 'right', display: 'inline-flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-              {filterLoading ? (
-                <span className="filter-spinner" style={{ width: '18px', height: '18px', borderWidth: '2px' }} />
-              ) : (
-                <span style={{ animation: 'filterFadeIn 400ms ease' }}>
-                  {data?.pagination ? `${data.pagination.totalProducts} products` : ''}
-                </span>
-              )}
-            </span>
-          </div>
         </div>
 
         {/* Main content: Filter + Products */}
@@ -635,6 +586,8 @@ export function ShopPageContent({
               filters={data?.filters}
               selectedFilters={{ category, brand, color, size, availability }}
               onFilterChange={handleFilterChange}
+              sort={sort}
+              onSortChange={(v) => updateParams({ sort: v })}
               priceRange={[minPrice, displayMaxPrice]}
               onPriceChange={handlePriceChange}
               onRemoveAll={() => {
@@ -661,7 +614,7 @@ export function ShopPageContent({
 
             <div className="shop-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${viewCols}, 1fr)`, gap: '24px', opacity: filterLoading ? 0.15 : 1, transition: 'opacity 400ms ease', minHeight: filterLoading ? '400px' : 'auto' }}>
               {isLoading
-                ? Array.from({ length: PRODUCTS_PER_PAGE }).map((_, i) => <ProductSkeleton key={i} cardVariant={cardVariant} />)
+                ? Array.from({ length: 8 }).map((_, i) => <ProductSkeleton key={i} cardVariant={cardVariant} />)
                 : data?.products.map((product, i) => (
                     renderCard ? (
                       <div key={product.id} style={{ minWidth: 0 }}>{renderCard(product, i)}</div>
@@ -740,6 +693,8 @@ export function ShopPageContent({
       />
 
       <style>{`
+        .shop-toolbar-mobile-only { display: none !important; }
+        @media (max-width: 749px) { .shop-toolbar-mobile-only { display: flex !important; } }
         /* ── Mobile filter toolbar ──
            The desktop toolbar has a 3-button view toggle on the left and a
            SORT BY dropdown on the right. At <=749px they are replaced with a

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { DesktopNav } from './DesktopNav';
 import { Wordmark } from './QuoteHeaderLink';
@@ -289,7 +290,9 @@ export function Header() {
           </div>
 
           {/* Column 3: Action Icons */}
-          <div style={{ justifySelf: 'end' }} />
+          <div style={{ justifySelf: 'end' }} className="hdr-cta-wrap">
+            <Link href="/pages/contact" className="m-btn m-btn-auto hdr-cta">Demander un devis</Link>
+          </div>
         </div>
       </header>
 
@@ -298,6 +301,8 @@ export function Header() {
 
       {/* Responsive + header border animation styles */}
       <style jsx global>{`
+        @media (max-width: 1023px) { .hdr-cta-wrap { display: none; } }
+        .hdr-cta { min-height: 44px; padding-inline: 22px; white-space: nowrap; }
         .main-header {
           border-bottom: 1px solid var(--hm-line);
         }

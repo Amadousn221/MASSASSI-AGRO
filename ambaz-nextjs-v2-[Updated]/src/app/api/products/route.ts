@@ -2,7 +2,11 @@ import { NextRequest, NextResponse } from 'next/server';
 import productsData from '@/data/products.json';
 import type { Product } from '@/types/product';
 
-const allProducts: Product[] = productsData as Product[];
+/* La boutique ne propose que les produits MASSASSI-AGRO (les autres entrées du modèle sont ignorées) */
+const allProducts: Product[] = (productsData as Product[]).filter((p) => p.id.startsWith('agro-'));
+
+/* Conditionnement = premier mot de la variante : Sac, Carton, Caisse, Bouteille */
+const packType = (s: string) => s.trim().split(/\s+/)[0];
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
@@ -59,7 +63,7 @@ export async function GET(request: NextRequest) {
   // Filter by size
   if (size) {
     filtered = filtered.filter((p) =>
-      p.sizes.some((s) => s.toLowerCase() === size.toLowerCase())
+      p.sizes.some((s) => packType(s).toLowerCase() === size.toLowerCase())
     );
   }
 
@@ -156,7 +160,7 @@ function buildColorCounts(products: Product[]) {
 function buildSizeCounts(products: Product[]) {
   const counts: Record<string, number> = {};
   products.forEach((p) => {
-    p.sizes.forEach((s) => {
+    new Set(p.sizes.map(packType)).forEach((s) => {
       counts[s] = (counts[s] || 0) + 1;
     });
   });

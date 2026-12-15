@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useUIStore } from '@/store/uiStore';
-import { useCartStore } from '@/store/cartStore';
+import { useQuoteStore } from '@/store/quoteStore';
 import { formatPrice } from '@/utils/formatPrice';
 import { getStorefrontOfSlug, productHrefBaseFor } from '@/utils/storefront';
 
@@ -38,7 +38,7 @@ function IconArrowRight({ size = 14 }: { size?: number }) {
 
 export function QuickViewModal() {
   const { quickViewProduct, closeQuickView } = useUIStore();
-  const { addItem } = useCartStore();
+  const { setLine } = useQuoteStore();
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
   const [quantity, setQuantity] = useState(1);
@@ -79,12 +79,13 @@ export function QuickViewModal() {
       (v) => v.color === activeColor && v.size === activeSize
     ) || product.variants[0];
     if (!variant) return;
-    addItem({
-      productId: product.id, variantId: variant.id,
-      name: product.name, slug: product.slug, image: variant.image,
-      color: activeColor, size: activeSize,
-      price: product.price, compareAtPrice: product.compareAtPrice,
-      quantity, vendor: product.vendor,
+    setLine({
+      variantId: variant.id,
+      productId: product.id,
+      name: product.name,
+      pack: variant.size || activeSize,
+      price: variant.price ?? product.price,
+      qty: quantity,
     });
     closeQuickView();
   };
@@ -118,7 +119,7 @@ export function QuickViewModal() {
           }}
           onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#222'; e.currentTarget.style.color = '#222'; }}
           onMouseLeave={(e) => { e.currentTarget.style.borderColor = '#e0e0e0'; e.currentTarget.style.color = '#666'; }}
-          aria-label="Close"
+          aria-label="Fermer"
         >
           <IconClose size={14} />
         </button>
@@ -158,7 +159,7 @@ export function QuickViewModal() {
           {product.colors.length > 0 && (
             <div style={{ marginBottom: '20px' }}>
               <p className="qv-selector-label" style={{ fontSize: '15px', color: '#222', marginBottom: '10px' }}>
-                <span style={{ fontWeight: 600 }}>Color:</span> {activeColor}
+                <span style={{ fontWeight: 600 }}>Couleur :</span> {activeColor}
               </p>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {product.colors.map((c) => (
@@ -183,7 +184,7 @@ export function QuickViewModal() {
           {product.sizes.length > 0 && (
             <div style={{ marginBottom: '20px' }}>
               <p className="qv-selector-label" style={{ fontSize: '15px', color: '#222', marginBottom: '10px' }}>
-                <span style={{ fontWeight: 600 }}>Size:</span> {activeSize}
+                <span style={{ fontWeight: 600 }}>Conditionnement :</span> {activeSize}
               </p>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 {product.sizes.map((s) => (
@@ -209,7 +210,7 @@ export function QuickViewModal() {
 
           {/* Quantity */}
           <div style={{ marginBottom: '20px' }}>
-            <p className="qv-selector-label" style={{ fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' }}>Quantity</p>
+            <p className="qv-selector-label" style={{ fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' }}>Quantité</p>
             <div style={{ display: 'inline-flex', alignItems: 'center', border: '1px solid #e5e5e5', borderRadius: '4px' }}>
               <button
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -244,21 +245,7 @@ export function QuickViewModal() {
             onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#222'; }}
           >
             <IconBag size={18} />
-            Add to cart
-          </button>
-
-          {/* Buy it now */}
-          <button
-            className="qv-buy-now"
-            style={{
-              width: '100%', padding: '16px 0', backgroundColor: '#fff', color: '#222',
-              fontSize: '16px', fontWeight: 600, border: '1.5px solid #222', borderRadius: '40px',
-              cursor: 'pointer', marginBottom: '20px', transition: 'all 250ms ease',
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#222'; e.currentTarget.style.color = '#fff'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#fff'; e.currentTarget.style.color = '#222'; }}
-          >
-            Buy it now
+            Ajouter à ma commande
           </button>
 
           {/* View full details */}
@@ -275,7 +262,7 @@ export function QuickViewModal() {
             onMouseEnter={(e) => { e.currentTarget.style.color = '#F15B41'; }}
             onMouseLeave={(e) => { e.currentTarget.style.color = '#222'; }}
           >
-            View full details
+            Voir la fiche produit
             <IconArrowRight size={14} />
           </Link>
         </div>

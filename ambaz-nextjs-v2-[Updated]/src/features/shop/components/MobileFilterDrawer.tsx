@@ -237,15 +237,13 @@ export function MobileFilterDrawer({
   };
 
   const rows: { key: SubKey; label: string }[] = [
-    { key: 'availability', label: 'Availability' },
-    { key: 'price', label: 'Price' },
-    { key: 'size', label: 'Size' },
-    { key: 'brand', label: 'Brand' },
-    { key: 'category', label: 'Category' },
-    { key: 'color', label: 'Color' },
+    { key: 'availability', label: 'Disponibilité' },
+    { key: 'price', label: 'Prix' },
+    { key: 'category', label: 'Catégorie' },
+    { key: 'size', label: 'Conditionnement' },
   ];
 
-  const activeSortLabel = SORT_OPTIONS.find((o) => o.value === pending.sort)?.label ?? 'Featured';
+  const activeSortLabel = SORT_OPTIONS.find((o) => o.value === pending.sort)?.label ?? 'Par défaut';
 
   return (
     <>
@@ -270,7 +268,7 @@ export function MobileFilterDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Filter and sort"
+        aria-label="Filtrer et trier"
         className="mfd-drawer"
         style={{
           position: 'fixed', top: 0, right: 0, bottom: 0,
@@ -287,8 +285,7 @@ export function MobileFilterDrawer({
       >
         {/* Header */}
         <div style={{ position: 'relative', padding: '14px 20px 12px', borderBottom: '1px solid #eee', textAlign: 'center', flex: '0 0 auto' }}>
-          <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#222' }}>Filter and sort</h2>
-          <p style={{ fontSize: '13px', color: '#666', marginTop: '2px' }}>{productCount} products</p>
+          <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#222' }}>Filtrer et trier</h2>
           <button
             type="button"
             onClick={onClose}
@@ -410,10 +407,10 @@ export function MobileFilterDrawer({
               {/* Footer (main) */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '12px 20px', borderTop: '1px solid #eee', backgroundColor: '#fff', flex: '0 0 auto' }}>
                 <button type="button" onClick={handleRemoveAll} style={{ fontSize: '14px', color: '#222', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 500 }}>
-                  Remove all
+                  Tout effacer
                 </button>
                 <button type="button" onClick={handleApply} className="mfd-apply-btn">
-                  Apply
+                  Appliquer
                 </button>
               </div>
             </div>
@@ -424,19 +421,19 @@ export function MobileFilterDrawer({
                 <button
                   type="button"
                   onClick={() => setView('main')}
-                  aria-label="Back to filters"
+                  aria-label="Retour aux filtres"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '16px', color: '#222', fontWeight: 500, marginBottom: '20px', padding: 0 }}
                 >
                   <IconArrow size={14} flip />
-                  {view !== 'main' && view.charAt(0).toUpperCase() + view.slice(1)}
+                  {view !== 'main' && (rows.find((r) => r.key === view)?.label ?? '')}
                 </button>
 
                 {/* Content per sub-view. Render all, hide inactive. */}
                 {filters && view === 'availability' && (
                   <div>
                     {([
-                      { label: 'In stock', value: 'in-stock', count: filters.categories.reduce((s, c) => s + c.count, 0) },
-                      { label: 'Out of stock', value: 'out-of-stock', count: 1 },
+                      { label: 'En stock', value: 'in-stock', count: filters.categories.reduce((s, c) => s + c.count, 0) },
+                      { label: 'Rupture de stock', value: 'out-of-stock', count: 0 },
                     ]).map((o) => (
                       <FilterCheckbox
                         key={o.value}
@@ -506,7 +503,7 @@ export function MobileFilterDrawer({
                 {filters && view === 'size' && (
                   <div>
                     {filters.sizes.length === 0 ? (
-                      <p style={{ fontSize: '14px', color: '#888' }}>No sizes available for this collection.</p>
+                      <p style={{ fontSize: '14px', color: '#888' }}>Aucun conditionnement disponible.</p>
                     ) : filters.sizes.map((s) => (
                       <FilterCheckbox
                         key={s.name}
@@ -523,10 +520,10 @@ export function MobileFilterDrawer({
               {/* Footer (sub) */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', padding: '12px 20px', borderTop: '1px solid #eee', backgroundColor: '#fff', flex: '0 0 auto' }}>
                 <button type="button" onClick={() => view !== 'main' && handleClearSub(view)} style={{ fontSize: '14px', color: '#222', background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '3px', fontWeight: 500 }}>
-                  Clear
+                  Effacer
                 </button>
                 <button type="button" onClick={() => setView('main')} className="mfd-apply-btn">
-                  Apply
+                  Appliquer
                 </button>
               </div>
             </div>

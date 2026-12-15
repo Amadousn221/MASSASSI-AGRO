@@ -9,6 +9,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
    drag behavior. Colors are passed as props rather than read from
    ShopPageContent's ShopThemeCtx so this component has no dependency on
    where it's rendered from. */
+const fmt = (n: number) => Math.round(n).toLocaleString('fr-FR');
+
 export function PriceRangeSlider({
   min, max, value, onChange,
   accentColor = '#222', mutedColor = '#555', textColor = '#222',
@@ -90,7 +92,7 @@ export function PriceRangeSlider({
 
   return (
     <div>
-      <p style={{ fontSize: '14px', color: mutedColor, marginBottom: '18px' }}>The highest price is ${max.toFixed(2)}</p>
+      <p style={{ fontSize: '14px', color: mutedColor, marginBottom: '18px' }}>Prix maximum : {fmt(max)} FCFA</p>
 
       {/* Slider container */}
       <div style={{ position: 'relative', height: '4px', margin: '28px 0 22px' }}>
@@ -140,7 +142,7 @@ export function PriceRangeSlider({
       </div>
 
       <p style={{ fontSize: '14px', fontWeight: 600, color: textColor }}>
-        Price: <span style={{ fontWeight: 400, color: mutedColor }}>${local[0]} – ${local[1]}</span>
+        Prix : <span style={{ fontWeight: 400, color: mutedColor }}>{fmt(local[0])} – {fmt(local[1])} FCFA</span>
       </p>
     </div>
   );

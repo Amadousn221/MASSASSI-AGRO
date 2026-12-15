@@ -209,14 +209,14 @@ export function HomeProductCard({
 
         <div className="fc-actions-overlay" style={{ position: 'absolute', top: '12px', right: '12px', display: 'flex', flexDirection: 'column', gap: '8px', zIndex: 3, transition: 'opacity 300ms ease, transform 300ms ease', opacity: hovered ? 1 : 0, transform: hovered ? 'translateX(0)' : 'translateX(10px)' }}>
           <div style={{ position: 'relative' }} className="fc-tooltip-wrap">
-            <button aria-label="Wishlist" className={`fc-action-btn ${inWishlist ? 'fc-action-btn-dark' : 'fc-action-btn-light'}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist({ productId: product.id, name: product.name, price: product.price, compareAtPrice: product.compareAtPrice, image: defaultImg1, image2: defaultImg2, slug: product.slug, badge: product.badge, colors: product.colors.map(c => ({ name: c.name, value: c.value })), vendor: product.vendor }); }}>
+            <button aria-label="Favoris" className={`fc-action-btn ${inWishlist ? 'fc-action-btn-dark' : 'fc-action-btn-light'}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleWishlist({ productId: product.id, name: product.name, price: product.price, compareAtPrice: product.compareAtPrice, image: defaultImg1, image2: defaultImg2, slug: product.slug, badge: product.badge, colors: product.colors.map(c => ({ name: c.name, value: c.value })), vendor: product.vendor }); }}>
               <IconHeart size={18} />
             </button>
-            <span className="fc-tooltip">{inWishlist ? 'Already Wishlisted' : 'Wishlist'}</span>
+            <span className="fc-tooltip">{inWishlist ? 'Déjà en favoris' : 'Favoris'}</span>
           </div>
           <div style={{ position: 'relative' }} className="fc-tooltip-wrap">
             <button
-              aria-label="Compare"
+              aria-label="Comparer"
               className={`fc-action-btn ${inCompare ? 'fc-action-btn-dark' : 'fc-action-btn-light'}`}
               onClick={(e) => {
                 e.preventDefault();
@@ -230,11 +230,11 @@ export function HomeProductCard({
                 <IconCompare size={18} />
               )}
             </button>
-            <span className="fc-tooltip">{inCompare ? 'Added' : 'Compare'}</span>
+            <span className="fc-tooltip">{inCompare ? 'Ajouté' : 'Comparer'}</span>
           </div>
           <div style={{ position: 'relative' }} className="fc-tooltip-wrap fc-quickview-wrap">
-            <button aria-label="Quick view" className="fc-action-btn fc-action-btn-light" onClick={(e) => { e.preventDefault(); e.stopPropagation(); openQuickView(product); }}><IconEye size={18} /></button>
-            <span className="fc-tooltip">Quick view</span>
+            <button aria-label="Aperçu rapide" className="fc-action-btn fc-action-btn-light" onClick={(e) => { e.preventDefault(); e.stopPropagation(); openQuickView(product); }}><IconEye size={18} /></button>
+            <span className="fc-tooltip">Aperçu rapide</span>
           </div>
         </div>
 
@@ -251,7 +251,7 @@ export function HomeProductCard({
         )}
 
         <div className="fc-quick-add-overlay" style={{ position: 'absolute', bottom: '14px', left: '16px', right: '16px', zIndex: 4, transition: 'opacity 300ms ease, transform 300ms ease', opacity: hovered ? 1 : 0, transform: hovered ? 'translateY(0)' : 'translateY(16px)' }}>
-          <button className="fc-quick-add-btn" onClick={(e) => { e.preventDefault(); e.stopPropagation(); openQuickView(product); }}><IconBag size={18} /> Quick Add</button>
+          <button className="fc-quick-add-btn" onClick={(e) => { e.preventDefault(); e.stopPropagation(); openQuickView(product); }}><IconBag size={18} /> Ajout rapide</button>
         </div>
       </Link>
 
@@ -262,7 +262,7 @@ export function HomeProductCard({
         <button
           type="button"
           className="fc-mobile-action-btn"
-          aria-label="Quick add"
+          aria-label="Ajout rapide"
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); openQuickView(product); }}
         >
           <IconBag size={18} />
@@ -270,7 +270,7 @@ export function HomeProductCard({
         <button
           type="button"
           className="fc-mobile-action-btn"
-          aria-label="Quick view"
+          aria-label="Aperçu rapide"
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); openQuickView(product); }}
         >
           <IconEye size={18} />

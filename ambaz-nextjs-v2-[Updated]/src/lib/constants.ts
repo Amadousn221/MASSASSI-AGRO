@@ -8,14 +8,11 @@ export const PRODUCTS_PER_PAGE = 12;
 export const MAX_COMPARE_ITEMS = 4;
 
 export const SORT_OPTIONS = [
-  { label: 'Featured', value: 'featured' },
-  { label: 'Best selling', value: 'best-selling' },
-  { label: 'Alphabetically, A-Z', value: 'name-asc' },
-  { label: 'Alphabetically, Z-A', value: 'name-desc' },
-  { label: 'Price, low to high', value: 'price-asc' },
-  { label: 'Price, high to low', value: 'price-desc' },
-  { label: 'Date, old to new', value: 'date-asc' },
-  { label: 'Date, new to old', value: 'newest' },
+  { label: 'Par défaut', value: 'featured' },
+  { label: 'Alphabétique, A-Z', value: 'name-asc' },
+  { label: 'Alphabétique, Z-A', value: 'name-desc' },
+  { label: 'Prix croissant', value: 'price-asc' },
+  { label: 'Prix décroissant', value: 'price-desc' },
 ] as const;
 
 export const POPULAR_SEARCHES = ['T-Shirt', 'Blue', 'Jacket', 'Dress', 'Shorts'];

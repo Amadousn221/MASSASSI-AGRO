@@ -10,6 +10,7 @@ import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import { useCartStore } from '@/store/cartStore';
+import { useQuoteStore } from '@/store/quoteStore';
 import { useUIStore } from '@/store/uiStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCompareStore } from '@/store/compareStore';
@@ -549,6 +550,113 @@ interface ProductDetailContentProps {
   cardVariant?: 'home' | 'grocery';
 }
 
+
+/* ══════════════════════════════════
+   FICHE PRODUIT MASSASSI-AGRO — conditionnements, quantité, ajout à la commande
+   ══════════════════════════════════ */
+
+const UNIT_PLURAL: Record<string, string> = { sac: 'sacs', carton: 'cartons', caisse: 'caisses', bouteille: 'bouteilles' };
+
+/* « Sac de 25 Kg (1er choix) » -> { unit: 'sac', per: 25, perUnit: 'Kg' } */
+function parsePack(label: string) {
+  const unit = label.trim().split(/\s+/)[0].toLowerCase();
+  const m = label.match(/(\d+(?:[.,]\d+)?)\s*(kg|l)\b/i);
+  return { unit, per: m ? parseFloat(m[1].replace(',', '.')) : null, perUnit: m ? (m[2].toLowerCase() === 'l' ? 'L' : 'Kg') : '' };
+}
+
+function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
+  product: Product; activeSize: string; onSize: (s: string) => void; quantity: number; onQuantity: (n: number) => void;
+}) {
+  const { setLine, lines } = useQuoteStore();
+  const [added, setAdded] = useState(false);
+  const variant = product.variants.find((v) => v.size === activeSize) || product.variants[0];
+  const price = variant?.price ?? product.price;
+  const pack = parsePack(variant?.size || activeSize);
+  const unitWord = quantity > 1 ? (UNIT_PLURAL[pack.unit] ?? pack.unit) : pack.unit;
+  const total = price * quantity;
+  const inList = variant ? lines.some((l) => l.variantId === variant.id) : false;
+
+  const add = () => {
+    if (!variant) return;
+    setLine({ variantId: variant.id, productId: product.id, name: product.name, pack: variant.size || activeSize, price, qty: quantity });
+    setAdded(true);
+    setTimeout(() => setAdded(false), 2200);
+  };
+
+  const label: React.CSSProperties = { fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' };
+  return (
+    <div>
+      <p style={{ fontSize: '13px', color: '#2f6b2f', fontWeight: 600, marginBottom: '6px' }}>{product.category}</p>
+      <h1 className="pdp-info-title" style={{ fontSize: '32px', fontWeight: 600, color: '#222', marginBottom: '12px' }}>{product.name}</h1>
+
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '6px' }}>
+        <span className="pdp-info-price" style={{ fontSize: '26px', fontWeight: 700, color: '#222' }}>{formatPrice(price)}</span>
+        <span style={{ fontSize: '14px', color: '#777' }}>par {pack.unit}{pack.per ? ` de ${pack.per} ${pack.perUnit}` : ''}</span>
+      </div>
+      <p style={{ fontSize: '13px', color: '#777', marginBottom: '22px' }}>Prix de référence, confirmé avec votre commande.</p>
+
+      <p style={{ fontSize: '15px', color: '#555', lineHeight: 1.7, marginBottom: '24px' }}>{product.description}</p>
+
+      {/* Conditionnement */}
+      <div style={{ marginBottom: '22px' }}>
+        <p style={label}>Conditionnement : <span style={{ fontWeight: 400, color: '#555' }}>{activeSize}</span></p>
+        <div role="radiogroup" aria-label="Conditionnement" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          {product.variants.map((v) => {
+            const on = v.size === activeSize;
+            return (
+              <button
+                key={v.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => onSize(v.size)}
+                style={{
+                  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px', textAlign: 'left',
+                  minHeight: '56px', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer',
+                  border: on ? '2px solid #222' : '1px solid #e0e0e0',
+                  backgroundColor: on ? '#222' : '#fff', color: on ? '#fff' : '#222',
+                  transition: 'background-color 200ms ease, border-color 200ms ease, color 200ms ease',
+                }}
+              >
+                <span style={{ fontSize: '14px', fontWeight: 600 }}>{v.size}</span>
+                <span style={{ fontSize: '13px', opacity: on ? 0.85 : 0.65 }}>{formatPrice(v.price ?? product.price)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Quantité */}
+      <div style={{ marginBottom: '16px' }}>
+        <p style={label}>Quantité <span style={{ fontWeight: 400, color: '#555' }}>({UNIT_PLURAL[pack.unit] ?? pack.unit})</span></p>
+        <div style={{ display: 'flex', gap: '16px', alignItems: 'stretch', flexWrap: 'wrap' }}>
+          <div style={{ display: 'inline-flex', border: '1px solid #e5e5e5' }}>
+            <button type="button" aria-label="Diminuer la quantité" onClick={() => onQuantity(Math.max(1, quantity - 1))} style={{ width: '44px', height: '48px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>−</button>
+            <span style={{ width: '56px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 500, borderLeft: '1px solid #e5e5e5', borderRight: '1px solid #e5e5e5' }} aria-live="polite">{quantity}</span>
+            <button type="button" aria-label="Augmenter la quantité" onClick={() => onQuantity(Math.min(9999, quantity + 1))} style={{ width: '44px', height: '48px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>+</button>
+          </div>
+          <button
+            type="button"
+            onClick={add}
+            style={{ flex: 1, minWidth: '220px', minHeight: '48px', padding: '0 24px', backgroundColor: added ? '#2f6b2f' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'background-color 250ms ease' }}
+          >
+            {added ? 'Ajouté à votre commande' : inList ? 'Mettre à jour ma commande' : 'Ajouter à ma commande'}
+          </button>
+        </div>
+        <p style={{ fontSize: '14px', color: '#555', marginTop: '12px' }}>
+          {quantity} {unitWord}{pack.per ? ` × ${pack.per} ${pack.perUnit} = ${(pack.per * quantity).toLocaleString('fr-FR')} ${pack.perUnit}` : ''} · Total de référence : <strong style={{ color: '#222' }}>{formatPrice(total)}</strong>
+        </p>
+      </div>
+
+      <ul style={{ margin: '24px 0 0', padding: '20px 0 0', borderTop: '1px solid #e5e5e5', listStyle: 'none', display: 'grid', gap: '8px', fontSize: '14px', color: '#555', lineHeight: 1.6 }}>
+        <li>Vente en gros uniquement, avec un minimum de commande par produit.</li>
+        <li>Prix et disponibilités confirmés avant validation de la commande.</li>
+        <li>Enlèvement et transport à la charge de l’acheteur.</li>
+      </ul>
+    </div>
+  );
+}
+
 export function ProductDetailContent({
   slug,
   apiEndpoint = '/api/products',
@@ -618,12 +726,13 @@ export function ProductDetailContent({
   }, []);
 
   if (isLoading || !product) {
-    return (<div className="container-main" style={{ padding: '60px 0', textAlign: 'center', fontSize: '16px', color: '#888' }}>Loading product...</div>);
+    return (<div className="container-main" style={{ padding: '60px 0', textAlign: 'center', fontSize: '16px', color: '#888' }}>Chargement du produit...</div>);
   }
 
   const activeColor = selectedColor || product.colors[0]?.name || '';
   const activeSize = selectedSize || product.sizes[0] || '';
   /* Prix de la variante choisie (conditionnement), à défaut le prix du produit */
+  const isAgro = product.id.startsWith('agro-');
   const currentPrice = product.variants.find(v => v.color === activeColor && v.size === activeSize)?.price ?? product.price;
   const discount = calculateDiscount(product.price, product.compareAtPrice);
   const inWishlist = isInWishlist(product.id);
@@ -664,7 +773,7 @@ export function ProductDetailContent({
       {/* ── Breadcrumb ── */}
       <div className="container-main" style={{ paddingBlock: '16px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
-          <Link href="/" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Home</Link>
+          <Link href="/" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{isAgro ? 'Accueil' : 'Home'}</Link>
           <span style={{ color: '#bbb', fontSize: '11px' }}>›</span>
           <span style={{ color: '#222' }}>{product.name}</span>
         </div>
@@ -683,6 +792,9 @@ export function ProductDetailContent({
 
           {/* ═══ RIGHT: Info (scrolls) ═══ */}
           <div className="pdp-product-info">
+            {isAgro ? (
+              <AgroInfo product={product} activeSize={activeSize} onSize={setSelectedSize} quantity={quantity} onQuantity={setQuantity} />
+            ) : (
             <div>
               {/* Vendor */}
               <p className="pdp-info-vendor" style={{ fontSize: '12px', color: '#888', textTransform: 'uppercase', letterSpacing: '1.5px', marginBottom: '6px' }}>{product.vendor}</p>
@@ -947,11 +1059,13 @@ export function ProductDetailContent({
                 ]} />
               </div>
             </div>
+            )}
           </div>
         </div>
       </div>
 
       {/* ── Customer Reviews ── */}
+      {!isAgro && (
       <div className="container-main pdp-reviews-section">
         <h2 style={{ fontSize: 'clamp(22px, 2.4vw, 28px)', fontWeight: 600, color: '#222', textAlign: 'center', marginBottom: 'clamp(22px, 2.4vw, 30px)' }}>Customer Reviews</h2>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: 'clamp(22px, 2.4vw, 30px)' }}>
@@ -979,6 +1093,7 @@ export function ProductDetailContent({
           </div>
         ))}
       </div>
+      )}
 
       {/* ── You May Also Like ── */}
       <div className="pdp-related-section">
@@ -1129,7 +1244,7 @@ export function ProductDetailContent({
           position: 'fixed', left: 0, right: 0, zIndex: 9998,
           backgroundColor: '#fff', borderTop: '1px solid #e5e5e5',
           boxShadow: '0 -2px 10px rgba(0,0,0,0.06)',
-          transform: (stickyCartVisible && !footerVisible) ? 'translateY(0)' : 'translateY(100%)',
+          transform: (stickyCartVisible && !footerVisible && !isAgro) ? 'translateY(0)' : 'translateY(100%)',
           transition: 'transform 350ms cubic-bezier(0.4, 0, 0.2, 1)',
         }}
       >
