@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Plus, Target, Eye } from 'lucide-react';
+import { Plus, Target, Eye, Leaf } from 'lucide-react';
 
 /* ───────── Données ───────── */
 
@@ -23,32 +23,6 @@ const axes = [
   { n: '04', t: 'Développer notre présence', d: 'Étendre progressivement notre réseau commercial et nos possibilités d’approvisionnement au Sénégal.' },
 ];
 
-/* ───────── Illustrations Mission / Vision (SVG sobres) ───────── */
-
-function VisionArt() {
-  const left = [50, 110, 170];
-  const right = [50, 110, 170];
-  return (
-    <svg viewBox="0 0 360 220" className="ab-art" role="img" aria-label="Un réseau reliant progressivement fournisseurs et acheteurs">
-      <g stroke="#a9c7a0" strokeWidth="1.25" fill="none">
-        {left.flatMap((y1) => right.map((y2) => <path key={`${y1}-${y2}`} d={`M80 ${y1} C 150 ${y1}, 210 ${y2}, 280 ${y2}`} />))}
-      </g>
-      <g stroke="#2f6b2f" strokeWidth="1.75" fill="none">
-        <path d="M80 110 C 150 110, 210 50, 280 50" />
-        <path d="M80 50 C 150 50, 210 110, 280 110" />
-        <path d="M80 170 C 150 170, 210 170, 280 170" />
-      </g>
-      <g fill="#fff" stroke="#2f6b2f" strokeWidth="1.5">
-        {left.map((y) => <circle key={`l${y}`} cx="80" cy={y} r="9" />)}
-        {right.map((y) => <circle key={`r${y}`} cx="280" cy={y} r="9" />)}
-      </g>
-      <g fill="#1a1a1a" fontSize="13" fontWeight="600" textAnchor="middle">
-        <text x="80" y="208">Fournisseurs</text><text x="280" y="208">Acheteurs</text>
-      </g>
-    </svg>
-  );
-}
-
 /* ───────── Page ───────── */
 
 export function AboutContent() {
@@ -61,21 +35,36 @@ export function AboutContent() {
       <section className="ab-hero m-white" aria-labelledby="ab-h1">
         <div className="ab-hero-text container-main">
           <div className="ab-hero-copy">
-            <p className="m-eyebrow m-rise">Qui sommes-nous ?</p>
-            <h1 id="ab-h1" className="ab-h1 m-rise m-rise-2">Un partenaire pour vos approvisionnements agricoles</h1>
+            <h1 id="ab-h1" className="ab-h1 m-rise m-rise-2">À propos de MASSASSI-AGRO</h1>
             <p className="m-lead m-rise m-rise-2">
-              MASSASSI-AGRO accompagne les professionnels dans leurs achats de produits agricoles en gros au Sénégal. En nous appuyant sur notre réseau de fournisseurs et notre connaissance du marché, nous facilitons l’accès aux produits, aux volumes et aux opportunités d’achat adaptés à chaque activité.
+              MASSASSI-AGRO accompagne les professionnels dans leurs achats de produits agricoles en gros au Sénégal, grâce à son réseau de fournisseurs et à sa connaissance du marché. Notre ambition : un approvisionnement plus simple, plus structuré et plus accessible.
             </p>
-            <p className="m-lead ab-hero-p2 m-rise m-rise-3">
-              Notre ambition est de rendre l’approvisionnement professionnel plus simple, plus structuré et plus accessible.
-            </p>
-            <div className="m-rise m-rise-3">
-              <Link href="/shop" className="m-btn m-btn-auto">Découvrir notre offre</Link>
-            </div>
           </div>
         </div>
         <div className="ab-hero-photo" aria-hidden={false}>
           <Image src="/massassi/hero-home.jpg" alt="Récolte de bananes vertes, produit agricole du marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: 'cover', objectPosition: '70% 50%' }} />
+        </div>
+      </section>
+
+      {/* À propos de MASSASSI-AGRO */}
+      <section className="m-section m-soft ab-about" aria-labelledby="ab-about-t">
+        <div className="container-main ab-about-grid">
+          <div>
+            <p className="m-eyebrow">À propos</p>
+            <h2 id="ab-about-t" className="m-h2">MASSASSI-AGRO, fournisseur de fruits et légumes en gros</h2>
+          </div>
+          <div className="ab-about-text">
+            <p className="m-lead">
+              MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous vendons uniquement
+              par volume, en sacs, cartons et caisses, aux grossistes, aux revendeurs, aux restaurants et aux hôtels.
+            </p>
+            <p className="m-lead">
+              Nous nous appuyons sur notre réseau de fournisseurs et sur notre connaissance du marché pour proposer
+              les produits adaptés à chaque activité. La disponibilité est vérifiée avant chaque vente, avec un minimum
+              de commande par produit. L&apos;enlèvement se fait au lieu indiqué à la confirmation, le transport étant
+              organisé et payé par l&apos;acheteur.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -88,20 +77,20 @@ export function AboutContent() {
               <span className="ab-mv-i"><Target size={30} strokeWidth={1.5} aria-hidden={true} /></span>
               <div>
                 <h3 className="m-h3">Notre mission</h3>
-                <p>Faciliter l’accès des professionnels aux produits agricoles en gros en simplifiant la recherche, la sélection et l’organisation de leurs achats.</p>
-                <p>Nous souhaitons permettre à chaque acheteur de trouver des solutions d’approvisionnement adaptées à son activité, à ses volumes et à ses exigences.</p>
+                <p>Faciliter l’accès des professionnels aux produits agricoles en gros, avec des solutions d’approvisionnement adaptées à leur activité, à leurs volumes et à leurs exigences.</p>
               </div>
             </div>
             <div className="ab-mv-item">
               <span className="ab-mv-i"><Eye size={30} strokeWidth={1.5} aria-hidden={true} /></span>
               <div>
                 <h3 className="m-h3">Notre vision</h3>
-                <p>Devenir un acteur de référence de la distribution agricole au Sénégal, en contribuant au développement d’une chaîne d’approvisionnement plus structurée, transparente et connectée.</p>
-                <p>À travers la digitalisation des échanges commerciaux, nous ambitionnons de rapprocher progressivement les fournisseurs et les acheteurs professionnels.</p>
+                <p>Devenir un acteur de référence de la distribution agricole au Sénégal, avec une chaîne d’approvisionnement plus structurée, transparente et connectée, qui rapproche fournisseurs et acheteurs professionnels.</p>
               </div>
             </div>
           </div>
-          <div className="ab-mv-art"><VisionArt /></div>
+          <div className="ab-mv-art">
+            <Image src="/massassi/about.svg" alt="Illustration : une personne gravit des marches en regardant au loin avec une longue-vue" width={547} height={408} unoptimized style={{ width: "100%", height: "auto", maxWidth: 520 }} />
+          </div>
         </div>
       </section>
 
@@ -109,9 +98,10 @@ export function AboutContent() {
       <section className="m-section m-white ab-why" aria-labelledby="ab-why-t">
         <div className="container-main">
           <div className="ab-why-head">
-            <p className="m-eyebrow">Nos atouts</p>
-            <h2 id="ab-why-t" className="m-h2">Un partenaire qui comprend les besoins des professionnels</h2>
-            <p className="m-lead">Nous proposons une approche adaptée aux réalités des achats professionnels, avec une attention particulière portée aux produits, aux volumes et aux conditions commerciales.</p>
+            <h2 id="ab-why-t" className="m-h2">Pourquoi MASSASSI-AGRO ?</h2>
+            <div className="ab-sep" aria-hidden="true">
+              <span /><Leaf size={22} strokeWidth={1.5} /><span />
+            </div>
           </div>
           <div className="ab-why-grid">
             <div className="ab-why-frame">
@@ -189,15 +179,22 @@ export function AboutContent() {
         .ab .m-white + .m-white, .ab .m-soft + .m-soft { padding-top: 24px; }
         .ab .m-eyebrow + .m-h2 { margin-top: 12px; }
 
+        /* À propos */
+        .ab-about-grid { display: grid; gap: 24px; align-items: start; }
+        .ab-about .m-eyebrow + .m-h2 { margin-top: 12px; }
+        .ab-about-text { display: grid; gap: 16px; }
+        .ab-about-text .m-lead { max-width: 62ch; }
+        @media (min-width: 900px) { .ab-about-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; } }
+
         /* Hero */
-        .ab-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 480px; overflow: hidden; }
-        .ab-hero-text { position: relative; z-index: 1; grid-column: 1; display: flex; align-items: center; padding-block: 56px; margin-inline: 0; max-width: none; width: 100%; }
-        .ab-hero-copy { width: 100%; max-width: 640px; margin-left: auto; padding-right: 40px; padding-left: max(20px, calc((100vw - 1320px) / 2)); }
-        .ab-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-        .ab-h1 { margin: 0; font-size: var(--m-fs-h1); font-weight: 600; line-height: 1.15; text-wrap: balance; color: var(--m-ink); }
-        .ab-hero-p2 { margin-bottom: 4px !important; }
-        .ab-hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 55%; }
-        .ab-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0) 38%); }
+        .ab-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 380px; overflow: hidden; }
+        .ab-hero-text { position: relative; z-index: 2; display: flex; align-items: center; padding-block: 48px; margin-inline: 0; max-width: none; width: 100%; }
+        .ab-hero-copy { width: 50%; max-width: none; padding-right: 40px; padding-left: max(20px, calc((100vw - 1320px) / 2)); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+        .ab-h1 { margin: 0; font-size: var(--m-fs-h1); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; color: var(--m-ink); max-width: 20ch; }
+        .ab-h1::after { content: ''; display: block; width: 160px; height: 2px; margin-top: 20px; background: var(--m-ink); }
+        .ab-hero-copy .m-lead { font-size: 18px; line-height: 1.65; max-width: 52ch; }
+        .ab-hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; z-index: 0; }
+        .ab-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.55) 22%, rgba(255,255,255,0) 50%); }
 
         /* Mission / vision */
         .ab-mv-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
@@ -214,7 +211,9 @@ export function AboutContent() {
 
         /* Pourquoi */
         .ab-why-head { text-align: center; max-width: 680px; margin: 0 auto 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-        .ab-why-head .m-h2 { text-wrap: balance; }
+        .ab-why-head .m-h2 { text-wrap: balance; max-width: none; }
+        .ab-sep { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--m-green); }
+        .ab-sep span { display: block; width: 56px; height: 2px; background: var(--m-green); }
         .ab-why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
         .ab-why-frame { position: relative; }
         .ab-why-photo { position: relative; aspect-ratio: 4 / 3.4; border-radius: var(--m-radius); overflow: hidden; background: var(--m-soft); box-shadow: 0 18px 40px -24px rgba(26, 26, 26, 0.35); }
@@ -264,10 +263,10 @@ export function AboutContent() {
         }
         @media (max-width: 900px) {
           .ab-hero { grid-template-columns: 1fr; min-height: 0; }
-          .ab-hero-text { padding-block: 40px 28px; }
-          .ab-hero-copy { padding: 0 20px; max-width: none; }
-          .ab-hero-photo { position: relative; width: 100%; height: 260px; }
-          .ab-hero-photo::before { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 30%); }
+          .ab-hero-text { padding-block: 32px; }
+          .ab-hero-copy { padding: 0 20px; width: 100%; max-width: none; }
+          .ab-hero-photo { position: relative; width: 100%; height: 220px; }
+          .ab-hero-photo::before { background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 40%); }
         }
         /* Mobile : schéma vertical, frise verticale */
         @media (max-width: 639px) {

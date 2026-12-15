@@ -313,3 +313,14 @@ body:has(.hm) .scroll-top-btn { display: none !important; }
 .hm-form .hm-form-select { width: 100%; height: 44px; font-size: 16px; }
 .hm-form .hm-form-select:focus { outline: none; border-color: var(--hm-accent); box-shadow: 0 0 0 3px var(--hm-accent-soft); }
 .hm-form .hm-form-select:invalid, .hm-form .hm-form-select option[value=""] { color: #737b75; }
+
+/* Mobile : carte verticale, photo en haut puis catégorie, nom, prix et bouton, 2 produits par ligne */
+@media (max-width: 559px) {
+  .hm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .hm-card { display: flex; flex-direction: column; gap: 12px; padding-bottom: 0; border-bottom: 0; }
+  .hm-card-photo { width: 100%; aspect-ratio: 1; border-radius: 12px; }
+  .hm-card-info { flex: 1 1 auto; }
+  .hm-card-price { display: flex; flex-direction: column; gap: 0; font-size: 15px; }
+  .hm-card-price span { margin-right: 0; font-size: 12px; }
+  .hm-card-order { width: 100%; justify-content: center; padding: 0 8px; }
+}
