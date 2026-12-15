@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: 'Comment régler ma commande ?',
-    a: 'Selon les conditions confirmées avec votre commande : paiement intégral ou acompte, avant l’approvisionnement.',
+    a: 'Le paiement se fait à la livraison. Un acompte, qui correspond aux frais de transport, est demandé à la commande.',
   },
   {
     q: 'Puis-je passer des commandes régulières ?',

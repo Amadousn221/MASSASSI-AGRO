@@ -11,6 +11,7 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import { useCartStore } from '@/store/cartStore';
 import { useQuoteStore } from '@/store/quoteStore';
+import { agroDescriptions } from '@/data/agro-descriptions';
 import { useUIStore } from '@/store/uiStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCompareStore } from '@/store/compareStore';
@@ -564,6 +565,16 @@ function parsePack(label: string) {
   return { unit, per: m ? parseFloat(m[1].replace(',', '.')) : null, perUnit: m ? (m[2].toLowerCase() === 'l' ? 'L' : 'Kg') : '' };
 }
 
+/* Si toutes les variantes partagent le même conditionnement (« Sac de 25 Kg (1er choix) », « Sac de 25 Kg (2ème choix) »),
+   le bouton n'affiche que ce qui change : « 1er choix », « 2ème choix ». */
+function shortLabels(labels: string[]): string[] {
+  const parts = labels.map((l) => l.match(/^(.*?)\s*\(([^)]+)\)\s*$/));
+  if (labels.length > 1 && parts.every(Boolean) && new Set(parts.map((m) => m![1])).size === 1) {
+    return parts.map((m) => m![2].charAt(0).toUpperCase() + m![2].slice(1));
+  }
+  return labels;
+}
+
 function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
   product: Product; activeSize: string; onSize: (s: string) => void; quantity: number; onQuantity: (n: number) => void;
 }) {
@@ -574,6 +585,10 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
   const pack = parsePack(variant?.size || activeSize);
   const unitWord = quantity > 1 ? (UNIT_PLURAL[pack.unit] ?? pack.unit) : pack.unit;
   const total = price * quantity;
+  const short = shortLabels(product.variants.map((v) => v.size));
+  const AT: Record<string, string> = { sac: 'au sac', carton: 'au carton', caisse: 'à la caisse', bouteille: 'à la bouteille' };
+  const units = Array.from(new Set(product.variants.map((v) => parsePack(v.size).unit)));
+  const unitsText = units.map((u) => AT[u] ?? `par ${u}`).join(' ou ');
   const inList = variant ? lines.some((l) => l.variantId === variant.id) : false;
 
   const add = () => {
@@ -589,19 +604,17 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
       <p style={{ fontSize: '13px', color: '#2f6b2f', fontWeight: 600, marginBottom: '6px' }}>{product.category}</p>
       <h1 className="pdp-info-title" style={{ fontSize: '32px', fontWeight: 600, color: '#222', marginBottom: '12px' }}>{product.name}</h1>
 
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '6px' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '14px' }}>
         <span className="pdp-info-price" style={{ fontSize: '26px', fontWeight: 700, color: '#222' }}>{formatPrice(price)}</span>
         <span style={{ fontSize: '14px', color: '#777' }}>par {pack.unit}{pack.per ? ` de ${pack.per} ${pack.perUnit}` : ''}</span>
       </div>
-      <p style={{ fontSize: '13px', color: '#777', marginBottom: '22px' }}>Prix de référence, confirmé avec votre commande.</p>
 
-      <p style={{ fontSize: '15px', color: '#555', lineHeight: 1.7, marginBottom: '24px' }}>{product.description}</p>
+      <p style={{ fontSize: '15px', color: '#555', lineHeight: 1.7, marginBottom: '22px' }}>{agroDescriptions[product.slug]?.short ?? `${product.name} en vente en gros, ${unitsText}.`}</p>
 
       {/* Conditionnement */}
       <div style={{ marginBottom: '22px' }}>
-        <p style={label}>Conditionnement : <span style={{ fontWeight: 400, color: '#555' }}>{activeSize}</span></p>
         <div role="radiogroup" aria-label="Conditionnement" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-          {product.variants.map((v) => {
+          {product.variants.map((v, vi) => {
             const on = v.size === activeSize;
             return (
               <button
@@ -611,15 +624,15 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
                 aria-checked={on}
                 onClick={() => onSize(v.size)}
                 style={{
-                  display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px', textAlign: 'left',
-                  minHeight: '56px', padding: '8px 16px', borderRadius: '4px', cursor: 'pointer',
-                  border: on ? '2px solid #222' : '1px solid #e0e0e0',
-                  backgroundColor: on ? '#222' : '#fff', color: on ? '#fff' : '#222',
+                  display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px', padding: '0 20px',
+                  borderRadius: '999px', cursor: 'pointer', fontSize: '14px', fontWeight: 600,
+                  border: on ? '2px solid #2f6b2f' : '1px solid #d9d9d9',
+                  backgroundColor: on ? '#eef5ec' : '#fff', color: on ? '#1b4d28' : '#222',
                   transition: 'background-color 200ms ease, border-color 200ms ease, color 200ms ease',
                 }}
               >
-                <span style={{ fontSize: '14px', fontWeight: 600 }}>{v.size}</span>
-                <span style={{ fontSize: '13px', opacity: on ? 0.85 : 0.65 }}>{formatPrice(v.price ?? product.price)}</span>
+                <span aria-hidden="true" style={{ width: '10px', height: '10px', borderRadius: '50%', flex: 'none', border: on ? '3px solid #2f6b2f' : '1.5px solid #b5b5b5', backgroundColor: '#fff', boxSizing: 'border-box' }} />
+                <span>{short[vi]}</span>
               </button>
             );
           })}
@@ -643,16 +656,42 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
             {added ? 'Ajouté à votre commande' : inList ? 'Mettre à jour ma commande' : 'Ajouter à ma commande'}
           </button>
         </div>
-        <p style={{ fontSize: '14px', color: '#555', marginTop: '12px' }}>
-          {quantity} {unitWord}{pack.per ? ` × ${pack.per} ${pack.perUnit} = ${(pack.per * quantity).toLocaleString('fr-FR')} ${pack.perUnit}` : ''} · Total de référence : <strong style={{ color: '#222' }}>{formatPrice(total)}</strong>
-        </p>
       </div>
 
-      <ul style={{ margin: '24px 0 0', padding: '20px 0 0', borderTop: '1px solid #e5e5e5', listStyle: 'none', display: 'grid', gap: '8px', fontSize: '14px', color: '#555', lineHeight: 1.6 }}>
-        <li>Vente en gros uniquement, avec un minimum de commande par produit.</li>
-        <li>Prix et disponibilités confirmés avant validation de la commande.</li>
-        <li>Enlèvement et transport à la charge de l’acheteur.</li>
-      </ul>
+      <div style={{ marginTop: '28px' }}>
+        <style>{`.agro-bul li::marker { color: #2f6b2f; }`}</style>
+        <ProductInfoAccordion items={[
+          {
+            title: 'Description',
+            content: (
+              <p>{agroDescriptions[product.slug]?.long ?? product.description}</p>
+            ),
+          },
+          {
+            title: 'Conditions de vente',
+            content: (
+              <ul style={{ margin: 0, paddingLeft: '22px', display: 'grid', gap: '8px', listStyle: 'disc' }} className="agro-bul">
+                <li>Vente en gros uniquement, par volume.</li>
+                <li>Minimum de commande par produit.</li>
+                <li>Prix affichés : prix de référence.</li>
+                <li>Prix et disponibilité confirmés avec votre commande, selon les volumes demandés.</li>
+                <li>Paiement à la livraison.</li>
+                <li>Un acompte est demandé à la commande : il correspond aux frais de transport.</li>
+              </ul>
+            ),
+          },
+          {
+            title: 'Enlèvement et transport',
+            content: (
+              <ul style={{ margin: 0, paddingLeft: '22px', display: 'grid', gap: '8px', listStyle: 'disc' }} className="agro-bul">
+                <li>Nous ne livrons pas.</li>
+                <li>Lieu et modalités d’enlèvement indiqués à la confirmation de la commande.</li>
+                <li>Transport organisé et payé par l’acheteur.</li>
+              </ul>
+            ),
+          },
+        ]} />
+      </div>
     </div>
   );
 }
