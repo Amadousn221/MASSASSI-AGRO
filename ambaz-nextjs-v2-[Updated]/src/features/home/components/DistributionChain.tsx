@@ -15,7 +15,7 @@ export function DistributionChain() {
             les grossistes, les revendeurs, les restaurants et les hôtels, uniquement par volume : sacs,
             cartons et caisses, avec un minimum de commande par produit. Nous nous approvisionnons auprès
             de nos fournisseurs et vérifions la disponibilité avant de confirmer chaque vente.
-            L&apos;enlèvement se fait au lieu indiqué à la confirmation, le transport est organisé et payé
+            La livraison se fait sur place, au lieu indiqué à la confirmation, le transport est organisé et payé
             par l&apos;acheteur.
           </p>
         </div>

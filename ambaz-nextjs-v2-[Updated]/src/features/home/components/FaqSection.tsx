@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     q: 'Livrez-vous ?',
-    a: 'Non. Nous vous indiquons le lieu et les modalités d’enlèvement. Le transport est organisé et payé par l’acheteur.',
+    a: 'La livraison se fait sur place, au lieu indiqué à la confirmation de la commande. Le transport est organisé et payé par l’acheteur.',
   },
   {
     q: 'Comment régler ma commande ?',
@@ -43,7 +43,7 @@ type FaqProps = {
 export function FaqSection({
   items = faqs,
   eyebrow = 'Questions fréquentes',
-  title = 'Prix, minimum, paiement, enlèvement',
+  title = 'Prix, minimum, paiement, livraison',
   desc = 'Les réponses aux questions que posent les acheteurs avant leur première commande.',
   contactText = 'Écrivez-la dans le champ « Message » du formulaire de commande, ou passez par la page Contact.',
   white = false,

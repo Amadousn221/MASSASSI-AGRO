@@ -42,7 +42,7 @@ const buyerFaq = [
   { q: 'Puis-je regrouper plusieurs besoins dans une même demande ?', a: 'Oui. Vous pouvez transmettre plusieurs produits en une seule demande, afin de simplifier vos démarches.' },
   { q: 'Y a-t-il un minimum de commande ?', a: 'Oui. Nous vendons uniquement en gros, par volume, avec un minimum de commande par produit. Il vous est communiqué avec la confirmation de la commande.' },
   { q: 'Puis-je mettre en place des approvisionnements réguliers ?', a: 'Oui. Communiquez-nous vos besoins réguliers : nous étudions avec nos fournisseurs les possibilités adaptées à votre activité.' },
-  { q: 'Qui organise le transport ?', a: 'L’acheteur. Nous indiquons le lieu d’enlèvement à la confirmation de la commande, le transport est organisé et payé par l’acheteur.' },
+  { q: 'Qui organise le transport ?', a: 'L’acheteur. La livraison se fait sur place, au lieu indiqué à la confirmation de la commande ; le transport est organisé et payé par l’acheteur.' },
 ];
 
 const supplierFaq = [

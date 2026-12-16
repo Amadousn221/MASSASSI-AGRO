@@ -681,11 +681,10 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
             ),
           },
           {
-            title: 'Enlèvement et transport',
+            title: 'Livraison sur place',
             content: (
               <ul style={{ margin: 0, paddingLeft: '22px', display: 'grid', gap: '8px', listStyle: 'disc' }} className="agro-bul">
-                <li>Nous ne livrons pas.</li>
-                <li>Lieu et modalités d’enlèvement indiqués à la confirmation de la commande.</li>
+                <li>Livraison sur place, au lieu indiqué à la confirmation de la commande.</li>
                 <li>Transport organisé et payé par l’acheteur.</li>
               </ul>
             ),

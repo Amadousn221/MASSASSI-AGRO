@@ -20,7 +20,7 @@ export function HeroSlider() {
             Fruits et légumes en gros, du sac au carton.
           </h1>
           <p className="massassi-hero-lead m-rise-2">
-            Composez votre liste de produits. Nous vérifions les disponibilités et confirmons votre commande avant l’enlèvement.
+            Composez votre liste de produits. Nous vérifions les disponibilités et confirmons votre commande avant la livraison.
           </p>
           <div className="massassi-hero-actions m-rise-3">
             <a href="#catalogue" className="m-btn m-btn-light massassi-hero-cta">

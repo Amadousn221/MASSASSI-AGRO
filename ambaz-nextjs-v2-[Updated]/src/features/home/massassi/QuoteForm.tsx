@@ -131,7 +131,7 @@ export function QuoteForm() {
             Nous vérifions la disponibilité, puis vous confirmons les prix, les
             conditionnements et les quantités.
           </p>
-          <p className="hm-small">Vente en gros uniquement, avec un minimum de commande par produit. Enlèvement et transport à la charge de l&apos;acheteur.</p>
+          <p className="hm-small">Vente en gros uniquement, avec un minimum de commande par produit. Livraison sur place, transport à la charge de l&apos;acheteur.</p>
         </div>
 
         {status.kind === 'done' ? (

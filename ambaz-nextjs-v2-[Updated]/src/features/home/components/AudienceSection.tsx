@@ -33,7 +33,6 @@ export function AudienceSection() {
               Choisir mes produits
               <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
             </a>
-            <p className="aud-note">Enlèvement et transport à la charge de l’acheteur.</p>
           </div>
         </div>
 

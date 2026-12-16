@@ -20,7 +20,7 @@ const steps = [
   },
   {
     n: '04',
-    title: 'Organisez l’enlèvement',
+    title: 'Organisez la livraison',
     text: 'Vous choisissez et payez votre transporteur. Le lieu et les modalités sont indiqués à la confirmation.',
   },
 ];
@@ -62,7 +62,7 @@ export function OrderSteps() {
           <div>
             <p className="m-eyebrow">Comment commander</p>
             <h2 id="ord-title" className="m-h2 ord-title">
-              De votre liste<br />à l’enlèvement
+              De votre liste<br />à la livraison
             </h2>
           </div>
           <div className="ord-side">
@@ -99,7 +99,6 @@ export function OrderSteps() {
                   role="region"
                   aria-labelledby={`ord-tab-${i}`}
                   className="ord-panel"
-                  hidden={i !== active}
                 >
                   <p>{text}</p>
                 </div>

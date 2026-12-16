@@ -42,7 +42,7 @@ export function Footer() {
           </p>
           <p className="mf-desc">
             Distribution de produits agricoles en gros pour les professionnels du Sénégal. Disponibilités et conditions
-            confirmées sur proposition ; enlèvement et transport organisés et financés par le client.
+            confirmées sur proposition ; livraison sur place, transport organisé et financé par le client.
           </p>
         </div>
 

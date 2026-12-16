@@ -25,8 +25,8 @@ const ABOUT_FAQ = [
     a: 'Nous nous approvisionnons auprès de nos fournisseurs et vérifions la disponibilité avant de confirmer chaque vente.',
   },
   {
-    q: 'Comment se passe l’enlèvement ?',
-    a: 'Le lieu d’enlèvement est indiqué à la confirmation de la commande. Le transport est organisé et payé par l’acheteur.',
+    q: 'Comment se passe la livraison ?',
+    a: 'La livraison se fait sur place, au lieu indiqué à la confirmation de la commande. Le transport est organisé et payé par l’acheteur.',
   },
   {
     q: 'Comment nous contacter ?',
@@ -82,7 +82,7 @@ export function AboutContent() {
           </div>
           <div className="ab-about-text">
             <p className="m-lead ab-about-short">
-              MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous vendons uniquement par volume aux grossistes, revendeurs, restaurants et hôtels, avec un minimum de commande par produit. Enlèvement et transport à la charge de l&apos;acheteur.
+              MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous vendons uniquement par volume aux grossistes, revendeurs, restaurants et hôtels, avec un minimum de commande par produit. Livraison sur place, transport à la charge de l&apos;acheteur.
             </p>
             <p className="m-lead ab-about-full">
               MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous vendons uniquement
@@ -91,7 +91,7 @@ export function AboutContent() {
             <p className="m-lead ab-about-full">
               Nous nous appuyons sur notre réseau de fournisseurs et sur notre connaissance du marché pour proposer
               les produits adaptés à chaque activité. La disponibilité est vérifiée avant chaque vente, avec un minimum
-              de commande par produit. L&apos;enlèvement se fait au lieu indiqué à la confirmation, le transport étant
+              de commande par produit. La livraison se fait sur place, au lieu indiqué à la confirmation, le transport étant
               organisé et payé par l&apos;acheteur.
             </p>
           </div>

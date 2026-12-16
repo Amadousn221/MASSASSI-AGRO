@@ -1,12 +1,13 @@
 'use client';
 
-import { ArrowRight } from 'lucide-react';
+import { useRef } from 'react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatFcfa, type CatalogProduct } from '@/lib/massassi/format';
 import { useQuoteStore, MAX_QTY } from '@/store/quoteStore';
 
-const INITIAL = 4;
+const INITIAL = 10;
 
 
 /* Sélecteur de quantité partagé avec le formulaire de devis */
@@ -38,6 +39,8 @@ function ProductCard({ product }: { product: CatalogProduct }) {
   const v = product.variants[0];
   const multiplePrices = new Set(product.variants.map((x) => x.price)).size > 1;
   const minPrice = Math.min(...product.variants.map((x) => x.price));
+  const units = Array.from(new Set(product.variants.map((x) => (x.label || '').trim().split(/\s+/)[0].toLowerCase()).filter(Boolean)));
+  const unitText = units.length ? 'par ' + units.join(' ou ') : '';
 
   const order = () => {
     addIfMissing({ variantId: v.id, productId: product.id, name: product.name, pack: v.label, price: v.price, qty: 1 });
@@ -55,6 +58,7 @@ function ProductCard({ product }: { product: CatalogProduct }) {
         <p className="hm-card-price">
           {multiplePrices && <span>à partir de</span>}
           {formatFcfa(minPrice)}
+          {unitText && <span className="hm-card-unit"> {unitText}</span>}
         </p>
       </div>
       <div className="hm-card-form">
@@ -69,6 +73,8 @@ function ProductCard({ product }: { product: CatalogProduct }) {
 
 export function FeaturedCollection({ products }: { products: CatalogProduct[] }) {
   const visible = products.slice(0, INITIAL);
+  const track = useRef<HTMLUListElement>(null);
+  const scrollBy = (dir: number) => { const el = track.current; if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' }); };
 
   return (
     <section id="catalogue" className="m-section m-white hm" aria-labelledby="hm-cat-title">
@@ -82,9 +88,13 @@ export function FeaturedCollection({ products }: { products: CatalogProduct[] })
           <Link href="/shop" className="m-link">Voir tout le catalogue</Link>
         </div>
 
-        <ul className="hm-grid">
+        <ul className="hm-grid" ref={track}>
           {visible.map((p) => <ProductCard key={p.id} product={p} />)}
         </ul>
+        <div className="hm-slider-nav" style={{ marginTop: 24 }}>
+          <button type="button" className="hm-slider-btn" onClick={() => scrollBy(-1)} aria-label="Produits précédents"><ArrowLeft size={18} strokeWidth={1.5} aria-hidden="true" /></button>
+          <button type="button" className="hm-slider-btn" onClick={() => scrollBy(1)} aria-label="Produits suivants"><ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" /></button>
+        </div>
 
       </div>
     </section>
