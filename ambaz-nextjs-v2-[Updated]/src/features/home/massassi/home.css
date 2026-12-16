@@ -344,3 +344,6 @@ body:has(.hm) .scroll-top-btn { display: none !important; }
 .hm-slider-btn:hover { background: var(--hm-surface); }
 .hm-slider-btn:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; }
 .hm-card-price .hm-card-unit { margin-left: 0; font-size: 13px; }
+.hm-grid { align-items: flex-start; }
+.hm-grid > .hm-card { gap: 8px; }
+.hm-grid > .hm-card .hm-card-info { flex: 0 0 auto; }
