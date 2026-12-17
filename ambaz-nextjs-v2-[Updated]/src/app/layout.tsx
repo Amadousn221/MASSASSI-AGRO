@@ -6,13 +6,13 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { CartDrawer } from '@/features/cart/components/CartDrawer';
+import { MassassiCartDrawer } from '@/features/cart/components/MassassiCartDrawer';
 import { SearchDrawer } from '@/features/search/components/SearchDrawer';
 import { QuickViewModal } from '@/features/quickview/components/QuickViewModal';
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants';
+import { brandName, defaultDescription, siteUrl, socialImage } from '@/lib/massassi/seo';
 import { ScrollToTop } from '@/components/shared/ScrollToTop';
 import { CompareBar } from '@/components/shared/CompareBar';
 import { PageLoader } from '@/components/shared/PageLoader';
-import { NewsletterPopup } from '@/components/shared/NewsletterPopup';
 
 const albertSans = Albert_Sans({
   subsets: ['latin'],
@@ -21,18 +21,24 @@ const albertSans = Albert_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? SITE_URL),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: SITE_NAME,
-    template: `%s | ${SITE_NAME}`,
+    default: `${brandName} | Fruits et légumes en gros au Sénégal`,
+    template: `%s | ${brandName}`,
   },
-  description: SITE_DESCRIPTION,
+  description: defaultDescription,
+  applicationName: brandName,
+  alternates: { canonical: '/', languages: { 'fr-SN': '/', en: '/en', 'x-default': '/' } },
   openGraph: {
     type: 'website',
-    siteName: SITE_NAME,
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    siteName: brandName,
+    locale: 'fr_SN',
+    title: `${brandName} | Fruits et légumes en gros au Sénégal`,
+    description: defaultDescription,
+    url: '/',
+    images: [{ url: socialImage, alt: 'Fruits et légumes en gros MASSASSI-AGRO' }],
   },
+  twitter: { card: 'summary_large_image', images: [socialImage] },
 };
 
 export default function RootLayout({
@@ -52,11 +58,11 @@ export default function RootLayout({
           {/* Global overlays */}
           <MobileBottomNav />
           <CartDrawer />
+          <MassassiCartDrawer />
           <SearchDrawer />
           <QuickViewModal />
           <CompareBar />
           <ScrollToTop />
-          <NewsletterPopup />
         </Providers>
       </body>
     </html>

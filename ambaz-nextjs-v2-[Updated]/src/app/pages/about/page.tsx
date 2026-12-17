@@ -2,9 +2,10 @@
 import { AboutContent } from '@/features/about/AboutContent';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Qui sommes-nous ? | MASSASSI-AGRO — Distribution agricole au Sénégal' },
+  title: { absolute: 'À propos de MASSASSI-AGRO | Grossiste agricole à Dakar' },
   description:
-    'Découvrez MASSASSI-AGRO, notre mission, notre vision et notre approche de la distribution de produits agricoles en gros destinée aux professionnels du Sénégal.',
+    'Découvrez le rôle de MASSASSI-AGRO dans la distribution de produits agricoles en gros pour grossistes, commerces, restaurants et hôtels au Sénégal.',
+  alternates: { canonical: '/pages/about', languages: { 'fr-SN': '/pages/about', en: '/en/about' } },
 };
 
 export default function AboutPage() {

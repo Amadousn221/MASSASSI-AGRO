@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import { ServicesContent } from '@/features/services/ServicesContent';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Nos services | MASSASSI-AGRO — Approvisionnement agricole B2B' },
+  title: { absolute: 'Approvisionnement agricole en gros | MASSASSI-AGRO' },
   description:
-    'Découvrez les solutions MASSASSI-AGRO pour les acheteurs professionnels et les fournisseurs de produits agricoles au Sénégal.',
-  alternates: { canonical: '/solutions' },
+    'Découvrez les services MASSASSI-AGRO pour l’achat en gros de fruits, légumes et produits agricoles par les professionnels au Sénégal.',
+  alternates: { canonical: '/solutions', languages: { 'fr-SN': '/solutions', en: '/en/services' } },
 };
 
 export default function SolutionsPage() {

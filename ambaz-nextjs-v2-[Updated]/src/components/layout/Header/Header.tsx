@@ -1,11 +1,12 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { DesktopNav } from './DesktopNav';
 import { Wordmark } from './QuoteHeaderLink';
+import { MassassiHeaderActions } from './MassassiHeaderActions';
 import { TopBar } from './TopBar';
-import { MobileNav } from './MobileNav';
+import { EnglishHeader } from './EnglishHeader';
+import { MassassiMobileNav } from './MassassiMobileNav';
 import { GroceryHeader } from './GroceryHeader';
 import { PetFoodHeader } from './PetFoodHeader';
 import { NutritionHeader } from './NutritionHeader';
@@ -53,6 +54,8 @@ function IconMenu() {
 export function Header() {
   const pathname = usePathname();
   const { openMobileMenu } = useUIStore();
+
+  if (pathname === '/en' || pathname?.startsWith('/en/')) return <EnglishHeader />;
 
   if (
     pathname?.startsWith('/home/nutrition-shop') ||
@@ -290,33 +293,33 @@ export function Header() {
           </div>
 
           {/* Column 3: Action Icons */}
-          <div style={{ justifySelf: 'end' }} className="hdr-cta-wrap">
-            <Link href="/pages/contact" className="m-btn m-btn-auto hdr-cta">Demander un devis</Link>
+          <div className="hdr-actions">
+            <MassassiHeaderActions />
           </div>
         </div>
       </header>
 
       {/* Mobile navigation drawer */}
-      <MobileNav />
+      <MassassiMobileNav />
 
       {/* Responsive + header border animation styles */}
       <style jsx global>{`
-        @media (max-width: 1023px) { .hdr-cta-wrap { display: none; } }
-        .hdr-cta { min-height: 44px; padding-inline: 22px; white-space: nowrap; }
+        .hdr-actions { display: flex; align-items: center; justify-self: end; gap: 20px; }
+        .mh-quote-cart { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--hm-ink); text-decoration: none; }
+        .mh-quote-cart:hover { color: var(--hm-accent); }
+        .mh-quote-cart:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; border-radius: 2px; }
         .main-header {
           border-bottom: 1px solid var(--hm-line);
         }
-        .mh-wordmark {
-          font-family: var(--font-sans); font-size: 18px; font-weight: 600; letter-spacing: 0.02em;
-          color: var(--hm-ink); text-decoration: none; white-space: nowrap;
-        }
+        .mh-wordmark { display: inline-flex; align-items: center; color: var(--hm-ink); text-decoration: none; }
+        .mh-logo-image { display: block; width: 190px; height: 39px; object-fit: contain; }
         .mh-wordmark:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 4px; border-radius: 2px; }
         .mh-quote { height: 36px; padding: 0 12px; gap: 8px; }
         .mh-quote-count {
-          min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--hm-accent); color: #fff;
-          font-size: 12px; font-weight: 500; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums;
+          position: absolute; top: 1px; right: 0; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 10px; background: #f15b41; color: #fff;
+          font-size: 10px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums;
         }
-        @media (max-width: 1023px) { .mh-wordmark { font-size: 16px; } .mh-quote { height: 40px; } }
+        @media (max-width: 1023px) { .mh-logo-image { width: 142px; height: 29px; } }
         /* Desktop-only sticky reinforcement. Inline style already sets
            position: sticky; this explicit rule guarantees it beats any
            future cascade (framework resets, feature CSS) and keeps the

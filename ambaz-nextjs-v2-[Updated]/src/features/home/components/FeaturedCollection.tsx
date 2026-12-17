@@ -1,13 +1,13 @@
 'use client';
 
-import { useRef } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatFcfa, type CatalogProduct } from '@/lib/massassi/format';
 import { useQuoteStore, MAX_QTY } from '@/store/quoteStore';
 
-const INITIAL = 10;
+const INITIAL = 8;
 
 
 /* Sélecteur de quantité partagé avec le formulaire de devis */
@@ -35,28 +35,25 @@ export function Stepper({ value, onChange, label }: { value: number; onChange: (
 
 /* Commander : ajoute le premier conditionnement (1 unité) à la liste de devis, puis ouvre le formulaire. */
 function ProductCard({ product }: { product: CatalogProduct }) {
-  const addIfMissing = useQuoteStore((s) => s.addIfMissing);
-  const v = product.variants[0];
-  const multiplePrices = new Set(product.variants.map((x) => x.price)).size > 1;
-  const minPrice = Math.min(...product.variants.map((x) => x.price));
-  const units = Array.from(new Set(product.variants.map((x) => (x.label || '').trim().split(/\s+/)[0].toLowerCase()).filter(Boolean)));
-  const unitText = units.length ? 'par ' + units.join(' ou ') : '';
+  const addLine = useQuoteStore((s) => s.addLine);
+  const v = product.variants.reduce((best, variant) => variant.price < best.price ? variant : best, product.variants[0]);
+  const minPrice = v.price;
+  const unit = v.label.trim().split(/\s+/)[0].toLowerCase();
+  const unitText = unit ? 'par ' + unit : '';
 
   const order = () => {
-    addIfMissing({ variantId: v.id, productId: product.id, name: product.name, pack: v.label, price: v.price, qty: 1 });
-    document.getElementById('commande')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    addLine({ variantId: v.id, productId: product.id, name: product.name, pack: v.label, price: v.price, qty: 1, image: product.image, slug: product.slug });
   };
 
   return (
     <li className="hm-card">
       <div className="hm-card-photo">
-        <Image src={product.image} alt={product.alt} fill sizes="(min-width: 900px) 22vw, (min-width: 560px) 45vw, 104px" />
+        <Image src={product.image} alt={product.alt} fill sizes="(min-width: 900px) 22vw, (min-width: 560px) 30vw, 45vw" />
       </div>
       <div className="hm-card-info">
         <span className="hm-card-cat">{product.category}</span>
         <h3 className="hm-card-name">{product.name}</h3>
         <p className="hm-card-price">
-          {multiplePrices && <span>à partir de</span>}
           {formatFcfa(minPrice)}
           {unitText && <span className="hm-card-unit"> {unitText}</span>}
         </p>
@@ -73,8 +70,7 @@ function ProductCard({ product }: { product: CatalogProduct }) {
 
 export function FeaturedCollection({ products }: { products: CatalogProduct[] }) {
   const visible = products.slice(0, INITIAL);
-  const track = useRef<HTMLUListElement>(null);
-  const scrollBy = (dir: number) => { const el = track.current; if (el) el.scrollBy({ left: dir * el.clientWidth, behavior: 'smooth' }); };
+
 
   return (
     <section id="catalogue" className="m-section m-white hm" aria-labelledby="hm-cat-title">
@@ -83,20 +79,53 @@ export function FeaturedCollection({ products }: { products: CatalogProduct[] })
           <div className="hm-head-text">
             <p className="m-eyebrow" style={{ margin: 0 }}>Cette semaine</p>
             <h2 id="hm-cat-title" className="m-h2">Les offres de la semaine</h2>
-            <p className="m-lead">Prix de référence en FCFA. Commander ajoute le produit à votre commande : vous précisez les quantités dans le formulaire.</p>
+            <p className="m-lead">Prix affichés en FCFA, mis à jour régulièrement. Choisissez vos produits et précisez les quantités dans le formulaire de commande.</p>
           </div>
           <Link href="/shop" className="m-link">Voir tout le catalogue</Link>
         </div>
 
-        <ul className="hm-grid" ref={track}>
+        <ul className="hm-grid-fixed">
           {visible.map((p) => <ProductCard key={p.id} product={p} />)}
         </ul>
-        <div className="hm-slider-nav" style={{ marginTop: 24 }}>
-          <button type="button" className="hm-slider-btn" onClick={() => scrollBy(-1)} aria-label="Produits précédents"><ArrowLeft size={18} strokeWidth={1.5} aria-hidden="true" /></button>
-          <button type="button" className="hm-slider-btn" onClick={() => scrollBy(1)} aria-label="Produits suivants"><ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" /></button>
-        </div>
+        
 
       </div>
+    <style jsx global>{`
+  #catalogue .hm-grid-fixed {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+    overflow: visible !important;
+    grid-auto-flow: row !important;
+    grid-auto-columns: auto !important;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  #catalogue .hm-grid-fixed > .hm-card {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+
+  @media (max-width: 899px) {
+    #catalogue .hm-grid-fixed {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    #catalogue .hm-grid-fixed {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+     grid-auto-flow: row !important;
+     overflow: visible !important;
+     scroll-snap-type: none !important;
+      gap: 24px 16px;
+    }
+  }
+`}</style>
     </section>
   );
 }

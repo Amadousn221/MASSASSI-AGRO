@@ -11,10 +11,22 @@ export interface QuoteLine {
   pack: string;
   price: number;
   qty: number;
+  image?: string;
+  slug?: string;
 }
 
 interface QuoteState {
   lines: QuoteLine[];
+  orderNote: string;
+  transportNote: string;
+  couponCode: string;
+  setOrderNote: (value: string) => void;
+  setTransportNote: (value: string) => void;
+  setCouponCode: (value: string) => void;
+  isDrawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  addLine: (line: QuoteLine) => void;
   /* Ajoute la ligne ou remplace sa quantité si elle existe déjà. */
   setLine: (line: QuoteLine) => void;
   /* Ajoute la ligne seulement si elle n'existe pas. Renvoie true si ajoutée. */
@@ -31,6 +43,22 @@ export const useQuoteStore = create<QuoteState>()(
   persist(
     (set, get) => ({
       lines: [],
+      orderNote: '',
+      transportNote: '',
+      couponCode: '',
+      setOrderNote: (value) => set({ orderNote: value.slice(0, 1000) }),
+      setTransportNote: (value) => set({ transportNote: value.slice(0, 500) }),
+      setCouponCode: (value) => set({ couponCode: value.slice(0, 80) }),
+      isDrawerOpen: false,
+      openDrawer: () => set({ isDrawerOpen: true }),
+      closeDrawer: () => set({ isDrawerOpen: false }),
+      addLine: (line) => set((s) => {
+        const existing = s.lines.find((item) => item.variantId === line.variantId);
+        const lines = existing
+          ? s.lines.map((item) => item.variantId === line.variantId ? { ...item, qty: clampQty(item.qty + line.qty), image: line.image ?? item.image, slug: line.slug ?? item.slug } : item)
+          : [...s.lines, { ...line, qty: clampQty(line.qty) }];
+        return { lines, isDrawerOpen: true };
+      }),
       setLine: (line) =>
         set((s) => {
           const next = { ...line, qty: clampQty(line.qty) };
@@ -45,9 +73,9 @@ export const useQuoteStore = create<QuoteState>()(
       setQty: (variantId, qty) =>
         set((s) => ({ lines: s.lines.map((l) => (l.variantId === variantId ? { ...l, qty: clampQty(qty) } : l)) })),
       remove: (variantId) => set((s) => ({ lines: s.lines.filter((l) => l.variantId !== variantId) })),
-      clear: () => set({ lines: [] }),
+      clear: () => set({ lines: [], orderNote: '', transportNote: '', couponCode: '' }),
     }),
-    { name: 'massassi-devis', version: 1 },
+    { name: 'massassi-devis', version: 1, partialize: (state) => ({ lines: state.lines, orderNote: state.orderNote, transportNote: state.transportNote, couponCode: state.couponCode }) },
   ),
 );
 

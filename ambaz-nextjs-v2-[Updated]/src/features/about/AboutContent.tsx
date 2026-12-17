@@ -10,44 +10,44 @@ import { FaqSection } from '@/features/home/components/FaqSection';
 const ABOUT_FAQ = [
   {
     q: 'Qui est MASSASSI-AGRO ?',
-    a: 'MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous accompagnons les professionnels dans leurs achats de produits agricoles, grâce à notre réseau de fournisseurs et à notre connaissance du marché.',
+    a: 'MASSASSI-AGRO vend des fruits et légumes en gros au Sénégal. Nous fournissons les fournisseurs, grossistes, commerces, restaurants et hôtels selon leurs besoins.',
   },
   {
     q: 'Quelle est notre activité ?',
-    a: 'Nous vendons uniquement en gros, par volume : sacs, cartons et caisses, avec un minimum de commande par produit. Nous ne vendons ni au détail ni aux particuliers.',
+    a: 'Nous vendons en gros, avec une quantité minimale selon le produit. Nous ne vendons ni au détail ni aux particuliers.',
   },
   {
     q: 'À qui nous adressons-nous ?',
-    a: 'Aux grossistes, aux revendeurs, aux restaurants et aux hôtels qui cherchent un approvisionnement simple et structuré.',
+    a: 'Aux fournisseurs, grossistes, commerces, restaurants et hôtels qui achètent des fruits et légumes en volume.',
   },
   {
-    q: 'D’où viennent les produits ?',
-    a: 'Nous nous approvisionnons auprès de nos fournisseurs et vérifions la disponibilité avant de confirmer chaque vente.',
+    q: 'Que se passe-t-il après ma commande ?',
+    a: 'Nous recevons votre commande, vérifions la disponibilité des produits et la validons.',
   },
   {
-    q: 'Comment se passe la livraison ?',
-    a: 'La livraison se fait sur place, au lieu indiqué à la confirmation de la commande. Le transport est organisé et payé par l’acheteur.',
+    q: 'Comment récupérer la commande ?',
+    a: 'Le lieu de remise est indiqué lors de la confirmation. L’acheteur organise et paie le transport.',
   },
   {
     q: 'Comment nous contacter ?',
-    a: 'Passez par la page Contact en précisant votre activité et vos besoins : produits, quantités et fréquence. Nous vous répondons après vérification auprès de nos fournisseurs.',
+    a: 'Vous pouvez passer commande directement sur le site. Pour une question, utilisez la page Contact.',
   },
 ];
 
 const reasons = [
-  { t: 'Une connaissance du marché', d: 'Notre connaissance des circuits d’approvisionnement nous permet de rechercher les produits et les opportunités correspondant aux besoins exprimés par nos clients.', img: '/massassi/products/oranges-carton.webp', alt: 'Cartons d’oranges' },
-  { t: 'Une offre adaptée aux professionnels', d: 'Nous orientons nos propositions en fonction des volumes recherchés, des conditionnements disponibles et des spécificités de chaque activité.', img: '/massassi/products/oignons-sac-25kg.webp', alt: 'Sacs d’oignons' },
-  { t: 'Des achats simplifiés', d: 'Les professionnels peuvent regrouper plusieurs besoins en produits agricoles dans une même demande, afin de simplifier leurs démarches d’approvisionnement.', img: '/massassi/products/pommes-de-terre-sac-25kg.webp', alt: 'Sacs de pommes de terre' },
-  { t: 'Une attention portée à la qualité', d: 'Nous prenons en compte les caractéristiques des produits et les exigences exprimées par nos clients lors de la recherche auprès de nos fournisseurs.', img: '/massassi/products/pommes-carton.webp', alt: 'Cartons de pommes' },
-  { t: 'Des conditions commerciales transparentes', d: 'Les prix, les disponibilités, les quantités et les modalités de paiement sont précisés dans la proposition commerciale avant la confirmation de la commande.', img: '/massassi/products/poivrons-caisse.webp', alt: 'Caisses de poivrons' },
-  { t: 'Une approche digitale', d: 'Nous utilisons les outils numériques pour faciliter la consultation de notre offre, la transmission des demandes et les échanges avec les professionnels.', img: '/massassi/products/carottes-sac.webp', alt: 'Sacs de carottes' },
+  { t: 'Des produits pour votre activité', d: 'Vous nous indiquez les fruits et légumes recherchés selon les besoins de votre commerce, cuisine ou hôtel.', img: '/massassi/editorial/colorful-produce.webp', alt: 'Fruits et légumes exposés au marché de gros' },
+  { t: 'Des commandes en volume', d: 'Nous vendons en gros, selon les quantités minimales et les conditionnements de chaque produit.', img: '/massassi/editorial/wholesale-market.webp', alt: 'Caisses de fruits et légumes au marché de gros' },
+  { t: 'Plusieurs produits dans une commande', d: 'Ajoutez les fruits et légumes dont vous avez besoin à une même commande.', img: '/massassi/editorial/produce-warehouse.webp', alt: 'Assortiment de produits dans un entrepôt' },
+  { t: 'Une commande vérifiée', d: 'Après réception, nous vérifions la disponibilité des produits et validons la commande.', img: '/massassi/editorial/business-conversation.webp', alt: 'Deux professionnels échangent sur les produits disponibles' },
+  { t: 'Des prix affichés sur le site', d: 'Consultez les prix avant de commander. Ils sont mis à jour régulièrement et peuvent varier d’une semaine à l’autre.', img: '/massassi/editorial/lime-storage.webp', alt: 'Caisses de citrons verts près d’une balance' },
+  { t: 'Une commande en ligne', d: 'Choisissez vos produits et passez commande directement sur le site.', img: '/massassi/editorial/produce-preparation.webp', alt: 'Préparation de fruits et légumes dans un entrepôt' },
 ];
 
 const axes = [
-  { n: '01', t: 'Structurer notre réseau', d: 'Développer les relations commerciales avec les fournisseurs et identifier les opportunités d’approvisionnement.' },
-  { n: '02', t: 'Accompagner les professionnels', d: 'Comprendre les besoins des acheteurs et proposer des solutions adaptées à leurs activités.' },
-  { n: '03', t: 'Digitaliser les échanges', d: 'Simplifier la consultation des produits, les demandes d’achat et la coordination commerciale grâce aux outils numériques.' },
-  { n: '04', t: 'Développer notre présence', d: 'Étendre progressivement notre réseau commercial et nos possibilités d’approvisionnement au Sénégal.' },
+  { n: '01', t: 'Élargir l’offre', d: 'Ajouter des produits en fonction des demandes des acheteurs professionnels.' },
+  { n: '02', t: 'Mieux servir chaque métier', d: 'Prendre en compte les besoins des grossistes, commerces, restaurants et hôtels.' },
+  { n: '03', t: 'Faciliter les commandes', d: 'Rendre les produits plus faciles à consulter et les demandes plus simples à transmettre.' },
+  { n: '04', t: 'Étendre notre activité', d: 'Servir progressivement davantage de professionnels au Sénégal.' },
 ];
 
 /* ───────── Page ───────── */
@@ -64,12 +64,12 @@ export function AboutContent() {
           <div className="ab-hero-copy">
             <h1 id="ab-h1" className="ab-h1 m-rise m-rise-2">À propos de MASSASSI-AGRO</h1>
             <p className="m-lead m-rise m-rise-2">
-              MASSASSI-AGRO accompagne les professionnels dans leurs achats de produits agricoles en gros au Sénégal, grâce à son réseau de fournisseurs et à sa connaissance du marché. Notre ambition : un approvisionnement plus simple, plus structuré et plus accessible.
+              MASSASSI-AGRO développe la distribution de fruits et légumes en gros au Sénégal. Notre ambition est de faciliter l’accès des professionnels à une offre adaptée aux besoins de leur activité.
             </p>
           </div>
         </div>
         <div className="ab-hero-photo" aria-hidden={false}>
-          <Image src="/massassi/hero-home.jpg" alt="Récolte de bananes vertes, produit agricole du marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: 'cover', objectPosition: '70% 50%' }} />
+          <Image src="/massassi/editorial/wholesale-customer.webp" alt="Un professionnel présente des produits à un acheteur au marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: 'cover', objectPosition: '55% 50%' }} />
         </div>
       </section>
 
@@ -78,21 +78,22 @@ export function AboutContent() {
         <div className="container-main ab-about-grid">
           <div>
             <p className="m-eyebrow">À propos</p>
-            <h2 id="ab-about-t" className="m-h2">MASSASSI-AGRO, fournisseur de fruits et légumes en gros</h2>
+            <h2 id="ab-about-t" className="m-h2">Rendre l’achat en gros plus simple pour les professionnels</h2>
           </div>
           <div className="ab-about-text">
             <p className="m-lead ab-about-short">
-              MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous vendons uniquement par volume aux grossistes, revendeurs, restaurants et hôtels, avec un minimum de commande par produit. Livraison sur place, transport à la charge de l&apos;acheteur.
+              MASSASSI-AGRO est une entreprise de distribution de fruits et légumes en gros au Sénégal.
+              Nos clients sont des fournisseurs, des grossistes, des commerces, des restaurants et des hôtels.
+              Notre ambition est de leur donner accès à une offre adaptée à leurs besoins, visible sur le site et facile à commander.
             </p>
             <p className="m-lead ab-about-full">
-              MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous vendons uniquement
-              par volume, en sacs, cartons et caisses, aux grossistes, aux revendeurs, aux restaurants et aux hôtels.
+              MASSASSI-AGRO est une entreprise de distribution de fruits et légumes en gros au Sénégal.
+              Nos clients sont des fournisseurs, des grossistes, des commerces, des restaurants et des hôtels.
             </p>
             <p className="m-lead ab-about-full">
-              Nous nous appuyons sur notre réseau de fournisseurs et sur notre connaissance du marché pour proposer
-              les produits adaptés à chaque activité. La disponibilité est vérifiée avant chaque vente, avec un minimum
-              de commande par produit. La livraison se fait sur place, au lieu indiqué à la confirmation, le transport étant
-              organisé et payé par l&apos;acheteur.
+              Notre ambition est de faciliter leurs achats en réunissant une offre adaptée à leurs besoins
+              sur un site où ils peuvent voir les produits et passer commande. Nous voulons faire de
+              MASSASSI-AGRO un fournisseur auquel ces professionnels peuvent s’adresser au fil de leur activité.
             </p>
           </div>
         </div>
@@ -107,14 +108,14 @@ export function AboutContent() {
               <span className="ab-mv-i"><Target size={30} strokeWidth={1.5} aria-hidden={true} /></span>
               <div>
                 <h3 className="m-h3">Notre mission</h3>
-                <p>Faciliter l’accès des professionnels aux produits agricoles en gros, avec des solutions d’approvisionnement adaptées à leur activité, à leurs volumes et à leurs exigences.</p>
+                <p>Fournir en gros les professionnels du commerce, de la restauration et de l’hôtellerie, selon les besoins de leur activité.</p>
               </div>
             </div>
             <div className="ab-mv-item">
               <span className="ab-mv-i"><Eye size={30} strokeWidth={1.5} aria-hidden={true} /></span>
               <div>
                 <h3 className="m-h3">Notre vision</h3>
-                <p>Devenir un acteur de référence de la distribution agricole au Sénégal, avec une chaîne d’approvisionnement plus structurée, transparente et connectée, qui rapproche fournisseurs et acheteurs professionnels.</p>
+                <p>Développer notre activité au Sénégal pour servir davantage de grossistes, commerces, restaurants et hôtels.</p>
               </div>
             </div>
           </div>
@@ -169,9 +170,9 @@ export function AboutContent() {
           <div className="ab-ch-head">
             <div>
               <p className="m-eyebrow">Notre perspective</p>
-              <h2 id="ab-road-t" className="m-h2">Construire progressivement un réseau d’approvisionnement structuré</h2>
+              <h2 id="ab-road-t" className="m-h2">Développer notre offre pour les professionnels</h2>
             </div>
-            <p className="m-lead">Notre ambition est de développer un modèle de distribution agricole capable de répondre progressivement aux besoins de différents profils professionnels, tout en facilitant les échanges entre fournisseurs et acheteurs.</p>
+            <p className="m-lead">Nous voulons élargir les produits proposés, faciliter les demandes de commande et servir davantage de professionnels au Sénégal.</p>
           </div>
           <ol className="ab-axes" style={{ ['--p' as string]: `${(axis / (axes.length - 1)) * 100}%` }}>
             {axes.map((a, i) => (
@@ -185,7 +186,7 @@ export function AboutContent() {
               </li>
             ))}
           </ol>
-          <p className="m-small ab-road-note">Ces axes décrivent nos orientations de développement, non des réalisations accomplies.</p>
+          <p className="m-small ab-road-note">Ces projets décrivent ce que nous souhaitons développer.</p>
         </div>
       </section>
 
@@ -242,9 +243,9 @@ export function AboutContent() {
         .ab-why-head .m-h2 { text-wrap: balance; max-width: none; }
         .ab-sep { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--m-green); }
         .ab-sep span { display: block; width: 56px; height: 2px; background: var(--m-green); }
-        .ab-why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-        .ab-why-frame { position: relative; }
-        .ab-why-photo { position: relative; aspect-ratio: 4 / 3.4; border-radius: var(--m-radius); overflow: hidden; background: var(--m-soft); box-shadow: 0 18px 40px -24px rgba(26, 26, 26, 0.35); }
+        .ab-why-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: stretch; }
+        .ab-why-frame { position: relative; min-height: 0; }
+        .ab-why-photo { position: absolute; inset: 0; border-radius: var(--m-radius); overflow: hidden; background: var(--m-soft); box-shadow: 0 18px 40px -24px rgba(26, 26, 26, 0.35); }
         .ab-why-img { opacity: 0; transition: opacity 400ms var(--m-ease); }
         .ab-why-img.is-on { opacity: 1; }
         .ab-acc { border-bottom: 1px solid var(--m-line); }
@@ -285,6 +286,7 @@ export function AboutContent() {
         /* Tablette */
         @media (max-width: 1023px) {
           .ab-mv-grid, .ab-why-grid, .ab-ch-head, .ab-cta-grid { grid-template-columns: 1fr; gap: 32px; }
+          .ab-why-frame { aspect-ratio: 4 / 3; }
           .ab-ch-head { gap: 16px; padding-bottom: 28px; }
           /* Frise verticale interactive : un point par axe, le trait se remplit jusqu'à l'axe choisi */
           .ab-axes { grid-template-columns: 1fr; gap: 28px; max-width: 640px; }

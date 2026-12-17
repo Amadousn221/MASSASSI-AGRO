@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useProducts } from '@/features/products/hooks/useProducts';
 import { HomeProductCard } from '@/features/home/components/HomeProductCard';
 import { GroceryProductCard } from '@/features/grocery-shop/components/GroceryProductCard';
+import { AgroShopCard } from './AgroShopCard';
 import { FeaturedSlider, type FeaturedCardTheme } from '@/features/home/components/FeaturedSlider';
 import { MobileFilterDrawer, IconFilter } from './MobileFilterDrawer';
 import { PriceRangeSlider } from './PriceRangeSlider';
@@ -174,9 +175,10 @@ function FilterTag({ label, onRemove }: { label: string; onRemove: () => void })
 
 /* ── Filter Sidebar ── */
 
-function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, onPriceChange, onRemoveAll, sort, onSortChange }: {
+function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, onPriceChange, onRemoveAll, sort, onSortChange, hideSort = false }: {
   sort: string;
   onSortChange: (v: string) => void;
+  hideSort?: boolean;
   filters: FiltersData | undefined;
   selectedFilters: Record<string, string>;
   onFilterChange: (key: string, value: string) => void;
@@ -259,11 +261,13 @@ function FilterSidebar({ filters, selectedFilters, onFilterChange, priceRange, o
         ))}
       </FilterGroup>
 
-      <FilterGroup title="Trier par">
-        {SORT_OPTIONS.map((o) => (
-          <FilterCheckbox key={o.value} label={o.label} checked={sort === o.value} onChange={() => onSortChange(o.value)} />
-        ))}
-      </FilterGroup>
+      {!hideSort && (
+        <FilterGroup title="Trier par">
+          {SORT_OPTIONS.map((o) => (
+            <FilterCheckbox key={o.value} label={o.label} checked={sort === o.value} onChange={() => onSortChange(o.value)} />
+          ))}
+        </FilterGroup>
+      )}
     </div>
   );
 }
@@ -368,7 +372,7 @@ interface ShopPageContentProps {
   /** Breadcrumb label for the current page. Default: "Products". */
   breadcrumbLabel?: string;
   /** Which product card design to render. Default: "home" (fashion). Pass "grocery" for Grocery Shop. */
-  cardVariant?: 'home' | 'grocery';
+  cardVariant?: 'home' | 'grocery' | 'agro';
   /** Optional theming overrides forwarded to every HomeProductCard rendered on this page
       (the main grid and the "Featured Collection" slider below). Only applies when
       cardVariant === 'home'. Use this to re-theme the shop page for pet-food / nutrition
@@ -442,6 +446,7 @@ export function ShopPageContent({
   const color = searchParams.get('color') || '';
   const size = searchParams.get('size') || '';
   const availability = searchParams.get('availability') || '';
+  const query = searchParams.get('q') || '';
   const minPrice = searchParams.get('minPrice') ? parseInt(searchParams.get('minPrice')!) : 0;
   // No hardcoded numeric ceiling here — storefronts' real max prices vary
   // wildly (e.g. $100 for grocery vs $890 for megastore), so a fixed
@@ -463,6 +468,7 @@ export function ShopPageContent({
     color: color || undefined,
     size: size || undefined,
     availability: availability || undefined,
+    q: query || undefined,
     minPrice: minPrice || undefined,
     maxPrice,
   }, { endpoint: apiEndpoint });
@@ -512,7 +518,7 @@ export function ShopPageContent({
             .shp-hero-text { position: relative; z-index: 2; display: flex; align-items: center; padding-block: 48px; margin-inline: 0; max-width: none; width: 100%; }
             .shp-hero-copy { width: 50%; padding-right: 40px; padding-left: max(20px, calc((100vw - 1320px) / 2)); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
             .shp-h1 { margin: 0; font-size: var(--m-fs-h1); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; color: #fff; max-width: 20ch; }
-            .shp-h1::after { content: ''; display: block; width: 160px; height: 2px; margin-top: 20px; background: #fff; }
+            .shp-h1::after { content: ''; display: block; width: 120px; height: 5px; border-radius: 4px; margin-top: 20px; background: #ff8a00; }
             .shp-hero-copy p { margin: 0; font-size: 18px; line-height: 1.65; max-width: 52ch; color: rgba(255,255,255,0.92); }
             .shp-hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; z-index: 0; }
             .shp-hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #1b4d28 0%, rgba(27,77,40,0.6) 18%, rgba(27,77,40,0) 55%), rgba(22, 78, 34, 0.25); }
@@ -571,15 +577,15 @@ export function ShopPageContent({
             type="button"
             onClick={() => setMobileFilterOpen(true)}
             className="shop-mobile-filter-btn"
-            aria-label="Filtrer et trier"
+            aria-label={cardVariant === 'agro' ? 'Filtrer' : 'Filtrer et trier'}
           >
             <IconFilter size={18} />
-            <span>Filtrer et trier</span>
+            <span>{cardVariant === 'agro' ? 'Filtrer' : 'Filtrer et trier'}</span>
           </button>
         </div>
 
         {/* Main content: Filter + Products */}
-        <div className="shop-main-row" style={{ display: 'flex', gap: '40px', paddingBottom: '60px' }}>
+        <div className="shop-main-row" style={{ display: 'flex', gap: '40px', paddingBottom: '60px', marginTop: heroText ? '40px' : 0 }}>
           {/* Sidebar — hidden at <=749px (replaced by mobile drawer) */}
           <div className="shop-sidebar" style={{ width: '290px', flexShrink: 0 }}>
             <FilterSidebar
@@ -588,6 +594,7 @@ export function ShopPageContent({
               onFilterChange={handleFilterChange}
               sort={sort}
               onSortChange={(v) => updateParams({ sort: v })}
+              hideSort={cardVariant === 'agro'}
               priceRange={[minPrice, displayMaxPrice]}
               onPriceChange={handlePriceChange}
               onRemoveAll={() => {
@@ -614,10 +621,12 @@ export function ShopPageContent({
 
             <div className="shop-grid" style={{ display: 'grid', gridTemplateColumns: `repeat(${viewCols}, 1fr)`, gap: '24px', opacity: filterLoading ? 0.15 : 1, transition: 'opacity 400ms ease', minHeight: filterLoading ? '400px' : 'auto' }}>
               {isLoading
-                ? Array.from({ length: 8 }).map((_, i) => <ProductSkeleton key={i} cardVariant={cardVariant} />)
+                ? Array.from({ length: 8 }).map((_, i) => <ProductSkeleton key={i} cardVariant={cardVariant === 'agro' ? 'home' : cardVariant} />)
                 : data?.products.map((product, i) => (
                     renderCard ? (
                       <div key={product.id} style={{ minWidth: 0 }}>{renderCard(product, i)}</div>
+                    ) : cardVariant === 'agro' ? (
+                      <AgroShopCard key={product.id} product={product} />
                     ) : cardVariant === 'grocery' ? (
                       <GroceryProductCard key={product.id} product={product} index={i} hrefBase={productHrefBase} />
                     ) : (
@@ -645,7 +654,7 @@ export function ShopPageContent({
       </div>
 
       {/* You may also like — same as homepage Featured Collection Slider */}
-      <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
+      {cardVariant !== 'agro' && <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
         {cardVariant === 'grocery' ? (
           <GroceryFeaturedSlider />
         ) : (
@@ -657,7 +666,7 @@ export function ShopPageContent({
             count={apiEndpoint === '/api/megastore-products' ? 6 : undefined}
           />
         )}
-      </div>
+      </div>}
 
       {cardVariant === 'grocery' && <GroceryShopFAQ />}
 
@@ -665,6 +674,7 @@ export function ShopPageContent({
           when closed. Only opened by the mobile toolbar button at <=749px. */}
       <MobileFilterDrawer
         open={mobileFilterOpen}
+        hideSort={cardVariant === 'agro'}
         onClose={() => setMobileFilterOpen(false)}
         filters={data?.filters}
         selected={{ availability, brand, color, size, category, sort }}
@@ -733,7 +743,7 @@ export function ShopPageContent({
             border-color: #c9c9c9;
           }
           .shop-sidebar { display: none !important; }
-          .shop-main-row { gap: 0 !important; }
+          .shop-main-row { gap: 0 !important; margin-top: 0 !important; }
         }
 
         /* Responsive product grid overrides — these beat the inline

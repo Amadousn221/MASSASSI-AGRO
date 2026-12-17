@@ -4,8 +4,8 @@ export function HeroSlider() {
   return (
     <section className="massassi-hero m-on-dark" aria-labelledby="hero-title">
       <Image
-        src="/massassi/hero-home.jpg"
-        alt="Une commerçante souriante au milieu de régimes de bananes plantain sur un marché"
+        src="/massassi/editorial/supplier-at-work.webp"
+        alt="Un professionnel prépare des tomates sur un marché de gros"
         fill
         priority
         sizes="100vw"
@@ -20,16 +20,13 @@ export function HeroSlider() {
             Fruits et légumes en gros, du sac au carton.
           </h1>
           <p className="massassi-hero-lead m-rise-2">
-            Composez votre liste de produits. Nous vérifions les disponibilités et confirmons votre commande avant la livraison.
+            Choisissez vos produits aux prix affichés et passez commande. Nous vérifions les disponibilités avant de la valider.
           </p>
           <div className="massassi-hero-actions m-rise-3">
-            <a href="#catalogue" className="m-btn m-btn-light massassi-hero-cta">
-              Choisir mes produits <span aria-hidden="true">↗</span>
-            </a>
-            <a href="#commande" className="massassi-hero-link">
-              Passer commande
-            </a>
-          </div>
+        <a href="/commande" className="m-btn m-btn-light massassi-hero-cta">
+          Passer ma commande
+        </a>
+      </div>
         </div>
       </div>
 
@@ -37,7 +34,7 @@ export function HeroSlider() {
         .massassi-hero {
           position: relative;
           width: 100%;
-          min-height: 482px;
+          min-height: 506px;
           display: flex;
           align-items: center;
           overflow: hidden;
@@ -71,7 +68,7 @@ export function HeroSlider() {
         .massassi-hero-note { margin: 0; font-size: var(--m-fs-small); color: rgba(255,255,255,0.85); }
 
         @media (max-width: 900px) {
-          .massassi-hero { min-height: 442px; }
+          .massassi-hero { min-height: 464px; }
           .massassi-hero-bg { object-position: 75% center; }
           .massassi-hero-overlay { background: rgba(14,52,22,0.8); }
           .massassi-hero-inner { padding-block: 40px; }

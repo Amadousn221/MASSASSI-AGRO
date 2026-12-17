@@ -578,7 +578,7 @@ function shortLabels(labels: string[]): string[] {
 function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
   product: Product; activeSize: string; onSize: (s: string) => void; quantity: number; onQuantity: (n: number) => void;
 }) {
-  const { setLine, lines } = useQuoteStore();
+  const addLine = useQuoteStore((state) => state.addLine);
   const [added, setAdded] = useState(false);
   const variant = product.variants.find((v) => v.size === activeSize) || product.variants[0];
   const price = variant?.price ?? product.price;
@@ -589,11 +589,10 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
   const AT: Record<string, string> = { sac: 'au sac', carton: 'au carton', caisse: 'à la caisse', bouteille: 'à la bouteille' };
   const units = Array.from(new Set(product.variants.map((v) => parsePack(v.size).unit)));
   const unitsText = units.map((u) => AT[u] ?? `par ${u}`).join(' ou ');
-  const inList = variant ? lines.some((l) => l.variantId === variant.id) : false;
 
   const add = () => {
     if (!variant) return;
-    setLine({ variantId: variant.id, productId: product.id, name: product.name, pack: variant.size || activeSize, price, qty: quantity });
+    addLine({ variantId: variant.id, productId: product.id, name: product.name, pack: variant.size || activeSize, price, qty: quantity, image: product.images[0]?.src, slug: product.slug });
     setAdded(true);
     setTimeout(() => setAdded(false), 2200);
   };
@@ -653,7 +652,7 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
             onClick={add}
             style={{ flex: 1, minWidth: '220px', minHeight: '48px', padding: '0 24px', backgroundColor: added ? '#2f6b2f' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'background-color 250ms ease' }}
           >
-            {added ? 'Ajouté à votre commande' : inList ? 'Mettre à jour ma commande' : 'Ajouter à ma commande'}
+            {added ? 'Ajouté au panier' : 'Ajouter au panier'}
           </button>
         </div>
       </div>
@@ -673,10 +672,10 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
               <ul style={{ margin: 0, paddingLeft: '22px', display: 'grid', gap: '8px', listStyle: 'disc' }} className="agro-bul">
                 <li>Vente en gros uniquement, par volume.</li>
                 <li>Minimum de commande par produit.</li>
-                <li>Prix affichés : prix de référence.</li>
-                <li>Prix et disponibilité confirmés avec votre commande, selon les volumes demandés.</li>
-                <li>Paiement à la livraison.</li>
-                <li>Un acompte est demandé à la commande : il correspond aux frais de transport.</li>
+                <li>Prix affichés sur le site, mis à jour régulièrement.</li>
+                <li>Commande validée après vérification des disponibilités.</li>
+                <li>Modalités de paiement précisées lors de la validation de la commande.</li>
+                <li>Transport organisé et payé par l’acheteur.</li>
               </ul>
             ),
           },

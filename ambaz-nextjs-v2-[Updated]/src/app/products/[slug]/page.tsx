@@ -4,9 +4,12 @@ import productsData from '@/data/products.json';
 import { electronicsStoreProducts } from '@/data/electronics-store-products';
 import { footwearProducts } from '@/data/footwear-products';
 import type { Product } from '@/types/product';
+import { getAgroCatalog } from '@/lib/massassi/catalog';
+import { productBreadcrumbSchema, productMeta, productSchema } from '@/lib/massassi/seo';
 
 
 const allProducts: Product[] = productsData as Product[];
+const agroProducts = getAgroCatalog().filter((p) => p.image !== '/massassi/products/placeholder.svg');
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -14,15 +17,18 @@ interface ProductPageProps {
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const agroProduct = agroProducts.find((p) => p.slug === slug);
+  if (agroProduct) return productMeta(agroProduct);
   const product = allProducts.find((p) => p.slug === slug);
 
   if (!product) {
-    return { title: 'Product Not Found' };
+    return { title: 'Product Not Found', robots: { index: false, follow: false } };
   }
 
   return {
     title: product.name,
     description: product.description,
+    robots: { index: false, follow: false },
     openGraph: {
       title: product.name,
       description: product.description,
@@ -68,6 +74,7 @@ function getApiEndpoint(slug: string): string {
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const apiEndpoint = getApiEndpoint(slug);
+  const agroProduct = agroProducts.find((p) => p.slug === slug);
 
   return (
     <>
@@ -75,7 +82,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getStructuredData(slug)),
+          __html: JSON.stringify(agroProduct ? [productSchema(agroProduct), productBreadcrumbSchema(agroProduct)] : getStructuredData(slug)),
         }}
       />
       <ProductDetailContent slug={slug} apiEndpoint={apiEndpoint} />

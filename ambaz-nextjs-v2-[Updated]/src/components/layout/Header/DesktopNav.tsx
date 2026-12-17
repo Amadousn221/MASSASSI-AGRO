@@ -169,7 +169,7 @@ export function DesktopNav() {
   /* Plumbing Supplies themes its nav in the brand navy instead of the default
      black text + coral accent. Other storefronts keep the fashion defaults. */
   const navColor = isPlumbingSupplies ? '#0a2540' : '#222';
-  const navAccent = isPlumbingSupplies ? '#3a5f8a' : '#F15B41';
+  const navAccent = isPlumbingSupplies ? '#3a5f8a' : storefront === 'fashion' ? '#2f6b2f' : '#F15B41';
 
   const handleMouseEnter = (id: string) => {
     if (timeoutRef.current) clearTimeout(timeoutRef.current);
@@ -191,7 +191,7 @@ export function DesktopNav() {
       {navItems.map((item) => (
         <div
           key={item.id}
-          style={{ position: 'static' }}
+          style={{ position: item.type === 'dropdown' ? 'relative' : 'static' }}
           onMouseEnter={() => handleMouseEnter(item.id)}
           onMouseLeave={handleMouseLeave}
         >
@@ -242,7 +242,7 @@ export function DesktopNav() {
 
           {/* Dropdown */}
           {item.type === 'dropdown' && item.children && activeMenu === item.id && (
-            <DropdownMenu items={item.children} />
+            <DropdownMenu items={item.children} hoverColor={storefront === 'fashion' ? '#2f6b2f' : undefined} />
           )}
         </div>
       ))}

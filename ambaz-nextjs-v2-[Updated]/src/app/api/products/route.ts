@@ -3,7 +3,9 @@ import productsData from '@/data/products.json';
 import type { Product } from '@/types/product';
 
 /* La boutique ne propose que les produits MASSASSI-AGRO (les autres entrées du modèle sont ignorées) */
-const allProducts: Product[] = (productsData as Product[]).filter((p) => p.id.startsWith('agro-'));
+const allProducts: Product[] = (productsData as Product[]).filter(
+  (p) => p.id.startsWith('agro-') && p.images[0]?.src !== '/massassi/products/placeholder.svg',
+);
 
 /* Conditionnement = premier mot de la variante : Sac, Carton, Caisse, Bouteille */
 const packType = (s: string) => s.trim().split(/\s+/)[0];

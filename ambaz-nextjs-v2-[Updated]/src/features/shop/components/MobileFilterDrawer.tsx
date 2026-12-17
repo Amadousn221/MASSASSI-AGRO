@@ -122,6 +122,7 @@ export interface MobileFilterApplyPayload {
 
 interface MobileFilterDrawerProps {
   open: boolean;
+  hideSort?: boolean;
   onClose: () => void;
   filters: FiltersData | undefined;
   selected: {
@@ -144,6 +145,7 @@ interface MobileFilterDrawerProps {
 
 export function MobileFilterDrawer({
   open,
+  hideSort = false,
   onClose,
   filters,
   selected,
@@ -268,7 +270,7 @@ export function MobileFilterDrawer({
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label="Filtrer et trier"
+        aria-label={hideSort ? 'Filtrer' : 'Filtrer et trier'}
         className="mfd-drawer"
         style={{
           position: 'fixed', top: 0, right: 0, bottom: 0,
@@ -285,7 +287,7 @@ export function MobileFilterDrawer({
       >
         {/* Header */}
         <div style={{ position: 'relative', padding: '14px 20px 12px', borderBottom: '1px solid #eee', textAlign: 'center', flex: '0 0 auto' }}>
-          <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#222' }}>Filtrer et trier</h2>
+          <h2 style={{ fontSize: '16px', fontWeight: 600, color: '#222' }}>{hideSort ? 'Filtrer' : 'Filtrer et trier'}</h2>
           <button
             type="button"
             onClick={onClose}
@@ -334,6 +336,7 @@ export function MobileFilterDrawer({
                   </button>
                 ))}
 
+                {!hideSort && <>
                 {/* Sort by (inline, accordion-style expand) */}
                 <div style={{ padding: '14px 20px 12px', borderBottom: '1px solid #f0f0f0' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
@@ -402,6 +405,7 @@ export function MobileFilterDrawer({
                     </div>
                   </div>
                 </div>
+                </>}
               </nav>
 
               {/* Footer (main) */}

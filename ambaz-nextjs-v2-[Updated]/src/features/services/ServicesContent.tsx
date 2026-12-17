@@ -2,11 +2,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaqSection } from '@/features/home/components/FaqSection';
-import { Search, Layers, TrendingUp, Repeat, Handshake, MonitorSmartphone, ClipboardList, Eye, Compass, Warehouse, Ship, Sprout, Leaf } from 'lucide-react';
+import { Search, Layers, TrendingUp, Repeat, Handshake, MonitorSmartphone, ClipboardList, Eye, Compass, Warehouse, Ship, Sprout, Leaf, UsersRound } from 'lucide-react';
 
 export type Profile = 'acheteurs' | 'fournisseurs';
-
-const P = '/massassi/products/';
 
 /* ───────── Contenus ───────── */
 
@@ -22,13 +20,14 @@ const buyerSolutions = [
 const buyerBenefits = [
   { Icon: ClipboardList, t: 'Simplifier vos démarches', d: 'Centralisez vos besoins auprès d’un interlocuteur commercial.' },
   { Icon: Compass, t: 'Mieux préparer vos achats', d: 'Identifiez les produits, les volumes et les conditions adaptés à votre activité.' },
-  { Icon: Eye, t: 'Gagner en visibilité', d: 'Disposez d’informations commerciales avant de confirmer votre commande.' },
+  { Icon: Eye, t: 'Voir les prix', d: 'Consultez les prix affichés sur le site avant de passer commande.' },
 ];
 
 const supplierProfiles = [
   { Icon: Warehouse, t: 'Grossistes agricoles', d: 'Professionnels disposant de produits agricoles en volume et de conditions commerciales adaptées aux achats en gros.' },
   { Icon: Ship, t: 'Importateurs et distributeurs', d: 'Acteurs proposant des produits agricoles issus de différents circuits d’approvisionnement.' },
   { Icon: Sprout, t: 'Fournisseurs locaux', d: 'Professionnels capables de proposer des produits correspondant aux besoins du marché et aux demandes des acheteurs.' },
+  { Icon: UsersRound, t: 'Coopératives agricoles', d: 'Groupements de producteurs capables de réunir des volumes pour répondre aux demandes des acheteurs professionnels.' },
 ];
 
 const supplierGains = [
@@ -38,7 +37,7 @@ const supplierGains = [
 ];
 
 const buyerFaq = [
-  { q: 'Que faites-vous pour les acheteurs ?', a: 'Nous consultons nos fournisseurs en fonction des produits, des quantités et des caractéristiques recherchés, puis nous vérifions la disponibilité avant de confirmer votre commande.' },
+  { q: 'Que faites-vous pour les acheteurs ?', a: 'Vous choisissez vos produits et passez commande sur le site. Nous recevons la commande, vérifions les disponibilités et la validons.' },
   { q: 'Puis-je regrouper plusieurs besoins dans une même demande ?', a: 'Oui. Vous pouvez transmettre plusieurs produits en une seule demande, afin de simplifier vos démarches.' },
   { q: 'Y a-t-il un minimum de commande ?', a: 'Oui. Nous vendons uniquement en gros, par volume, avec un minimum de commande par produit. Il vous est communiqué avec la confirmation de la commande.' },
   { q: 'Puis-je mettre en place des approvisionnements réguliers ?', a: 'Oui. Communiquez-nous vos besoins réguliers : nous étudions avec nos fournisseurs les possibilités adaptées à votre activité.' },
@@ -120,7 +119,7 @@ function BuyerUniverse() {
   return (
     <>
       <section className="m-section m-white" aria-labelledby="sv-b1">
-        <Editorial side="left" img={P + 'oignons-sac-25kg.webp'} alt="Sacs d’oignons de 25 kg, conditionnement professionnel">
+        <Editorial side="left" img="/massassi/editorial/produce-delivery.webp" alt="Caisses de fruits et légumes près d’un camion de livraison">
           <p className="m-eyebrow">Achats professionnels</p>
           <h2 id="sv-b1" className="m-h2">Concentrez-vous sur votre activité, simplifiez vos achats</h2>
           <p>La recherche de produits agricoles, la consultation de plusieurs fournisseurs et les variations des conditions du marché peuvent représenter une contrainte importante pour les professionnels.</p>
@@ -130,7 +129,7 @@ function BuyerUniverse() {
       </section>
 
       <section className="m-section m-soft" aria-labelledby="sv-b2">
-        <Editorial side="right" img={P + 'pommes-carton.webp'} alt="Cartons de pommes">
+        <Editorial side="right" img="/massassi/editorial/citrus-packing.webp" alt="Conditionnement d’agrumes dans un entrepôt">
           <h2 id="sv-b2" className="m-h3">Acheter en tenant compte des réalités du marché</h2>
           <p>Les conditions d’achat des produits agricoles évoluent en fonction des disponibilités, des volumes, des périodes et des offres proposées par les fournisseurs. Nous recherchons des solutions correspondant aux besoins exprimés, en étudiant :</p>
           <ul className="sv-bul">
@@ -163,7 +162,7 @@ function SupplierUniverse() {
   return (
     <>
       <section className="m-section m-white" aria-labelledby="sv-s1">
-        <Editorial side="left" img={P + 'raisins-rouges-carton.webp'} alt="Cartons de raisins">
+        <Editorial side="left" img="/massassi/editorial/produce-warehouse.webp" alt="Entrepôt de fruits et légumes en gros">
           <p className="m-eyebrow">Fournisseurs et distributeurs</p>
           <h2 id="sv-s1" className="m-h2">Rapprocher vos produits des besoins du marché</h2>
           <p>MASSASSI-AGRO souhaite développer des relations commerciales avec les fournisseurs de produits agricoles afin de faciliter l’accès à de nouvelles opportunités auprès des acheteurs professionnels.</p>
@@ -172,11 +171,17 @@ function SupplierUniverse() {
         </Editorial>
       </section>
 
-      <section className="m-section m-soft" aria-labelledby="sv-s2">
-        <Editorial side="right" img={P + 'grenades-caisse.webp'} alt="Caisses de grenades">
+      <section className="m-section m-soft sv-supplier-exchange" aria-labelledby="sv-s2">
+        <Editorial side="right" img="/massassi/editorial/market-delivery.webp" alt="Marché de gros et livraison de produits frais">
           <h2 id="sv-s2" className="m-h3">Construire des échanges commerciaux structurés</h2>
           <p>Nous recueillons les informations relatives aux produits, aux volumes et aux conditionnements disponibles, puis nous rapprochons les offres des fournisseurs des besoins exprimés par les acheteurs professionnels.</p>
           <p>Lorsque les conditions d’achat sont confirmées, nous facilitons les échanges commerciaux nécessaires. Nous développons progressivement des relations fondées sur la clarté des échanges et le respect des conditions convenues.</p>
+          <ul className="sv-bul">
+            <li>Les produits et les volumes proposés par le fournisseur</li>
+            <li>Les besoins exprimés par les acheteurs professionnels</li>
+            <li>Les prix et les conditions de vente convenus</li>
+            <li>Les modalités de remise et de transport</li>
+          </ul>
         </Editorial>
       </section>
 
@@ -213,7 +218,7 @@ export function ServicesContent({ profile }: { profile: Profile }) {
           </div>
         </div>
         <div className="sv-hero-photo">
-          <Image src="/massassi/hero-home.jpg" alt="Récolte de bananes vertes, produit agricole du marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: 'cover', objectPosition: '70% 50%' }} />
+          <Image src="/massassi/editorial/supplier-portrait.webp" alt="Fournisseur devant des sacs de fruits et légumes au marché" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{ objectFit: 'cover', objectPosition: '70% 50%' }} />
         </div>
       </section>
 
@@ -279,6 +284,9 @@ export function ServicesContent({ profile }: { profile: Profile }) {
         .sv-bul li::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 1.1em; height: 1.1em; background-color: var(--m-green); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12h14M13 6l6 6-6 6%27/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M5 12h14M13 6l6 6-6 6%27/%3E%3C/svg%3E") center / contain no-repeat; }
                 .sv-ph { position: relative; }
         .sv-ph-img { position: relative; aspect-ratio: 16 / 11; border-radius: var(--m-radius); overflow: hidden; box-shadow: 0 18px 40px -24px rgba(26, 26, 26, 0.35); background: var(--m-soft); }
+        .sv-supplier-exchange .sv-ed { align-items: stretch; }
+        .sv-supplier-exchange .sv-ph { min-height: 0; }
+        .sv-supplier-exchange .sv-ph-img { position: absolute; inset: 0; aspect-ratio: auto; }
         .sv-ph-img img { transition: transform 600ms var(--m-ease); }
         .sv-ph:hover .sv-ph-img img { transform: scale(1.03); }
 
@@ -305,6 +313,8 @@ export function ServicesContent({ profile }: { profile: Profile }) {
         .sv-cta-act { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 
         @media (max-width: 1023px) {
+          .sv-supplier-exchange .sv-ph { aspect-ratio: 16 / 11; }
+          .sv-supplier-exchange .sv-ph-img { position: relative; width: 100%; height: 100%; }
           .sv-ed, .sv-cta-grid { grid-template-columns: 1fr; gap: 32px; }
           .sv-ed .sv-ph-right { order: -1; }
           .sv-trio { grid-template-columns: 1fr; gap: 32px; }

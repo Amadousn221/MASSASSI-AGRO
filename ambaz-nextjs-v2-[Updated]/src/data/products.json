@@ -11,7 +11,7 @@
       {
         "id": "agro-oignons-img-1",
         "src": "/massassi/products/oignons-sac-25kg.webp",
-        "alt": "Oignons, Sac de 25 Kg (1er choix) / Sac de 25 Kg (2ème choix)"
+        "alt": "Sac d’oignons frais en filet, vendu en gros"
       }
     ],
     "variants": [
@@ -49,7 +49,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Oignons en vente en gros. Conditionnements : Sac de 25 Kg (1er choix) ; Sac de 25 Kg (2ème choix). Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Oignons en vente en gros. Conditionnements : Sac de 25 Kg (1er choix) ; Sac de 25 Kg (2ème choix). Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Sac de 25 Kg (1er choix)",
       "Sac de 25 Kg (2ème choix)"
@@ -76,7 +76,7 @@
       {
         "id": "agro-pomme-de-terre-img-1",
         "src": "/massassi/products/pommes-de-terre-sac-25kg.webp",
-        "alt": "Pomme de terre, Sac de 25 Kg"
+        "alt": "Sac de pommes de terre en filet, vendu en gros"
       }
     ],
     "variants": [
@@ -103,7 +103,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Pomme de terre en vente en gros. Conditionnements : Sac de 25 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Pomme de terre en vente en gros. Conditionnements : Sac de 25 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Sac de 25 Kg"
     ],
@@ -129,7 +129,7 @@
       {
         "id": "agro-clementine-img-1",
         "src": "/massassi/products/clementines-carton.webp",
-        "alt": "Clémentine, Carton de 11 Kg / Carton de 10 Kg calibre 1/2/3/4 / Carton de 10 Kg calibre 5/6 / Caisse de 16 Kg"
+        "alt": "Clémentines fraîches présentées en carton"
       }
     ],
     "variants": [
@@ -189,7 +189,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Clémentine en vente en gros. Conditionnements : Carton de 11 Kg ; Carton de 10 Kg calibre 1/2/3/4 ; Carton de 10 Kg calibre 5/6 ; Caisse de 16 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Clémentine en vente en gros. Conditionnements : Carton de 11 Kg ; Carton de 10 Kg calibre 1/2/3/4 ; Carton de 10 Kg calibre 5/6 ; Caisse de 16 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 11 Kg",
       "Carton de 10 Kg calibre 1/2/3/4",
@@ -218,7 +218,7 @@
       {
         "id": "agro-mandarine-img-1",
         "src": "/massassi/products/mandarines-carton.webp",
-        "alt": "Mandarine, Carton de 11 Kg"
+        "alt": "Mandarines fraîches présentées en carton"
       }
     ],
     "variants": [
@@ -245,7 +245,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Mandarine en vente en gros. Conditionnements : Carton de 11 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Mandarine en vente en gros. Conditionnements : Carton de 11 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 11 Kg"
     ],
@@ -271,7 +271,7 @@
       {
         "id": "agro-orange-img-1",
         "src": "/massassi/products/oranges-carton.webp",
-        "alt": "Orange, Carton de 15 Kg"
+        "alt": "Oranges fraîches présentées en carton"
       }
     ],
     "variants": [
@@ -298,7 +298,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Orange en vente en gros. Conditionnements : Carton de 15 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Orange en vente en gros. Conditionnements : Carton de 15 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 15 Kg"
     ],
@@ -324,7 +324,7 @@
       {
         "id": "agro-pomme-img-1",
         "src": "/massassi/products/pommes-carton.webp",
-        "alt": "Pomme, Carton de 19 Kg"
+        "alt": "Pommes fraîches présentées en carton"
       }
     ],
     "variants": [
@@ -351,7 +351,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Pomme en vente en gros. Conditionnements : Carton de 19 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Pomme en vente en gros. Conditionnements : Carton de 19 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 19 Kg"
     ],
@@ -377,7 +377,7 @@
       {
         "id": "agro-raisin-rouge-vert-sans-pepins-img-1",
         "src": "/massassi/products/raisins-rouges-verts.webp",
-        "alt": "Raisin rouge/vert sans pépins, Carton de 11 boîtes"
+        "alt": "Raisins rouges et verts sans pépins en carton"
       }
     ],
     "variants": [
@@ -404,7 +404,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Raisin rouge/vert sans pépins en vente en gros. Conditionnements : Carton de 11 boîtes. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Raisin rouge/vert sans pépins en vente en gros. Conditionnements : Carton de 11 boîtes. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 11 boîtes"
     ],
@@ -430,7 +430,7 @@
       {
         "id": "agro-raisin-rouge-img-1",
         "src": "/massassi/products/raisins-rouges-carton.webp",
-        "alt": "Raisin rouge, Carton de 16 Kg"
+        "alt": "Raisins rouges présentés en carton"
       }
     ],
     "variants": [
@@ -457,7 +457,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Raisin rouge en vente en gros. Conditionnements : Carton de 16 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Raisin rouge en vente en gros. Conditionnements : Carton de 16 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 16 Kg"
     ],
@@ -483,7 +483,7 @@
       {
         "id": "agro-kiwi-img-1",
         "src": "/massassi/products/kiwis-carton.webp",
-        "alt": "Kiwi, Carton de 6 Kg"
+        "alt": "Kiwis présentés en carton"
       }
     ],
     "variants": [
@@ -510,7 +510,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Kiwi en vente en gros. Conditionnements : Carton de 6 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Kiwi en vente en gros. Conditionnements : Carton de 6 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 6 Kg"
     ],
@@ -536,7 +536,7 @@
       {
         "id": "agro-grenade-img-1",
         "src": "/massassi/products/grenades-caisse.webp",
-        "alt": "Grenade, Caisse de 20 Kg"
+        "alt": "Grenades fraîches présentées en caisse"
       }
     ],
     "variants": [
@@ -563,7 +563,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Grenade en vente en gros. Conditionnements : Caisse de 20 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Grenade en vente en gros. Conditionnements : Caisse de 20 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Caisse de 20 Kg"
     ],
@@ -589,7 +589,7 @@
       {
         "id": "agro-prune-img-1",
         "src": "/massassi/products/prunes-carton.webp",
-        "alt": "Prune, Carton de 10 Kg"
+        "alt": "Prunes fraîches présentées en carton"
       }
     ],
     "variants": [
@@ -616,7 +616,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Prune en vente en gros. Conditionnements : Carton de 10 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Prune en vente en gros. Conditionnements : Carton de 10 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 10 Kg"
     ],
@@ -642,7 +642,7 @@
       {
         "id": "agro-poivron-jaune-rouge-img-1",
         "src": "/massassi/products/poivrons-caisse.webp",
-        "alt": "Poivron jaune/rouge, Caisse de 5 Kg"
+        "alt": "Poivrons jaunes et rouges présentés en caisse"
       }
     ],
     "variants": [
@@ -669,7 +669,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Poivron jaune/rouge en vente en gros. Conditionnements : Caisse de 5 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Poivron jaune/rouge en vente en gros. Conditionnements : Caisse de 5 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Caisse de 5 Kg"
     ],
@@ -695,7 +695,7 @@
       {
         "id": "agro-carotte-img-1",
         "src": "/massassi/products/carottes-sac.webp",
-        "alt": "Carotte, Sac de 25 Kg"
+        "alt": "Carottes fraîches en sac"
       }
     ],
     "variants": [
@@ -722,7 +722,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Carotte en vente en gros. Conditionnements : Sac de 25 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Carotte en vente en gros. Conditionnements : Sac de 25 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Sac de 25 Kg"
     ],
@@ -748,7 +748,7 @@
       {
         "id": "agro-gingembre-img-1",
         "src": "/massassi/products/gingembre-visuel-provisoire.webp",
-        "alt": "Gingembre, Carton de 10 Kg"
+        "alt": "Gingembre proposé en gros"
       }
     ],
     "variants": [
@@ -775,7 +775,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Gingembre en vente en gros. Conditionnements : Carton de 10 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Gingembre en vente en gros. Conditionnements : Carton de 10 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 10 Kg"
     ],
@@ -801,7 +801,7 @@
       {
         "id": "agro-tamarin-img-1",
         "src": "/massassi/products/tamarin-visuel-provisoire.webp",
-        "alt": "Tamarin, Carton de 10 Kg"
+        "alt": "Tamarin proposé en gros"
       }
     ],
     "variants": [
@@ -828,7 +828,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Tamarin en vente en gros. Conditionnements : Carton de 10 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Tamarin en vente en gros. Conditionnements : Carton de 10 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Carton de 10 Kg"
     ],
@@ -854,7 +854,7 @@
       {
         "id": "agro-mil-img-1",
         "src": "/massassi/products/mil-sac.webp",
-        "alt": "Mil, Sac de 50 Kg"
+        "alt": "Sac de mil vendu en gros"
       }
     ],
     "variants": [
@@ -882,7 +882,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Mil en vente en gros. Conditionnements : Sac de 50 Kg. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Mil en vente en gros. Conditionnements : Sac de 50 Kg. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Sac de 50 Kg"
     ],
@@ -908,7 +908,7 @@
       {
         "id": "agro-miel-img-1",
         "src": "/massassi/products/miel-visuel-provisoire.webp",
-        "alt": "Miel, Bouteille 1 L / Bouteille 5 L"
+        "alt": "Miel proposé en bouteilles"
       }
     ],
     "variants": [
@@ -946,7 +946,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Miel en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Miel en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Bouteille 1 L",
       "Bouteille 5 L"
@@ -973,7 +973,7 @@
       {
         "id": "agro-huile-d-olive-img-1",
         "src": "/massassi/products/huile-olive-bouteilles.webp",
-        "alt": "Huile d'olive, Bouteille 1 L / Bouteille 5 L"
+        "alt": "Bouteilles d’huile d’olive proposées en gros"
       }
     ],
     "variants": [
@@ -1011,7 +1011,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Huile d'olive en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Huile d'olive en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Bouteille 1 L",
       "Bouteille 5 L"
@@ -1038,7 +1038,7 @@
       {
         "id": "agro-touloucouna-img-1",
         "src": "/massassi/products/placeholder.svg",
-        "alt": "Touloucouna (photo à venir)"
+        "alt": "Illustration temporaire du produit touloucouna"
       }
     ],
     "variants": [
@@ -1077,7 +1077,7 @@
     "brand": "MASSASSI-AGRO",
     "availability": "in-stock",
     "badge": null,
-    "description": "Touloucouna en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix et disponibilités confirmés avant validation de la commande.",
+    "description": "Touloucouna en vente en gros. Conditionnements : Bouteille 1 L ; Bouteille 5 L. Prix affichés sur le site et disponibilités vérifiées après réception de la commande.",
     "features": [
       "Bouteille 1 L",
       "Bouteille 5 L"

@@ -5,18 +5,16 @@ export function DistributionChain() {
         <div className="chain-head">
           <p className="m-eyebrow">Notre rôle</p>
           <h2 id="chain-title" className="m-h2">
-            Votre fournisseur de fruits et légumes en gros
+            Fruits et légumes en gros pour les professionnels
           </h2>
         </div>
 
         <div className="chain-text">
           <p className="m-lead chain-lead">
-            MASSASSI-AGRO est un fournisseur de fruits et légumes en gros au Sénégal. Nous approvisionnons
-            les grossistes, les revendeurs, les restaurants et les hôtels, uniquement par volume : sacs,
-            cartons et caisses, avec un minimum de commande par produit. Nous nous approvisionnons auprès
-            de nos fournisseurs et vérifions la disponibilité avant de confirmer chaque vente.
-            La livraison se fait sur place, au lieu indiqué à la confirmation, le transport est organisé et payé
-            par l&apos;acheteur.
+            MASSASSI-AGRO fournit des fruits et légumes en gros aux fournisseurs, grossistes,
+            commerces, restaurants et hôtels au Sénégal. Nous vendons par sac, carton ou caisse,
+            avec une quantité minimale selon le produit. Les prix sont affichés sur le site.
+            Vous passez commande, puis nous vérifions les disponibilités et la validons.
           </p>
         </div>
       </div>

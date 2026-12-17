@@ -5,18 +5,18 @@ import { useEffect, useRef, useState } from 'react';
 const steps = [
   {
     n: '01',
-    title: 'Préparez votre liste',
-    text: 'Sélectionnez vos produits, leurs conditionnements et le nombre de colis.',
+    title: 'Choisissez vos produits',
+    text: 'Consultez les prix affichés et sélectionnez les produits et quantités souhaités.',
   },
   {
     n: '02',
-    title: 'Recevez la confirmation',
-    text: 'Nous vérifions les quantités disponibles et confirmons par écrit les prix en FCFA.',
+    title: 'Passez commande',
+    text: 'Envoyez votre commande directement depuis le site.',
   },
   {
     n: '03',
-    title: 'Validez la commande',
-    text: 'Validez la confirmation et réglez selon les conditions convenues.',
+    title: 'Nous validons la commande',
+    text: 'Nous recevons votre commande, vérifions les disponibilités et vous informons de sa validation.',
   },
   {
     n: '04',
@@ -65,14 +65,6 @@ export function OrderSteps() {
               De votre liste<br />à la livraison
             </h2>
           </div>
-          <div className="ord-side">
-            <p className="m-lead ord-desc">
-              Vous ne payez rien avant la confirmation écrite de votre commande.
-            </p>
-            <a href="#commande" className="m-btn m-btn-auto">
-              Passer commande
-            </a>
-          </div>
         </div>
 
         <ol className="ord-steps">
@@ -116,15 +108,9 @@ export function OrderSteps() {
           color: var(--ord-ink);
         }
         .ord-head {
-          display: grid;
-          grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-          gap: 64px;
-          align-items: end;
           padding-bottom: 36px;
         }
         .ord-title { margin-top: 12px; max-width: 560px; }
-        .ord-side { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
-        .ord-desc { margin: 0; }
 
         .ord-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 24px; margin: 0; padding: 0; list-style: none; align-items: start; }
         .ord-step { min-width: 0; }
@@ -170,13 +156,12 @@ export function OrderSteps() {
 
         /* Tablette : 2 × 2 */
         @media (max-width: 1023px) {
-          .ord-head { grid-template-columns: 1fr; gap: 24px; padding-bottom: 32px; }
+          .ord-head { padding-bottom: 32px; }
           .ord-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
         }
 
         /* Mobile : liste verticale, le détail s'ouvre sous l'étape choisie */
         @media (max-width: 599px) {
-          .ord-side { align-self: stretch; }
           .ord-steps { grid-template-columns: 1fr; gap: 0; }
           .ord-trigger { display: flex; align-items: center; gap: 16px; padding: 20px 0; }
           .ord-num { margin: 0; font-size: 28px; min-width: 40px; }

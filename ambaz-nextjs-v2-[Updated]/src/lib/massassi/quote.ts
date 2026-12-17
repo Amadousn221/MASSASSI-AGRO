@@ -30,6 +30,9 @@ export type QuoteFields = {
 
 export type QuotePayload = QuoteFields & {
   lines: { variantId: string; qty: number }[];
+  orderNote?: string;
+  transportNote?: string;
+  couponCode?: string;
   website?: string; // piège à robots, doit rester vide
   elapsed?: number; // ms passées sur le formulaire
 };

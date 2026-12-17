@@ -55,6 +55,9 @@ export async function POST(req: NextRequest) {
     other: str(body.other),
     message: str(body.message),
   };
+  const orderNote = str(body.orderNote, 1000).trim();
+  const transportNote = str(body.transportNote, 500).trim();
+  const couponCode = str(body.couponCode, 80).trim();
 
   /* Prix et libellés repris des données serveur, jamais du navigateur. */
   const catalog = getAgroCatalog();
@@ -91,10 +94,13 @@ export async function POST(req: NextRequest) {
     ...(lines.length
       ? lines.map((l) => `- ${l.name}, ${l.pack} (${l.sku}) : ${packCount(l.pack, l.qty)} x ${formatFcfa(l.price)} = ${formatFcfa(l.price * l.qty)}`)
       : ['- aucun produit du catalogue']),
-    ...(lines.length ? [`Total aux prix de référence : ${formatFcfa(total)}`] : []),
+    ...(lines.length ? [`Total aux prix affichés : ${formatFcfa(total)}`] : []),
     '',
     `Produits et quantités : ${fields.other.trim() || '—'}`,
     `Message : ${fields.message.trim() || '—'}`,
+    `Note de commande : ${orderNote || '—'}`,
+    `Indication de transport : ${transportNote || '—'}`,
+    `Code promo à vérifier : ${couponCode || '—'}`,
   ].join('\n');
 
   const { RESEND_API_KEY, DEVIS_EMAIL_TO, DEVIS_EMAIL_FROM } = process.env;

@@ -10,8 +10,8 @@ const faqs = [
     a: 'Les professionnels uniquement : grossistes, revendeurs, restaurants et hôtels. Nous ne vendons ni aux particuliers ni au détail.',
   },
   {
-    q: 'Les prix affichés sont-ils définitifs ?',
-    a: 'Non, ce sont des prix de référence par conditionnement. Le prix est confirmé avec votre commande, selon les volumes demandés et la disponibilité chez nos fournisseurs.',
+    q: 'Les prix peuvent-ils changer ?',
+    a: 'Oui. Les prix affichés sur le site sont mis à jour régulièrement et peuvent varier d’une semaine à l’autre. Vous les consultez avant de passer commande.',
   },
   {
     q: 'Y a-t-il un minimum de commande ?',
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: 'Comment régler ma commande ?',
-    a: 'Le paiement se fait à la livraison. Un acompte, qui correspond aux frais de transport, est demandé à la commande.',
+    a: 'Les modalités de règlement vous sont communiquées lors de la validation de votre commande. Le site ne prélève pas de paiement en ligne.',
   },
   {
     q: 'Puis-je passer des commandes régulières ?',
@@ -45,7 +45,7 @@ export function FaqSection({
   eyebrow = 'Questions fréquentes',
   title = 'Prix, minimum, paiement, livraison',
   desc = 'Les réponses aux questions que posent les acheteurs avant leur première commande.',
-  contactText = 'Écrivez-la dans le champ « Message » du formulaire de commande, ou passez par la page Contact.',
+  contactText = 'Contactez-nous pour une question sur un produit ou une commande.',
   white = false,
 }: FaqProps) {
   /* Un seul élément ouvert ; flèches haut/bas, Début et Fin pour passer d'une question à l'autre */
@@ -65,7 +65,7 @@ export function FaqSection({
   };
 
   return (
-    <section className={`faq m-section ${white ? "m-white" : "m-soft"}`} aria-labelledby="faq-title">
+    <section id="faq" className={`faq m-section ${white ? "m-white" : "m-soft"}`} aria-labelledby="faq-title" style={{ scrollMarginTop: 72 }}>
       <div className="container-main faq-grid">
         <div className="faq-head">
           <p className="m-eyebrow">{eyebrow}</p>

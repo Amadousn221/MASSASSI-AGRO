@@ -1,66 +1,41 @@
-'use client';
+import type { Metadata } from 'next';
+import { LegalPage } from '@/components/shared/LegalPage';
+import { siteContact } from '@/data/siteContact';
 
-import Link from 'next/link';
+export const metadata: Metadata = {
+  title: 'Réclamations et remboursements',
+  description: 'Comment signaler un écart ou un problème sur une commande MASSASSI-AGRO et demander son examen.',
+  alternates: { canonical: '/pages/refund-policy', languages: { 'fr-SN': '/pages/refund-policy', en: '/en/refunds' } },
+  robots: { index: false, follow: true },
+};
 
-export default function RefundPolicyPage() {
+export default function RefundPage() {
   return (
-    <>
-      <div className="fa-rp-page-header">
-        <div className="container-main">
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '14px', marginBottom: '12px' }}>
-            <Link href="/" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Home</Link>
-            <span style={{ color: '#bbb' }}>/</span>
-            <span style={{ color: '#222' }}>Refund policy</span>
-          </div>
-          <h1 className="fa-rp-h1">Refund policy</h1>
-        </div>
-      </div>
-
-      <div className="container-main fa-rp-content-wrap">
-        <div className="fa-rp-prose">
-
-          <p style={para}>We have a 30-day return policy, which means you have 30 days after receiving your item to request a return.</p>
-          <p style={para}>To be eligible for a return, your item must be in the same condition that you received it, unworn or unused, with tags, and in its original packaging. You&apos;ll also need the receipt or proof of purchase.</p>
-          <p style={para}>To start a return, you can contact us at support@ambaz.com. Please note that returns will need to be sent to the following address: [INSERT RETURN ADDRESS]</p>
-          <p style={para}>If your return is accepted, we&apos;ll send you a return shipping label, as well as instructions on how and where to send your package. Items sent back to us without first requesting a return will not be accepted.</p>
-          <p style={para}>You can always contact us for any return question at support@ambaz.com.</p>
-
-          <h2 className="fa-rp-h2">Damages and issues</h2>
-          <p style={para}>Please inspect your order upon reception and contact us immediately if the item is defective, damaged or if you receive the wrong item, so that we can evaluate the issue and make it right.</p>
-
-          <h2 className="fa-rp-h2">Exceptions / non-returnable items</h2>
-          <p style={para}>Certain types of items cannot be returned, like perishable goods (such as food, flowers, or plants), custom products (such as special orders or personalized items), and personal care goods (such as beauty products). We also do not accept returns for hazardous materials, flammable liquids, or gases. Please get in touch if you have questions or concerns about your specific item.</p>
-          <p style={para}>Unfortunately, we cannot accept returns on sale items or gift cards.</p>
-
-          <h2 className="fa-rp-h2">Exchanges</h2>
-          <p style={para}>The fastest way to ensure you get what you want is to return the item you have, and once the return is accepted, make a separate purchase for the new item.</p>
-
-          <h2 className="fa-rp-h2">European Union 14 day cooling off period</h2>
-          <p style={para}>Notwithstanding the above, if the merchandise is being shipped into the European Union, you have the right to cancel or return your order within 14 days, for any reason and without a justification. As above, your item must be in the same condition that you received it, unworn or unused, with tags, and in its original packaging. You&apos;ll also need the receipt or proof of purchase.</p>
-
-          <h2 className="fa-rp-h2">Refunds</h2>
-          <p style={para}>We will notify you once we&apos;ve received and inspected your return, and let you know if the refund was approved or not. If approved, you&apos;ll be automatically refunded on your original payment method within 10 business days. Please remember it can take some time for your bank or credit card company to process and post the refund too.</p>
-          <p style={{ marginBottom: '0' }}>If more than 15 business days have passed since we&apos;ve approved your return, please contact us at support@ambaz.com.</p>
-
-        </div>
-      </div>
-
-      <style>{`
-        .fa-rp-page-header { background-color: rgb(247, 248, 252); padding: 40px 0 50px; text-align: center; }
-        .fa-rp-h1 { font-size: 40px; font-weight: 600; color: #222; }
-        .fa-rp-content-wrap { padding-block: 60px 100px; }
-        .fa-rp-prose { max-width: 680px; margin: 0 auto; font-size: 15px; color: #555; line-height: 1.8; }
-        .fa-rp-h2 { font-size: 22px; font-weight: 700; color: #222; margin-bottom: 14px; margin-top: 40px; }
-        @media (max-width: 749px) {
-          .fa-rp-page-header { padding: clamp(28px, 6vw, 40px) 0 clamp(30px, 7vw, 50px); }
-          .fa-rp-h1 { font-size: clamp(26px, 6.5vw, 40px); }
-          .fa-rp-content-wrap { padding-block: clamp(36px, 7vw, 60px) clamp(60px, 12vw, 100px); }
-          .fa-rp-prose { font-size: clamp(13px, 3.8vw, 15px); }
-          .fa-rp-h2 { font-size: clamp(17px, 4.5vw, 22px); margin-top: clamp(28px, 6vw, 40px); }
-        }
-      `}</style>
-    </>
+    <LegalPage eyebrow="Après la commande" title="Réclamations et remboursements" intro="Nos produits sont vendus en gros à des professionnels. Voici comment nous signaler un problème sur une commande confirmée." numbered>
+      <section>
+        <h2>Avant la remise des produits</h2>
+        <p>Si vous souhaitez modifier ou annuler une commande, contactez-nous dès que possible. Nous vérifierons son état de préparation et les conditions déjà convenues avec vous.</p>
+      </section>
+      <section>
+        <h2>À la remise</h2>
+        <p>Vérifiez les produits et les quantités au lieu de remise convenu. En cas d’écart, de produit incorrect ou de problème visible, signalez-le immédiatement à votre interlocuteur et conservez les éléments utiles, notamment les photos et la référence de commande.</p>
+      </section>
+      <section>
+        <h2>Faire une réclamation</h2>
+        <p>Écrivez à <a href={`mailto:${siteContact.email}`}>{siteContact.email}</a> ou appelez le <a href={`tel:${siteContact.phoneHref}`}>{siteContact.phone}</a> ou le <a href={`tel:${siteContact.phoneAltHref}`}>{siteContact.phoneAlt}</a>. Indiquez la référence de commande, les produits concernés, les quantités et le problème constaté. Nous examinerons votre demande et vous répondrons avec la solution applicable : correction, remplacement, avoir ou remboursement selon la situation et les conditions convenues.</p>
+      </section>
+      <section>
+        <h2>Produits frais et conservation</h2>
+        <p>Les fruits et légumes sont sensibles au temps, à la chaleur et aux conditions de transport. Pour nous permettre d’examiner un problème de qualité, prévenez-nous dès sa constatation et conservez, si possible, les produits concernés dans des conditions adaptées. Des photos prises à la remise et les informations sur le transport peuvent aider à comprendre la situation.</p>
+      </section>
+      <section>
+        <h2>Examen et solution</h2>
+        <p>Nous comparons votre signalement à la commande validée et aux éléments disponibles lors de la remise. Si un écart est confirmé, nous convenons avec vous de la suite adaptée au produit et au problème constaté. Aucun retour physique ne doit être organisé sans avoir échangé avec notre équipe sur le lieu et les modalités de reprise.</p>
+      </section>
+      <section>
+        <h2>Règlement et transport</h2>
+        <p>Le site ne prélève pas de paiement en ligne. Les modalités de règlement sont précisées lors de la validation de la commande. Le transport est organisé et payé par l’acheteur, sauf accord différent confirmé pour sa commande. Une demande concernant les frais de transport est examinée au regard de cet accord et de la cause du problème.</p>
+      </section>
+    </LegalPage>
   );
 }
-
-const para: React.CSSProperties = { marginBottom: '20px' };

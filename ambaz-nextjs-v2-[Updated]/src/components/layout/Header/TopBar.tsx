@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Mail, Phone } from 'lucide-react';
 import { siteContact as c } from '@/data/siteContact';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 type IconProps = { size?: number; strokeWidth?: number; 'aria-hidden'?: boolean | 'true' };
 const svg = (d: React.ReactNode) => function Icon({ size = 20, strokeWidth = 1.5, ...r }: IconProps) {
@@ -16,17 +17,21 @@ const socials = [
   { label: 'Instagram', href: c.instagram, Icon: Instagram },
   { label: 'X (Twitter)', href: c.twitter, Icon: Twitter },
   { label: 'LinkedIn', href: c.linkedin, Icon: Linkedin },
-].filter((s) => s.href);
+];
 
-export function TopBar() {
+export function TopBar({ locale = 'fr' }: { locale?: 'fr' | 'en' }) {
   return (
     <div className="mtb">
       <div className="container-main mtb-in">
         <div className="mtb-social">
-          {socials.map(({ label, href, Icon }) => (
+          {socials.map(({ label, href, Icon }) => href ? (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}>
               <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
             </a>
+          ) : (
+            <span key={label} title={label} aria-label={label}>
+              <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+            </span>
           ))}
         </div>
         <div className="mtb-mid">
@@ -37,7 +42,10 @@ export function TopBar() {
             <a href={`tel:${c.phoneHref || c.phone.replace(/[^+\d]/g, '')}`}><Phone size={20} strokeWidth={1.5} aria-hidden="true" />{c.phone}</a>
           )}
         </div>
-        <Link href="/pages/contact" className="mtb-contact">Nous contacter</Link>
+        <div className="mtb-right">
+          <LanguageSwitcher />
+          <Link href={locale === 'en' ? '/en/contact' : '/pages/contact'} className="mtb-contact">{locale === 'en' ? 'Contact us' : 'Nous contacter'}</Link>
+        </div>
       </div>
       <style>{`
         .mtb { background: #1b4d28; color: #fff; font-size: 15px; }
@@ -46,14 +54,22 @@ export function TopBar() {
         .mtb a:hover { opacity: 0.8; }
         .mtb a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
         .mtb-social { display: flex; gap: 20px; }
+        .mtb-social span { display: inline-flex; align-items: center; }
         .mtb-mid { display: flex; gap: 28px; justify-content: center; }
-        .mtb-contact { justify-self: end; font-weight: 500; }
+        .mtb-right { display: flex; align-items: center; justify-self: end; gap: 20px; white-space: nowrap; }
+        .mtb-contact { font-weight: 500; }
+        @media (max-width: 1199px) {
+          .mtb-in { grid-template-columns: 1fr auto; }
+          .mtb-social, .mtb-contact { display: none !important; }
+          .mtb-mid { justify-content: flex-start; }
+        }
         @media (max-width: 767px) {
           .mtb { font-size: 14px; }
-          .mtb-in { grid-template-columns: 1fr auto; min-height: 44px; }
+          .mtb-in { grid-template-columns: 1fr; min-height: 44px; gap: 4px; padding-block: 8px; }
           .mtb-social { display: none; }
-          .mtb-mid { justify-content: flex-start; gap: 16px; flex-wrap: wrap; }
+          .mtb-mid { justify-content: center; gap: 4px 16px; flex-wrap: wrap; }
           .mtb-mid a svg { display: none; }
+          .mtb-right { display: none; }
         }
       `}</style>
     </div>

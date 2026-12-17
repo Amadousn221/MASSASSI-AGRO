@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { validateQuote, PROFILES, NEEDS, type FieldErrors, type QuoteFields } from '@/lib/massassi/quote';
-import { useQuoteStore } from '@/store/quoteStore';
+import { useQuoteStore, quoteTotal, MAX_QTY } from '@/store/quoteStore';
 import { useQuoteLines } from './useHydrated';
+import { formatFcfa } from '@/lib/massassi/format';
+import { siteContact } from '@/data/siteContact';
 
 const EMPTY: QuoteFields = { name: '', company: '', phone: '', email: '', profile: '', need: '', other: '', message: '' };
 const ORDER: (keyof FieldErrors)[] = ['name', 'company', 'phone', 'email', 'profile', 'need', 'other', 'message'];
@@ -16,11 +18,16 @@ type Status =
   | { kind: 'idle' }
   | { kind: 'sending' }
   | { kind: 'done'; ref: string | null; phone: string }
-  | { kind: 'error'; message: string; contact?: boolean };
+  | { kind: 'error'; message: string; contact?: boolean; emailFallback?: boolean };
 
 export function QuoteForm() {
   const lines = useQuoteLines();
   const clear = useQuoteStore((s) => s.clear);
+  const setQty = useQuoteStore((s) => s.setQty);
+  const remove = useQuoteStore((s) => s.remove);
+  const orderNote = useQuoteStore((s) => s.orderNote);
+  const transportNote = useQuoteStore((s) => s.transportNote);
+  const couponCode = useQuoteStore((s) => s.couponCode);
   const [f, setF] = useState<QuoteFields>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [tried, setTried] = useState(false);
@@ -31,19 +38,6 @@ export function QuoteForm() {
 
   useEffect(() => { startedAt.current = Date.now(); }, []);
   useEffect(() => { if (status.kind === 'done') doneRef.current?.focus(); }, [status.kind]);
-
-  /* « Commander » dans le catalogue : le produit s'ajoute en texte au champ Message. */
-  useEffect(() => {
-    if (lines.length === 0) return;
-    setF((prev) => {
-      const add = lines
-        .map((l) => `${l.name}, ${l.pack} : quantité à préciser`)
-        .filter((t) => !prev.message.includes(t));
-      if (add.length === 0) return prev;
-      return { ...prev, message: [prev.message.trim(), ...add].filter(Boolean).join('\n') };
-    });
-    clear();
-  }, [lines, clear]);
 
   /* « Demander un devis » dans la section « Pour qui » : pré-sélectionne l'activité. */
   useEffect(() => {
@@ -89,10 +83,11 @@ export function QuoteForm() {
       const res = await fetch('/api/devis', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...f, lines: [], website, elapsed: Date.now() - startedAt.current }),
+        body: JSON.stringify({ ...f, lines: lines.map(({ variantId, qty }) => ({ variantId, qty })), orderNote, transportNote, couponCode, website, elapsed: Date.now() - startedAt.current }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
+        clear();
         setStatus({ kind: 'done', ref: data.ref ?? null, phone: f.phone.trim() });
         setF(EMPTY);
         setTried(false);
@@ -109,7 +104,7 @@ export function QuoteForm() {
         return;
       }
       if (res.status === 503) {
-        setStatus({ kind: 'error', message: 'L’envoi en ligne n’est pas encore activé. Votre saisie est conservée : transmettez-la depuis la page Contact.', contact: true });
+        setStatus({ kind: 'error', message: 'L’envoi direct est indisponible. Votre saisie est conservée : vous pouvez transmettre votre commande par e-mail.', emailFallback: true });
         return;
       }
       setStatus({ kind: 'error', message: 'La commande n’est pas partie. Votre saisie est conservée : réessayez dans un instant.', contact: true });
@@ -119,6 +114,23 @@ export function QuoteForm() {
   };
 
   const sending = status.kind === 'sending';
+  const emailBody = [
+    `Nom : ${f.name}`,
+    `Société : ${f.company}`,
+    `Téléphone : ${f.phone}`,
+    `E-mail : ${f.email || 'non renseigné'}`,
+    `Activité : ${f.profile}`,
+    `Besoin : ${f.need}`,
+    '',
+    'Produits :',
+    ...lines.map((line) => `- ${line.name}, ${line.pack} : ${line.qty} × ${formatFcfa(line.price)}`),
+    '',
+    `Message : ${f.message || '—'}`,
+    `Note de commande : ${orderNote || '—'}`,
+    `Indication de transport : ${transportNote || '—'}`,
+    `Code promo à vérifier : ${couponCode || '—'}`,
+  ].join('\n');
+  const emailHref = `mailto:${siteContact.email}?subject=${encodeURIComponent('Commande MASSASSI-AGRO')}&body=${encodeURIComponent(emailBody)}`;
   const err = (k: keyof FieldErrors) => errors[k] && <p id={`hm-f-${k}-err`} className="hm-error">{errors[k]}</p>;
 
   return (
@@ -128,8 +140,8 @@ export function QuoteForm() {
           <p className="m-eyebrow" style={{ margin: 0 }}>Commande</p>
           <h2 id="hm-quote-title" className="m-h2">Passez votre commande</h2>
           <p className="m-lead">
-            Nous vérifions la disponibilité, puis vous confirmons les prix, les
-            conditionnements et les quantités.
+            Choisissez vos produits aux prix affichés et passez commande. Nous la
+            recevons, vérifions les disponibilités et la validons.
           </p>
           <p className="hm-small">Vente en gros uniquement, avec un minimum de commande par produit. Livraison sur place, transport à la charge de l&apos;acheteur.</p>
         </div>
@@ -147,6 +159,27 @@ export function QuoteForm() {
           </div>
         ) : (
           <form ref={formRef} className="hm-form" onSubmit={submit} noValidate>
+            <div className="hm-lines">
+              <div className="hm-lines-head"><h3>Votre sélection</h3><Link href="/shop">Ajouter des produits</Link></div>
+              {lines.length ? (
+                <>
+                  <ul>
+                    {lines.map((line) => (
+                      <li key={line.variantId} className="hm-line">
+                        <span className="hm-line-name">{line.name}<span className="hm-line-pack">{line.pack}</span></span>
+                        <div className="hm-line-ctl">
+                          <label htmlFor={`hm-qty-${line.variantId}`}>Quantité</label>
+                          <input id={`hm-qty-${line.variantId}`} type="number" min={1} max={MAX_QTY} value={line.qty} onChange={(e) => setQty(line.variantId, Number(e.target.value))} className="hm-input" style={{ width: 76, height: 38 }} />
+                          <button type="button" className="hm-line-remove" onClick={() => remove(line.variantId)}>Retirer</button>
+                        </div>
+                        <strong className="hm-line-sum">{formatFcfa(line.price * line.qty)}</strong>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="hm-lines-total"><span>Total aux prix affichés</span><strong>{formatFcfa(quoteTotal(lines))}</strong></div>
+                </>
+              ) : <p className="hm-lines-empty">Aucun produit sélectionné. Vous pouvez aussi décrire votre besoin dans le message.</p>}
+            </div>
             <div className="hm-form-row">
               <div className="hm-field">
                 <label className="hm-label" htmlFor="hm-f-name">Nom</label>
@@ -205,6 +238,9 @@ export function QuoteForm() {
             {status.kind === 'error' && (
               <div className="hm-banner hm-banner-error" role="alert">
                 {status.message}
+                {status.emailFallback && (
+                  <> <a href={emailHref} className="hm-link" style={{ color: 'inherit' }}>Ouvrir mon e-mail prérempli</a></>
+                )}
                 {status.contact && (
                   <> <Link href="/pages/contact" className="hm-link" style={{ color: 'inherit' }}>Page Contact</Link></>
                 )}
