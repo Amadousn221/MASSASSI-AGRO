@@ -1,7 +1,7 @@
 'use client';
 
-
-import { ArrowRight } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Plus } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatFcfa, type CatalogProduct } from '@/lib/massassi/format';
@@ -33,36 +33,62 @@ export function Stepper({ value, onChange, label }: { value: number; onChange: (
   );
 }
 
-/* Commander : ajoute le premier conditionnement (1 unité) à la liste de devis, puis ouvre le formulaire. */
+/* La fiche produit et l'ajout rapide sont deux actions indépendantes. */
 function ProductCard({ product }: { product: CatalogProduct }) {
   const addLine = useQuoteStore((s) => s.addLine);
-  const v = product.variants.reduce((best, variant) => variant.price < best.price ? variant : best, product.variants[0]);
-  const minPrice = v.price;
-  const unit = v.label.trim().split(/\s+/)[0].toLowerCase();
-  const unitText = unit ? 'par ' + unit : '';
+  const [choosingPack, setChoosingPack] = useState(false);
+  const [variantId, setVariantId] = useState('');
+  const lowest = product.variants.reduce<(typeof product.variants)[number] | undefined>(
+    (best, variant) => !best || variant.price < best.price ? variant : best, undefined,
+  );
+  const selected = product.variants.find((variant) => variant.id === variantId);
+  const displayVariant = selected ?? lowest;
+  const unit = displayVariant?.label.trim().split(/\s+/)[0].toLowerCase();
+  const href = `/products/${product.slug}`;
 
-  const order = () => {
-    addLine({ variantId: v.id, productId: product.id, name: product.name, pack: v.label, price: v.price, qty: 1, image: product.image, slug: product.slug });
+  const quickAdd = () => {
+    if (product.variants.length > 1 && !choosingPack) {
+      setChoosingPack(true);
+      return;
+    }
+    const variant = product.variants.length === 1 ? lowest : selected;
+    if (!variant) return;
+    addLine({ variantId: variant.id, productId: product.id, name: product.name, pack: variant.label, price: variant.price, qty: 1, image: product.image, slug: product.slug });
+    setChoosingPack(false);
+    setVariantId('');
   };
 
   return (
     <li className="hm-card">
-      <div className="hm-card-photo">
+      <Link href={href} className="hm-card-photo hm-card-detail-photo" aria-label={`Voir ${product.name}`}>
         <Image src={product.image} alt={product.alt} fill sizes="(min-width: 900px) 22vw, (min-width: 560px) 30vw, 45vw" />
-      </div>
+      </Link>
       <div className="hm-card-info">
         <span className="hm-card-cat">{product.category}</span>
-        <h3 className="hm-card-name">{product.name}</h3>
-        <p className="hm-card-price">
-          {formatFcfa(minPrice)}
-          {unitText && <span className="hm-card-unit"> {unitText}</span>}
-        </p>
+        <h3 className="hm-card-name"><Link href={href}>{product.name}</Link></h3>
+        {displayVariant && <p className="hm-card-price">
+          {formatFcfa(displayVariant.price)}
+          {unit && <span className="hm-card-unit"> par {unit}</span>}
+        </p>}
       </div>
-      <div className="hm-card-form">
-        <button type="button" className="hm-btn hm-btn-ghost hm-card-order" onClick={order} aria-label={`Commander ${product.name}`}>
-          Commander
-          <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
+      <div className="hm-card-form hm-card-quick-actions">
+        {choosingPack && (
+          <div className="hm-quick-pack">
+            <label htmlFor={`hm-pack-${product.id}`}>Conditionnement</label>
+            <select id={`hm-pack-${product.id}`} value={variantId} onChange={(event) => setVariantId(event.target.value)}>
+              <option value="">Choisir</option>
+              {product.variants.map((variant) => (
+                <option key={variant.id} value={variant.id}>{variant.label} — {formatFcfa(variant.price)}</option>
+              ))}
+            </select>
+          </div>
+        )}
+        <button type="button" className="hm-btn hm-btn-ghost hm-card-order" onClick={quickAdd} disabled={!lowest || (choosingPack && !selected)} aria-label={`${choosingPack ? 'Ajouter au panier' : 'Ajout rapide'} : ${product.name}`}>
+          {choosingPack ? 'Ajouter au panier' : 'Ajout rapide'}
+          <Plus size={16} strokeWidth={1.5} aria-hidden="true" />
         </button>
+        {choosingPack && <button type="button" className="hm-card-detail-link" onClick={() => { setChoosingPack(false); setVariantId(''); }}>Annuler</button>}
+        <Link href={href} className="hm-card-detail-link">Voir le produit <ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" /></Link>
       </div>
     </li>
   );
@@ -108,6 +134,24 @@ export function FeaturedCollection({ products }: { products: CatalogProduct[] })
     width: 100%;
     min-width: 0;
     max-width: none;
+  }
+
+  #catalogue .hm-card-detail-photo { display: block; }
+  #catalogue .hm-card-name a { color: inherit; text-decoration: none; }
+  #catalogue .hm-card-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #catalogue .hm-card-quick-actions { gap: 2px; align-items: flex-start; }
+  #catalogue .hm-card-detail-link {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+    color: var(--hm-ink, #1a1a1a); font-size: 13px; font-weight: 500;
+    background: none; border: 0; padding: 0; text-decoration: none; text-align: left; cursor: pointer;
+  }
+  #catalogue .hm-card-detail-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  #catalogue .hm-card-quick-actions .hm-card-order { width: auto; min-height: 36px; justify-content: flex-start; padding-inline: 0; }
+  #catalogue .hm-quick-pack { display: grid; gap: 4px; width: 100%; min-width: 0; margin-bottom: 4px; font-size: 13px; }
+  #catalogue .hm-quick-pack select { width: 100%; min-width: 0; min-height: 44px; padding: 6px; background: #fff; color: var(--hm-ink, #1a1a1a); border: 1px solid var(--hm-line, #ddd); border-radius: 4px; font: inherit; }
+  #catalogue .hm-card a:focus-visible, #catalogue .hm-card button:focus-visible, #catalogue .hm-card select:focus-visible { outline: 2px solid var(--hm-accent, #2f6b2f); outline-offset: 3px; }
+  @media (max-width: 639px) {
+    #catalogue .hm-card-detail-link, #catalogue .hm-card-quick-actions .hm-card-order { min-height: 44px; }
   }
 
   @media (max-width: 899px) {
