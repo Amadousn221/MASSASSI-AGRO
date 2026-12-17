@@ -7,6 +7,9 @@ import { formatPrice } from '@/utils/formatPrice';
 import { useUIStore } from '@/store/uiStore';
 import { useCompareStore } from '@/store/compareStore';
 import { useWishlistStore } from '@/store/wishlistStore';
+import { useMassassiFavorites } from '@/store/massassiFavorites';
+import { useHydrated } from '@/features/home/massassi/useHydrated';
+import { packNoun } from '@/lib/massassi/format';
 import type { Product } from '@/types/product';
 
 /* ── Remix Icons ── */
@@ -152,10 +155,14 @@ export function HomeProductCard({
   const { toggleItem: toggleCompare, isInCompare } = useCompareStore();
   const { toggleItem: toggleWishlist, isInWishlist } = useWishlistStore();
   const inCompare = isInCompare(product.id);
-  const inWishlist = isInWishlist(product.id);
+  const massassiFavorites = useMassassiFavorites((s) => s.items);
+  const toggleMassassiFavorite = useMassassiFavorites((s) => s.toggle);
+  const hydrated = useHydrated();
+  const inWishlist = product.id.startsWith('agro-') ? hydrated && massassiFavorites.some((item) => item.id === product.id) : isInWishlist(product.id);
   const defaultImg1 = product.images[0]?.src || '';
   const defaultImg2 = product.images[1]?.src || defaultImg1;
   const isAgro = product.id.startsWith('agro-'); /* pas de promo fictive sur les produits MASSASSI-AGRO */
+  const lowest = product.variants.filter((v) => v.available).reduce<(typeof product.variants)[number] | undefined>((best, v) => !best || v.price < best.price ? v : best, undefined);
   const hasCountdown = showCountdown ?? (index === 0 && !isAgro);
   const hasScrollText = showScrollText ?? (index === 2 && !isAgro);
   const productHref = `${hrefBase}/${product.slug}`;
@@ -172,6 +179,62 @@ export function HomeProductCard({
   const priceColor = themeColor ?? (product.compareAtPrice ? '#F15B41' : '#222');
   const chipColor = themeColor ?? '#F15B41';
   const tooltipBg = themeColor ?? '#222';
+
+  if (isAgro) {
+    return (
+      <div className="fc-card fc-card--agro">
+        <div className="fc-agro-visual">
+          <Link href={productHref} className="fc-agro-image" aria-label={`Voir ${product.name}`}>
+            <Image src={defaultImg1 || '/massassi/products/placeholder.svg'} alt={product.images[0]?.alt || product.name} fill sizes="(max-width: 639px) 50vw, (max-width: 899px) 33vw, 25vw" />
+          </Link>
+          <div className="fc-agro-icons">
+            <button type="button" aria-label={inWishlist ? `Retirer ${product.name} des favoris` : `Ajouter ${product.name} aux favoris`} aria-pressed={inWishlist} className={inWishlist ? 'active' : ''} onClick={() => toggleMassassiFavorite({ id: product.id, slug: product.slug, name: product.name, image: defaultImg1, category: product.category, price: lowest?.price ?? product.price })}><IconHeart /></button>
+            <button type="button" aria-label={inCompare ? `Retirer ${product.name} de la comparaison` : `Comparer ${product.name}`} aria-pressed={inCompare} className={inCompare ? 'active' : ''} onClick={() => toggleCompare(product)}><IconCompare /></button>
+            <button type="button" aria-label={`Aperçu rapide de ${product.name}`} onClick={() => openQuickView(product)}><IconEye /></button>
+          </div>
+          <button type="button" className="fc-agro-quick" aria-label={`Ajout rapide : ${product.name}`} disabled={!lowest} onClick={() => openQuickView(product)}><IconBag size={18} /> Ajout rapide</button>
+        </div>
+        <div className="fc-agro-info">
+          <span>{product.category}</span>
+          <h3><Link href={productHref}>{product.name}</Link></h3>
+          <p>{formatPrice(lowest?.price ?? product.price)}{lowest && <small> par {packNoun(lowest.size)}</small>}</p>
+        </div>
+        <style>{`
+          .fc-card--agro { min-width:0; width:100%; }
+          .fc-agro-visual { position:relative; aspect-ratio:1; background:#fff; border-radius:6px; overflow:hidden; }
+          .fc-agro-image { display:block; position:absolute; inset:0; }
+          .fc-agro-image img { object-fit:contain; }
+          .fc-agro-icons { position:absolute; top:12px; right:12px; display:flex; flex-direction:column; gap:8px; transition:opacity 200ms ease,transform 200ms ease; }
+          .fc-agro-icons button { width:40px; height:40px; background:#fff; border:0; border-radius:50%; box-shadow:0 2px 8px #00000014; display:grid; place-items:center; cursor:pointer; color:#222; }
+          .fc-agro-icons button:hover,.fc-agro-icons button.active { background:#244e2b; color:#fff; }
+          .fc-agro-quick { position:absolute; bottom:14px; inset-inline:16px; min-height:46px; border:0; border-radius:6px; background:#fff; color:#222; box-shadow:0 2px 10px #00000014; display:flex; align-items:center; justify-content:center; gap:8px; font-size:14px; font-weight:500; cursor:pointer; transition:opacity 200ms ease,transform 200ms ease,background 200ms ease; }
+          .fc-agro-quick:hover { background:#244e2b;color:#fff; }
+          .fc-agro-quick:disabled { opacity:.45;cursor:default; }
+          .fc-agro-info { text-align:center; padding:12px 0 0; }
+          .fc-agro-info > span { font-size:12px; color:#687268; }
+          .fc-agro-info h3 { margin:3px 0 5px; font-size:16px; font-weight:500; line-height:1.3; }
+          .fc-agro-info h3 a { color:inherit; text-decoration:none; }
+          .fc-agro-info h3 a:hover { text-decoration:underline; text-underline-offset:3px; }
+          .fc-agro-info p { margin:0; font-size:15px; font-weight:600; }
+          .fc-agro-info small { font-weight:400; font-size:12px; color:#687268; }
+          .fc-card--agro button:focus-visible,.fc-card--agro a:focus-visible { outline:2px solid #2f6b2f; outline-offset:-3px; }
+          @media (hover:hover) and (pointer:fine) {
+            .fc-card--agro:not(:hover):not(:focus-within) .fc-agro-icons { opacity:0; transform:translateX(8px); pointer-events:none; }
+            .fc-card--agro:not(:hover):not(:focus-within) .fc-agro-quick { opacity:0; transform:translateY(10px); pointer-events:none; }
+          }
+          @media (max-width:749px) {
+            .fc-agro-visual { overflow:visible; aspect-ratio:auto; }
+            .fc-agro-image { position:relative; aspect-ratio:1; }
+            .fc-agro-icons { top:6px; right:6px; gap:5px; }
+            .fc-agro-icons button { width:34px; height:34px; }
+            .fc-agro-quick { position:static; width:100%; min-height:44px; border:1px solid #e4e7e2; box-shadow:none; font-size:13px; }
+            .fc-agro-info h3 { font-size:15px; }
+          }
+          @media (prefers-reduced-motion:reduce) { .fc-agro-icons,.fc-agro-quick { transition:none; } }
+        `}</style>
+      </div>
+    );
+  }
 
   return (
     <div
