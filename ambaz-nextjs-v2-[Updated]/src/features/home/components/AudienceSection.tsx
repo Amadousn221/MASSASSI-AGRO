@@ -38,8 +38,8 @@ export function AudienceSection() {
 
         <div className="aud-photo">
           <Image
-            src="/massassi/hero-home.jpg"
-            alt="Une commerçante au milieu de régimes de bananes plantain sur un marché"
+            src="/massassi/schema-distribution.webp"
+            alt="Schéma de distribution vers les grossistes, restaurants et hôtels"
             fill
             sizes="(min-width: 900px) 50vw, 100vw"
           />
@@ -57,8 +57,8 @@ export function AudienceSection() {
         .aud-list strong { font-weight: 600; color: var(--m-ink); }
         .aud-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 8px; }
         .aud-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--m-ink-2); }
-        .aud-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--m-soft); }
-        .aud-photo img { object-fit: cover; }
+        .aud-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #fff; }
+        .aud-photo img { object-fit: contain; }
         @media (min-width: 900px) {
           .aud-grid { grid-template-columns: minmax(0, 52fr) minmax(0, 48fr); gap: 24px; }
           .aud-photo { aspect-ratio: auto; min-height: 520px; align-self: stretch; }
