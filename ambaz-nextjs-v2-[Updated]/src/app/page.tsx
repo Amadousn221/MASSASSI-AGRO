@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import '@/features/home/massassi/home.css';
 import { getAgroCatalog } from '@/lib/massassi/catalog';
+import productsData from '@/data/products.json';
+import type { Product } from '@/types/product';
 import { HeroSlider } from '@/features/home/components/HeroSlider';
 import { TrustBadges } from '@/components/shared/TrustBadges';
 import { FeaturedCollection } from '@/features/home/components/FeaturedCollection';
@@ -13,6 +15,11 @@ export const metadata: Metadata = pageMeta('Fruits et lÃ©gumes en gros Ã  Da
 
 export default function HomePage() {
   const products = getAgroCatalog();
+  const allProducts = productsData as Product[];
+  const featuredProducts = products.slice(0, 8).flatMap((p) => {
+    const product = allProducts.find((item) => item.id === p.id);
+    return product ? [product] : [];
+  });
   const prices = products.flatMap((p) => p.variants.map((v) => v.price));
 
   return (
@@ -23,7 +30,7 @@ export default function HomePage() {
       ] }) }} />
       <HeroSlider />
       <TrustBadges productCount={products.length} minPrice={Math.min(...prices)} maxPrice={Math.max(...prices)} />
-      <FeaturedCollection products={products} />
+      <FeaturedCollection products={featuredProducts} />
       <AudienceSection />
       <OrderSteps />
       <FaqSection />
