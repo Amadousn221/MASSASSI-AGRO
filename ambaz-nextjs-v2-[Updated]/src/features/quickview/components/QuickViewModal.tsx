@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useUIStore } from '@/store/uiStore';
-import { useQuoteStore } from '@/store/quoteStore';
+import { useQuoteStore, MAX_QTY } from '@/store/quoteStore';
 import { formatPrice } from '@/utils/formatPrice';
 import { getStorefrontOfSlug, productHrefBaseFor } from '@/utils/storefront';
 
@@ -38,7 +38,7 @@ function IconArrowRight({ size = 14 }: { size?: number }) {
 
 export function QuickViewModal() {
   const { quickViewProduct, closeQuickView } = useUIStore();
-  const { setLine } = useQuoteStore();
+  const { setLine, addLine } = useQuoteStore();
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
   const [quantity, setQuantity] = useState(1);
@@ -48,7 +48,7 @@ export function QuickViewModal() {
   useEffect(() => {
     if (product) {
       setSelectedColor(product.colors[0]?.name || '');
-      setSelectedSize(product.sizes[0] || '');
+      setSelectedSize(product.id.startsWith('agro-') ? (product.variants.find((v) => v.available)?.size || '') : (product.sizes[0] || ''));
       setQuantity(1);
     }
   }, [product]);
@@ -56,10 +56,8 @@ export function QuickViewModal() {
   useEffect(() => {
     if (product) {
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
     }
-    return () => { document.body.style.overflow = ''; };
+    return () => { if (product) document.body.style.overflow = ''; };
   }, [product]);
 
   useEffect(() => {
@@ -72,22 +70,29 @@ export function QuickViewModal() {
   if (!product) return null;
 
   const activeColor = selectedColor || product.colors[0]?.name || '';
-  const activeSize = selectedSize || product.sizes[0] || '';
+  const isAgro = product.id.startsWith('agro-');
+  const availableVariants = isAgro ? product.variants.filter((v) => v.available) : product.variants;
+  const sizes = isAgro ? Array.from(new Set(availableVariants.map((v) => v.size))) : product.sizes;
+  const activeSize = selectedSize || sizes[0] || '';
+  const currentVariant = availableVariants.find((v) => v.color === activeColor && v.size === activeSize)
+    ?? (isAgro ? availableVariants.find((v) => v.size === activeSize) : availableVariants[0]);
 
   const handleAddToCart = () => {
-    const variant = product.variants.find(
-      (v) => v.color === activeColor && v.size === activeSize
-    ) || product.variants[0];
+    const variant = currentVariant;
     if (!variant) return;
-    setLine({
+    const line = {
       variantId: variant.id,
       productId: product.id,
       name: product.name,
       pack: variant.size || activeSize,
       price: variant.price ?? product.price,
       qty: quantity,
-    });
+      image: product.images[0]?.src,
+      slug: product.slug,
+    };
     closeQuickView();
+    if (isAgro) addLine(line);
+    else setLine(line);
   };
 
   return (
@@ -102,7 +107,7 @@ export function QuickViewModal() {
       />
 
       {/* Modal */}
-      <div className="qv-modal">
+      <div className="qv-modal" role="dialog" aria-modal="true" aria-label={product.name}>
 
         {/* Close button — position: absolute removes it from grid/flex flow;
             always anchored to top-right of the modal regardless of layout */}
@@ -130,7 +135,7 @@ export function QuickViewModal() {
             src={product.images[0]?.src || ''}
             alt={product.name}
             fill
-            style={{ objectFit: 'cover', objectPosition: 'center center' }}
+            style={{ objectFit: isAgro ? 'contain' : 'cover', objectPosition: 'center center' }}
             sizes="(max-width: 991px) min(600px, 95vw), 600px"
           />
         </div>
@@ -151,7 +156,7 @@ export function QuickViewModal() {
               </span>
             )}
             <span className="qv-price-current" style={{ fontSize: '20px', fontWeight: 700, color: '#222' }}>
-              {formatPrice(product.price)}
+              {formatPrice(currentVariant?.price ?? product.price)}
             </span>
           </div>
 
@@ -181,13 +186,13 @@ export function QuickViewModal() {
           )}
 
           {/* Size selector */}
-          {product.sizes.length > 0 && (
+          {sizes.length > 0 && (
             <div style={{ marginBottom: '20px' }}>
               <p className="qv-selector-label" style={{ fontSize: '15px', color: '#222', marginBottom: '10px' }}>
                 <span style={{ fontWeight: 600 }}>Conditionnement :</span> {activeSize}
               </p>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                {product.sizes.map((s) => (
+                {sizes.map((s) => (
                   <button
                     key={s}
                     onClick={() => setSelectedSize(s)}
@@ -224,7 +229,7 @@ export function QuickViewModal() {
                 {quantity}
               </span>
               <button
-                onClick={() => setQuantity(quantity + 1)}
+                onClick={() => setQuantity(Math.min(MAX_QTY, quantity + 1))}
                 className="qv-qty-btn"
                 style={{ width: '40px', height: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}
               >+</button>
@@ -234,6 +239,7 @@ export function QuickViewModal() {
           {/* Add to Cart */}
           <button
             onClick={handleAddToCart}
+            disabled={!currentVariant}
             className="qv-add-to-cart"
             style={{
               width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -250,7 +256,7 @@ export function QuickViewModal() {
 
           {/* View full details */}
           <Link
-            href={`${productHrefBaseFor(getStorefrontOfSlug(product.slug))}/${product.slug}`}
+            href={isAgro ? `/products/${product.slug}` : `${productHrefBaseFor(getStorefrontOfSlug(product.slug))}/${product.slug}`}
             onClick={closeQuickView}
             className="qv-full-details"
             style={{
