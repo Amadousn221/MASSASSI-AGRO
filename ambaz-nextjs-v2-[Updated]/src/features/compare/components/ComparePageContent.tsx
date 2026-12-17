@@ -97,6 +97,10 @@ export function ComparePageContent({ storefront }: { storefront?: Storefront } =
   const { addItem } = useCartStore();
 
   const handleAddToCart = (product: typeof items[0]) => {
+    if (product.id.startsWith('agro-')) {
+      openQuickView(product);
+      return;
+    }
     const variant = product.variants[0];
     if (!variant) return;
     addItem({
