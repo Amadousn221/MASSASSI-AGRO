@@ -75,12 +75,6 @@
     ]
   },
   {
-    "id": "nav-news",
-    "label": "Actualités",
-    "href": "/blog",
-    "type": "link"
-  },
-  {
     "id": "nav-faq",
     "label": "FAQ",
     "href": "/pages/faq",

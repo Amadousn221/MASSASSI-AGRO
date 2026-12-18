@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { DesktopNav } from './DesktopNav';
+import { MassassiDesktopNav } from './MassassiDesktopNav';
 import { Wordmark } from './QuoteHeaderLink';
 import { MassassiHeaderActions } from './MassassiHeaderActions';
 import { TopBar } from './TopBar';
@@ -251,7 +251,7 @@ export function Header() {
           style={{
             height: '100%',
             display: 'grid',
-            gridTemplateColumns: '1fr auto 1fr',
+            gridTemplateColumns: 'minmax(160px, 1fr) auto minmax(140px, 1fr)',
             alignItems: 'center',
           }}
         >
@@ -284,7 +284,7 @@ export function Header() {
 
           {/* Column 2: Desktop Navigation — hides at ≤1023px, freeing column 2 for mobile logo */}
           <div className="desktop-nav-wrapper">
-            <DesktopNav />
+            <MassassiDesktopNav />
           </div>
 
           {/* Mobile-only centered logo — hidden at desktop, becomes column 2 at ≤1023px */}
@@ -304,7 +304,7 @@ export function Header() {
 
       {/* Responsive + header border animation styles */}
       <style jsx global>{`
-        .hdr-actions { display: flex; align-items: center; justify-self: end; gap: 20px; }
+        .hdr-actions { display: flex; align-items: center; justify-self: end; gap: 10px; }
         .mh-quote-cart { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--hm-ink); text-decoration: none; }
         .mh-quote-cart:hover { color: var(--hm-accent); }
         .mh-quote-cart:focus-visible { outline: 2px solid var(--hm-accent); outline-offset: 2px; border-radius: 2px; }
