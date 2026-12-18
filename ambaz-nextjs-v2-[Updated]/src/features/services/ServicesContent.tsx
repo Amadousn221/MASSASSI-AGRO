@@ -367,6 +367,16 @@ export function ServicesContent({ profile }: { profile: Profile }) {
         .sv-hero-photo{width:54%;}
         @media(max-width:900px){.sv-hero{min-height:270px;}.sv-hero-photo{width:100%;}.sv-hero-text,.sv-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.sv-hero{min-height:260px;}.sv-hero-copy p,.sv-hero-copy .m-lead{font-size:13px;}}
+        /* Editorial hero reference: About V2, reduced by 10% */
+        .sv-hero{min-height:396px;background:#18462c;color:#fff;display:flex;align-items:center;overflow:hidden;position:relative;}
+        .sv-hero-inner,.sv-hero-text{padding-top:48px;padding-bottom:48px;}
+        .sv-hero-photo{width:55%;}
+        .sv-hero-photo:before,.sv-hero-photo:after{background:linear-gradient(90deg,#18462c 0%,rgba(24,70,44,.65) 22%,rgba(24,70,44,.05) 100%);}
+        .sv-hero h1,.sv-h1{font-size:clamp(32px,3.5vw,47px);line-height:1.14;letter-spacing:-.035em;}
+        .sv-hero-copy p,.sv-hero-copy .m-lead{font-size:15px;line-height:1.75;}
+        @media(max-width:900px){.sv-hero{min-height:360px;}.sv-hero-photo{width:100%;}.sv-hero-photo:before,.sv-hero-photo:after{background:rgba(24,70,44,.78);}}
+        @media(max-width:600px){.sv-hero{min-height:340px;}.sv-hero-inner,.sv-hero-text{padding-top:35px;padding-bottom:35px;}.sv-hero h1,.sv-h1{font-size:32px;}}
+
       `}
 </style>
     </div>

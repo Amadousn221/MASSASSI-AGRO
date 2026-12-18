@@ -105,6 +105,16 @@ export default function EngagementsPage() {
         .eng-hero-photo{width:54%;}
         @media(max-width:900px){.eng-hero{min-height:270px;}.eng-hero-photo{width:100%;}.eng-hero-text,.eng-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.eng-hero{min-height:260px;}.eng-hero-copy p,.eng-hero-copy .m-lead{font-size:13px;}}
+        /* Editorial hero reference: About V2, reduced by 10% */
+        .eng-hero{min-height:396px;background:#18462c;color:#fff;display:flex;align-items:center;overflow:hidden;position:relative;}
+        .eng-hero-inner,.eng-hero-text{padding-top:48px;padding-bottom:48px;}
+        .eng-hero-photo{width:55%;}
+        .eng-hero-photo:before,.eng-hero-photo:after{background:linear-gradient(90deg,#18462c 0%,rgba(24,70,44,.65) 22%,rgba(24,70,44,.05) 100%);}
+        .eng-hero h1,.eng-h1{font-size:clamp(32px,3.5vw,47px);line-height:1.14;letter-spacing:-.035em;}
+        .eng-hero-copy p,.eng-hero-copy .m-lead{font-size:15px;line-height:1.75;}
+        @media(max-width:900px){.eng-hero{min-height:360px;}.eng-hero-photo{width:100%;}.eng-hero-photo:before,.eng-hero-photo:after{background:rgba(24,70,44,.78);}}
+        @media(max-width:600px){.eng-hero{min-height:340px;}.eng-hero-inner,.eng-hero-text{padding-top:35px;padding-bottom:35px;}.eng-hero h1,.eng-h1{font-size:32px;}}
+
       `}
 </style>
     </div>
