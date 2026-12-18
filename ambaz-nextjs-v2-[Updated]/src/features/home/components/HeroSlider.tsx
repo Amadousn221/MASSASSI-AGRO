@@ -15,16 +15,12 @@ export function HeroSlider() {
 
       <div className="massassi-hero-inner container-main">
         <div className="massassi-hero-text">
-          <p className="massassi-hero-eyebrow m-rise">Grossiste au Sénégal</p>
           <h1 id="hero-title" className="massassi-hero-title m-rise-2">
-            Fruits et légumes en gros, du sac au carton.
+            Grossiste fruits et légumes<br />pour les professionnels
           </h1>
-          <p className="massassi-hero-lead m-rise-2">
-            Choisissez vos produits aux prix affichés et passez commande. Nous vérifions les disponibilités avant de la valider.
-          </p>
           <div className="massassi-hero-actions m-rise-3">
-        <a href="/commande" className="m-btn m-btn-light massassi-hero-cta">
-          Passer ma commande
+        <a href="/pages/about" className="m-btn m-btn-light massassi-hero-cta">
+          En savoir plus
         </a>
       </div>
         </div>
@@ -34,34 +30,34 @@ export function HeroSlider() {
         .massassi-hero {
           position: relative;
           width: 100%;
-          min-height: 506px;
+          min-height: 520px;
           display: flex;
           align-items: center;
           overflow: hidden;
           background: var(--m-green-deep);
           color: #fff;
         }
-        .massassi-hero-bg { object-fit: cover; object-position: 70% center; }
+        .massassi-hero-bg { object-fit: cover; object-position: center center; }
         .massassi-hero-overlay {
           position: absolute;
           inset: 0;
-          background: linear-gradient(90deg, rgba(14,52,22,0.86) 0%, rgba(14,52,22,0.62) 42%, rgba(14,52,22,0.08) 75%, rgba(14,52,22,0) 100%);
+          background: rgba(10, 35, 18, 0.38);
         }
-        .massassi-hero-inner { position: relative; z-index: 1; width: 100%; padding-block: 40px; }
-        .massassi-hero-text { max-width: 600px; }
+        .massassi-hero-inner { position: relative; z-index: 1; width: 100%; padding-block: 56px; display: flex; justify-content: center; text-align: center; }
+        .massassi-hero-text { max-width: 760px; }
         .massassi-hero-eyebrow { margin: 0 0 14px; font-size: var(--m-fs-eyebrow); font-weight: 600; color: var(--m-green-accent); }
         .massassi-hero-title {
           margin: 0 0 18px;
-          font-size: clamp(36px, 4.4vw, 60px);
+          font-size: clamp(32px, 4.2vw, 52px);
           letter-spacing: -0.02em;
           font-weight: 600;
-          line-height: 1.06;
+          line-height: 1.18;
           color: #fff;
           text-wrap: balance;
         }
         .massassi-hero-lead { margin: 0 0 32px; font-size: 18px; line-height: 1.65; color: rgba(255,255,255,0.92); max-width: 56ch; }
-        .massassi-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 24px; }
-        .massassi-hero-cta { height: 40px; padding: 0 18px; }
+        .massassi-hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px 28px; margin-bottom: 0; }
+        .massassi-hero-cta { height: 44px; padding: 0 26px; text-transform: uppercase; font-size: 13px; letter-spacing: .03em; background: #8cbda9; color: #fff; border: 0; }
         .massassi-hero-link { font-size: 15px; font-weight: 500; color: #fff; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.5); text-underline-offset: 5px; transition: text-decoration-color 150ms var(--m-ease); }
         .massassi-hero-link:hover { text-decoration-color: #fff; }
         .massassi-hero-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px; }
@@ -70,7 +66,7 @@ export function HeroSlider() {
         @media (max-width: 900px) {
           .massassi-hero { min-height: 464px; }
           .massassi-hero-bg { object-position: 75% center; }
-          .massassi-hero-overlay { background: rgba(14,52,22,0.8); }
+          .massassi-hero-overlay { background: rgba(10,35,18,0.45); }
           .massassi-hero-inner { padding-block: 40px; }
           .massassi-hero-actions .m-btn { flex: 0 0 auto; width: auto; height: 44px; }
         }
