@@ -356,7 +356,7 @@ export function ServicesContent({ profile }: { profile: Profile }) {
           .sv-universe { animation: none; }
           .sv-tabs a::after, .sv-ph-img img, .sv-sol li, .sv-trio-i { transition: none; }
         }
-      `}
+      
         /* Compact internal hero */
         .sv-hero{min-height:270px;}
         .sv-hero-text,.sv-hero-inner{padding-top:30px;padding-bottom:30px;}
@@ -367,6 +367,7 @@ export function ServicesContent({ profile }: { profile: Profile }) {
         .sv-hero-photo{width:54%;}
         @media(max-width:900px){.sv-hero{min-height:270px;}.sv-hero-photo{width:100%;}.sv-hero-text,.sv-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.sv-hero{min-height:260px;}.sv-hero-copy p,.sv-hero-copy .m-lead{font-size:13px;}}
+      `}
 </style>
     </div>
   );
