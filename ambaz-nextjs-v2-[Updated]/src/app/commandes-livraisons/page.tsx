@@ -107,6 +107,16 @@ export default function CommandesLivraisonsPage() {
         .cl-hero-photo{width:54%;}
         @media(max-width:900px){.cl-hero{min-height:270px;}.cl-hero-photo{width:100%;}.cl-hero-text,.cl-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.cl-hero{min-height:260px;}.cl-hero-copy p,.cl-hero-copy .m-lead{font-size:13px;}}
+        /* Editorial hero reference: About V2, reduced by 10% */
+        .cl-hero{min-height:396px;background:#18462c;color:#fff;display:flex;align-items:center;overflow:hidden;position:relative;}
+        .cl-hero-inner,.cl-hero-text{padding-top:48px;padding-bottom:48px;}
+        .cl-hero-photo{width:55%;}
+        .cl-hero-photo:before,.cl-hero-photo:after{background:linear-gradient(90deg,#18462c 0%,rgba(24,70,44,.65) 22%,rgba(24,70,44,.05) 100%);}
+        .cl-hero h1,.cl-h1{font-size:clamp(32px,3.5vw,47px);line-height:1.14;letter-spacing:-.035em;}
+        .cl-hero-copy p,.cl-hero-copy .m-lead{font-size:15px;line-height:1.75;}
+        @media(max-width:900px){.cl-hero{min-height:360px;}.cl-hero-photo{width:100%;}.cl-hero-photo:before,.cl-hero-photo:after{background:rgba(24,70,44,.78);}}
+        @media(max-width:600px){.cl-hero{min-height:340px;}.cl-hero-inner,.cl-hero-text{padding-top:35px;padding-bottom:35px;}.cl-hero h1,.cl-h1{font-size:32px;}}
+
       `}
 </style>
     </main>
