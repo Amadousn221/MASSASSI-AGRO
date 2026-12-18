@@ -118,6 +118,24 @@ function Solutions({ eyebrow, title, items }: { eyebrow: string; title: string; 
 function BuyerUniverse() {
   return (
     <>
+      <section id="devenir-client" className="m-section m-white" aria-labelledby="sv-client-title" style={{scrollMarginTop:100}}>
+        <div className="container-main" style={{maxWidth:920}}>
+          <p className="m-eyebrow">Devenir client</p>
+          <h2 id="sv-client-title" className="m-h2">Achetez vos fruits et légumes en gros</h2>
+          <p>MASSASSI-AGRO s’adresse aux grossistes, revendeurs, commerçants, restaurants et hôtels. Consultez les produits et leurs conditionnements, puis composez votre commande directement sur le site.</p>
+          <p>Après réception, notre équipe vérifie les disponibilités et confirme les conditions de votre commande.</p>
+          <Link href="/shop" className="m-btn m-btn-secondary m-btn-auto">Voir les produits</Link>
+        </div>
+      </section>
+      <section id="commandes-livraisons" className="m-section m-soft" aria-labelledby="sv-order-title" style={{scrollMarginTop:100}}>
+        <div className="container-main" style={{maxWidth:920}}>
+          <p className="m-eyebrow">Commandes & livraisons</p>
+          <h2 id="sv-order-title" className="m-h2">Une commande simple, un enlèvement organisé par vos soins</h2>
+          <p>Ajoutez les produits souhaités au panier, indiquez vos quantités et transmettez votre commande. Nous vérifions les disponibilités avant confirmation.</p>
+          <p>Le lieu et les modalités de remise sont communiqués lors de la confirmation. Le client organise et règle lui-même l’enlèvement et le transport : MASSASSI-AGRO ne facture pas de livraison sur le site.</p>
+          <Link href="/shop" className="m-btn m-btn-secondary m-btn-auto">Préparer ma commande</Link>
+        </div>
+      </section>
       <section className="m-section m-white" aria-labelledby="sv-b1">
         <Editorial side="left" img="/massassi/editorial/produce-delivery.webp" alt="Caisses de fruits et légumes près d’un camion de livraison">
           <p className="m-eyebrow">Achats professionnels</p>

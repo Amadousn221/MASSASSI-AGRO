@@ -19,7 +19,7 @@
       {
         "id": "nav-about-commitments",
         "label": "Nos engagements",
-        "href": "/pages/about#nos-engagements"
+        "href": "/engagements"
       }
     ]
   },
@@ -55,7 +55,19 @@
     "id": "nav-solutions",
     "label": "Nos services",
     "href": "/solutions",
-    "type": "link"
+    "type": "dropdown",
+    "children": [
+      {
+        "id": "nav-services-client",
+        "label": "Devenir client",
+        "href": "/solutions#devenir-client"
+      },
+      {
+        "id": "nav-services-orders",
+        "label": "Commandes & livraisons",
+        "href": "/solutions#commandes-livraisons"
+      }
+    ]
   },
   {
     "id": "nav-news",
