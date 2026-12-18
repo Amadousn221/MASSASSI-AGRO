@@ -54,8 +54,6 @@ export function MassassiDesktopNav() {
         .massassi-nav-trigger{display:flex;align-items:center;gap:2px;height:100%;position:relative}
         .massassi-nav-link{display:inline-flex;align-items:center;height:100%;color:#26392c;text-decoration:none;font-size:13px;font-weight:550;letter-spacing:-.005em;transition:color .18s ease}
         .massassi-nav-link:hover,.massassi-nav-link.is-active,.massassi-nav-item:has(.massassi-nav-dropdown.is-open) .massassi-nav-link{color:#276d3b}
-        .massassi-nav-trigger:after{content:'';position:absolute;bottom:16px;left:0;width:0;height:2px;background:#286e40;transition:width .2s ease;pointer-events:none}
-        .massassi-nav-item:hover .massassi-nav-trigger:after,.massassi-nav-item:has(.is-active) .massassi-nav-trigger:after{width:100%}
         .massassi-nav-toggle{display:grid;place-items:center;width:22px;height:30px;padding:0;border:0;background:transparent;color:#526b58;cursor:pointer}
         .massassi-nav-toggle svg{transition:transform .2s ease}.massassi-nav-toggle svg.rotated{transform:rotate(180deg)}
         .massassi-nav-dropdown{position:absolute;left:-14px;top:calc(100% - 5px);width:max-content;min-width:210px;max-width:285px;padding:7px;background:#fff;border:1px solid #e1e8e0;box-shadow:0 14px 32px rgba(22,55,34,.10);border-radius:4px;z-index:310;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s ease,transform .16s ease,visibility .16s}
