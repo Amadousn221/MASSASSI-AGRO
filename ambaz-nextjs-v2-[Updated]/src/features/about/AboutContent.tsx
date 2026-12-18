@@ -1,3 +1,4 @@
+import { HeroBreadcrumb } from '@/components/layout/HeroBreadcrumb';
 'use client';
 
 import { useState } from 'react';
@@ -62,6 +63,7 @@ export function AboutContent() {
       <section className="ab-hero m-on-dark" aria-labelledby="ab-h1">
         <div className="ab-hero-text container-main">
           <div className="ab-hero-copy">
+            <HeroBreadcrumb current="À propos" />
             <h1 id="ab-h1" className="ab-h1 m-rise m-rise-2">À propos de MASSASSI-AGRO</h1>
             <p className="m-lead m-rise m-rise-2">
               MASSASSI-AGRO développe la distribution de fruits et légumes en gros au Sénégal. Notre ambition est de faciliter l’accès des professionnels à une offre adaptée aux besoins de leur activité.
@@ -310,7 +312,18 @@ export function AboutContent() {
           .ab-axes li::before { transition: none; }
           .ab-why-img, .ab-acc-panel, .ab-acc-item button svg, .ab-axes::after { transition: none; }
         }
-      `}</style>
+      `}
+        /* Compact internal hero */
+        .ab-hero{min-height:270px;}
+        .ab-hero-text,.ab-hero-inner{padding-top:30px;padding-bottom:30px;}
+        .ab-hero-copy{gap:10px;}
+        .ab-hero h1,.ab-h1{font-size:clamp(27px,2.8vw,36px);line-height:1.2;letter-spacing:-.02em;}
+        .ab-hero h1::after,.ab-h1::after{width:75px;margin-top:12px;}
+        .ab-hero-copy p,.ab-hero-copy .m-lead{font-size:14px;line-height:1.65;max-width:58ch;}
+        .ab-hero-photo{width:54%;}
+        @media(max-width:900px){.ab-hero{min-height:270px;}.ab-hero-photo{width:100%;}.ab-hero-text,.ab-hero-inner{padding-top:28px;padding-bottom:28px;}}
+        @media(max-width:600px){.ab-hero{min-height:260px;}.ab-hero-copy p,.ab-hero-copy .m-lead{font-size:13px;}}
+</style>
     </div>
   );
 }
