@@ -14,6 +14,11 @@
         "id": "nav-home-v2",
         "label": "Accueil — Version 2",
         "href": "/accueil-2"
+      },
+      {
+        "id": "nav-home-v3",
+        "label": "Accueil — Version 3 B2B",
+        "href": "/accueil-3"
       }
     ]
   },
