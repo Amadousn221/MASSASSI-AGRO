@@ -96,7 +96,7 @@ export default function CommandesLivraisonsPage() {
         @media(max-width:950px){.cl-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-practical-grid{grid-template-columns:1fr 1fr}}
         @media(max-width:900px){.cl-hero-photo{width:100%;inset:0}.cl-hero-photo:before{background:rgba(22,78,34,.8)}.cl-hero-copy{max-width:620px}.cl-detail-grid{grid-template-columns:1fr}.cl-detail-photo{min-height:320px}}
         @media(max-width:650px){.cl-container{width:calc(100% - 36px)}.cl-hero{min-height:370px}.cl-hero-inner{padding:45px 22px}.cl-steps{padding:65px 0}.cl-stage-grid,.cl-practical-grid{grid-template-columns:1fr}.cl-detail{padding:15px 0 65px}.cl-practical{padding:60px 0}.cl-cta-inner{flex-direction:column;align-items:flex-start}}
-      `}
+      
         /* Compact internal hero */
         .cl-hero{min-height:270px;}
         .cl-hero-text,.cl-hero-inner{padding-top:30px;padding-bottom:30px;}
@@ -107,6 +107,7 @@ export default function CommandesLivraisonsPage() {
         .cl-hero-photo{width:54%;}
         @media(max-width:900px){.cl-hero{min-height:270px;}.cl-hero-photo{width:100%;}.cl-hero-text,.cl-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.cl-hero{min-height:260px;}.cl-hero-copy p,.cl-hero-copy .m-lead{font-size:13px;}}
+      `}
 </style>
     </main>
   );
