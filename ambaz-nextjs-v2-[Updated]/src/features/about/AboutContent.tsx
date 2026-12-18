@@ -1,5 +1,6 @@
-import { HeroBreadcrumb } from '@/components/layout/HeroBreadcrumb';
 'use client';
+
+import { HeroBreadcrumb } from '@/components/layout/HeroBreadcrumb';
 
 import { useState } from 'react';
 import Image from 'next/image';
