@@ -94,7 +94,7 @@ export default function EngagementsPage() {
         @media(max-width:900px) { .eng-hero { min-height:380px; } .eng-hero-text { padding-block:40px; } .eng-hero-copy { width:100%; padding:0 20px; } .eng-hero-photo { inset:0; width:100%; } .eng-hero-photo::before { background:rgba(22,78,34,.78); } }
         @media(max-width:560px) { .eng-container { width:calc(100% - 36px); } .eng-grid { grid-template-columns:1fr 1fr; gap:38px 14px; } .eng-item { padding:0; } .eng-icon { width:66px; height:66px; } .eng-item h3 { font-size:15px; } .eng-item p { font-size:13px; } .eng-values { padding:65px 0; } .eng-heading { margin-bottom:42px; } .eng-end-inner { flex-direction:column; align-items:flex-start; } }
         @media(max-width:370px) { .eng-grid { grid-template-columns:1fr; } }
-      `}
+      
         /* Compact internal hero */
         .eng-hero{min-height:270px;}
         .eng-hero-text,.eng-hero-inner{padding-top:30px;padding-bottom:30px;}
@@ -105,6 +105,7 @@ export default function EngagementsPage() {
         .eng-hero-photo{width:54%;}
         @media(max-width:900px){.eng-hero{min-height:270px;}.eng-hero-photo{width:100%;}.eng-hero-text,.eng-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.eng-hero{min-height:260px;}.eng-hero-copy p,.eng-hero-copy .m-lead{font-size:13px;}}
+      `}
 </style>
     </div>
   );
