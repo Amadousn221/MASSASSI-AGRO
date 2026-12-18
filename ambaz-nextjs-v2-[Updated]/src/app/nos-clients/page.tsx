@@ -114,6 +114,16 @@ export default function NosClientsPage() {
         .nc-hero-photo{width:54%;}
         @media(max-width:900px){.nc-hero{min-height:270px;}.nc-hero-photo{width:100%;}.nc-hero-text,.nc-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.nc-hero{min-height:260px;}.nc-hero-copy p,.nc-hero-copy .m-lead{font-size:13px;}}
+        /* Editorial hero reference: About V2, reduced by 10% */
+        .nc-hero{min-height:396px;background:#18462c;color:#fff;display:flex;align-items:center;overflow:hidden;position:relative;}
+        .nc-hero-inner,.nc-hero-text{padding-top:48px;padding-bottom:48px;}
+        .nc-hero-photo{width:55%;}
+        .nc-hero-photo:before,.nc-hero-photo:after{background:linear-gradient(90deg,#18462c 0%,rgba(24,70,44,.65) 22%,rgba(24,70,44,.05) 100%);}
+        .nc-hero h1,.nc-h1{font-size:clamp(32px,3.5vw,47px);line-height:1.14;letter-spacing:-.035em;}
+        .nc-hero-copy p,.nc-hero-copy .m-lead{font-size:15px;line-height:1.75;}
+        @media(max-width:900px){.nc-hero{min-height:360px;}.nc-hero-photo{width:100%;}.nc-hero-photo:before,.nc-hero-photo:after{background:rgba(24,70,44,.78);}}
+        @media(max-width:600px){.nc-hero{min-height:340px;}.nc-hero-inner,.nc-hero-text{padding-top:35px;padding-bottom:35px;}.nc-hero h1,.nc-h1{font-size:32px;}}
+
       `}
 </style>
     </main>
