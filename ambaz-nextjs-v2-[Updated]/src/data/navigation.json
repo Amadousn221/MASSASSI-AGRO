@@ -1,16 +1,78 @@
 [
-  { "id": "nav-home", "label": "Accueil", "href": "/", "type": "link" },
-  { "id": "nav-about", "label": "À propos", "href": "/pages/about", "type": "dropdown", "children": [
-    { "id": "nav-about-us", "label": "Qui sommes-nous ?", "href": "/pages/about" }
-  ] },
-  { "id": "nav-products", "label": "Nos produits", "href": "/shop", "type": "dropdown", "children": [
-    { "id": "nav-fruits", "label": "Fruits", "href": "/shop?category=Fruits" },
-    { "id": "nav-vegetables", "label": "Légumes", "href": "/shop?category=L%C3%A9gumes" },
-    { "id": "nav-cereals", "label": "Céréales", "href": "/shop?category=C%C3%A9r%C3%A9ales" },
-    { "id": "nav-oils", "label": "Miel et huiles", "href": "/shop?category=Miel%20et%20huiles" }
-  ] },
-  { "id": "nav-solutions", "label": "Nos services", "href": "/solutions", "type": "link" },
-  { "id": "nav-news", "label": "Actualités", "href": "/blog", "type": "link" },
-  { "id": "nav-faq", "label": "FAQ", "href": "/pages/faq", "type": "link" },
-  { "id": "nav-contact", "label": "Contact", "href": "/pages/contact", "type": "link" }
+  {
+    "id": "nav-home",
+    "label": "Accueil",
+    "href": "/",
+    "type": "link"
+  },
+  {
+    "id": "nav-about",
+    "label": "À propos",
+    "href": "/pages/about",
+    "type": "dropdown",
+    "children": [
+      {
+        "id": "nav-about-us",
+        "label": "Qui sommes-nous ?",
+        "href": "/pages/about"
+      },
+      {
+        "id": "nav-about-commitments",
+        "label": "Nos engagements",
+        "href": "/pages/about#nos-engagements"
+      }
+    ]
+  },
+  {
+    "id": "nav-products",
+    "label": "Nos produits",
+    "href": "/shop",
+    "type": "dropdown",
+    "children": [
+      {
+        "id": "nav-fruits",
+        "label": "Fruits",
+        "href": "/shop?category=Fruits"
+      },
+      {
+        "id": "nav-vegetables",
+        "label": "Légumes",
+        "href": "/shop?category=L%C3%A9gumes"
+      },
+      {
+        "id": "nav-cereals",
+        "label": "Céréales",
+        "href": "/shop?category=C%C3%A9r%C3%A9ales"
+      },
+      {
+        "id": "nav-oils",
+        "label": "Miel et huiles",
+        "href": "/shop?category=Miel%20et%20huiles"
+      }
+    ]
+  },
+  {
+    "id": "nav-solutions",
+    "label": "Nos services",
+    "href": "/solutions",
+    "type": "link"
+  },
+  {
+    "id": "nav-news",
+    "label": "Actualités",
+    "href": "/blog",
+    "type": "link"
+  },
+  {
+    "id": "nav-faq",
+    "label": "FAQ",
+    "href": "/pages/faq",
+    "type": "link"
+  },
+  {
+    "id": "nav-contact",
+    "label": "Contact",
+    "href": "/pages/contact",
+    "type": "link"
+  }
 ]
