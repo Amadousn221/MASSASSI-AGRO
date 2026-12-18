@@ -143,7 +143,7 @@ export function QuoteForm() {
             Choisissez vos produits aux prix affichés et passez commande. Nous la
             recevons, vérifions les disponibilités et la validons.
           </p>
-          <p className="hm-small">Vente en gros uniquement, avec un minimum de commande par produit. Livraison sur place, transport à la charge de l&apos;acheteur.</p>
+          <p className="hm-small">Vente en gros uniquement, avec un minimum de commande par produit. Enlèvement par vos soins ou livraison organisée par MASSASSI-AGRO ; frais de transport à la charge de l&apos;acheteur.</p>
         </div>
 
         {status.kind === 'done' ? (
