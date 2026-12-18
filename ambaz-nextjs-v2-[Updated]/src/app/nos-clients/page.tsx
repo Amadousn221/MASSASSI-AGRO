@@ -103,7 +103,7 @@ export default function NosClientsPage() {
         .nc-button{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;background:#fff;color:#173f2c;text-decoration:none;padding:15px 22px;font-size:13px;font-weight:650}.nc-button:hover{background:#e9f2e8}
         @media(max-width:900px){.nc-hero-photo{width:100%;inset:0}.nc-hero-photo:before{background:rgba(22,78,34,.8)}.nc-hero-copy{max-width:620px}.nc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-approach-grid{grid-template-columns:1fr}.nc-approach-photo{min-height:330px}}
         @media(max-width:650px){.nc-container{width:calc(100% - 36px)}.nc-hero{min-height:370px}.nc-hero-inner{padding:45px 22px}.nc-segments{padding:65px 0}.nc-cards{grid-template-columns:1fr}.nc-card p{min-height:0}.nc-approach{padding:15px 0 65px}.nc-cta-inner{flex-direction:column;align-items:flex-start}}
-      `}
+      
         /* Compact internal hero */
         .nc-hero{min-height:270px;}
         .nc-hero-text,.nc-hero-inner{padding-top:30px;padding-bottom:30px;}
@@ -114,6 +114,7 @@ export default function NosClientsPage() {
         .nc-hero-photo{width:54%;}
         @media(max-width:900px){.nc-hero{min-height:270px;}.nc-hero-photo{width:100%;}.nc-hero-text,.nc-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.nc-hero{min-height:260px;}.nc-hero-copy p,.nc-hero-copy .m-lead{font-size:13px;}}
+      `}
 </style>
     </main>
   );
