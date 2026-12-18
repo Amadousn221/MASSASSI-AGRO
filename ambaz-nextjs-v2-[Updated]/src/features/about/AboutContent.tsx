@@ -126,7 +126,7 @@ export function AboutContent() {
       </section>
 
       {/* 05 — Pourquoi choisir */}
-      <section className="m-section m-white ab-why" aria-labelledby="ab-why-t">
+      <section id="nos-engagements" className="m-section m-white ab-why" aria-labelledby="ab-why-t" style={{ scrollMarginTop: 96 }}>
         <div className="container-main">
           <div className="ab-why-head">
             <h2 id="ab-why-t" className="m-h2">Pourquoi MASSASSI-AGRO ?</h2>
