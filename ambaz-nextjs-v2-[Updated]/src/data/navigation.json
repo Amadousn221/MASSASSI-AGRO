@@ -3,7 +3,19 @@
     "id": "nav-home",
     "label": "Accueil",
     "href": "/",
-    "type": "link"
+    "type": "dropdown",
+    "children": [
+      {
+        "id": "nav-home-original",
+        "label": "Accueil — Version 1",
+        "href": "/"
+      },
+      {
+        "id": "nav-home-v2",
+        "label": "Accueil — Version 2",
+        "href": "/accueil-2"
+      }
+    ]
   },
   {
     "id": "nav-about",
