@@ -120,7 +120,7 @@ export default function DevenirClientPage() {
         .dc-button{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;background:#fff;color:#173f2c;text-decoration:none;padding:15px 22px;font-size:13px;font-weight:650}.dc-button:hover{background:#e9f2e8}
         @media(max-width:900px){.dc-hero-photo{width:100%;inset:0}.dc-hero-photo:before{background:rgba(22,78,34,.8)}.dc-hero-copy{max-width:620px}.dc-benefits{gap:12px}.dc-benefit{flex-direction:column}.dc-process-grid{grid-template-columns:1fr}.dc-process-photo{min-height:330px}}
         @media(max-width:650px){.dc-container{width:calc(100% - 36px)}.dc-hero{min-height:370px}.dc-hero-inner{padding:45px 22px}.dc-benefits{grid-template-columns:1fr}.dc-benefit{flex-direction:row}.dc-intro{padding:65px 0 45px}.dc-process{padding:30px 0 65px}.dc-practical{padding:60px 0}.dc-practical-grid{grid-template-columns:1fr;gap:30px}.dc-cta-inner{flex-direction:column;align-items:flex-start}}
-      `}
+      
         /* Compact internal hero */
         .dc-hero{min-height:270px;}
         .dc-hero-text,.dc-hero-inner{padding-top:30px;padding-bottom:30px;}
@@ -131,6 +131,7 @@ export default function DevenirClientPage() {
         .dc-hero-photo{width:54%;}
         @media(max-width:900px){.dc-hero{min-height:270px;}.dc-hero-photo{width:100%;}.dc-hero-text,.dc-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.dc-hero{min-height:260px;}.dc-hero-copy p,.dc-hero-copy .m-lead{font-size:13px;}}
+      `}
 </style>
     </main>
   );
