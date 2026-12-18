@@ -313,7 +313,7 @@ export function AboutContent() {
           .ab-axes li::before { transition: none; }
           .ab-why-img, .ab-acc-panel, .ab-acc-item button svg, .ab-axes::after { transition: none; }
         }
-      `}
+      
         /* Compact internal hero */
         .ab-hero{min-height:270px;}
         .ab-hero-text,.ab-hero-inner{padding-top:30px;padding-bottom:30px;}
@@ -324,6 +324,7 @@ export function AboutContent() {
         .ab-hero-photo{width:54%;}
         @media(max-width:900px){.ab-hero{min-height:270px;}.ab-hero-photo{width:100%;}.ab-hero-text,.ab-hero-inner{padding-top:28px;padding-bottom:28px;}}
         @media(max-width:600px){.ab-hero{min-height:260px;}.ab-hero-copy p,.ab-hero-copy .m-lead{font-size:13px;}}
+      `}
 </style>
     </div>
   );
