@@ -1,3 +1,4 @@
+import { HeroBreadcrumb } from '@/components/layout/HeroBreadcrumb';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -40,10 +41,11 @@ export default function NosClientsPage() {
     <main className="nc-page">
       <section className="nc-hero" aria-labelledby="nc-title">
         <div className="nc-hero-inner"><div className="nc-hero-copy">
-          <h1 id="nc-title">Nos clients</h1>
+          <HeroBreadcrumb current="Nos clients" parent={{label:'À propos',href:'/pages/about'}} />
+            <h1 id="nc-title">Nos clients</h1>
           <p>Nous accompagnons les professionnels qui achètent des fruits et légumes en gros au Sénégal, avec une approche adaptée à leur activité et à leurs volumes.</p>
         </div></div>
-        <div className="nc-hero-photo"><Image src="/massassi/editorial/wholesale-customer.webp" alt="Échanges entre professionnels sur un marché de fruits et légumes" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{objectFit:'cover'}} /></div>
+        <div className="nc-hero-photo"><Image src="/massassi/editorial/wholesale-market.webp" alt="Échanges entre professionnels sur un marché de fruits et légumes" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{objectFit:'cover'}} /></div>
       </section>
 
       <section className="nc-segments" aria-labelledby="nc-segments-title">
@@ -101,7 +103,18 @@ export default function NosClientsPage() {
         .nc-button{display:inline-flex;align-items:center;gap:18px;white-space:nowrap;background:#fff;color:#173f2c;text-decoration:none;padding:15px 22px;font-size:13px;font-weight:650}.nc-button:hover{background:#e9f2e8}
         @media(max-width:900px){.nc-hero-photo{width:100%;inset:0}.nc-hero-photo:before{background:rgba(22,78,34,.8)}.nc-hero-copy{max-width:620px}.nc-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.nc-approach-grid{grid-template-columns:1fr}.nc-approach-photo{min-height:330px}}
         @media(max-width:650px){.nc-container{width:calc(100% - 36px)}.nc-hero{min-height:370px}.nc-hero-inner{padding:45px 22px}.nc-segments{padding:65px 0}.nc-cards{grid-template-columns:1fr}.nc-card p{min-height:0}.nc-approach{padding:15px 0 65px}.nc-cta-inner{flex-direction:column;align-items:flex-start}}
-      `}</style>
+      `}
+        /* Compact internal hero */
+        .nc-hero{min-height:270px;}
+        .nc-hero-text,.nc-hero-inner{padding-top:30px;padding-bottom:30px;}
+        .nc-hero-copy{gap:10px;}
+        .nc-hero h1,.nc-h1{font-size:clamp(27px,2.8vw,36px);line-height:1.2;letter-spacing:-.02em;}
+        .nc-hero h1::after,.nc-h1::after{width:75px;margin-top:12px;}
+        .nc-hero-copy p,.nc-hero-copy .m-lead{font-size:14px;line-height:1.65;max-width:58ch;}
+        .nc-hero-photo{width:54%;}
+        @media(max-width:900px){.nc-hero{min-height:270px;}.nc-hero-photo{width:100%;}.nc-hero-text,.nc-hero-inner{padding-top:28px;padding-bottom:28px;}}
+        @media(max-width:600px){.nc-hero{min-height:260px;}.nc-hero-copy p,.nc-hero-copy .m-lead{font-size:13px;}}
+</style>
     </main>
   );
 }
