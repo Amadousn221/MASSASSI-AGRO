@@ -17,6 +17,11 @@
         "href": "/pages/about"
       },
       {
+        "id": "nav-about-v2",
+        "label": "À propos — Version 2",
+        "href": "/pages/about-2"
+      },
+      {
         "id": "nav-about-commitments",
         "label": "Nos engagements",
         "href": "/engagements"
