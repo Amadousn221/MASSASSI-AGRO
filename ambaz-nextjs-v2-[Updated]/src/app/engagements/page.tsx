@@ -1,3 +1,4 @@
+import { HeroBreadcrumb } from '@/components/layout/HeroBreadcrumb';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -26,12 +27,13 @@ export default function EngagementsPage() {
       <section className="eng-hero m-on-dark" aria-labelledby="eng-title">
         <div className="eng-hero-text container-main">
           <div className="eng-hero-copy">
+            <HeroBreadcrumb current="Nos engagements" parent={{label:'À propos',href:'/pages/about'}} />
             <h1 id="eng-title">Nos engagements</h1>
             <p>Nous facilitons les achats en gros des professionnels avec une attention particulière à la qualité des produits, à la clarté des conditions commerciales et à la vérification des disponibilités.</p>
           </div>
         </div>
         <div className="eng-hero-photo">
-          <Image src="/massassi/editorial/wholesale-customer.webp" alt="Professionnels échangeant autour de caisses de fruits et légumes sur un marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{objectFit:'cover',objectPosition:'55% 50%'}} />
+          <Image src="/massassi/editorial/fresh-produce-warehouse.webp" alt="Professionnels échangeant autour de caisses de fruits et légumes sur un marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{objectFit:'cover',objectPosition:'55% 50%'}} />
         </div>
       </section>
 
@@ -92,7 +94,18 @@ export default function EngagementsPage() {
         @media(max-width:900px) { .eng-hero { min-height:380px; } .eng-hero-text { padding-block:40px; } .eng-hero-copy { width:100%; padding:0 20px; } .eng-hero-photo { inset:0; width:100%; } .eng-hero-photo::before { background:rgba(22,78,34,.78); } }
         @media(max-width:560px) { .eng-container { width:calc(100% - 36px); } .eng-grid { grid-template-columns:1fr 1fr; gap:38px 14px; } .eng-item { padding:0; } .eng-icon { width:66px; height:66px; } .eng-item h3 { font-size:15px; } .eng-item p { font-size:13px; } .eng-values { padding:65px 0; } .eng-heading { margin-bottom:42px; } .eng-end-inner { flex-direction:column; align-items:flex-start; } }
         @media(max-width:370px) { .eng-grid { grid-template-columns:1fr; } }
-      `}</style>
+      `}
+        /* Compact internal hero */
+        .eng-hero{min-height:270px;}
+        .eng-hero-text,.eng-hero-inner{padding-top:30px;padding-bottom:30px;}
+        .eng-hero-copy{gap:10px;}
+        .eng-hero h1,.eng-h1{font-size:clamp(27px,2.8vw,36px);line-height:1.2;letter-spacing:-.02em;}
+        .eng-hero h1::after,.eng-h1::after{width:75px;margin-top:12px;}
+        .eng-hero-copy p,.eng-hero-copy .m-lead{font-size:14px;line-height:1.65;max-width:58ch;}
+        .eng-hero-photo{width:54%;}
+        @media(max-width:900px){.eng-hero{min-height:270px;}.eng-hero-photo{width:100%;}.eng-hero-text,.eng-hero-inner{padding-top:28px;padding-bottom:28px;}}
+        @media(max-width:600px){.eng-hero{min-height:260px;}.eng-hero-copy p,.eng-hero-copy .m-lead{font-size:13px;}}
+</style>
     </div>
   );
 }

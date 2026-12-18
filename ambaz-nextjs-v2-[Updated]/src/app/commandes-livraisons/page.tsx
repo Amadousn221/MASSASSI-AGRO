@@ -1,3 +1,4 @@
+import { HeroBreadcrumb } from '@/components/layout/HeroBreadcrumb';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -20,10 +21,11 @@ export default function CommandesLivraisonsPage() {
     <main className="cl-page">
       <section className="cl-hero" aria-labelledby="cl-title">
         <div className="cl-hero-inner"><div className="cl-hero-copy">
-          <h1 id="cl-title">Commandes & livraisons</h1>
+          <HeroBreadcrumb current="Commandes & livraisons" parent={{label:'Nos services',href:'/services'}} />
+            <h1 id="cl-title">Commandes & livraisons</h1>
           <p>Un parcours de commande pensé pour les professionnels, de la sélection des produits à la réception de vos marchandises.</p>
         </div></div>
-        <div className="cl-hero-photo"><Image src="/massassi/editorial/wholesale-customer.webp" alt="Professionnels échangeant au marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{objectFit:'cover'}} /></div>
+        <div className="cl-hero-photo"><Image src="/massassi/editorial/produce-preparation.webp" alt="Professionnels échangeant au marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{objectFit:'cover'}} /></div>
       </section>
 
       <section className="cl-steps" aria-labelledby="cl-steps-title">
@@ -94,7 +96,18 @@ export default function CommandesLivraisonsPage() {
         @media(max-width:950px){.cl-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-practical-grid{grid-template-columns:1fr 1fr}}
         @media(max-width:900px){.cl-hero-photo{width:100%;inset:0}.cl-hero-photo:before{background:rgba(22,78,34,.8)}.cl-hero-copy{max-width:620px}.cl-detail-grid{grid-template-columns:1fr}.cl-detail-photo{min-height:320px}}
         @media(max-width:650px){.cl-container{width:calc(100% - 36px)}.cl-hero{min-height:370px}.cl-hero-inner{padding:45px 22px}.cl-steps{padding:65px 0}.cl-stage-grid,.cl-practical-grid{grid-template-columns:1fr}.cl-detail{padding:15px 0 65px}.cl-practical{padding:60px 0}.cl-cta-inner{flex-direction:column;align-items:flex-start}}
-      `}</style>
+      `}
+        /* Compact internal hero */
+        .cl-hero{min-height:270px;}
+        .cl-hero-text,.cl-hero-inner{padding-top:30px;padding-bottom:30px;}
+        .cl-hero-copy{gap:10px;}
+        .cl-hero h1,.cl-h1{font-size:clamp(27px,2.8vw,36px);line-height:1.2;letter-spacing:-.02em;}
+        .cl-hero h1::after,.cl-h1::after{width:75px;margin-top:12px;}
+        .cl-hero-copy p,.cl-hero-copy .m-lead{font-size:14px;line-height:1.65;max-width:58ch;}
+        .cl-hero-photo{width:54%;}
+        @media(max-width:900px){.cl-hero{min-height:270px;}.cl-hero-photo{width:100%;}.cl-hero-text,.cl-hero-inner{padding-top:28px;padding-bottom:28px;}}
+        @media(max-width:600px){.cl-hero{min-height:260px;}.cl-hero-copy p,.cl-hero-copy .m-lead{font-size:13px;}}
+</style>
     </main>
   );
 }

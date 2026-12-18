@@ -1,3 +1,4 @@
+import { HeroBreadcrumb } from '@/components/layout/HeroBreadcrumb';
 
 import Image from 'next/image';
 import Link from 'next/link';
@@ -229,6 +230,7 @@ export function ServicesContent({ profile }: { profile: Profile }) {
       <section className="sv-hero m-on-dark" aria-labelledby="sv-h1">
         <div className="sv-hero-text container-main">
           <div className="sv-hero-copy">
+            <HeroBreadcrumb current="Nos services" />
             <h1 id="sv-h1" className="sv-h1 m-rise m-rise-2">Nos services</h1>
             <p className="m-lead m-rise m-rise-2">
               MASSASSI-AGRO accompagne les professionnels dans leurs achats et facilite les échanges avec les fournisseurs de produits agricoles. Notre approche repose sur la connaissance du marché, la coordination commerciale et la simplification des démarches d’approvisionnement.
@@ -354,7 +356,18 @@ export function ServicesContent({ profile }: { profile: Profile }) {
           .sv-universe { animation: none; }
           .sv-tabs a::after, .sv-ph-img img, .sv-sol li, .sv-trio-i { transition: none; }
         }
-      `}</style>
+      `}
+        /* Compact internal hero */
+        .sv-hero{min-height:270px;}
+        .sv-hero-text,.sv-hero-inner{padding-top:30px;padding-bottom:30px;}
+        .sv-hero-copy{gap:10px;}
+        .sv-hero h1,.sv-h1{font-size:clamp(27px,2.8vw,36px);line-height:1.2;letter-spacing:-.02em;}
+        .sv-hero h1::after,.sv-h1::after{width:75px;margin-top:12px;}
+        .sv-hero-copy p,.sv-hero-copy .m-lead{font-size:14px;line-height:1.65;max-width:58ch;}
+        .sv-hero-photo{width:54%;}
+        @media(max-width:900px){.sv-hero{min-height:270px;}.sv-hero-photo{width:100%;}.sv-hero-text,.sv-hero-inner{padding-top:28px;padding-bottom:28px;}}
+        @media(max-width:600px){.sv-hero{min-height:260px;}.sv-hero-copy p,.sv-hero-copy .m-lead{font-size:13px;}}
+</style>
     </div>
   );
 }
