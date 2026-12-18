@@ -26,7 +26,7 @@ const ABOUT_FAQ = [
   },
   {
     q: 'Comment récupérer la commande ?',
-    a: 'Le lieu de remise est indiqué lors de la confirmation. L’acheteur organise et paie le transport.',
+    a: 'Le client peut enlever la marchandise avec son propre transport ou demander une livraison organisée par MASSASSI-AGRO. Les frais de transport restent à sa charge et sont précisés avant l’expédition.',
   },
   {
     q: 'Comment nous contacter ?',

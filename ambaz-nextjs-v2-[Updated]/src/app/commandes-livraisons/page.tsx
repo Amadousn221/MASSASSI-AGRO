@@ -5,14 +5,14 @@ import { ShoppingCart, ClipboardCheck, PackageCheck, Truck, CreditCard, ArrowUpR
 
 export const metadata: Metadata = {
   title: 'Commandes & livraisons | MASSASSI-AGRO',
-  description: 'Comment commander des fruits et légumes en gros chez MASSASSI-AGRO : validation, enlèvement et transport à la charge du client.',
+  description: 'Comment commander des fruits et légumes en gros chez MASSASSI-AGRO : validation, retrait ou livraison avec transport à la charge du client.',
 };
 
 const stages = [
   { Icon: ShoppingCart, title: 'Préparez votre panier', text: 'Sélectionnez vos produits, leurs conditionnements et les quantités souhaitées.' },
   { Icon: ClipboardCheck, title: 'Transmettez la commande', text: 'Renseignez vos coordonnées et envoyez votre commande directement depuis le site.' },
-  { Icon: PackageCheck, title: 'Recevez la confirmation', text: 'Notre équipe vérifie les disponibilités et vous confirme les conditions commerciales et de retrait.' },
-  { Icon: Truck, title: 'Organisez l’enlèvement', text: 'Après confirmation, vous organisez et payez vous-même le transport de vos marchandises.' },
+  { Icon: PackageCheck, title: 'Recevez la confirmation', text: 'Notre équipe vérifie les disponibilités et vous confirme les conditions commerciales et de transport.' },
+  { Icon: Truck, title: 'Choisissez le transport', text: 'Enlevez la marchandise avec votre transporteur ou demandez une livraison organisée par MASSASSI-AGRO. Les frais restent à votre charge.' },
 ];
 
 export default function CommandesLivraisonsPage() {
@@ -21,7 +21,7 @@ export default function CommandesLivraisonsPage() {
       <section className="cl-hero" aria-labelledby="cl-title">
         <div className="cl-hero-inner"><div className="cl-hero-copy">
           <h1 id="cl-title">Commandes & livraisons</h1>
-          <p>Un parcours de commande pensé pour les professionnels, de la sélection des produits à l’enlèvement de vos marchandises.</p>
+          <p>Un parcours de commande pensé pour les professionnels, de la sélection des produits à la réception de vos marchandises.</p>
         </div></div>
         <div className="cl-hero-photo"><Image src="/massassi/editorial/wholesale-customer.webp" alt="Professionnels échangeant au marché de gros" fill priority sizes="(max-width: 900px) 100vw, 55vw" style={{objectFit:'cover'}} /></div>
       </section>
@@ -44,9 +44,9 @@ export default function CommandesLivraisonsPage() {
           <div className="cl-detail-photo"><Image src="/massassi/editorial/produce-delivery.webp" alt="Caisses de fruits et légumes destinées aux professionnels" fill sizes="(max-width: 850px) 100vw, 45vw" style={{objectFit:'cover'}} /></div>
           <div className="cl-detail-copy">
             <span className="cl-eyebrow">Organisation pratique</span>
-            <h2 id="cl-detail-title">Une commande confirmée avant l’enlèvement</h2>
+            <h2 id="cl-detail-title">Une commande confirmée avant le transport</h2>
             <p>Vous choisissez vos produits et transmettez votre commande. MASSASSI-AGRO vérifie ensuite les disponibilités auprès de ses fournisseurs avant de confirmer la commande et ses conditions.</p>
-            <p>Le lieu et les modalités de remise sont communiqués lors de cette confirmation. Vous pouvez ainsi organiser votre enlèvement en fonction des informations reçues.</p>
+            <p>Après confirmation, vous pouvez organiser votre propre enlèvement ou demander une livraison avec les moyens de transport de MASSASSI-AGRO. Les frais de transport, à votre charge, sont précisés selon l’option retenue.</p>
             <Link href="/shop" className="cl-text-link">Consulter nos produits <ArrowUpRight size={17} aria-hidden="true"/></Link>
           </div>
         </div>
@@ -56,7 +56,7 @@ export default function CommandesLivraisonsPage() {
         <div className="cl-container">
           <div className="cl-heading"><span className="cl-eyebrow">À savoir</span><h2 id="cl-practical-title">Conditions pratiques</h2></div>
           <div className="cl-practical-grid">
-            <article><Truck size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Transport à votre charge</h3><p>MASSASSI-AGRO n’assure pas la livraison. L’enlèvement et le transport sont organisés et payés par le client.</p></div></article>
+            <article><Truck size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Deux options de transport</h3><p>Vous pouvez enlever la commande avec votre propre transport ou demander une livraison organisée par MASSASSI-AGRO. Dans les deux cas, les frais de transport sont à votre charge et confirmés avant l’expédition.</p></div></article>
             <article><CreditCard size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Conditions de règlement</h3><p>Les modalités de paiement sont communiquées lors de la confirmation de commande. Aucun paiement en ligne n’est présumé.</p></div></article>
             <article><Info size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Disponibilité des produits</h3><p>Les disponibilités et les conditions commerciales sont vérifiées avant validation définitive de votre commande.</p></div></article>
           </div>

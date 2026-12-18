@@ -20,6 +20,11 @@
         "id": "nav-about-commitments",
         "label": "Nos engagements",
         "href": "/engagements"
+      },
+      {
+        "id": "nav-about-clients",
+        "label": "Nos clients",
+        "href": "/nos-clients"
       }
     ]
   },

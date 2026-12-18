@@ -78,7 +78,7 @@ export default function DevenirClientPage() {
           <h2 id="dc-practical-title">Informations pratiques</h2>
           <div className="dc-practical-grid">
             <article><CreditCard size={28} strokeWidth={1.5} aria-hidden="true" /><div><h3>Conditions de paiement</h3><p>Les modalités de règlement sont précisées lors de la confirmation de votre commande.</p></div></article>
-            <article><Truck size={28} strokeWidth={1.5} aria-hidden="true" /><div><h3>Enlèvement et transport</h3><p>Le client organise et prend en charge l’enlèvement et le transport de sa marchandise.</p></div></article>
+            <article><Truck size={28} strokeWidth={1.5} aria-hidden="true" /><div><h3>Enlèvement ou livraison</h3><p>Vous pouvez utiliser votre propre transport ou demander une livraison organisée par MASSASSI-AGRO. Les frais de transport restent à votre charge et sont confirmés avant l’expédition.</p></div></article>
           </div>
         </div>
       </section>

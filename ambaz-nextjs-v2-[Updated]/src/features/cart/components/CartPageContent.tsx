@@ -16,7 +16,7 @@ export function CartPageContent() {
  {item.image && <div className="cp-item-img"><Image src={item.image} alt={item.name} fill sizes="100px" style={{objectFit:'contain'}} /></div>}
  <div className="cp-item-body"><Link href={item.slug ? '/products/'+item.slug : '/shop'} className="cp-item-name">{item.name}</Link><p className="cp-item-attr">{item.pack}</p><div className="cp-item-foot"><input aria-label={'Quantité '+item.name} type="number" min={1} max={MAX_QTY} value={item.qty} onChange={e=>setQty(item.variantId,Number(e.target.value))} style={{width:80}}/><span className="cp-item-price">{formatFcfa(item.price*item.qty)}</span></div></div>
  <button type="button" className="cp-item-x" aria-label={'Retirer '+item.name} onClick={()=>remove(item.variantId)}>×</button></div>)}</div><Link href="/shop">Continuer mes achats</Link></div>
- <aside className="cp-right"><div className="cp-summary"><h2 className="cp-summary-title">Récapitulatif</h2><div className="cp-total-row cp-total-bold"><span>Total</span><span>{formatFcfa(quoteTotal(items))}</span></div><p className="cp-tax-note">Disponibilité à confirmer. Transport à la charge de l’acheteur.</p><Link href="/checkout" className="cp-checkout-btn">Passer commande</Link></div></aside></div>}
+ <aside className="cp-right"><div className="cp-summary"><h2 className="cp-summary-title">Récapitulatif</h2><div className="cp-total-row cp-total-bold"><span>Total</span><span>{formatFcfa(quoteTotal(items))}</span></div><p className="cp-tax-note">Disponibilité à confirmer. Retrait par vos soins ou livraison organisée par MASSASSI-AGRO ; frais de transport à votre charge.</p><Link href="/checkout" className="cp-checkout-btn">Passer commande</Link></div></aside></div>}
  <style>{cpStyles}</style></div>;
 }
 const cpStyles = `

@@ -41,7 +41,7 @@ const buyerFaq = [
   { q: 'Puis-je regrouper plusieurs besoins dans une même demande ?', a: 'Oui. Vous pouvez transmettre plusieurs produits en une seule demande, afin de simplifier vos démarches.' },
   { q: 'Y a-t-il un minimum de commande ?', a: 'Oui. Nous vendons uniquement en gros, par volume, avec un minimum de commande par produit. Il vous est communiqué avec la confirmation de la commande.' },
   { q: 'Puis-je mettre en place des approvisionnements réguliers ?', a: 'Oui. Communiquez-nous vos besoins réguliers : nous étudions avec nos fournisseurs les possibilités adaptées à votre activité.' },
-  { q: 'Qui organise le transport ?', a: 'L’acheteur. La livraison se fait sur place, au lieu indiqué à la confirmation de la commande ; le transport est organisé et payé par l’acheteur.' },
+  { q: 'Qui organise le transport ?', a: 'Le client peut venir avec son propre moyen de transport ou demander à MASSASSI-AGRO d’organiser la livraison. Dans les deux cas, les frais de transport sont à la charge du client et précisés avant l’expédition.' },
 ];
 
 const supplierFaq = [
@@ -130,9 +130,9 @@ function BuyerUniverse() {
       <section id="commandes-livraisons" className="m-section m-soft" aria-labelledby="sv-order-title" style={{scrollMarginTop:100}}>
         <div className="container-main" style={{maxWidth:920}}>
           <p className="m-eyebrow">Commandes & livraisons</p>
-          <h2 id="sv-order-title" className="m-h2">Une commande simple, un enlèvement organisé par vos soins</h2>
+          <h2 id="sv-order-title" className="m-h2">Une commande simple, deux solutions de transport</h2>
           <p>Ajoutez les produits souhaités au panier, indiquez vos quantités et transmettez votre commande. Nous vérifions les disponibilités avant confirmation.</p>
-          <p>Le lieu et les modalités de remise sont communiqués lors de la confirmation. Le client organise et règle lui-même l’enlèvement et le transport : MASSASSI-AGRO ne facture pas de livraison sur le site.</p>
+          <p>Après confirmation, le client choisit son propre transport ou une livraison organisée par MASSASSI-AGRO. Les frais de transport restent à sa charge ; ils sont communiqués selon les modalités retenues, sans montant inventé sur le site.</p>
           <Link href="/shop" className="m-btn m-btn-secondary m-btn-auto">Préparer ma commande</Link>
         </div>
       </section>
