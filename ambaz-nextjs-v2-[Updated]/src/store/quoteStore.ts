@@ -20,6 +20,11 @@ interface QuoteState {
   orderNote: string;
   transportNote: string;
   couponCode: string;
+  /* Modalité de transport choisie : 'retrait' | 'transport' | '' (non choisie). Le lieu de livraison est transportNote. */
+  fulfilment: string;
+  setFulfilment: (value: string) => void;
+  /* Aligne les prix enregistrés sur le catalogue serveur. */
+  syncPrices: (prices: Record<string, number>) => void;
   setOrderNote: (value: string) => void;
   setTransportNote: (value: string) => void;
   setCouponCode: (value: string) => void;
@@ -46,6 +51,11 @@ export const useQuoteStore = create<QuoteState>()(
       orderNote: '',
       transportNote: '',
       couponCode: '',
+      fulfilment: '',
+      setFulfilment: (value) => set({ fulfilment: value }),
+      syncPrices: (prices) => set((s) => s.lines.some((l) => prices[l.variantId] != null && prices[l.variantId] !== l.price)
+        ? { lines: s.lines.map((l) => (prices[l.variantId] != null ? { ...l, price: prices[l.variantId] } : l)) }
+        : s),
       setOrderNote: (value) => set({ orderNote: value.slice(0, 1000) }),
       setTransportNote: (value) => set({ transportNote: value.slice(0, 500) }),
       setCouponCode: (value) => set({ couponCode: value.slice(0, 80) }),
@@ -73,9 +83,9 @@ export const useQuoteStore = create<QuoteState>()(
       setQty: (variantId, qty) =>
         set((s) => ({ lines: s.lines.map((l) => (l.variantId === variantId ? { ...l, qty: clampQty(qty) } : l)) })),
       remove: (variantId) => set((s) => ({ lines: s.lines.filter((l) => l.variantId !== variantId) })),
-      clear: () => set({ lines: [], orderNote: '', transportNote: '', couponCode: '' }),
+      clear: () => set({ lines: [], orderNote: '', transportNote: '', couponCode: '', fulfilment: '' }),
     }),
-    { name: 'massassi-devis', version: 1, partialize: (state) => ({ lines: state.lines, orderNote: state.orderNote, transportNote: state.transportNote, couponCode: state.couponCode }) },
+    { name: 'massassi-devis', version: 1, partialize: (state) => ({ lines: state.lines, orderNote: state.orderNote, transportNote: state.transportNote, couponCode: state.couponCode, fulfilment: state.fulfilment }) },
   ),
 );
 

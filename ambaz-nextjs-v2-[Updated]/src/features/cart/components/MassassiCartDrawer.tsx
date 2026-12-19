@@ -9,6 +9,7 @@ import { formatFcfa } from '@/lib/massassi/format';
 import { englishCartName, englishPack } from '@/features/english/copy';
 import { useQuoteLines } from '@/features/home/massassi/useHydrated';
 import { MAX_QTY, quoteTotal, useQuoteStore } from '@/store/quoteStore';
+import { FULFILMENTS } from '@/lib/massassi/checkout';
 import './massassi-cart.css';
 
 export function MassassiCartDrawer() {
@@ -23,11 +24,14 @@ export function MassassiCartDrawer() {
   const orderNote = useQuoteStore((s) => s.orderNote);
   const transportNote = useQuoteStore((s) => s.transportNote);
   const couponCode = useQuoteStore((s) => s.couponCode);
+  const fulfilment = useQuoteStore((s) => s.fulfilment);
+  const setFulfilment = useQuoteStore((s) => s.setFulfilment);
   const setOrderNote = useQuoteStore((s) => s.setOrderNote);
   const setTransportNote = useQuoteStore((s) => s.setTransportNote);
   const setCouponCode = useQuoteStore((s) => s.setCouponCode);
   const shopHref = english ? '/en/products' : '/shop';
-  const orderHref = english ? '/en/order' : '/commande';
+  const orderHref = english ? '/en/order' : '/checkout';
+  const cartHref = english ? '/en/order' : '/cart';
 
   useEffect(() => {
     if (!open) return;
@@ -59,14 +63,14 @@ export function MassassiCartDrawer() {
             { key: 'note', Icon: PenLine, label: 'Note' },
             { key: 'transport', Icon: Truck, label: english ? 'Shipping' : 'Transport' },
             { key: 'coupon', Icon: Tag, label: 'Coupon' },
-          ] as const).map(({ key, Icon, label }) => <button key={key} type="button" aria-expanded={activeTab === key} onClick={() => setActiveTab(activeTab === key ? null : key)}><Icon size={22} strokeWidth={1.6} /><span>{label}</span>{((key === 'note' && orderNote) || (key === 'transport' && transportNote) || (key === 'coupon' && couponCode)) && <i aria-label={english ? 'Filled' : 'Renseigné'} />}</button>)}
+          ] as const).map(({ key, Icon, label }) => <button key={key} type="button" aria-expanded={activeTab === key} onClick={() => setActiveTab(activeTab === key ? null : key)}><Icon size={22} strokeWidth={1.6} /><span>{label}</span>{((key === 'note' && orderNote) || (key === 'transport' && (transportNote || fulfilment)) || (key === 'coupon' && couponCode)) && <i aria-label={english ? 'Filled' : 'Renseigné'} />}</button>)}
         </div>
         {activeTab && <div className="ma-cart-panel">
           {activeTab === 'note' && <><label htmlFor="ma-cart-note">{english ? 'Note for your order' : 'Note pour votre commande'}</label><textarea id="ma-cart-note" value={orderNote} onChange={(event) => setOrderNote(event.target.value)} maxLength={1000} rows={3} placeholder={english ? 'Additional information about your products' : 'Précisions sur vos produits ou votre commande'} /><small>{english ? 'This note will be sent with your order.' : 'Cette note sera transmise avec votre commande.'}</small></>}
-          {activeTab === 'transport' && <><p>{english ? 'The buyer arranges and pays for transport. The handover location is confirmed with your order.' : 'Le transport est organisé et payé par l’acheteur. Le lieu de remise est confirmé avec la commande.'}</p><label htmlFor="ma-cart-transport">{english ? 'Preferred handover location (optional)' : 'Lieu de remise souhaité (facultatif)'}</label><input id="ma-cart-transport" value={transportNote} onChange={(event) => setTransportNote(event.target.value)} maxLength={500} placeholder={english ? 'Location or practical details' : 'Lieu ou indication pratique'} /></>}
+          {activeTab === 'transport' && <><p>{english ? 'The buyer arranges and pays for transport. The handover location is confirmed with your order.' : 'Transport à la charge de l’acheteur. Choisissez la modalité :'}</p>{!english && FULFILMENTS.map(([value, label]) => <label key={value} className="ma-cart-radio"><input type="radio" name="ma-cart-fulfilment" checked={fulfilment === value} onChange={() => setFulfilment(value)} />{label}</label>)}{(english || fulfilment === 'transport') && <><label htmlFor="ma-cart-transport">{english ? 'Preferred handover location (optional)' : 'Lieu de livraison'}</label><input id="ma-cart-transport" value={transportNote} onChange={(event) => setTransportNote(event.target.value)} maxLength={300} placeholder={english ? 'Location or practical details' : 'Ville, quartier ou adresse'} /></>}</>}
           {activeTab === 'coupon' && <><label htmlFor="ma-cart-coupon">{english ? 'Promotional code' : 'Code promotionnel'}</label><input id="ma-cart-coupon" value={couponCode} onChange={(event) => setCouponCode(event.target.value)} maxLength={80} autoCapitalize="characters" placeholder={english ? 'Enter your code' : 'Saisissez votre code'} /><small>{english ? 'We will check this code when confirming your order. The displayed total remains unchanged.' : 'Nous vérifierons ce code à la confirmation. Le total affiché reste inchangé.'}</small></>}
         </div>}
-        <div className="ma-cart-subtotal"><span>{english ? 'Subtotal' : 'Sous-total'}</span><strong>{formatFcfa(quoteTotal(lines))}</strong></div><p>{english ? 'Availability is checked before your order is confirmed.' : 'La disponibilité est vérifiée avant la validation de votre commande.'}</p><div className="ma-cart-actions"><button type="button" onClick={close}>{english ? 'Continue shopping' : 'Continuer mes achats'}</button><Link href={orderHref} onClick={close}>{english ? 'Place order' : 'Passer commande'}</Link></div></div>}
+        <div className="ma-cart-subtotal"><span>{english ? 'Subtotal' : 'Sous-total'}</span><strong>{formatFcfa(quoteTotal(lines))}</strong></div><p>{english ? 'Availability is checked before your order is confirmed.' : 'Disponibilités et conditions confirmées avant tout règlement. Aucun paiement en ligne.'}</p><div className="ma-cart-actions"><Link href={cartHref} onClick={close} className="ma-cart-secondary">{english ? 'View basket' : 'Voir le panier'}</Link><Link href={orderHref} onClick={close}>{english ? 'Place order' : 'Passer commande'}</Link></div><button type="button" className="ma-cart-continue" onClick={close}>{english ? 'Continue shopping' : 'Continuer mes achats'}</button></div>}
     </aside>
   </>;
 }
