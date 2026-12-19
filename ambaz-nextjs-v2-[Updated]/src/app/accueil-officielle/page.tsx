@@ -1,0 +1,214 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, BadgePercent, Boxes, Handshake, Truck, Wallet } from 'lucide-react';
+import productsData from '@/data/products.json';
+import { getAgroCatalog } from '@/lib/massassi/catalog';
+import { formatFcfa } from '@/lib/massassi/format';
+import { HomeProductCard } from '@/features/home/components/HomeProductCard';
+import type { Product } from '@/types/product';
+import { OrderJourney } from './OrderJourney';
+import { FaqTabs } from './FaqTabs';
+import './accueil-officielle.css';
+
+export const metadata: Metadata = {
+  title: 'Accueil officielle (recette)',
+  description: 'Fruits et légumes en gros pour les professionnels au Sénégal : consultez les prix, commandez directement ou demandez un devis.',
+  robots: { index: false, follow: false },
+};
+
+/* Seules les promotions réellement présentes dans les données (compareAtPrice > price) sont mises en avant.
+   Le catalogue n'en contient aucune aujourd'hui : la section s'intitule alors « Prix de la semaine ». */
+type RawVariant = { id: string; price: number; compareAtPrice: number | null; available: boolean };
+type RawProduct = { id: string; variants: RawVariant[] };
+const rawById = new Map((productsData as unknown as RawProduct[]).map((p) => [p.id, p]));
+
+/* Réassurance : seul endroit de la page où ces quatre points sont écrits. */
+const assurances = [
+  [Truck, 'Livraison', 'Retrait sur place ou livraison.'],
+  [Boxes, 'Vente en gros', 'Achat en volume, minimum requis.'],
+  [Handshake, 'Conditions d’achat', 'Des conditions adaptées aux professionnels.'],
+  [BadgePercent, 'Prix compétitifs', 'Tarifs dégressifs selon les volumes.'],
+] as const;
+
+/* Rôle de fournisseur : reprend les formulations déjà validées sur /pages/about et /engagements. */
+const partnerPoints = [
+  ['Une commande, plusieurs références', 'Réunissez dans une même commande les produits dont votre activité a besoin.'],
+  ['Des achats coordonnés', 'Nous coordonnons les commandes avec nos fournisseurs pour limiter les achats inutiles.'],
+] as const;
+
+/* Seul emplacement des minimums, du paiement et du transport. */
+const conditions = [
+  [Boxes, 'Conditionnements et minimums', 'Vente par sac, carton, caisse ou bouteille entiers, jamais à l’unité. Le minimum dépend du produit et vous est communiqué avec la confirmation.'],
+  [Wallet, 'Paiement', 'Les modalités de règlement sont communiquées à la validation de la commande. Aucun paiement n’est prélevé en ligne.'],
+  [Truck, 'Transport', 'À la charge du client : enlèvement avec votre transporteur, ou transport organisé par MASSASSI-AGRO à vos frais, précisés avant l’expédition.'],
+] as const;
+
+export default function HomeOfficielle() {
+  const catalog = getAgroCatalog();
+
+  /* Même sélection et même carte produit que la V3 (HomeProductCard : aperçu rapide avec conditionnement et quantité). */
+  const products = productsData as unknown as Product[];
+  const isPromo = (id: string) => rawById.get(id)?.variants.some((v) => v.available && v.compareAtPrice && v.compareAtPrice > v.price);
+  const promoIds = catalog.filter((c) => isPromo(c.id)).map((c) => c.id);
+  const hasPromo = promoIds.length > 0;
+  const offerIds = (hasPromo ? promoIds : catalog.map((c) => c.id)).slice(0, 10);
+  const offers = offerIds.flatMap((id) => {
+    const item = products.find((x) => x.id === id);
+    return item ? [item] : [];
+  });
+
+  const categories = Array.from(
+    catalog.reduce((map, p) => {
+      const cur = map.get(p.category) ?? { name: p.category, image: p.image, alt: p.alt, count: 0, from: Infinity };
+      cur.count += 1;
+      cur.from = Math.min(cur.from, ...p.variants.map((v) => v.price));
+      map.set(p.category, cur);
+      return map;
+    }, new Map<string, { name: string; image: string; alt: string; count: number; from: number }>()).values(),
+  );
+
+  return (
+    <div className="ho">
+      <section className="ho-hero" aria-labelledby="ho-hero-title">
+        <div className="ho-hero-photo">
+          <Image src="/massassi/hero/massassi-hero-legumes-frais.webp" alt="Fruits et légumes frais en gros" fill priority sizes="(max-width: 850px) 100vw, 56vw" style={{ objectFit: 'cover' }} />
+        </div>
+        <div className="ho-wrap ho-hero-inner">
+          <div className="ho-hero-copy">
+            <span className="ho-eyebrow ho-light">MASSASSI-AGRO · Achats professionnels au Sénégal</span>
+            <h1 id="ho-hero-title">Votre approvisionnement en fruits et légumes, <em>plus simple.</em></h1>
+            <p>Fruits et légumes en gros pour les professionnels. Consultez les prix, composez votre panier et transmettez votre commande directement.</p>
+            <div className="ho-actions">
+              <Link className="ho-button" href="#selection">Consulter les prix <ArrowUpRight size={17} /></Link>
+              <Link className="ho-secondary" href="/commande">Demander un devis <ArrowRight size={16} /></Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="ho-wrap">
+        <ul className="ho-assure" aria-label="Nos engagements">
+          {assurances.map(([Icon, title, text]) => (
+            <li key={title}>
+              <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
+              <span><strong>{title}</strong>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <section className="ho-offers ho-wrap" id="selection" aria-labelledby="ho-offers-title">
+        <div className="ho-heading">
+          <div>
+            <h2 id="ho-offers-title">Les prix de la semaine</h2>
+            <p>Retrouvez notre sélection de produits aux prix du marché, actualisés selon l’offre, la demande et les disponibilités.</p>
+          </div>
+          <Link href="/shop" className="ho-link">Voir tous les produits <ArrowUpRight size={16} /></Link>
+        </div>
+        <div className="ho-product-grid">
+          {offers.map((product, i) => (
+            <div key={product.id} className="ho-product">
+              <HomeProductCard product={product} index={i} showCountdown={false} showScrollText={false} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="ho-cats" id="categories" aria-labelledby="ho-cats-title">
+        <div className="ho-wrap">
+          <div className="ho-heading">
+            <div>
+              <h2 id="ho-cats-title">Tout pour votre approvisionnement.</h2>
+              <p>Explorez nos différentes gammes de produits et commandez selon les besoins de votre activité.</p>
+            </div>
+          </div>
+          <ul className="ho-cats-slider" aria-label="Catégories de produits">
+            {categories.map((c) => (
+              <li key={c.name}>
+                <Link href={`/shop?category=${encodeURIComponent(c.name)}`}>
+                  <span className="ho-cat-img"><Image src={c.image} alt={c.alt} fill sizes="(max-width: 550px) 72vw, (max-width: 1000px) 42vw, 270px" /></span>
+                  <span className="ho-cat-text">
+                    <strong>{c.name}</strong>
+                    <small>{c.count} {c.count > 1 ? 'références' : 'référence'}</small>
+                                      </span>
+                  </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="ho-process ho-wrap" id="commander" aria-labelledby="ho-process-title">
+        <div className="ho-heading">
+          <div>
+            <h2 id="ho-process-title">Commander, ou demander un devis.</h2>
+            <p>La commande directe est le parcours habituel. Le devis est prévu pour les gros volumes et les besoins particuliers.</p>
+          </div>
+        </div>
+        <OrderJourney />
+      </section>
+
+      <section className="ho-partner" aria-labelledby="ho-partner-title">
+        <div className="ho-wrap ho-partner-grid">
+          <div className="ho-partner-photo">
+            <Image src="/massassi/editorial/supplier-at-work.webp" alt="Un collaborateur MASSASSI-AGRO contrôle des tomates sur un marché de gros" fill sizes="(max-width: 850px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
+          </div>
+          <div className="ho-partner-text">
+            <h2 id="ho-partner-title">Votre partenaire d’approvisionnement.</h2>
+            <p>MASSASSI-AGRO vend des fruits et légumes en gros au Sénégal, exclusivement à des professionnels : grossistes, détaillants, restaurants, hôtels et établissements professionnels.</p>
+            <dl>
+              {partnerPoints.map(([title, text]) => (
+                <div key={title}>
+                  <dt>{title}</dt>
+                  <dd>{text}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href="/engagements" className="ho-link">Nos engagements <ArrowUpRight size={16} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="ho-conditions" aria-labelledby="ho-cond-title">
+        <div className="ho-wrap">
+          <div className="ho-heading">
+            <div>
+              <h2 id="ho-cond-title">Avant de commander.</h2>
+              <p>L’essentiel pour organiser vos achats professionnels.</p>
+            </div>
+            <Link href="/commandes-livraisons" className="ho-link">Commandes et livraisons <ArrowUpRight size={16} /></Link>
+          </div>
+          <ul className="ho-cond">
+            {conditions.map(([Icon, title, text]) => (
+              <li key={title}>
+                <span className="ho-cond-icon"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="ho-faq ho-wrap" aria-labelledby="ho-faq-title">
+        <div className="ho-faq-intro">
+          <h2 id="ho-faq-title">Questions fréquentes.</h2>
+          <p>Une autre question ? Notre équipe vous répond.</p>
+          <Link href="/pages/contact" className="ho-link">Nous contacter <ArrowUpRight size={16} /></Link>
+        </div>
+        <FaqTabs />
+      </section>
+
+      <section className="ho-final" aria-labelledby="ho-final-title">
+        <div className="ho-wrap ho-final-grid">
+          <h2 id="ho-final-title">Votre prochaine commande commence ici.</h2>
+          <div className="ho-actions">
+            <Link href="/shop" className="ho-button">Voir les produits <ArrowUpRight size={17} /></Link>
+            <Link href="/commande" className="ho-secondary">Demander un devis <ArrowRight size={16} /></Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

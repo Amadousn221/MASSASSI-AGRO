@@ -296,7 +296,7 @@ export function QuickViewModal() {
         /* ─── image column ─── */
         .qv-img-col {
           position: relative;
-          background-color: #f0eeeb;
+          background-color: #fff;
           height: 720px;
           overflow: hidden;
         }

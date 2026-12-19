@@ -1,0 +1,166 @@
+/* Accueil officielle : tokens et valeurs repris de la V3 (/accueil-3), préfixe ho- pour ne rien partager avec elle.
+   Police : héritée du layout (Albert Sans), comme la V3. */
+.ho{color:#1c3024;background:#fff}
+.ho *,.ho *::before,.ho *::after{box-sizing:border-box}
+.ho-wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.ho h1,.ho h2,.ho h3,.ho p,.ho dl,.ho dd,.ho ul{margin-top:0}
+.ho a{text-decoration:none}
+.ho [id]{scroll-margin-top:96px}
+.ho h2{text-wrap:balance;font-size:clamp(27px,3vw,39px);font-weight:550;letter-spacing:-.035em;line-height:1.23;margin-bottom:12px}
+.ho-eyebrow{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;color:#39764c;margin-bottom:20px}
+.ho-light{color:#bedac4}
+.ho a:focus-visible,.ho button:focus-visible,.ho summary:focus-visible{outline:2px solid #17432b;outline-offset:2px}
+.ho-hero a:focus-visible,.ho-final a:focus-visible{outline-color:#fff}
+
+/* Boutons et liens : même traitement que la V3 */
+.ho-button{display:inline-flex;align-items:center;justify-content:center;gap:15px;background:#fff;color:#17432b;padding:15px 21px;font-size:13px;font-weight:650;transition:background-color .15s}
+.ho-button:hover{background:#e5efe5;color:#17432b}
+.ho-secondary{display:inline-flex;align-items:center;justify-content:center;gap:15px;color:#fff;border:1px solid rgba(255,255,255,.7);padding:14px 20px;font-size:13px;font-weight:600;transition:background-color .15s,border-color .15s}
+.ho-secondary:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.ho-link{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:650;color:#27643b;border-bottom:1px solid #27643b;padding-bottom:6px;transition:color .15s}
+.ho-link:hover{color:#123c24}
+.ho-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* Hero (V3 : 395px, h1 clamp 35-55) */
+.ho-hero{position:relative;min-height:395px;background:#17432b;color:#fff;display:flex;align-items:center;overflow:hidden}
+.ho-hero-photo{position:absolute;inset:0 0 0 44%}
+.ho-hero-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#17432b 0%,rgba(23,67,43,.6) 27%,rgba(23,67,43,.05) 100%)}
+.ho-hero-inner{position:relative;z-index:1;padding:52px 0}
+.ho-hero-copy{max-width:620px}
+.ho-hero h1{font-size:clamp(35px,4.2vw,55px);line-height:1.08;letter-spacing:-.045em;font-weight:550;color:#fff;margin-bottom:23px}
+.ho-hero h1 em{font-style:normal;color:#b9d8bc}
+.ho-hero p{font-size:16px;line-height:1.8;color:#e1ede3;max-width:490px;margin-bottom:28px}
+
+/* Bande de réassurance : 3 points, une ligne chacun */
+.ho-assure{list-style:none;margin:0;padding:16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-bottom:1px solid #dfe7de}
+.ho-assure li{display:flex;align-items:flex-start;gap:12px;font-size:13px;line-height:1.45;color:#1c1c1c}
+.ho-assure svg{flex:0 0 auto;color:#27643b;width:22px;height:22px;margin-top:1px}
+.ho-assure strong{display:block;font-size:14px;font-weight:600;color:#1c3024;margin-bottom:1px}
+
+/* En-têtes de section */
+.ho-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:32px}
+.ho-heading h2{margin-bottom:10px}
+.ho-heading p{font-size:14px;line-height:1.7;color:#1c1c1c;max-width:490px;margin:0}
+.ho-heading>p{max-width:380px}
+.ho-heading>.ho-link{white-space:nowrap;margin-bottom:8px}
+
+/* Prix de la semaine : grille de cartes produits de la V3 */
+.ho-offers{padding:56px 0 72px}
+.ho-product-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#cbd8cc transparent}
+.ho-product{min-width:0;scroll-snap-align:start}
+
+/* Catégories : grille slider (colonnes défilantes avec accroche au scroll) */
+.ho-cats{background:#fff;padding:56px 0}
+.ho-cats-slider{list-style:none;margin:0;padding:0 0 12px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cbd8cc transparent}
+.ho-cats-slider li{scroll-snap-align:start;min-width:0}
+.ho-cats-slider a{display:flex;flex-direction:column;align-items:center;height:100%;background:#f6f8f5;border-radius:16px;padding:28px 16px 24px;color:#1c3024;text-align:center;transition:background-color .15s}
+.ho-cats-slider a:hover{background:#eef4ed}
+.ho-cat-img{position:relative;width:112px;height:112px;margin-bottom:20px}
+.ho-cat-img img{object-fit:contain}
+.ho-cat-text{display:flex;flex-direction:column;gap:4px}
+.ho-cat-text strong{font-size:17px;font-weight:650}
+.ho-cat-text small{font-size:13px;color:#1c1c1c;font-variant-numeric:tabular-nums}
+
+/* Commander : onglets commande directe / devis */
+.ho-process{padding:72px 0 64px}
+.ho-tabs{position:relative;display:inline-grid;grid-template-columns:auto auto;gap:4px;max-width:100%}
+.ho-tabs-pill{position:absolute;top:0;bottom:0;left:0;width:var(--w,50%);background:#eef4ed;border-radius:999px;transition:transform .28s cubic-bezier(.3,.7,.2,1),width .28s}
+.ho-tabs button{position:relative;z-index:1;background:none;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-size:14px;font-weight:600;color:#68776b;cursor:pointer;white-space:nowrap;transition:color .2s}
+.ho-tabs button:hover{color:#1c3024}
+.ho-tabs button.is-active{color:#17432b}
+.ho-tabs button:focus-visible{outline:2px solid #17432b;outline-offset:3px}
+.ho-road{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ho-road li{position:relative;animation:ho-rise .35s both;animation-delay:calc(var(--i)*70ms)}
+.ho-road li:not(:last-child)::after{content:"";position:absolute;top:22px;left:56px;width:calc(100% - 56px + 24px - 44px - 8px);height:1px;background:#c6d6c7;transform-origin:left;animation:ho-draw .45s both;animation-delay:calc(var(--i)*70ms + 120ms)}
+.ho-road li:not(:first-child)::before{content:"";position:absolute;top:19px;left:-18px;width:7px;height:7px;border:solid #8aa08e;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.ho-node{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#eef4ed;color:#17432b;transition:background-color .2s,color .2s}
+.ho-step-n{display:block;margin-top:18px;font-size:12px;font-weight:600;color:#39764c;letter-spacing:.02em}
+.ho-road li:hover .ho-node{background:#17432b;color:#fff}
+.ho-road h3{font-size:17px;font-weight:650;line-height:1.35;margin:6px 0 8px}
+.ho-road p{margin:0;font-size:13px;line-height:1.7;color:#1c1c1c;max-width:250px}
+@keyframes ho-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ho-drawy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes ho-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Partenaire d'approvisionnement : bloc texte-image institutionnel */
+.ho-partner{padding:24px 0 72px}
+.ho-partner-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,64px);align-items:stretch}
+.ho-partner-photo{position:relative;min-height:320px;overflow:hidden}
+.ho-partner-text h2{margin-bottom:16px;white-space:nowrap;font-size:clamp(24px,2.6vw,32px)}
+.ho-partner-text>p{font-size:15px;line-height:1.85;color:#1c1c1c;margin-bottom:24px}
+.ho-partner-text dl{margin:0 0 28px}
+.ho-partner-text dl>div{border-top:1px solid #dce5da;padding:14px 0}
+.ho-partner-text dt{font-size:14px;font-weight:600;margin-bottom:4px}
+.ho-partner-text dd{margin:0;font-size:13px;line-height:1.7;color:#1c1c1c}
+
+/* Conditions : 3 blocs, seul emplacement minimums / paiement / transport */
+.ho-conditions{background:#f6f8f5;border-block:1px solid #e5ebe3;padding:64px 0 32px}
+.ho-cond{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.ho-cond li{border-top:1px solid #c6d6c7;padding:24px 0 32px}
+.ho-cond-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e4eee3;color:#17432b;transition:background-color .2s,color .2s}
+.ho-cond li:hover .ho-cond-icon{background:#17432b;color:#fff}
+.ho-cond h3{font-size:17px;font-weight:650;line-height:1.35;margin:20px 0 8px}
+.ho-cond p{margin:0;font-size:13px;line-height:1.8;color:#1c1c1c;max-width:320px}
+
+/* FAQ : deux colonnes, questions dépliables sans script */
+.ho-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,96px);padding:72px 0;align-items:start}
+.ho-faq-intro p{font-size:14px;line-height:1.7;color:#1c1c1c;margin-bottom:24px}
+.ho-faq-tabs{display:flex;gap:4px;margin-bottom:20px}
+.ho-faq-tabs button{background:none;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-size:14px;font-weight:600;color:#68776b;cursor:pointer;transition:background-color .2s,color .2s}
+.ho-faq-tabs button:hover{color:#1c3024}
+.ho-faq-tabs button.is-active{background:#eef4ed;color:#17432b}
+.ho-faq-tabs button:focus-visible{outline:2px solid #17432b;outline-offset:2px}
+.ho-faq-panel{border-top:1px solid #c6d6c7;animation:ho-rise .3s both}
+.ho-faq details{border-bottom:1px solid #dfe7de}
+.ho-faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;font-size:15px;font-weight:600;line-height:1.4}
+.ho-faq summary::-webkit-details-marker{display:none}
+.ho-faq summary::after{content:'';flex:0 0 9px;height:9px;border-right:1.5px solid #438053;border-bottom:1.5px solid #438053;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.ho-faq details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.ho-faq summary:hover{color:#17432b}
+.ho-faq details p{font-size:14px;line-height:1.85;color:#1c1c1c;margin:0 0 22px;max-width:620px}
+
+/* CTA final : fond vert institutionnel de la V3 */
+.ho-final{background:#173f2b;color:#fff;padding:64px 0}
+.ho-final-grid{display:flex;justify-content:space-between;align-items:center;gap:32px}
+.ho-final h2{color:#fff;max-width:640px;margin:0;flex:1 1 0;min-width:0}
+.ho-final .ho-actions{flex:0 0 auto;flex-wrap:nowrap}
+
+@media(max-width:1000px){
+  .ho-product-grid{grid-auto-columns:calc((100% - 22px)/2)}
+  .ho-cats-slider{grid-auto-columns:42%}
+}
+@media(max-width:850px){
+  .ho-hero-photo{inset:0}.ho-hero-photo:after{background:rgba(23,67,43,.8)}
+  .ho-assure{grid-template-columns:repeat(2,1fr);gap:16px 20px;padding:16px 0}
+  .ho-partner-grid,.ho-faq{grid-template-columns:1fr}
+  .ho-partner-photo{min-height:0;aspect-ratio:16/10}.ho-partner-text h2{white-space:normal}
+  .ho-cond{grid-template-columns:1fr}
+  .ho-final-grid{align-items:flex-start;flex-direction:column}
+  .ho-final .ho-actions{flex-wrap:wrap}
+  .ho-faq{padding:56px 0}
+  .ho-faq-tabs{display:grid;grid-template-columns:1fr 1fr}.ho-faq-tabs button{padding:10px 8px}
+}
+@media(max-width:550px){
+  .ho-wrap{width:calc(100% - 36px)}
+  .ho-hero{min-height:420px}.ho-hero-inner{padding:45px 0}.ho-hero h1{font-size:35px}
+  .ho-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:24px}
+  .ho-offers{padding:40px 0 48px}
+  .ho-product-grid{gap:12px;grid-auto-columns:calc((100% - 12px)/2)}
+  .ho-cats{padding:44px 0}.ho-cats-slider{grid-auto-columns:72%}
+  .ho-process{padding:48px 0 40px}
+  .ho-tabs{gap:20px}
+  .ho-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.ho-tabs button{padding:11px 8px}
+  .ho-road{grid-template-columns:1fr;gap:0;margin-top:28px}
+  .ho-road li{padding:0 0 28px 64px;min-height:44px}
+  .ho-road li:last-child{padding-bottom:0}
+  .ho-node{position:absolute;left:0;top:0}
+  .ho-road h3{margin:4px 0 6px}
+  .ho-road p{max-width:none}
+  .ho-road li:not(:last-child)::after{top:52px;left:21px;width:1px;height:calc(100% - 52px - 8px);transform-origin:top;animation-name:ho-drawy}
+  .ho-road li:not(:first-child)::before{display:none}
+  .ho-step-n{margin-top:0}
+  .ho-partner{padding:16px 0 48px}
+  .ho-conditions{padding:48px 0 24px}
+  .ho-final{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){.ho *,.ho *::after{transition:none!important;animation:none!important}}
