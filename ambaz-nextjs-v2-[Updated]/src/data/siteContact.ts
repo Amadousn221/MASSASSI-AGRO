@@ -5,6 +5,7 @@ export const siteContact = {
   phoneHref: '+221779006282',
   phoneAlt: '+221 77 608 25 09',
   phoneAltHref: '+221776082509',
+  address: 'G 49, rond-point Scat Urbam, Dakar, Sénégal',
   facebook: '',
   instagram: '',
   linkedin: '',

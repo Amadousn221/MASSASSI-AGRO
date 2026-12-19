@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, BadgePercent, Boxes, Handshake, Truck, Wallet } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BadgePercent, Boxes, Leaf, Truck, Wallet } from 'lucide-react';
 import productsData from '@/data/products.json';
 import { getAgroCatalog } from '@/lib/massassi/catalog';
 import { formatFcfa } from '@/lib/massassi/format';
@@ -9,6 +9,7 @@ import { HomeProductCard } from '@/features/home/components/HomeProductCard';
 import type { Product } from '@/types/product';
 import { OrderJourney } from './OrderJourney';
 import { FaqTabs } from './FaqTabs';
+import { NewsletterForm } from './NewsletterForm';
 import './accueil-officielle.css';
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ const rawById = new Map((productsData as unknown as RawProduct[]).map((p) => [p.
 const assurances = [
   [Truck, 'Livraison', 'Retrait sur place ou livraison.'],
   [Boxes, 'Vente en gros', 'Achat en volume, minimum requis.'],
-  [Handshake, 'Conditions d’achat', 'Des conditions adaptées aux professionnels.'],
+  [Leaf, 'Fraîcheur et qualité', 'Des conditions de conservation adaptées.'],
   [BadgePercent, 'Prix compétitifs', 'Tarifs dégressifs selon les volumes.'],
 ] as const;
 
@@ -139,7 +140,8 @@ export default function HomeOfficielle() {
         </div>
       </section>
 
-      <section className="ho-process ho-wrap" id="commander" aria-labelledby="ho-process-title">
+      <section className="ho-process" id="commander" aria-labelledby="ho-process-title">
+        <div className="ho-wrap">
         <div className="ho-heading">
           <div>
             <h2 id="ho-process-title">Commander, ou demander un devis.</h2>
@@ -147,6 +149,19 @@ export default function HomeOfficielle() {
           </div>
         </div>
         <OrderJourney />
+        </div>
+      </section>
+
+      <section className="ho-cta" aria-labelledby="ho-cta-title">
+        <Image src="/massassi/editorial/wholesale-produce-display.webp" alt="" fill sizes="100vw" style={{ objectFit: 'cover' }} />
+        <div className="ho-wrap ho-cta-inner">
+          <h2 id="ho-cta-title">Commandez en gros, simplement.</h2>
+          <p>Consultez les prix du catalogue et passez commande, ou décrivez votre besoin dans une demande de devis.</p>
+          <div className="ho-actions">
+            <Link href="/shop" className="ho-button">Voir les produits <ArrowUpRight size={14} /></Link>
+            <Link href="/commande" className="ho-secondary">Demander un devis <ArrowRight size={14} /></Link>
+          </div>
+        </div>
       </section>
 
       <section className="ho-partner" aria-labelledby="ho-partner-title">
@@ -200,14 +215,12 @@ export default function HomeOfficielle() {
         <FaqTabs />
       </section>
 
-      <section className="ho-final" aria-labelledby="ho-final-title">
-        <div className="ho-wrap ho-final-grid">
-          <h2 id="ho-final-title">Votre prochaine commande commence ici.</h2>
-          <div className="ho-actions">
-            <Link href="/shop" className="ho-button">Voir les produits <ArrowUpRight size={17} /></Link>
-            <Link href="/commande" className="ho-secondary">Demander un devis <ArrowRight size={16} /></Link>
-          </div>
+      <section className="ho-news ho-wrap" aria-labelledby="ho-news-title">
+        <div className="ho-news-copy">
+          <h2 id="ho-news-title">Les prix de la semaine, directement dans votre boîte mail.</h2>
+          <p>Prix du catalogue, disponibilités et nouveautés produits : l’essentiel pour préparer vos achats.</p>
         </div>
+        <NewsletterForm />
       </section>
     </div>
   );
