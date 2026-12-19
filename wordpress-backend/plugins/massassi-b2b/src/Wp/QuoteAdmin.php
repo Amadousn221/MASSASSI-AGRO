@@ -332,7 +332,7 @@ final class QuoteAdmin
     {
         $s = QuoteView::summary(self::payload($post->ID));
         $rows = [
-            'Besoin exprimé' => nl2br(esc_html($s['need'] ?: '—')),
+            'Besoin exprimé' => nl2br(esc_html($s['need'] !== '' ? QuoteView::needLabel($s['need']) : '—')),
             'Retrait ou livraison' => esc_html(QuoteView::fulfilmentLabel($s['fulfilment'])),
         ];
         if ($s['fulfilment'] === 'transport' || $s['deliveryPlace'] !== '') {
@@ -405,8 +405,10 @@ final class QuoteAdmin
 .massassi-status-demande_recue{border-color:#2271b1;color:#135e96;background:#f0f6fc}
 .massassi-status-accepte,.massassi-status-converti{border-color:#00a32a;color:#007017;background:#edfaef}
 .massassi-status-refuse,.massassi-status-annule,.massassi-status-expire{border-color:#a7aaad;color:#50575e}
-.column-massassi_total,.column-massassi_received{width:140px}.column-massassi_total{text-align:right}
-.column-massassi_status,.column-massassi_desired{width:140px}
+.column-massassi_ref{width:150px}.column-massassi_ref .row-title{white-space:nowrap}
+.column-massassi_status{width:125px}.column-massassi_total{width:120px;text-align:right;white-space:nowrap}
+.column-massassi_received{width:90px}.column-massassi_desired{width:100px;white-space:nowrap}
+.column-massassi_client,.column-massassi_company{overflow-wrap:anywhere}
 .massassi-kv th{width:200px;padding:10px 10px 10px 0}.massassi-kv td{padding:10px 0}
 #massassi_summary .inside p:first-child{margin-top:0}
 </style>';

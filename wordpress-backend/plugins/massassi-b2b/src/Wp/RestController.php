@@ -70,7 +70,7 @@ final class RestController
         if (!is_array($input)) {
             return new \WP_Error('massassi_bad_json', 'Corps JSON attendu.', ['status' => 400]);
         }
-        $service = new CreationService(new WpdbIdempotencyRepository(), new RecordRepository(), new WpdbAuditLog(), new EmailNotifier());
+        $service = new CreationService(new WpdbIdempotencyRepository(), new RecordRepository(), new WpdbAuditLog(), new EventPublisher(new EmailNotifier()));
         try {
             $r = $service->create($kind, (string) $request->get_header('idempotency-key'), $input, get_current_user_id());
         } catch (ValidationException $e) {

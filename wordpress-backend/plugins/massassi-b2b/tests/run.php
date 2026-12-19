@@ -287,5 +287,32 @@ t('type devis : supports=false (un tableau vide ferait réapparaître titre et �
     ok(str_contains($c, "'supports' => false,"), 'supports doit valoir false');
 });
 
+echo "Événements et contrat avec le front (v0.1.2)\n";
+t('profils du site Next.js acceptés (hotel, grossiste) pour commandes et devis ; profil inconnu refusé', function () {
+    foreach (['hotel', 'grossiste', 'restaurant', 'autre'] as $p) {
+        $o = Validator::order(sample_order(['customer' => ['profile' => $p]])); eq($o['customer']['profile'], $p);
+        $q = Validator::quote(sample_quote(['customer' => ['profile' => $p]])); eq($q['customer']['profile'], $p);
+    }
+    throws(ValidationException::class, fn () => Validator::order(sample_order(['customer' => ['profile' => 'inconnu']])));
+});
+t('besoin du formulaire : libellé français, texte libre conservé', function () {
+    eq(Massassi\B2B\Domain\QuoteView::needLabel('regulier'), 'Approvisionnement régulier');
+    eq(Massassi\B2B\Domain\QuoteView::needLabel('Texte libre'), 'Texte libre');
+    eq(Massassi\B2B\Domain\QuoteView::profileLabel('hotel'), 'Hôtel');
+});
+t('événement de création : type, clé de déduplication déterministe, aucune donnée personnelle', function () {
+    $e = Massassi\B2B\Domain\Events::forCreated(Kind::QUOTE, 'D-261219-ABC123', '2026-12-19T10:00:00+00:00');
+    eq($e['type'], 'quote.requested'); eq($e['id'], 'quote.requested:D-261219-ABC123');
+    eq(array_keys($e), ['id', 'type', 'kind', 'ref', 'occurredAt'], 'champs');
+    eq(Massassi\B2B\Domain\Events::forCreated(Kind::ORDER, 'C-261219-ABC123')['type'], 'order.received');
+    throws(InvalidArgumentException::class, fn () => Massassi\B2B\Domain\Events::forCreated('autre', 'X'));
+});
+t('publication d\'événement : isolée (un abonné qui échoue ne casse pas la création)', function () {
+    $c = file_get_contents(__DIR__ . '/../src/Wp/EventPublisher.php');
+    ok(substr_count($c, 'catch (\\Throwable') >= 2, 'deux protections : notification et abonnés');
+    ok(str_contains($c, 'do_action(Events::HOOK'), 'action WordPress publiée');
+    ok(str_contains(file_get_contents(__DIR__ . '/../src/Wp/RestController.php'), 'new EventPublisher(new EmailNotifier())'), 'branché sur la création');
+});
+
 echo "\nRésultat : $pass réussis, $fail échecs\n";
 exit($fail === 0 ? 0 : 1);

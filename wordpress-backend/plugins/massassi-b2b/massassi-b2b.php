@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Massassi B2B
  * Description: Backend headless MASSASSI-AGRO : commandes « À confirmer », demandes de devis, API privée massassi/v1, journal d'audit. Aucune règle commerciale (W5).
- * Version: 0.1.1
+ * Version: 0.1.2
  * Requires at least: 7.0
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -14,11 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MASSASSI_B2B_VERSION', '0.1.1');
+define('MASSASSI_B2B_VERSION', '0.1.2');
 define('MASSASSI_B2B_FILE', __FILE__);
 
 require_once __DIR__ . '/src/autoload.php';
-foreach (['Installer', 'WpdbIdempotencyRepository', 'WpdbAuditLog', 'OrderStatus', 'QuotePostType', 'QuoteAdmin', 'OrderAdmin', 'RecordRepository', 'EmailNotifier', 'RestController'] as $massassi_c) {
+foreach (['Installer', 'WpdbIdempotencyRepository', 'WpdbAuditLog', 'OrderStatus', 'QuotePostType', 'QuoteAdmin', 'OrderAdmin', 'RecordRepository', 'EmailNotifier', 'EventPublisher', 'RestController'] as $massassi_c) {
     require_once __DIR__ . '/src/Wp/' . $massassi_c . '.php';
 }
 unset($massassi_c);

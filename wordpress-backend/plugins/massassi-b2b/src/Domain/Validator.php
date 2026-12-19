@@ -20,7 +20,7 @@ final class Validator
     /** Toute clé qui évoque un coût, une marge ou un fournisseur est refusée, à n'importe quelle profondeur. */
     private const FORBIDDEN_KEY = '/cost|cout|co[uû]t|margin|marge|fournisseur|supplier|purchase|achat/iu';
 
-    private const PROFILES     = ['restaurant', 'revendeur', 'collectivite', 'autre', ''];
+    private const PROFILES     = ['restaurant', 'hotel', 'grossiste', 'revendeur', 'collectivite', 'autre', ''];
     private const FULFILMENTS  = ['retrait', 'transport', ''];
     private const SOURCES      = ['panier', 'formulaire'];
 

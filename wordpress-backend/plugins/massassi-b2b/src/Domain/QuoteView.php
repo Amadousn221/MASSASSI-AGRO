@@ -32,7 +32,7 @@ final class QuoteView
 
     private const SOURCES    = ['panier' => 'Panier du site', 'formulaire' => 'Formulaire de devis'];
     private const FULFILMENT = ['retrait' => 'Retrait sur place', 'transport' => 'Livraison'];
-    private const PROFILES   = ['restaurant' => 'Restaurant', 'revendeur' => 'Revendeur', 'collectivite' => 'Collectivité', 'autre' => 'Autre'];
+    private const PROFILES   = ['restaurant' => 'Restaurant', 'hotel' => 'Hôtel', 'grossiste' => 'Grossiste ou revendeur', 'revendeur' => 'Revendeur', 'collectivite' => 'Collectivité', 'autre' => 'Autre'];
 
     public static function statusLabel(string $code): string
     {
@@ -47,6 +47,14 @@ final class QuoteView
     public static function fulfilmentLabel(string $code): string
     {
         return self::FULFILMENT[$code] ?? 'Non précisé';
+    }
+
+    private const NEEDS = ['ponctuel' => 'Commande ponctuelle', 'regulier' => 'Approvisionnement régulier', 'prix' => 'Demande de prix', 'autre' => 'Autre demande'];
+
+    /** Code du formulaire -> libellé ; un texte libre (anciennes demandes) est renvoyé tel quel. */
+    public static function needLabel(string $code): string
+    {
+        return self::NEEDS[$code] ?? $code;
     }
 
     public static function profileLabel(string $code): string
