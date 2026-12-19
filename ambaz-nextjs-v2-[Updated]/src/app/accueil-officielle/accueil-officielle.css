@@ -53,6 +53,7 @@
 .ho-offers{padding:56px 0 72px}
 .ho-product-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#cbd8cc transparent}
 .ho-product{min-width:0;scroll-snap-align:start}
+.ho-offers-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:#687268}
 
 /* Catégories : grille slider (colonnes défilantes avec accroche au scroll) */
 .ho-cats{background:#fff;padding:56px 0}
@@ -152,6 +153,15 @@
 .ho-news-msg{min-height:20px;margin:10px 0 0;font-size:13px;line-height:1.5;color:#1c1c1c}
 .ho-news-msg[data-state=invalid]{color:#a32d2d}
 
+/* Les deux entrées de « Comment commander ? » : commande directe en CTA principal, devis en secondaire. */
+.ho-journey-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.ho-journey-cta a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 20px;font-size:14px;font-weight:650;border:1px solid #17432b;transition:background-color .15s}
+.ho-journey-cta .ho-button{background:#17432b;color:#fff}
+.ho-journey-cta .ho-button:hover{background:#123c24;color:#fff}
+.ho-journey-cta .ho-secondary{background:#fff;color:#17432b}
+.ho-journey-cta .ho-secondary:hover{background:#eef4ed;border-color:#17432b;color:#17432b}
+.ho-journey-cta a:focus-visible{outline:2px solid #1f1a14;outline-offset:2px}
+
 @media(max-width:1000px){
   .ho-product-grid{grid-auto-columns:calc((100% - 22px)/2)}
   .ho-cats-slider{grid-auto-columns:42%}
@@ -172,7 +182,7 @@
   .ho-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:24px}
   .ho-offers{padding:40px 0 48px}
   .ho-product-grid{gap:12px;grid-auto-columns:calc((100% - 12px)/2)}
-  .ho-cats{padding:44px 0}.ho-cats-slider{grid-auto-columns:72%}
+  .ho-cats{padding:44px 0}.ho-cats-slider{grid-auto-columns:calc((100% - 12px)/2);gap:12px}.ho-cats-slider a{padding:20px 10px 18px}.ho-cat-img{width:88px;height:88px;margin-bottom:14px}.ho-cat-text strong{font-size:15px}
   .ho-process{padding:48px 0 40px}
   .ho-tabs{gap:20px}
   .ho-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.ho-tabs button{padding:11px 8px}

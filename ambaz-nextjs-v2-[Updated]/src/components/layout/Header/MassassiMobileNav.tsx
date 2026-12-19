@@ -23,7 +23,7 @@ export function MassassiMobileNav() {
     <aside className={`ma-mobile-nav${open ? ' is-open' : ''}`} aria-label="Menu mobile" aria-hidden={!open}>
       <div className="ma-mobile-nav-head"><strong>Menu</strong><button type="button" onClick={close} aria-label="Fermer le menu"><X size={23} /></button></div>
       <nav aria-label="Navigation mobile">{navigation.map((item) => <div key={item.id} className="ma-mobile-nav-group"><Link href={item.href} onClick={close}>{item.label}</Link>{item.children && <div>{item.children.map((child) => <Link href={child.href} key={child.id} onClick={close}>{child.label}</Link>)}</div>}</div>)}</nav>
-      <div className="ma-mobile-nav-utility"><Link href="/favoris" onClick={close}>Favoris</Link><Link href="/commande" onClick={close}>Ma commande</Link><div className="ma-mobile-nav-language"><span>Langue</span><LanguageSwitcher onSelect={close} /></div></div>
+      <div className="ma-mobile-nav-utility"><Link href="/favoris" onClick={close}>Favoris</Link><Link href="/cart" onClick={close}>Ma commande</Link><div className="ma-mobile-nav-language"><span>Langue</span><LanguageSwitcher onSelect={close} /></div></div>
     </aside>
     <style>{`
       .ma-mobile-overlay { position: fixed; inset: 0; z-index: 998; background: #0007; opacity: 0; pointer-events: none; transition: opacity .25s; }

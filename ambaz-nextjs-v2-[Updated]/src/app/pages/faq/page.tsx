@@ -86,7 +86,7 @@ const themes: Theme[] = [
     items: [
       { q: 'Où consulter les prix ?', a: 'Sur le site, produit par produit, en francs CFA (FCFA) et par conditionnement : sac, carton, caisse ou bouteille.' },
       { q: 'Les prix peuvent-ils changer ?', a: 'Oui. Les prix sont mis à jour régulièrement et peuvent varier d’une semaine à l’autre, selon les disponibilités et les conditions du marché. Vous les consultez avant de commander.' },
-      { q: 'Proposez-vous des tarifs dégressifs ?', a: 'Les prix du catalogue sont affichés par conditionnement, sans palier de volume. Pour un gros volume, demandez un devis : nous étudions les conditions avec vous.' },
+      { q: 'Proposez-vous des tarifs dégressifs ?', a: 'Les prix du catalogue sont affichés par conditionnement et ne varient pas automatiquement selon la quantité. Pour un gros volume, demandez un devis : nous étudions les conditions avec vous.' },
       { q: 'Y a-t-il des promotions ?', a: 'Le catalogue n’affiche pas de promotions : le prix indiqué est le tarif en vigueur.' },
       { q: 'Le transport est-il compris dans le prix ?', a: 'Non. Le transport est à la charge de l’acheteur. Ses frais vous sont précisés avant l’expédition.' },
     ],

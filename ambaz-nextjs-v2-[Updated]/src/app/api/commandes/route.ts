@@ -2,12 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getAgroCatalog } from '@/lib/massassi/catalog';
 import { hasBlockingProblem, priceCart } from '@/lib/massassi/cart-pricing';
 import { validateCheckout, type CheckoutFields, type CheckoutPayload } from '@/lib/massassi/checkout';
-import { buildOrder, emailConfigured, newOrderRef, ordersDir, persistOrder, rateLimited, sendOrderEmail } from '@/lib/massassi/order-server';
+import { buildOrder, emailConfigured, newOrderRef, ordersDir, rateLimited, sendOrderEmail } from '@/lib/massassi/order-server';
+import { isValidIdempotencyKey, saveRecord } from '@/lib/massassi/store';
+import { orderReceivedEvent, publishEvent } from '@/lib/massassi/events';
 
 /*
   Enregistrement d'une commande à confirmer. Aucun paiement.
   Le serveur refait tout : validation des champs, prix, disponibilité et règles commerciales.
-  Réponses : 201 {ref} · 400 JSON invalide · 409 prix modifiés · 422 validation · 429 trop de demandes · 502/503 enregistrement impossible.
+  Réponses : 201 {ref} · 400 JSON invalide · 409 prix modifiés · 422 validation · 200 {ref, replayed} (même clé d'idempotence) · 429 trop de demandes · 502 WordPress en échec (réessayer) · 503 non configuré.
+  Stockage : WordPress (mode strict, sans repli) ou JSON local en développement ; événement « order.received » après succès.
 */
 
 const str = (v: unknown, max = 4000) => (typeof v === 'string' ? v.slice(0, max) : '');
@@ -38,6 +41,7 @@ export async function POST(req: NextRequest) {
     acceptTerms: body.acceptTerms === true,
   };
   const couponCode = str(body.couponCode, 80);
+  const idempotencyKey = isValidIdempotencyKey(body.idempotencyKey) ? body.idempotencyKey : null;
 
   const rawLines = Array.isArray(body.lines) ? body.lines.slice(0, 60) : [];
   const cart = priceCart(rawLines, getAgroCatalog());
@@ -58,25 +62,36 @@ export async function POST(req: NextRequest) {
 
   const order = buildOrder(newOrderRef(), fields, cart.lines, cart.subtotal, couponCode);
 
-  let stored = false;
-  try {
-    stored = await persistOrder(order);
-  } catch {
-    console.error('[commandes] écriture impossible', order.ref);
-  }
-  let notified = false;
-  try {
-    notified = await sendOrderEmail(order);
-  } catch {
-    console.error('[commandes] e-mail impossible', order.ref);
+  const saved = await saveRecord('order', order, idempotencyKey ?? undefined);
+  let ref = order.ref;
+  if (saved.stored) {
+    ref = saved.ref; // en mode WordPress, la référence est celle fixée par WordPress
+    if (saved.replayed) return NextResponse.json({ ok: true, ref, replayed: true, subtotal: order.subtotalFcfa }, { status: 200 });
+  } else {
+    console.error('[commandes] enregistrement impossible', order.ref, { reason: saved.reason, retryable: saved.retryable, detail: saved.detail });
+    /* Mode WordPress : jamais de repli silencieux (ni JSON, ni e-mail). Rien n'a été enregistré : l'utilisateur peut réessayer. */
+    if (saved.strict) {
+      const notConfigured = saved.reason !== 'failed';
+      return NextResponse.json({ error: notConfigured ? 'not_configured' : 'send_failed', retryable: saved.retryable }, { status: notConfigured ? 503 : 502 });
+    }
   }
 
-  if (!stored && !notified) {
+  let notified = false;
+  if (!saved.stored || saved.driver !== 'wordpress') {
+    try {
+      notified = await sendOrderEmail({ ...order, ref });
+    } catch {
+      console.error('[commandes] e-mail impossible', order.ref);
+    }
+  }
+
+  if (!saved.stored && !notified) {
     const configured = Boolean(ordersDir()) || emailConfigured();
     console.error('[commandes] commande non enregistrée', order.ref, configured ? 'canal en échec' : 'aucun canal configuré');
     return NextResponse.json({ error: configured ? 'send_failed' : 'not_configured' }, { status: configured ? 502 : 503 });
   }
 
-  console.info('[commandes] enregistrée', order.ref, { stored, notified });
-  return NextResponse.json({ ok: true, ref: order.ref, subtotal: order.subtotalFcfa, stored, notified }, { status: 201 });
+  await publishEvent(orderReceivedEvent(ref, { ...order, ref }));
+  console.info('[commandes] enregistrée', ref, { stored: saved.stored, notified });
+  return NextResponse.json({ ok: true, ref, subtotal: order.subtotalFcfa, stored: saved.stored, notified }, { status: 201 });
 }

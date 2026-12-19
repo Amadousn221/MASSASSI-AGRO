@@ -54,6 +54,9 @@ export function unitPriceFor(sku: string, qty: number, basePrice: number, rules:
   return hit ? hit.price : basePrice;
 }
 
+/* Vrai si au moins un SKU a un palier de prix ACTIF. Sert à n'afficher « Tarifs dégressifs » que lorsque la règle existe réellement. */
+export const hasVolumeTiers = (skus: string[], rules: OrderRules = ORDER_RULES): boolean => skus.some((sku) => (rules.volumeTiers[sku]?.length ?? 0) > 0);
+
 export const lineTotal = (price: number, qty: number) => price * qty;
 export const subtotalOf = (lines: { price: number; qty: number }[]) => lines.reduce((s, l) => s + l.price * l.qty, 0);
 

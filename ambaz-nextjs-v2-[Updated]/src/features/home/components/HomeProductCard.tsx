@@ -10,6 +10,7 @@ import { useWishlistStore } from '@/store/wishlistStore';
 import { useMassassiFavorites } from '@/store/massassiFavorites';
 import { useHydrated } from '@/features/home/massassi/useHydrated';
 import { packNoun } from '@/lib/massassi/format';
+import { hasVolumeTiers } from '@/lib/massassi/order-rules';
 import type { Product } from '@/types/product';
 
 /* ── Remix Icons ── */
@@ -195,9 +196,10 @@ export function HomeProductCard({
           <button type="button" className="fc-agro-quick" aria-label={`Ajout rapide : ${product.name}`} disabled={!lowest} onClick={() => openQuickView(product)}><IconBag size={18} /> Ajout rapide</button>
         </div>
         <div className="fc-agro-info">
-          <span>{product.category}</span>
           <h3><Link href={productHref}>{product.name}</Link></h3>
+          {lowest?.size && <span className="fc-agro-pack">{lowest.size}</span>}
           <p>{formatPrice(lowest?.price ?? product.price)}{lowest && <small> par {packNoun(lowest.size)}</small>}</p>
+          {hasVolumeTiers(product.variants.map((v) => v.sku)) && <span className="fc-agro-tier">Tarifs dégressifs selon volume</span>}
         </div>
         <style>{`
           .fc-card--agro { min-width:0; width:100%; }
@@ -211,8 +213,9 @@ export function HomeProductCard({
           .fc-agro-quick:hover { background:#244e2b;color:#fff; }
           .fc-agro-quick:disabled { opacity:.45;cursor:default; }
           .fc-agro-info { text-align:center; padding:12px 0 0; }
-          .fc-agro-info > span { font-size:12px; color:#687268; }
-          .fc-agro-info h3 { margin:3px 0 5px; font-size:16px; font-weight:500; line-height:1.3; }
+          .fc-agro-info .fc-agro-pack { display:block; margin:0 0 6px; font-size:12px; line-height:1.4; color:#687268; }
+          .fc-agro-info .fc-agro-tier { display:block; margin-top:4px; font-size:12px; line-height:1.4; color:#2f6b2f; }
+          .fc-agro-info h3 { margin:0 0 3px; font-size:16px; font-weight:500; line-height:1.3; }
           .fc-agro-info h3 a { color:inherit; text-decoration:none; }
           .fc-agro-info h3 a:hover { text-decoration:underline; text-underline-offset:3px; }
           .fc-agro-info p { margin:0; font-size:15px; font-weight:600; }

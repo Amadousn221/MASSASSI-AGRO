@@ -12,7 +12,7 @@ const groups: Group[] = [
       ['Comment passer une commande ?', 'Choisissez vos produits et vos quantités, puis envoyez votre panier avec vos coordonnées. Nous vérifions les disponibilités et vous confirmons les conditions.'],
       ['Quel est le minimum de commande ?', 'Nous vendons en gros, avec un minimum propre à chaque produit et à son conditionnement. Il vous est communiqué avec la confirmation de commande.'],
       ['Les prix peuvent-ils changer ?', 'Oui. Les prix affichés sont mis à jour régulièrement et peuvent varier d’une semaine à l’autre. Vous les consultez avant de commander.'],
-      ['Les prix diminuent-ils selon les volumes ?', 'Les prix du catalogue sont affichés par conditionnement. Pour un gros volume, indiquez vos quantités dans une demande de devis : nous étudions les conditions avec vous.'],
+      ['Les prix diminuent-ils selon les volumes ?', 'Les prix du catalogue sont affichés par conditionnement et ne varient pas automatiquement selon la quantité. Pour un gros volume, indiquez vos quantités dans une demande de devis : nous étudions les conditions avec vous.'],
       ['Comment demander un devis ?', 'Depuis le formulaire de commande, avec les produits de votre panier ou en décrivant produits, quantités et fréquence. Nous revenons vers vous avec notre réponse.'],
       ['Comment fonctionne la livraison ?', 'Après confirmation, vous enlevez la marchandise avec votre transporteur, ou nous organisons le transport. Les frais de transport sont à votre charge et précisés avant l’expédition.'],
       ['Puis-je commander régulièrement ?', 'Oui. Indiquez les produits, les quantités et la fréquence souhaitée dans votre demande. Nous revenons vers vous pour en convenir.'],

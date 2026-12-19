@@ -1,7 +1,8 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ClipboardList, MessageSquareText, PackageCheck, Send, ShoppingBasket, ShieldCheck } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ClipboardList, MessageSquareText, PackageCheck, Send, ShoppingBasket, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 type Step = [LucideIcon, string, string];
@@ -23,7 +24,7 @@ const paths: Path[] = [
     label: 'Demande de devis',
     steps: [
       [ClipboardList, 'Décrivez votre besoin', 'Produits, volumes, fréquence : depuis votre panier ou en texte libre.'],
-      [Send, 'Envoyez la demande', 'Le même formulaire sert à la commande et à la demande de devis.'],
+      [Send, 'Envoyez la demande', 'Renseignez vos coordonnées. Un devis est une offre, pas une commande ferme.'],
       [MessageSquareText, 'Recevez notre réponse', 'Nous étudions votre demande et revenons vers vous avec nos conditions.'],
       [PackageCheck, 'Récupérez après accord', 'Une fois les conditions confirmées, la marchandise est enlevée ou livrée.'],
     ],
@@ -84,6 +85,10 @@ export function OrderJourney() {
             </li>
           ))}
         </ol>
+      </div>
+      <div className="ho-journey-cta">
+        <Link href="/shop" className="ho-button">Commandez directement <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link href="/commande" className="ho-secondary">Demandez un devis <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
   );

@@ -3,8 +3,8 @@ import '@/features/home/massassi/home.css';
 import { QuoteForm } from '@/features/home/massassi/QuoteForm';
 
 export const metadata: Metadata = {
-  title: 'Passer commande',
-  description: 'Préparez et transmettez votre commande de fruits et légumes en gros à MASSASSI-AGRO.',
+  title: 'Demande de devis',
+  description: 'Demandez un devis pour vos fruits et légumes en gros auprès de MASSASSI-AGRO, avec ou sans produits du catalogue.',
   robots: { index: false, follow: false },
 };
 

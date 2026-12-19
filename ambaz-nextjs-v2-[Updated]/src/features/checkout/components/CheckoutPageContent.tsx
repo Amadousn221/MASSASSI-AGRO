@@ -15,6 +15,9 @@ const INK = '#1f1a14';
 const DARK = ACCENT;
 
 const EMPTY: Omit<CheckoutFields, 'fulfilment' | 'deliveryPlace' | 'notes'> = { firstName: '', lastName: '', company: '', phone: '', email: '', profile: '', acceptTerms: false };
+/* Une clé par tentative d'envoi : un double clic ou un nouvel essai réseau ne crée qu'une seule commande. */
+const newKey = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2, 12)}-k`);
+
 const ORDER: (keyof CheckoutErrors)[] = ['firstName', 'lastName', 'company', 'profile', 'phone', 'email', 'notes', 'fulfilment', 'deliveryPlace', 'acceptTerms'];
 
 type Done = { ref: string; lines: QuoteLine[]; total: number; phone: string; fulfilment: string; place: string };
@@ -45,11 +48,12 @@ export function CheckoutPageContent() {
   const [done, setDone] = useState<Done | null>(null);
   const [priceNotice, setPriceNotice] = useState(false);
   const startedAt = useRef(0);
+  const keyRef = useRef('');
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLHeadingElement>(null);
   const check = useCartCheck(lines, !done);
 
-  useEffect(() => { startedAt.current = Date.now(); }, []);
+  useEffect(() => { startedAt.current = Date.now(); keyRef.current = newKey(); }, []);
   useEffect(() => { if (done) { doneRef.current?.focus(); window.scrollTo({ top: 0 }); } }, [done]);
 
   const fields: CheckoutFields = { ...f, fulfilment, deliveryPlace: place, notes };
@@ -93,10 +97,11 @@ export function CheckoutPageContent() {
       const res = await fetch('/api/commandes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, couponCode, lines: lines.map(({ variantId, qty }) => ({ variantId, qty })), expectedTotal: subtotal, website, elapsed: Date.now() - startedAt.current }),
+        body: JSON.stringify({ ...fields, couponCode, lines: lines.map(({ variantId, qty }) => ({ variantId, qty })), expectedTotal: subtotal, idempotencyKey: keyRef.current, website, elapsed: Date.now() - startedAt.current }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.status === 201 && data.ref) {
+      if (res.ok && data.ref) {
+        keyRef.current = newKey();
         setDone({ ref: data.ref, lines, total: data.subtotal ?? subtotal, phone: f.phone.trim(), fulfilment, place: place.trim() });
         clear();
         setStatus({ kind: 'idle' });

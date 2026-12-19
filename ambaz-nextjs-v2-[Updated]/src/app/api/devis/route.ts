@@ -1,31 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAgroCatalog } from '@/lib/massassi/catalog';
-import { formatFcfa, packCount } from '@/lib/massassi/format';
-import { validateQuote, labelOf, PROFILES, NEEDS, type QuotePayload } from '@/lib/massassi/quote';
+import { priceCart } from '@/lib/massassi/cart-pricing';
+import { createRateLimiter, emailConfigured, sendNotificationEmail } from '@/lib/massassi/order-server';
+import { buildQuoteRequest, newQuoteRef, quoteText } from '@/lib/massassi/quote-request';
+import { validateQuote, type QuoteFields, type QuotePayload } from '@/lib/massassi/quote';
+import { getStore, isValidIdempotencyKey, saveRecord } from '@/lib/massassi/store';
+import { publishEvent, quoteRequestedEvent } from '@/lib/massassi/events';
 
 /*
-  Demande de devis.
-  Envoi par e-mail via l'API Resend si ces variables sont définies :
-    RESEND_API_KEY     clé API Resend
-    DEVIS_EMAIL_TO     destinataire(s), séparés par des virgules
-    DEVIS_EMAIL_FROM   expéditeur vérifié chez Resend, ex. « MASSASSI-AGRO <devis@domaine.sn> »
-  Sans configuration : en développement la demande est écrite dans la console ;
-  en production la route répond 503 pour ne jamais perdre une demande en silence.
+  Demande de devis (spécification Devis B2B, phase 1) : enregistrée puis traitée manuellement.
+  Ce n'est pas une commande ferme. Prix, libellés et disponibilité viennent du catalogue serveur.
+  Stockage via l'interface RecordStore : WordPress (STORE_DRIVER=wordpress, mode strict, sans repli) ou JSON local en développement.
+  Après un enregistrement réussi : événement « quote.requested » (notifications Brevo à venir, aucun envoi tant que Brevo est inactif).
+  Réponses : 201 {ref} · 200 {ref, replayed} (même clé d'idempotence) · 400 JSON invalide · 422 validation ·
+  429 trop de demandes · 502 WordPress en échec (réessayer) · 503 non configuré.
 */
 
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const hits = new Map<string, number[]>();
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > MAX_PER_WINDOW;
-}
-
+const rateLimited = createRateLimiter();
 const str = (v: unknown, max = 4000) => (typeof v === 'string' ? v.slice(0, max) : '');
+
+function storeConfigured(): boolean {
+  try {
+    return Boolean(getStore());
+  } catch {
+    return false;
+  }
+}
 
 export async function POST(req: NextRequest) {
   let body: Partial<QuotePayload>;
@@ -35,99 +35,76 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'invalid_json' }, { status: 400 });
   }
 
-  /* Robots : champ piège rempli ou formulaire envoyé en moins de 3 s. Réponse neutre, rien n'est envoyé. */
+  /* Robots : champ piège rempli ou formulaire envoyé en moins de 3 s. Réponse neutre, rien n'est enregistré. */
   if (str(body.website) || (typeof body.elapsed === 'number' && body.elapsed < 3000)) {
-    return NextResponse.json({ ok: true, ref: null });
+    return NextResponse.json({ ok: true, ref: null }, { status: 201 });
   }
 
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
-  if (rateLimited(ip)) {
-    return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
-  }
-
-  const fields = {
+  const fields: QuoteFields = {
     name: str(body.name, 200),
     company: str(body.company, 200),
     phone: str(body.phone, 40),
-    email: str(body.email, 200),
+    email: str(body.email, 250),
     profile: str(body.profile, 40),
     need: str(body.need, 40),
+    fulfilment: str(body.fulfilment, 20),
+    deliveryPlace: str(body.deliveryPlace, 400),
+    desiredDate: str(body.desiredDate, 10),
     other: str(body.other),
     message: str(body.message),
   };
   const orderNote = str(body.orderNote, 1000).trim();
-  const transportNote = str(body.transportNote, 500).trim();
   const couponCode = str(body.couponCode, 80).trim();
+  const idempotencyKey = isValidIdempotencyKey(body.idempotencyKey) ? body.idempotencyKey : null;
 
-  /* Prix et libellés repris des données serveur, jamais du navigateur. */
-  const catalog = getAgroCatalog();
+  /* Prix et libellés repris du catalogue serveur, jamais du navigateur. Une variante retirée du catalogue
+     n'empêche pas la demande : elle part en traitement manuel. Une quantité invalide est refusée. */
   const rawLines = Array.isArray(body.lines) ? body.lines.slice(0, 60) : [];
-  const lines = rawLines.flatMap((l) => {
-    const qty = Math.min(9999, Math.max(1, Math.round(Number(l?.qty)) || 1));
-    for (const p of catalog) {
-      const v = p.variants.find((x) => x.id === l?.variantId);
-      if (v) return [{ name: p.name, pack: v.label, sku: v.sku, price: v.price, qty }];
+  const cart = priceCart(rawLines, getAgroCatalog());
+  const badQty = cart.issues.filter((i) => i.code === 'invalid_qty');
+
+  const errors = validateQuote(fields);
+  if (Object.keys(errors).length > 0 || badQty.length > 0) {
+    return NextResponse.json({ error: 'validation', errors, issues: badQty }, { status: 422 });
+  }
+
+  /* Limite appliquée aux seules demandes valides : corriger un formulaire ne consomme pas le quota. */
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
+  if (rateLimited(ip)) return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
+
+  const quote = buildQuoteRequest(newQuoteRef(), fields, cart, { orderNote, couponCode, idempotencyKey });
+
+  const saved = await saveRecord('quote', quote, idempotencyKey ?? undefined);
+  let ref = quote.ref;
+  if (saved.stored) {
+    ref = saved.ref; // en mode WordPress, la référence est celle fixée par WordPress
+    if (saved.replayed) return NextResponse.json({ ok: true, ref, replayed: true }, { status: 200 }); // pas de second envoi
+  } else {
+    console.error('[devis] enregistrement impossible', quote.ref, { reason: saved.reason, retryable: saved.retryable, detail: saved.detail });
+    /* Mode WordPress : jamais de repli silencieux (ni JSON, ni e-mail). L'utilisateur peut réessayer, rien n'a été enregistré. */
+    if (saved.strict) {
+      const notConfigured = saved.reason !== 'failed';
+      return NextResponse.json({ error: notConfigured ? 'not_configured' : 'send_failed', retryable: saved.retryable }, { status: notConfigured ? 503 : 502 });
     }
-    return [];
-  });
-
-  const errors = validateQuote(fields, lines.length);
-  if (Object.keys(errors).length > 0) {
-    return NextResponse.json({ error: 'validation', errors }, { status: 422 });
   }
 
-  const now = new Date();
-  const ref = `D-${now.toISOString().slice(2, 10).replace(/-/g, '')}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
-  const total = lines.reduce((s, l) => s + l.price * l.qty, 0);
-
-  const text = [
-    `Commande ${ref}`,
-    '',
-    `Nom : ${fields.name.trim()}`,
-    `Société : ${fields.company.trim()}`,
-    `Téléphone / WhatsApp : ${fields.phone.trim()}`,
-    `E-mail : ${fields.email.trim() || 'non renseigné'}`,
-    `Activité : ${labelOf(PROFILES, fields.profile)}`,
-    `Besoin : ${labelOf(NEEDS, fields.need)}`,
-    '',
-    'Produits :',
-    ...(lines.length
-      ? lines.map((l) => `- ${l.name}, ${l.pack} (${l.sku}) : ${packCount(l.pack, l.qty)} x ${formatFcfa(l.price)} = ${formatFcfa(l.price * l.qty)}`)
-      : ['- aucun produit du catalogue']),
-    ...(lines.length ? [`Total aux prix affichés : ${formatFcfa(total)}`] : []),
-    '',
-    `Produits et quantités : ${fields.other.trim() || '—'}`,
-    `Message : ${fields.message.trim() || '—'}`,
-    `Note de commande : ${orderNote || '—'}`,
-    `Indication de transport : ${transportNote || '—'}`,
-    `Code promo à vérifier : ${couponCode || '—'}`,
-  ].join('\n');
-
-  const { RESEND_API_KEY, DEVIS_EMAIL_TO, DEVIS_EMAIL_FROM } = process.env;
-
-  if (RESEND_API_KEY && DEVIS_EMAIL_TO && DEVIS_EMAIL_FROM) {
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from: DEVIS_EMAIL_FROM,
-        to: DEVIS_EMAIL_TO.split(',').map((s) => s.trim()).filter(Boolean),
-        subject: `Commande ${ref} : ${fields.company.trim()}`,
-        text,
-        ...(fields.email.trim() ? { reply_to: fields.email.trim() } : {}),
-      }),
-    });
-    if (!res.ok) {
-      console.error('[devis] échec Resend', res.status, ref);
-      return NextResponse.json({ error: 'send_failed' }, { status: 502 });
+  /* Canal historique (hors WordPress) : notification interne par e-mail. En mode WordPress, les notifications relèvent de WordPress et de Brevo. */
+  let notified = false;
+  if (!saved.stored || saved.driver !== 'wordpress') {
+    try {
+      notified = await sendNotificationEmail(`Demande de devis ${ref} : ${quote.customer.company}`, quoteText({ ...quote, ref }), quote.customer.email || undefined);
+    } catch {
+      console.error('[devis] e-mail impossible', quote.ref);
     }
-    return NextResponse.json({ ok: true, ref });
   }
 
-  if (process.env.NODE_ENV !== 'production') {
-    console.info(`[devis] envoi e-mail non configuré, demande écrite ici :\n${text}`);
-    return NextResponse.json({ ok: true, ref });
+  if (!saved.stored && !notified) {
+    const configured = storeConfigured() || emailConfigured();
+    console.error('[devis] demande non enregistrée', quote.ref, configured ? 'canal en échec' : 'aucun canal configuré');
+    return NextResponse.json({ error: configured ? 'send_failed' : 'not_configured' }, { status: configured ? 502 : 503 });
   }
 
-  return NextResponse.json({ error: 'not_configured' }, { status: 503 });
+  await publishEvent(quoteRequestedEvent(ref, { ...quote, ref }));
+  console.info('[devis] enregistrée', ref, { stored: saved.stored, notified });
+  return NextResponse.json({ ok: true, ref, stored: saved.stored, notified }, { status: 201 });
 }

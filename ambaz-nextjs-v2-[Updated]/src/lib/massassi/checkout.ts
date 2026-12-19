@@ -80,6 +80,8 @@ export type CheckoutPayload = Omit<CheckoutFields, 'acceptTerms'> & {
   lines: { variantId: string; qty: number }[];
   /** Total affiché au client ; si le serveur calcule autre chose, la commande est refusée pour reconfirmation. */
   expectedTotal?: number;
+  /** Identifie une tentative d'envoi : un double clic ou un nouvel essai ne crée qu'une commande. */
+  idempotencyKey?: string;
   website?: string; // piège à robots, doit rester vide
   elapsed?: number; // ms passées sur le formulaire
 };

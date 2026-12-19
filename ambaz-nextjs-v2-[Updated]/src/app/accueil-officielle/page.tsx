@@ -29,7 +29,7 @@ const assurances = [
   [Truck, 'Livraison', 'Retrait sur place ou livraison.'],
   [Boxes, 'Vente en gros', 'Achat en volume, minimum requis.'],
   [Leaf, 'Fraîcheur et qualité', 'Des conditions de conservation adaptées.'],
-  [BadgePercent, 'Prix compétitifs', 'Tarifs dégressifs selon les volumes.'],
+  [BadgePercent, 'Prix compétitifs', 'Conditions étudiées selon vos volumes, sur devis.'],
 ] as const;
 
 /* Rôle de fournisseur : reprend les formulations déjà validées sur /pages/about et /engagements. */
@@ -59,9 +59,16 @@ export default function HomeOfficielle() {
     return item ? [item] : [];
   });
 
+  /* Visuels PNG détourés (fond transparent) tirés des photos produit existantes ; repli sur la photo du premier produit. */
+  const categoryPng: Record<string, string> = {
+    'Légumes': '/massassi/categories/legumes.png',
+    Fruits: '/massassi/categories/fruits.png',
+    'Céréales': '/massassi/categories/cereales.png',
+    'Miel et huiles': '/massassi/categories/miel-huiles.png',
+  };
   const categories = Array.from(
     catalog.reduce((map, p) => {
-      const cur = map.get(p.category) ?? { name: p.category, image: p.image, alt: p.alt, count: 0, from: Infinity };
+      const cur = map.get(p.category) ?? { name: p.category, image: categoryPng[p.category] ?? p.image, alt: p.alt, count: 0, from: Infinity };
       cur.count += 1;
       cur.from = Math.min(cur.from, ...p.variants.map((v) => v.price));
       map.set(p.category, cur);
@@ -114,6 +121,7 @@ export default function HomeOfficielle() {
             </div>
           ))}
         </div>
+        <p className="ho-offers-note">Prix indicatifs de la semaine, sous réserve de disponibilité et de confirmation.</p>
       </section>
 
       <section className="ho-cats" id="categories" aria-labelledby="ho-cats-title">

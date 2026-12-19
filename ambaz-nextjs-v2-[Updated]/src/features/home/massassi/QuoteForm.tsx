@@ -2,14 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { validateQuote, PROFILES, NEEDS, type FieldErrors, type QuoteFields } from '@/lib/massassi/quote';
+import { validateQuote, PROFILES, NEEDS, FULFILMENTS, type FieldErrors, type QuoteFields } from '@/lib/massassi/quote';
 import { useQuoteStore, quoteTotal, MAX_QTY } from '@/store/quoteStore';
 import { useQuoteLines } from './useHydrated';
 import { formatFcfa } from '@/lib/massassi/format';
 import { siteContact } from '@/data/siteContact';
 
-const EMPTY: QuoteFields = { name: '', company: '', phone: '', email: '', profile: '', need: '', other: '', message: '' };
-const ORDER: (keyof FieldErrors)[] = ['name', 'company', 'phone', 'email', 'profile', 'need', 'other', 'message'];
+const EMPTY: QuoteFields = { name: '', company: '', phone: '', email: '', profile: '', need: '', fulfilment: '', deliveryPlace: '', desiredDate: '', other: '', message: '' };
+const ORDER: (keyof FieldErrors)[] = ['name', 'company', 'phone', 'email', 'profile', 'need', 'fulfilment', 'deliveryPlace', 'desiredDate', 'other', 'message'];
+
+/* Une clé par tentative d'envoi : un double clic ou un nouvel essai réseau ne crée qu'une seule demande. */
+const newKey = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(16).slice(2, 12)}-k`);
 
 /* Profil choisi dans la section « Pour qui » → valeur du champ Activité */
 const FROM_OFFER: Record<string, string> = { grossiste: 'grossiste', restaurant: 'restaurant', hotel: 'hotel' };
@@ -26,17 +29,23 @@ export function QuoteForm() {
   const setQty = useQuoteStore((s) => s.setQty);
   const remove = useQuoteStore((s) => s.remove);
   const orderNote = useQuoteStore((s) => s.orderNote);
-  const transportNote = useQuoteStore((s) => s.transportNote);
   const couponCode = useQuoteStore((s) => s.couponCode);
   const [f, setF] = useState<QuoteFields>(EMPTY);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const startedAt = useRef(0);
+  const keyRef = useRef('');
   const formRef = useRef<HTMLFormElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { startedAt.current = Date.now(); }, []);
+  useEffect(() => {
+    startedAt.current = Date.now();
+    keyRef.current = newKey();
+    /* Reprise du panier sans ressaisie : modalité et lieu de livraison déjà choisis dans le panier. */
+    const { fulfilment, transportNote } = useQuoteStore.getState();
+    if (fulfilment || transportNote) setF((prev) => ({ ...prev, fulfilment: fulfilment || prev.fulfilment, deliveryPlace: transportNote || prev.deliveryPlace }));
+  }, []);
   useEffect(() => { if (status.kind === 'done') doneRef.current?.focus(); }, [status.kind]);
 
   /* « Demander un devis » dans la section « Pour qui » : pré-sélectionne l'activité. */
@@ -83,11 +92,12 @@ export function QuoteForm() {
       const res = await fetch('/api/devis', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...f, lines: lines.map(({ variantId, qty }) => ({ variantId, qty })), orderNote, transportNote, couponCode, website, elapsed: Date.now() - startedAt.current }),
+        body: JSON.stringify({ ...f, lines: lines.map(({ variantId, qty }) => ({ variantId, qty })), orderNote, couponCode, idempotencyKey: keyRef.current, website, elapsed: Date.now() - startedAt.current }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok) {
-        clear();
+        /* Le panier n'est PAS vidé : le client le vide lui-même, après la confirmation. */
+        keyRef.current = newKey();
         setStatus({ kind: 'done', ref: data.ref ?? null, phone: f.phone.trim() });
         setF(EMPTY);
         setTried(false);
@@ -100,14 +110,14 @@ export function QuoteForm() {
         return;
       }
       if (res.status === 429) {
-        setStatus({ kind: 'error', message: 'Plusieurs commandes viennent d’être envoyées depuis cette connexion. Réessayez dans 10 minutes.' });
+        setStatus({ kind: 'error', message: 'Plusieurs demandes viennent d’être envoyées depuis cette connexion. Réessayez dans 10 minutes.' });
         return;
       }
       if (res.status === 503) {
-        setStatus({ kind: 'error', message: 'L’envoi direct est indisponible. Votre saisie est conservée : vous pouvez transmettre votre commande par e-mail.', emailFallback: true });
+        setStatus({ kind: 'error', message: 'L’envoi direct est indisponible. Votre saisie est conservée : vous pouvez transmettre votre demande par e-mail.', emailFallback: true });
         return;
       }
-      setStatus({ kind: 'error', message: 'La commande n’est pas partie. Votre saisie est conservée : réessayez dans un instant.', contact: true });
+      setStatus({ kind: 'error', message: 'La demande n’est pas partie. Votre saisie est conservée : réessayez dans un instant.', contact: true });
     } catch {
       setStatus({ kind: 'error', message: 'Pas de connexion au serveur. Vérifiez votre connexion internet, votre saisie est conservée.' });
     }
@@ -121,41 +131,51 @@ export function QuoteForm() {
     `E-mail : ${f.email || 'non renseigné'}`,
     `Activité : ${f.profile}`,
     `Besoin : ${f.need}`,
+    `Transport : ${f.fulfilment || '—'}${f.deliveryPlace ? ` — zone : ${f.deliveryPlace}` : ''}`,
+    `Date souhaitée : ${f.desiredDate || '—'}`,
     '',
     'Produits :',
     ...lines.map((line) => `- ${line.name}, ${line.pack} : ${line.qty} × ${formatFcfa(line.price)}`),
     '',
+    `Besoin hors catalogue : ${f.other || '—'}`,
     `Message : ${f.message || '—'}`,
     `Note de commande : ${orderNote || '—'}`,
-    `Indication de transport : ${transportNote || '—'}`,
     `Code promo à vérifier : ${couponCode || '—'}`,
   ].join('\n');
-  const emailHref = `mailto:${siteContact.email}?subject=${encodeURIComponent('Commande MASSASSI-AGRO')}&body=${encodeURIComponent(emailBody)}`;
+  const emailHref = `mailto:${siteContact.email}?subject=${encodeURIComponent('Demande de devis MASSASSI-AGRO')}&body=${encodeURIComponent(emailBody)}`;
   const err = (k: keyof FieldErrors) => errors[k] && <p id={`hm-f-${k}-err`} className="hm-error">{errors[k]}</p>;
 
   return (
     <section id="commande" className="m-section m-white" aria-labelledby="hm-quote-title" style={{ scrollMarginTop: 72 }}>
       <div className="container-main hm-quote">
         <div className="hm-quote-head">
-          <p className="m-eyebrow" style={{ margin: 0 }}>Commande</p>
-          <h2 id="hm-quote-title" className="m-h2">Passez votre commande</h2>
+          <p className="m-eyebrow" style={{ margin: 0 }}>Devis</p>
+          <h2 id="hm-quote-title" className="m-h2">Demandez un devis</h2>
           <p className="m-lead">
-            Choisissez vos produits aux prix affichés et passez commande. Nous la
-            recevons, vérifions les disponibilités et la validons.
+            Décrivez votre besoin, avec ou sans produits du catalogue. Nous étudions
+            votre demande, vérifions les disponibilités et revenons vers vous avec une offre.
           </p>
-          <p className="hm-small">Vente en gros uniquement, avec un minimum de commande par produit. Enlèvement par vos soins ou livraison organisée par MASSASSI-AGRO ; frais de transport à la charge de l&apos;acheteur.</p>
+          <p className="hm-small">Un devis est une offre commerciale, pas une commande ferme. Pour commander directement, <Link href="/shop" className="hm-link">consultez le catalogue</Link>. Vente en gros uniquement ; frais de transport à la charge de l&apos;acheteur.</p>
         </div>
 
         {status.kind === 'done' ? (
           <div ref={doneRef} className="hm-done" tabIndex={-1} role="status">
-            <h3 className="hm-done-title">Commande envoyée</h3>
+            <h3 className="hm-done-title">Demande de devis envoyée</h3>
             <p className="hm-lead">
               Nous vous recontactons au {status.phone}.
               {status.ref ? ` Référence : ${status.ref}.` : ''}
             </p>
-            <button type="button" className="hm-btn hm-btn-ghost" onClick={() => setStatus({ kind: 'idle' })}>
-              Passer une autre commande
-            </button>
+            <p className="hm-hint">Ce n’est pas une commande ferme : disponibilités, prix et conditions vous sont confirmés dans le devis.</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              <button type="button" className="hm-btn hm-btn-ghost" onClick={() => setStatus({ kind: 'idle' })}>
+                Faire une autre demande
+              </button>
+              {lines.length > 0 && (
+                <button type="button" className="hm-btn hm-btn-ghost" onClick={clear}>
+                  Vider mon panier
+                </button>
+              )}
+            </div>
           </div>
         ) : (
           <form ref={formRef} className="hm-form" onSubmit={submit} noValidate>
@@ -222,7 +242,33 @@ export function QuoteForm() {
                 {err('need')}
               </div>
             </div>
-
+            <div className="hm-form-row">
+              <div className="hm-field">
+                <label className="hm-label" htmlFor="hm-f-fulfilment">Retrait ou transport</label>
+                <select className="hm-select hm-form-select" {...fieldProps('fulfilment')}>
+                  <option value="" disabled>Choisir</option>
+                  {FULFILMENTS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+                </select>
+                {errors.fulfilment ? err('fulfilment') : <p className="hm-hint">Les frais de transport sont précisés avant l’expédition.</p>}
+              </div>
+              <div className="hm-field">
+                <label className="hm-label" htmlFor="hm-f-desiredDate">Date souhaitée <span>(facultatif)</span></label>
+                <input className="hm-input" type="date" min={new Date().toISOString().slice(0, 10)} {...fieldProps('desiredDate')} />
+                {err('desiredDate')}
+              </div>
+            </div>
+            {f.fulfilment === 'transport' && (
+              <div className="hm-field">
+                <label className="hm-label" htmlFor="hm-f-deliveryPlace">Zone ou adresse de livraison</label>
+                <input className="hm-input" autoComplete="street-address" placeholder="Ville, quartier ou adresse" {...fieldProps('deliveryPlace')} />
+                {err('deliveryPlace')}
+              </div>
+            )}
+            <div className="hm-field">
+              <label className="hm-label" htmlFor="hm-f-other">Besoin hors catalogue <span>(facultatif)</span></label>
+              <textarea className="hm-textarea" rows={3} placeholder="Produit, volume ou conditionnement absents du catalogue" {...fieldProps('other')} />
+              {errors.other ? err('other') : <p className="hm-hint">Une demande hors catalogue est étudiée par notre équipe.</p>}
+            </div>
 
             <div className="hm-field">
               <label className="hm-label" htmlFor="hm-f-message">Message <span>(facultatif)</span></label>
@@ -249,9 +295,9 @@ export function QuoteForm() {
 
             <div className="hm-form-submit">
               <button type="submit" className="hm-btn hm-btn-primary" disabled={sending}>
-                {sending ? (<><span className="hm-spinner" aria-hidden="true" />Envoi en cours</>) : 'Envoyer ma commande'}
+                {sending ? (<><span className="hm-spinner" aria-hidden="true" />Envoi en cours</>) : 'Envoyer ma demande de devis'}
               </button>
-              <p className="hm-hint">Nous répondons par téléphone ou par e-mail.</p>
+              <p className="hm-hint">Nous répondons par téléphone ou par e-mail. Votre panier reste en place.</p>
             </div>
           </form>
         )}

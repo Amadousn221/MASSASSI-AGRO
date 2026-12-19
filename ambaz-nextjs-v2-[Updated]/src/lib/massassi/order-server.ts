@@ -1,7 +1,6 @@
 /* Enregistrement des commandes : serveur uniquement (fs, variables d'environnement). */
 import { randomBytes } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
-import path from 'node:path';
+import { getStore } from './store';
 import { formatFcfa, packCount } from './format';
 import { FULFILMENTS, PROFILES, labelOf, type CheckoutFields } from './checkout';
 import type { PricedLine } from './cart-pricing';
@@ -54,17 +53,13 @@ export function buildOrder(ref: string, f: CheckoutFields, lines: PricedLine[], 
   };
 }
 
-export function ordersDir(): string | null {
-  if (process.env.ORDERS_DIR) return path.resolve(process.env.ORDERS_DIR);
-  if (process.env.NODE_ENV !== 'production') return path.resolve(process.cwd(), '.data', 'orders');
-  return null;
-}
+/* Le stockage passe par l'interface `RecordStore` (voir ./store) : seul point à brancher sur WordPress. */
+export { ordersDir } from './store';
 
 export async function persistOrder(order: OrderRecord): Promise<boolean> {
-  const dir = ordersDir();
-  if (!dir) return false;
-  await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, `${order.ref}.json`), JSON.stringify(order, null, 2), { encoding: 'utf8', flag: 'wx' });
+  const store = getStore();
+  if (!store) return false;
+  await store.create('order', order);
   return true;
 }
 
@@ -92,7 +87,8 @@ export function orderText(o: OrderRecord): string {
   ].join('\n');
 }
 
-export async function sendOrderEmail(o: OrderRecord): Promise<boolean> {
+/* Notification interne par e-mail (Resend). Renvoie false si le canal n'est pas configuré. */
+export async function sendNotificationEmail(subject: string, text: string, replyTo?: string): Promise<boolean> {
   const { RESEND_API_KEY, DEVIS_EMAIL_TO, DEVIS_EMAIL_FROM } = process.env;
   if (!RESEND_API_KEY || !DEVIS_EMAIL_TO || !DEVIS_EMAIL_FROM) return false;
   const res = await fetch('https://api.resend.com/emails', {
@@ -101,22 +97,26 @@ export async function sendOrderEmail(o: OrderRecord): Promise<boolean> {
     body: JSON.stringify({
       from: DEVIS_EMAIL_FROM,
       to: DEVIS_EMAIL_TO.split(',').map((s) => s.trim()).filter(Boolean),
-      subject: `Commande ${o.ref} : ${o.customer.company}`,
-      text: orderText(o),
-      ...(o.customer.email ? { reply_to: o.customer.email } : {}),
+      subject,
+      text,
+      ...(replyTo ? { reply_to: replyTo } : {}),
     }),
   });
   return res.ok;
 }
 
-/* Limiteur simple en mémoire : 5 commandes par adresse et par fenêtre de 10 minutes. */
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const hits = new Map<string, number[]>();
-export function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > MAX_PER_WINDOW;
+export const sendOrderEmail = (o: OrderRecord) =>
+  sendNotificationEmail(`Commande ${o.ref} : ${o.customer.company}`, orderText(o), o.customer.email || undefined);
+
+/* Limiteur simple en mémoire : 5 demandes par adresse et par fenêtre de 10 minutes (un limiteur par route). */
+export function createRateLimiter(max = 5, windowMs = 10 * 60 * 1000) {
+  const hits = new Map<string, number[]>();
+  return (ip: string): boolean => {
+    const now = Date.now();
+    const recent = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
+    recent.push(now);
+    hits.set(ip, recent);
+    return recent.length > max;
+  };
 }
+export const rateLimited = createRateLimiter();

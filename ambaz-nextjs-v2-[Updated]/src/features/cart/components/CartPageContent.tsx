@@ -252,6 +252,8 @@ export function CartPageContent() {
               ) : (
                 <Link href="/checkout" className="cp-checkout-btn">Passer commande</Link>
               )}
+              <Link href="/commande" className="cp-quote-link">Transformer mon panier en demande de devis</Link>
+              <p className="cp-quote-help">Vos lignes sont reprises sans ressaisie et votre panier n’est pas vidé. Un devis est une offre, pas une commande ferme.</p>
             </div>
           </div>
         </div>
@@ -772,6 +774,10 @@ const cpStyles = `
   .cp-opt:focus-within { outline: 2px solid ${INK}; outline-offset: 2px; }
   .cp-total-row span:last-child { text-align: right; }
   .cp-item-price { white-space: nowrap; }
+  .cp-quote-link { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 4.8rem; margin-top: 1rem; padding: 0.8rem 1.6rem; border: 1px solid ${ACCENT}; border-radius: 9999px; background: #fff; color: ${ACCENT}; font-size: 1.45rem; font-weight: 600; text-align: center; text-decoration: none; transition: background 0.2s; }
+  .cp-quote-link:hover { background: #f1f6f2; }
+  .cp-quote-link:focus-visible { outline: 2px solid ${INK}; outline-offset: 3px; }
+  .cp-quote-help { margin-top: 0.8rem; font-size: 1.25rem; line-height: 1.45; color: #4a463f; text-align: center; }
   @media (prefers-reduced-motion: reduce) { .cp-opt, .cp-qty button, .cp-checkout-btn { transition: none; } }
 
   /* ── mobile : aucune colonne ne doit dépasser l'écran ── */
