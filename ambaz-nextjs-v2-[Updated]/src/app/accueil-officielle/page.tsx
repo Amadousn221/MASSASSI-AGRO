@@ -10,6 +10,7 @@ import type { Product } from '@/types/product';
 import { OrderJourney } from './OrderJourney';
 import { FaqTabs } from './FaqTabs';
 import { NewsletterForm } from './NewsletterForm';
+import { CatsList } from './CatsList';
 import './accueil-officielle.css';
 
 export const metadata: Metadata = {
@@ -132,9 +133,9 @@ export default function HomeOfficielle() {
               <p>Explorez nos différentes gammes de produits et commandez selon les besoins de votre activité.</p>
             </div>
           </div>
-          <ul className="ho-cats-slider" aria-label="Catégories de produits">
-            {categories.map((c) => (
-              <li key={c.name}>
+          <CatsList>
+            {categories.map((c, i) => (
+              <li key={c.name} style={{ ['--i' as string]: i }}>
                 <Link href={`/shop?category=${encodeURIComponent(c.name)}`}>
                   <span className="ho-cat-img"><Image src={c.image} alt={c.alt} fill sizes="(max-width: 550px) 72vw, (max-width: 1000px) 42vw, 270px" /></span>
                   <span className="ho-cat-text">
@@ -144,7 +145,7 @@ export default function HomeOfficielle() {
                   </Link>
               </li>
             ))}
-          </ul>
+          </CatsList>
         </div>
       </section>
 
