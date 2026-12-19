@@ -3,39 +3,17 @@
     "id": "nav-home",
     "label": "Accueil",
     "href": "/",
-    "type": "dropdown",
-    "children": [
-      {
-        "id": "nav-home-original",
-        "label": "Accueil — Version 1",
-        "href": "/"
-      },
-      {
-        "id": "nav-home-v2",
-        "label": "Accueil — Version 2",
-        "href": "/accueil-2"
-      },
-      {
-        "id": "nav-home-v3",
-        "label": "Accueil — Version 3 B2B",
-        "href": "/accueil-3"
-      }
-    ]
+    "type": "link"
   },
   {
     "id": "nav-about",
     "label": "À propos",
-    "href": "/pages/about",
+    "href": "/pages/about-2",
     "type": "dropdown",
     "children": [
       {
         "id": "nav-about-us",
         "label": "Qui sommes-nous ?",
-        "href": "/pages/about"
-      },
-      {
-        "id": "nav-about-v2",
-        "label": "À propos — Version 2",
         "href": "/pages/about-2"
       },
       {

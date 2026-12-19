@@ -5,7 +5,7 @@ import { siteUrl } from '@/lib/massassi/seo';
 const pages: [string, string, number][] = [
   ['/', '/en', 1],
   ['/shop', '/en/products', 0.9],
-  ['/pages/about', '/en/about', 0.7],
+  ['/pages/about-2', '/en/about', 0.7],
   ['/solutions', '/en/services', 0.7],
   ['/solutions/fournisseurs', '/en/suppliers', 0.6],
   ['/pages/contact', '/en/contact', 0.5],

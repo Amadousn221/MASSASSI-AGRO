@@ -15,7 +15,7 @@ type FooterLink = { label: string; href: string };
 const fr = {
   about: 'Fruits et légumes en gros pour les professionnels du Sénégal : grossistes, détaillants, restaurants et hôtels.',
   company: { title: 'MASSASSI-AGRO', links: [
-    { label: 'Qui sommes-nous ?', href: '/pages/about' },
+    { label: 'Qui sommes-nous ?', href: '/pages/about-2' },
     { label: 'Nos engagements', href: '/engagements' },
     { label: 'Nos clients', href: '/nos-clients' },
     { label: 'Questions fréquentes', href: '/pages/faq' },

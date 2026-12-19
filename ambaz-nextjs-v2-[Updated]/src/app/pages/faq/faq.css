@@ -1,0 +1,58 @@
+/* Page FAQ : structure du template (sections thématiques, accordéons + visuel, fonds alternés), identité MASSASSI-AGRO. */
+.fq-page{background:#fff;color:#1c3024}
+
+/* Hero : identique à celui des pages Engagements et Nos clients */
+.fq-hero{position:relative;min-height:396px;overflow:hidden;background:#18462c;display:flex;align-items:center;color:#fff}
+.fq-hero-text{position:relative;z-index:2;width:100%;max-width:none;margin-inline:0;padding-block:48px}
+.fq-hero-copy{width:50%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-left:max(20px,calc((100vw - 1320px)/2));padding-right:40px}
+.fq-hero h1{color:#fff;font-size:clamp(32px,3.5vw,47px);font-weight:600;line-height:1.14;letter-spacing:-.035em;margin:0;max-width:20ch}
+.fq-hero h1::after{content:'';display:block;width:75px;height:2px;margin-top:12px;background:#fff}
+.fq-hero-copy p{color:rgba(255,255,255,.92);font-size:15px;line-height:1.75;margin:0;max-width:58ch}
+.fq-hero-photo{position:absolute;inset:0 0 0 auto;width:55%}
+.fq-hero-photo::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#18462c 0%,rgba(24,70,44,.65) 22%,rgba(24,70,44,.05) 100%)}
+
+/* Sections thématiques */
+.fq-section{padding:64px 0;scroll-margin-top:72px}
+.fq-section:nth-of-type(even){background:#f8f8f6}
+.fq-head{max-width:620px;margin:0 auto 36px;text-align:center}
+.fq-head h2{margin-bottom:10px}
+.fq-head p{margin:0;font-size:14px;line-height:1.7;color:#1c1c1c}
+.fq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:stretch}
+.fq-section.is-flip .fq-media{order:-1}
+.fq-media{position:relative;min-height:340px;overflow:hidden;background:#eef4ed}
+.fq-section .a2-faq-list details p{max-width:none}
+.fq-section .a2-faq-list details p a{color:#17432b;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fq-more{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-6px 0 18px}
+.fq-more a{font-size:13px;font-weight:650;color:#17432b;text-decoration:underline;text-underline-offset:3px}
+
+/* Bandeau final centré */
+.fq-page .a2-cta::after{background:rgba(15,45,29,.88)}
+.fq-page .a2-cta-inner{text-align:center}
+.fq-page .a2-cta h2,.fq-page .a2-cta p{margin-left:auto;margin-right:auto}
+.fq-page .a2-cta .a2-actions{justify-content:center}
+
+@media(max-width:900px){
+  .fq-hero{min-height:360px}
+  .fq-hero-copy{width:100%;padding:0 20px}
+  .fq-hero-photo{inset:0;width:100%}
+  .fq-hero-photo::before{background:rgba(24,70,44,.78)}
+  .fq-section{padding:48px 0}
+  .fq-grid,.fq-section.is-flip .fq-grid{grid-template-columns:1fr;gap:24px}
+  .fq-section.is-flip .fq-media{order:0}
+  .fq-media{min-height:0;aspect-ratio:16/10}
+}
+@media(max-width:600px){
+  .fq-hero{min-height:340px}
+  .fq-hero-text{padding-block:35px}
+  .fq-hero h1{font-size:32px}
+}
+
+/* Réassurance : remplace l'ancien bandeau « Une question sans réponse ? » */
+.fq-reassure{background:#fff;border-top:1px solid #dfe6df;padding:56px 0}
+.fq-reassure-list{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.fq-reassure-list li{display:flex;gap:14px;align-items:flex-start;color:#1f1a14}
+.fq-reassure-list svg{flex:none;margin-top:2px;color:#1f1a14}
+.fq-reassure-list h2{margin:0 0 6px;font-size:17px;font-weight:650;color:#1f1a14}
+.fq-reassure-list p{margin:0;font-size:14px;line-height:1.6;color:#3d3a35}
+@media(max-width:900px){.fq-reassure-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fq-reassure{padding:40px 0}.fq-reassure-list{grid-template-columns:1fr;gap:24px}}

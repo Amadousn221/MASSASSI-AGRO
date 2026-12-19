@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const frToEn: Record<string, string> = {
-  '/': '/en', '/shop': '/en/products', '/commande': '/en/order', '/favoris': '/en/favorites', '/pages/about': '/en/about',
+  '/': '/en', '/shop': '/en/products', '/commande': '/en/order', '/favoris': '/en/favorites', '/pages/about': '/en/about', '/pages/about-2': '/en/about',
   '/solutions': '/en/services', '/solutions/fournisseurs': '/en/suppliers',
   '/blog': '/en/news', '/pages/faq': '/en/faq', '/pages/contact': '/en/contact',
   '/pages/legal-notice': '/en/legal', '/pages/terms-of-service': '/en/terms',

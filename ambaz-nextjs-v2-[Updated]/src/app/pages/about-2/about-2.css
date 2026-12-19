@@ -1,0 +1,168 @@
+/* À propos V2 : même identité que l'accueil officiel (vert #17432b, blanc dominant), composition propre. */
+.a2{color:#1c3024;background:#fff}
+.a2 a{text-decoration:none}
+.a2 h1,.a2 h2,.a2 h3,.a2 p{margin-top:0}
+.a2-wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.a2 h2{font-size:clamp(27px,3vw,39px);font-weight:550;line-height:1.23;letter-spacing:-.035em;text-wrap:balance;margin-bottom:12px}
+.a2 h3{font-size:17px;font-weight:650;line-height:1.35}
+.a2-actions{display:flex;flex-wrap:wrap;gap:10px}
+.a2-button,.a2-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:12px;line-height:1.2;font-weight:650;transition:background-color .15s,border-color .15s}
+.a2-button{background:#fff;color:#17432b;padding:10px 16px}
+.a2-button:hover{background:#e5efe5;color:#17432b}
+.a2-secondary{color:#fff;border:1px solid rgba(255,255,255,.7);padding:9px 15px}
+.a2-secondary:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.a2-button:focus-visible,.a2-secondary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.a2-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:#17432b;border-bottom:1px solid #17432b;padding-bottom:3px;white-space:nowrap}
+.a2-link:hover{color:#123c24}
+.a2-link:focus-visible{outline:2px solid #17432b;outline-offset:3px}
+
+/* Apparition douce au scroll (armée en JavaScript, désactivée si « réduire les animations ») */
+.a2-reveal.is-armed{opacity:0;transform:translateY(10px)}
+.a2-reveal.is-armed.is-in{opacity:1;transform:none;transition:opacity .5s ease var(--d,0ms),transform .5s ease var(--d,0ms)}
+
+/* Hero : conservé tel quel depuis la version d'origine (ne pas modifier) */
+.a2-hero{min-height:396px;position:relative;display:flex;align-items:center;background:#18462c;color:#fff;overflow:hidden}
+.a2-hero-media{position:absolute;inset:0 0 0 45%}
+.a2-hero-media:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#18462c 0%,rgba(24,70,44,.65) 22%,rgba(24,70,44,.05) 100%)}
+.a2-hero-content{position:relative;z-index:1;width:min(1160px,calc(100% - 48px));margin:auto;padding:54px 0;max-width:1160px}
+.a2-hero-content>*{max-width:565px}
+.a2-crumb{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:38px;color:#d8e8d9}
+.a2-crumb a{color:#d8e8d9}
+.a2-crumb a:hover{text-decoration:underline}
+.a2-kicker,.a2-overline{display:block;font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+.a2-kicker{color:#bdd4c0;margin-bottom:13px}
+.a2-hero h1{font-size:clamp(34px,4.3vw,57px);font-weight:550;line-height:1.1;letter-spacing:-.04em;margin-bottom:23px;color:#fff}
+.a2-hero h1 em{font-style:normal;color:#b5d7b6}
+.a2-hero p{font-size:15px;line-height:1.8;color:#e1ece1;max-width:500px;margin-bottom:26px}
+.a2-hero-link{display:inline-flex;align-items:center;gap:10px;color:#fff;font-size:13px;font-weight:600;border-bottom:1px solid #a6c8aa;padding-bottom:7px}
+.a2-hero-link:hover{color:#c9e4cc}
+
+/* Qui sommes-nous : énoncé à gauche, photo légendée à droite */
+.a2-who{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:stretch;padding:72px 0}
+.a2-who-text p{font-size:14px;line-height:1.7;color:#1c1c1c;max-width:480px;margin-bottom:12px}
+.a2-bullets{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px;max-width:480px}
+.a2-bullets li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.6;color:#1c1c1c}
+.a2-bullets svg{flex:none;margin-top:4px;color:#17432b}
+.a2-who-photo{position:relative;min-height:320px}
+.a2-who-photo>div{position:absolute;inset:0;overflow:hidden}
+
+/* Engagements : fond blanc cassé, quatre points avec icône */
+.a2-commit{background:#f8f8f6;padding:80px 0}
+.a2-head{margin-bottom:40px}
+.a2-head p{font-size:14px;line-height:1.7;color:#1c1c1c;max-width:520px;margin:0}
+.a2-head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.a2-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px}
+.a2-grid li{border-top:1px solid #c6d6c7;padding:24px 0 8px}
+.a2-icon,.a2-node{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e4eee3;color:#17432b;transition:background-color .2s,color .2s}
+.a2-grid li:hover .a2-icon{background:#17432b;color:#fff}
+.a2-grid h3{margin:20px 0 8px}
+.a2-grid p{margin:0;font-size:13px;line-height:1.8;color:#1c1c1c}
+
+/* Profils clients : onglets avec pastille glissante, photo et texte qui changent */
+.a2-clients{padding:64px 0}
+.a2-clients .a2-head{margin-bottom:22px}
+.a2-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #c6d6c7}
+.a2-tabs button{display:flex;align-items:center;justify-content:center;gap:10px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:14px 12px;font:inherit;font-size:14px;font-weight:600;color:#68776b;cursor:pointer;transition:color .2s,background-color .2s,border-color .2s}
+.a2-tabs button:hover{color:#1c3024;background:#f8f8f6}
+.a2-tabs button.is-active{color:#17432b;background:#eef4ed;border-bottom-color:#17432b}
+.a2-tabs button:focus-visible{outline:2px solid #17432b;outline-offset:-2px}
+.a2-aud-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(28px,5vw,56px);align-items:stretch;margin-top:28px}
+.a2-aud-photo{position:relative;min-height:280px;overflow:hidden;animation:a2-fade .4s both}
+.a2-aud-copy{display:flex;flex-direction:column;justify-content:center;animation:a2-rise .4s .05s both}
+.a2-aud-copy h3{font-size:clamp(18px,2vw,22px);font-weight:560;letter-spacing:-.02em;line-height:1.25;margin-bottom:10px}
+.a2-aud-copy>p{font-size:14px;line-height:1.75;color:#1c1c1c;margin-bottom:16px;max-width:480px}
+.a2-aud-copy ul{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;max-width:480px}
+.a2-aud-copy li{display:flex;align-items:center;gap:8px;font-size:13px;color:#1c3024}
+.a2-aud-copy li svg{flex:none;color:#17432b}
+.a2-aud-benefits{grid-column:1/-1;list-style:none;margin:28px 0 0;padding:20px 0 0;background:#fff;border-top:1px solid #c6d6c7;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;animation:a2-rise .4s .12s both}
+.a2-aud-benefits li{display:flex;gap:12px;align-items:flex-start}
+.a2-aud-benefits li>span{flex:none;width:34px;height:34px;border-radius:50%;background:#eef4ed;color:#17432b;display:grid;place-items:center}
+.a2-aud-benefits strong{display:block;font-size:14px;font-weight:560;color:#1c3024}
+.a2-aud-benefits div>span{display:block;font-size:13px;line-height:1.55;color:#1c1c1c}
+.a2-links{display:flex;flex-wrap:wrap;gap:12px 24px}
+
+/* Parcours en trois temps : frise compacte */
+.a2-flow{background:#eef4ed;padding:72px 0}
+.a2-flow .a2-head{margin-bottom:36px}
+.a2-flow .a2-head p{max-width:480px}
+.a2-road{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.a2-road li{position:relative}
+.a2-road .a2-node{border-radius:50%;background:#fff}
+.a2-road li:not(:last-child)::after{content:"";position:absolute;top:22px;left:56px;width:calc(100% - 56px + 24px - 44px - 8px);height:1px;background:#8aa08e;opacity:.6}
+.a2-road li:not(:first-child)::before{content:"";position:absolute;top:19px;left:-18px;width:7px;height:7px;border:solid #5f7a65;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.a2-road h3{margin:18px 0 6px}
+.a2-road p{margin:0;font-size:13px;line-height:1.7;color:#1c1c1c;max-width:260px}
+
+/* Bandeau final : photo différente, voile vert uni */
+.a2-cta{position:relative;overflow:hidden;background:#17432b;color:#fff;padding:80px 0}
+.a2-cta::after{content:'';position:absolute;inset:0;background:rgba(15,45,29,.8)}
+.a2-cta-inner{position:relative;z-index:1}
+.a2-cta h2{color:#fff;max-width:520px;margin-bottom:12px}
+.a2-cta p{margin:0 0 26px;max-width:500px;font-size:15px;line-height:1.7;color:#fff}
+
+@keyframes a2-fade{from{opacity:0}to{opacity:1}}
+@keyframes a2-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.a2-faq{background:#fff;padding:80px 0}
+.a2-faq-inner{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.a2-faq-head p{margin:0 0 20px;font-size:14px;line-height:1.7;color:#1c1c1c;max-width:360px}
+.a2-faq-list details{border-bottom:1px solid #c6d6c7}
+.a2-faq-list details:first-child{border-top:1px solid #c6d6c7}
+.a2-faq-list summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font-size:15px;font-weight:560;color:#1c3024;cursor:pointer;list-style:none}
+.a2-faq-list summary::-webkit-details-marker{display:none}
+.a2-faq-list summary::after{content:'+';font-size:20px;font-weight:400;color:#17432b;transition:transform .2s}
+.a2-faq-list details[open] summary::after{transform:rotate(45deg)}
+.a2-faq-list summary:focus-visible{outline:2px solid #17432b;outline-offset:2px}
+.a2-faq-list details p{margin:0 0 18px;font-size:14px;line-height:1.75;color:#1c1c1c;max-width:560px}
+@media(max-width:1000px){
+  .a2-grid{grid-template-columns:repeat(2,1fr);gap:8px 32px}
+}
+@media(max-width:850px){
+  .a2-faq{padding:56px 0}
+  .a2-faq-inner{grid-template-columns:1fr;gap:28px}
+  .a2-hero-media{inset:0}.a2-hero-media:after{background:rgba(24,70,44,.82)}
+  .a2-who{grid-template-columns:1fr;gap:32px;padding:56px 0}
+  .a2-who-photo{min-height:0;aspect-ratio:16/10}
+  .a2-commit,.a2-clients{padding:56px 0}
+  .a2-aud-panel{grid-template-columns:1fr;gap:20px}
+  .a2-aud-photo{min-height:0;aspect-ratio:16/10}
+  .a2-aud-benefits{grid-template-columns:1fr;margin-top:8px;padding:18px 0 0}
+  .a2-flow{padding:52px 0}
+  .a2-cta{padding:56px 0}
+}
+@media(max-width:550px){
+  .a2-wrap{width:calc(100% - 36px)}
+  .a2-hero-content{width:calc(100% - 36px)}.a2-hero{min-height:360px}.a2-crumb{margin-bottom:25px}.a2-hero h1{font-size:36px}
+  .a2-grid{grid-template-columns:1fr}
+  .a2-road{grid-template-columns:1fr;gap:0}
+  .a2-road li{padding:0 0 26px 64px;min-height:44px}
+  .a2-road li:last-child{padding-bottom:0}
+  .a2-road .a2-node{position:absolute;left:0;top:0}
+  .a2-road h3{margin:2px 0 6px}
+  .a2-road p{max-width:none}
+  .a2-road li:not(:last-child)::after{top:52px;left:21px;width:1px;height:calc(100% - 52px - 8px)}
+  .a2-road li:not(:first-child)::before{display:none}
+  .a2-tabs button{flex-direction:column;gap:6px;padding:12px 4px;font-size:12px}
+  .a2-aud-copy ul{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.a2 *,.a2 *::after{transition:none!important;animation:none!important}}
+.a2-link-quiet{border-bottom:0;padding-bottom:0}.a2-link-quiet:hover{text-decoration:underline;text-underline-offset:4px}
+.a2-who-actions{margin-top:22px}
+.a2-who .a2-button{background:#17432b;color:#fff}
+.a2-who .a2-button:hover{background:#0f3220;color:#fff}
+.a2-who .a2-secondary{background:#fff;color:#17432b;border:1px solid #c6d6c7}
+.a2-who .a2-secondary:hover{background:#eef4ed;border-color:#17432b}
+
+
+/* Engagements : liste structurée dans l'onglet actif */
+.a2-eng-copy{display:flex;flex-direction:column;justify-content:center;animation:a2-rise .4s .05s both}
+.a2-eng-copy h3{font-size:clamp(18px,2vw,22px);font-weight:560;letter-spacing:-.02em;line-height:1.25;margin-bottom:18px}
+.a2-eng-items{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.a2-eng-items li{display:flex;gap:14px;align-items:flex-start}
+.a2-eng-items li>span{flex:none;width:36px;height:36px;border-radius:50%;background:#eef4ed;color:#17432b;display:grid;place-items:center}
+.a2-eng-items strong{display:block;font-size:14px;font-weight:560;color:#1c3024}
+.a2-eng-items div>span{display:block;font-size:13px;line-height:1.6;color:#1c1c1c;max-width:480px}
+
+/* Échelle typographique alignée sur l'accueil officiel : intro 24–32, corps 14, détail 13, bouton 13 */
+.a2-who h2{font-size:clamp(24px,2.6vw,32px)}
+.a2-who .a2-button,.a2-who .a2-secondary{font-size:13px}
