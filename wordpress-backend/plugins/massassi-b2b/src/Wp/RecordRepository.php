@@ -5,6 +5,7 @@ namespace Massassi\B2B\Wp;
 
 use Massassi\B2B\Domain\Kind;
 use Massassi\B2B\Domain\PersistenceFailed;
+use Massassi\B2B\Domain\QuoteView;
 use Massassi\B2B\Domain\RecordWriter;
 
 /**
@@ -81,6 +82,10 @@ final class RecordRepository implements RecordWriter
         update_post_meta($id, self::META_REF, $ref);
         update_post_meta($id, self::META_STATUS, (string) $p['status']);
         update_post_meta($id, self::META_PAYLOAD, wp_slash(wp_json_encode($stored, JSON_UNESCAPED_UNICODE)));
+        // Index de tri, de filtre et de recherche pour la liste d'administration (v0.1.1) ; la source de vérité reste la charge utile.
+        foreach (QuoteView::indexMeta($ref, $stored) as $k => $v) {
+            update_post_meta($id, $k, is_string($v) ? wp_slash($v) : $v);
+        }
     }
 
     private function writeOrder(string $ref, array $p): void

@@ -242,5 +242,45 @@ t('requêtes SQL : uniquement préparées avec $wpdb->prepare', function () {
     }
 });
 
+echo "Présentation des devis (v0.1.1)\n";
+t('libellés français et statuts du cycle de vie', function () {
+    eq(Massassi\B2B\Domain\QuoteView::statusLabel('demande_recue'), 'Demande reçue');
+    eq(Massassi\B2B\Domain\QuoteView::statusLabel('converti'), 'Converti en commande');
+    eq(Massassi\B2B\Domain\QuoteView::fulfilmentLabel('transport'), 'Livraison');
+    eq(Massassi\B2B\Domain\QuoteView::fulfilmentLabel(''), 'Non précisé');
+    eq(Massassi\B2B\Domain\QuoteView::reviewLabel('minimum_non_atteint'), 'Minimum non atteint');
+    ok(count(Massassi\B2B\Domain\QuoteView::STATUSES) === 8);
+    foreach (Massassi\B2B\Domain\QuoteView::STATUSES as $label) { ok(!preg_match('/[a-z]+_[a-z]+/', $label), "libellé technique : $label"); }
+});
+t('montants et dates : espaces insécables, format JJ/MM/AAAA, valeur invalide -> tiret', function () {
+    eq(Massassi\B2B\Domain\QuoteView::money(1234567), "1\u{00A0}234\u{00A0}567\u{00A0}FCFA");
+    eq(Massassi\B2B\Domain\QuoteView::money(0), "0\u{00A0}FCFA");
+    eq(Massassi\B2B\Domain\QuoteView::date('2027-01-15'), '15/01/2027');
+    eq(Massassi\B2B\Domain\QuoteView::date(''), '—'); eq(Massassi\B2B\Domain\QuoteView::date('15/01/2027'), '—');
+});
+t('vue à plat : charge utile partielle ou corrompue sans erreur', function () {
+    $s = Massassi\B2B\Domain\QuoteView::summary([]);
+    eq($s['name'], ''); eq($s['total'], 0); eq($s['lines'], []); eq($s['manualReview'], []);
+    $s = Massassi\B2B\Domain\QuoteView::summary(['customer' => 'x', 'lines' => 'y', 'manualReview' => 'z']);
+    eq($s['lines'], []); eq($s['manualReview'], []);
+});
+t('index de recherche : référence, nom, téléphone, produit ; minuscules ; pas d\'e-mail vide', function () {
+    $p = Validator::quote(sample_quote(['customer' => ['company' => 'Résto Dakar']]));
+    $m = Massassi\B2B\Domain\QuoteView::indexMeta('D-261219-ABC123', $p);
+    ok(str_contains($m['_massassi_search'], 'd-261219-abc123') && str_contains($m['_massassi_search'], 'moussa test') && str_contains($m['_massassi_search'], 'tomate') && str_contains($m['_massassi_search'], 'résto dakar'));
+    eq($m['_massassi_q_total'], 35000); eq($m['_massassi_q_desired'], '2027-01-15'); eq($m['_massassi_q_mode'], 'transport');
+    ok($m['_massassi_search'] === mb_strtolower($m['_massassi_search']));
+});
+t('interface d\'administration : échappement systématique, aucune écriture, aucune route REST ajoutée', function () {
+    foreach (['QuoteAdmin', 'OrderAdmin'] as $c) {
+        $code = file_get_contents(__DIR__ . "/../src/Wp/$c.php");
+        foreach (['update_post_meta', 'delete_post_meta', 'wp_insert_post', 'wp_update_post', 'register_rest_route', '$wpdb->query(', '->save()'] as $bad) { ok(!str_contains($code, $bad), "$c : $bad"); }
+        ok(substr_count($code, 'esc_html(') >= 3, "$c : échappement");
+    }
+    $q = file_get_contents(__DIR__ . '/../src/Wp/QuoteAdmin.php');
+    ok(!str_contains($q, "'private'") || str_contains($q, "unset(\$states['private'])"), 'la confidentialité n\'est pas modifiée');
+    ok(!str_contains($q, "post_status' => 'publish'") && !str_contains($q, "'public' =>"), 'le devis reste privé');
+});
+
 echo "\nRésultat : $pass réussis, $fail échecs\n";
 exit($fail === 0 ? 0 : 1);
