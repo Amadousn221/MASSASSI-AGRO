@@ -282,5 +282,10 @@ t('interface d\'administration : échappement systématique, aucune écriture, a
     ok(!str_contains($q, "post_status' => 'publish'") && !str_contains($q, "'public' =>"), 'le devis reste privé');
 });
 
+t('type devis : supports=false (un tableau vide ferait réapparaître titre et éditeur)', function () {
+    $c = file_get_contents(__DIR__ . '/../src/Wp/QuotePostType.php');
+    ok(str_contains($c, "'supports' => false,"), 'supports doit valoir false');
+});
+
 echo "\nRésultat : $pass réussis, $fail échecs\n";
 exit($fail === 0 ? 0 : 1);

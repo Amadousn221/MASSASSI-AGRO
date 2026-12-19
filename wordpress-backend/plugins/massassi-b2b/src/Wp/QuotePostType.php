@@ -37,7 +37,7 @@ final class QuotePostType
             'query_var' => false,
             'menu_icon' => 'dashicons-media-text',
             // Aucun champ éditable : la fiche est en lecture seule (QuoteAdmin). Le titre reste la référence.
-            'supports' => [],
+            'supports' => false,
             'capability_type' => ['massassi_quote', 'massassi_quotes'],
             'map_meta_cap' => true,
             // Pas de création manuelle depuis l'interface : les demandes arrivent par l'API.
