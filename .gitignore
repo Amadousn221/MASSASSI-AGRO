@@ -8,3 +8,12 @@
 # Commandes enregistrées localement (données clients, jamais versionnées)
 .data/
 .test-build/
+
+# Sauvegardes et dumps (jamais versionnés)
+backups-*/
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+*.pem
+id_*
