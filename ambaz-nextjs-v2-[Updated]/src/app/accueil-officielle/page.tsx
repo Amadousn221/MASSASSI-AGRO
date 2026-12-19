@@ -77,7 +77,7 @@ export default function HomeOfficielle() {
         <div className="ho-wrap ho-hero-inner">
           <div className="ho-hero-copy">
             <span className="ho-eyebrow ho-light">MASSASSI-AGRO · Achats professionnels au Sénégal</span>
-            <h1 id="ho-hero-title">Votre approvisionnement en fruits et légumes, <em>plus simple.</em></h1>
+            <h1 id="ho-hero-title">Grossiste fruits et légumes<br /><em>pour les professionnels</em></h1>
             <p>Fruits et légumes en gros pour les professionnels. Consultez les prix, composez votre panier et transmettez votre commande directement.</p>
             <div className="ho-actions">
               <Link className="ho-button" href="#selection">Consulter les prix <ArrowUpRight size={17} /></Link>

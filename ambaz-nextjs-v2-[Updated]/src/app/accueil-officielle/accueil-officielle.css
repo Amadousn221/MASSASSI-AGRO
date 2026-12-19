@@ -20,9 +20,14 @@
 .ho-link{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:650;color:#27643b;border-bottom:1px solid #27643b;padding-bottom:6px;transition:color .15s}
 .ho-link:hover{color:#123c24}
 .ho-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ho-hero .ho-actions{gap:10px}
+.ho-hero .ho-button,.ho-hero .ho-secondary{gap:8px;font-size:12px;line-height:1.2}
+.ho-hero .ho-button{padding:10px 16px}
+.ho-hero .ho-secondary{padding:9px 15px}
+.ho-hero .ho-button svg,.ho-hero .ho-secondary svg{width:14px;height:14px}
 
 /* Hero (V3 : 395px, h1 clamp 35-55) */
-.ho-hero{position:relative;min-height:395px;background:#17432b;color:#fff;display:flex;align-items:center;overflow:hidden}
+.ho-hero{position:relative;min-height:457px;background:#17432b;color:#fff;display:flex;align-items:center;overflow:hidden}
 .ho-hero-photo{position:absolute;inset:0 0 0 44%}
 .ho-hero-photo:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#17432b 0%,rgba(23,67,43,.6) 27%,rgba(23,67,43,.05) 100%)}
 .ho-hero-inner{position:relative;z-index:1;padding:52px 0}
@@ -142,7 +147,7 @@
 }
 @media(max-width:550px){
   .ho-wrap{width:calc(100% - 36px)}
-  .ho-hero{min-height:420px}.ho-hero-inner{padding:45px 0}.ho-hero h1{font-size:35px}
+  .ho-hero{min-height:485px}.ho-hero-inner{padding:45px 0}.ho-hero h1{font-size:clamp(20px,6.2vw,26px);letter-spacing:-.03em}
   .ho-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:24px}
   .ho-offers{padding:40px 0 48px}
   .ho-product-grid{gap:12px;grid-auto-columns:calc((100% - 12px)/2)}
