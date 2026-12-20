@@ -1,0 +1,275 @@
+﻿id_source;nom_source;catégories_source;décision;famille_ou_motif_exclusion;sous_catégorie_proposée;fiche_normalisée;format_source;référence_redondante;note
+7770;Feuilles de laurier;Légumes frais;arbitrer;Aromates;Épices et condiments;Feuilles de laurier;;non;Séchées ?
+7771;GUERTE NOFLAY (ARACHIDE EN POUDRE);Légumes frais;exclu;Épicerie transformée;;;;;
+7772;KETHIAKH (poisson braisé-salé-séché);Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7773;DIAKHATO;Légumes frais;retenu;Légumes;Légumes-fruits;Diakhatou (aubergine amère);;non;Désignation à confirmer
+7774;DIW NIOR (BEURRE DE VACHE);Céréales & Produits locaux;exclu;Épicerie transformée;;;;;
+7775;CREVETTES SECHES;Céréales & Produits locaux | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7776;CITRON VERT;Légumes frais;retenu;Fruits;Agrumes;Citron vert;;non;Classé « Légumes frais » à la source
+7777;COURGETTE;Légumes frais;retenu;Légumes;Légumes-fruits;Courgette;;non;
+7778;CONCOMBRE FRAIS;Légumes frais;retenu;Légumes;Légumes-fruits;Concombre;;non;
+7779;CHOU FLEUR;Légumes frais;retenu;Légumes;Feuilles et choux;Chou-fleur;;non;
+7780;CHOU;Légumes frais;retenu;Légumes;Feuilles et choux;Chou;;non;
+7781;CELERI;Légumes frais;retenu;Légumes;Feuilles et choux;Céleri;;non;
+7782;BOUYE (PAIN DE SINGE);Épicerie / Denrées alimentaires;arbitrer;Fruits;Fruits séchés ou transformés;Bouye (pain de singe);;non;Fruit du baobab, produit séché
+7783;CAROTTE;Légumes frais;retenu;Légumes;Racines et tubercules;Carotte;;non;
+7784;BISSAP BEUGEUTH;Légumes frais;arbitrer;Légumes;Légumineuses sèches et hibiscus;Bissap rouge (Beugeuth);;non;Calices d’hibiscus
+7785;AUBERGINE;Légumes frais;retenu;Légumes;Légumes-fruits;Aubergine;;non;
+7786;BISSAP BOU WEKH;Légumes frais;arbitrer;Légumes;Légumineuses sèches et hibiscus;Bissap blanc (Bou wekh);;non;Calices d’hibiscus
+7787;BETTERAVE;Légumes frais;retenu;Légumes;Racines et tubercules;Betterave;;non;
+7788;VIANDE HACHEE;Charcuterie;exclu;Viandes et volailles;;;;;
+7789;BISSAP VIMTO (OSEILLE de GUINEE );Céréales & Produits locaux;arbitrer;Légumes;Légumineuses sèches et hibiscus;Bissap Vimto (oseille de Guinée);;non;Calices d’hibiscus
+7790;RAISIN;Fruits de saison;retenu;Fruits;Autres fruits;Raisin;;non;
+7791;POIRE;Fruits de saison;retenu;Fruits;Autres fruits;Poire;;non;
+7792;PAPAYE;Fruits de saison;retenu;Fruits;Fruits tropicaux;Papaye;;non;
+7793;ORANGE DU MAROC;Fruits de saison;retenu;Fruits;Agrumes;Orange;;non;
+7794;PAMPLEMOUSSE;Fruits de saison;retenu;Fruits;Agrumes;Pamplemousse;;non;
+7795;MANGUE KEINT;Fruits de saison;retenu;Fruits;Fruits tropicaux;Mangue Kent;;non;
+7796;AVOCAT BEURRE;Fruits de saison;retenu;Fruits;Fruits tropicaux;Avocat beurre;;non;
+7797;MELON;Fruits de saison;retenu;Fruits;Pastèques et melons;Melon;;non;
+7798;MANDARINE;Fruits de saison;retenu;Fruits;Agrumes;Mandarine;;non;
+7830;BANANE;Fruits de saison;retenu;Fruits;Fruits tropicaux;Banane;;non;
+7831;CLEMENTINE DU MAROC;Fruits de saison;retenu;Fruits;Agrumes;Clémentine;;non;
+7832;KIWI;Fruits de saison;retenu;Fruits;Autres fruits;Kiwi;;non;
+7833;VAINDE SANS OS;Charcuterie;exclu;Viandes et volailles;;;;;
+7834;PACK DE 25 LAKHASS;Charcuterie;exclu;Viandes et volailles;;;;;
+7835;YELLOU NAK (PATTE DE BOEUF);Charcuterie;exclu;Viandes et volailles;;;;;
+7836;CUISSES DE POULET;Charcuterie;exclu;Viandes et volailles;;;;;
+7837;PILONS DE POULETS;Charcuterie;exclu;Viandes et volailles;;;;;
+7838;EPAULE DE VEAU;Charcuterie;exclu;Viandes et volailles;;;;;
+7839;PASTEQUE;Fruits de saison;retenu;Fruits;Pastèques et melons;Pastèque;;non;
+7840;COTES DE VEAU;Charcuterie;exclu;Viandes et volailles;;;;;
+7842;COTES DE MOUTON (AGNEAU DE LAIT);Charcuterie;exclu;Viandes et volailles;;;;;
+7843;PAPAYER NAIN;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+7845;ORANGERS GREFFES;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+7846;CITRONNIERS GREFFES LIME DE TAHITI;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+7847;COCOTIER NAIN;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+7848;COROSSOLIER;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+7849;PLANTS DE POMME CANNELLE;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+7850;FRAISIERS;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+7851;COROSSOL;Fruits de saison;retenu;Fruits;Fruits tropicaux;Corossol;;non;
+7852;POIVRE EN POUDRE;Épicerie / Denrées alimentaires;arbitrer;Aromates;Épices et condiments;Poivre en poudre;;non;
+7853;GOMBO FRAIS;Légumes frais;retenu;Légumes;Légumes-fruits;Gombo frais;;non;
+7854;CALAMAR;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7855;GAMBAS;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7856;GINGEMBRE EN POUDRE;Épicerie / Denrées alimentaires;arbitrer;Aromates;Épices et condiments;Gingembre en poudre;;non;
+7857;GINGEMBRE FRAIS;Légumes frais;retenu;Aromates;Herbes et aromates frais;Gingembre frais;;non;
+7858;NETETOU;Légumes frais;arbitrer;Aromates;Épices et condiments;Netetou;;non;Condiment fermenté, pas un légume frais
+7859;NADIO (COURGE);Légumes frais;retenu;Légumes;Légumes-fruits;Courge (Nadio);;non;
+7894;NAVET;Légumes frais;retenu;Légumes;Racines et tubercules;Navet;;non;
+7895;OIGNON VERT;Légumes frais;retenu;Légumes;Oignons et ail;Oignon vert;;non;
+7896;PATATE DOUCE;Légumes frais;retenu;Légumes;Racines et tubercules;Patate douce;;non;
+7897;NANA PASTILLE;Légumes frais;retenu;Aromates;Herbes et aromates frais;Menthe (Nana pastille);;non;Variété de menthe, à fusionner ou garder en variété ?
+7898;NANA ORDINAIRE;Légumes frais;retenu;Aromates;Herbes et aromates frais;Menthe (Nana ordinaire);;non;
+7899;POIVRE DOME (NON MOULU);Épicerie / Denrées alimentaires;arbitrer;Aromates;Épices et condiments;Poivre (grains);;non;
+7900;OIGNON IMPORTE;Légumes frais;retenu;Légumes;Oignons et ail;Oignon importé;;non;
+7901;PERSIL CHINOIS;Légumes frais;retenu;Aromates;Herbes et aromates frais;Persil chinois (coriandre);;non;Désignation à confirmer
+7902;NETETOU BARRE;Légumes frais;arbitrer;Aromates;Épices et condiments;Netetou en barre;;non;Condiment fermenté
+7903;PIMENT SEC;Épicerie / Denrées alimentaires;arbitrer;Aromates;Épices et condiments;Piment sec;;non;
+7904;TOMATE FRAICHE;Légumes frais;retenu;Légumes;Légumes-fruits;Tomate fraîche;;non;
+7905;TOMATE DIAMB;Légumes frais;retenu;Légumes;Légumes-fruits;Tomate Diamb;;non;
+7906;PIMENT FRAIS;Légumes frais;retenu;Légumes;Piments;Piment frais;;non;
+7907;PAAGN;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7908;LALO;Épicerie / Denrées alimentaires;exclu;Épicerie transformée;;;;;
+7909;DORADE;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7910;MOULES;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7911;SEUDD (BARRACUDA);Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7912;JUS DE CITRON PUR;Céréales & Produits locaux;exclu;Épicerie transformée;;;;;
+7913;TOUFFEU;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7914;YOKHOSS;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7915;TAMARIN;Épicerie / Denrées alimentaires;arbitrer;Fruits;Fruits séchés ou transformés;Tamarin;;non;Existe déjà au catalogue MASSASSI (agro-tamarin)
+7916;THYM;Légumes frais;retenu;Aromates;Herbes et aromates frais;Thym;;non;
+7917;YOMB;Légumes frais;arbitrer;Aromates;Épices et condiments;Yomb;;non;Nature du produit non identifiée : à vérifier avec le terrain
+7918;PATE D’ARACHIDE;Légumes frais;exclu;Épicerie transformée;;;;;
+7919;YETT;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7920;POIVRON VERT;Légumes frais;retenu;Légumes;Légumes-fruits;Poivron vert;;non;
+7921;GOMBO EN POUDRE;Légumes frais;arbitrer;Aromates;Épices et condiments;Gombo en poudre;;non;
+7922;POMME DE TERRE;Légumes frais;retenu;Légumes;Racines et tubercules;Pomme de terre;;non;
+7923;POIVRON JAUNE;Légumes frais;retenu;Légumes;Légumes-fruits;Poivron jaune;;non;
+7953;POIVRON ROUGE;Légumes frais;retenu;Légumes;Légumes-fruits;Poivron rouge;;non;
+7954;SALADE;Légumes frais;retenu;Légumes;Feuilles et choux;Salade;;non;
+7955;RAISIN SEC;Épicerie / Denrées alimentaires;arbitrer;Fruits;Fruits séchés ou transformés;Raisin sec;;non;Fruit sec : dans le périmètre ?
+7956;PIMENT EN POUDRE;Épicerie / Denrées alimentaires;arbitrer;Aromates;Épices et condiments;Piment en poudre;;non;
+7957;FRAISES;Fruits de saison;retenu;Fruits;Autres fruits;Fraise;;non;
+7958;DIWTIR (HUILE DE PALM);Céréales & Produits locaux;exclu;Épicerie transformée;;;;;
+7959;MANIOC;Légumes frais;retenu;Légumes;Racines et tubercules;Manioc;;non;
+7960;THIOF AU FOUR;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+7961;MADDE;Fruits de saison;retenu;Fruits;Fruits tropicaux;Madd (Saba senegalensis);;non;"Fruit de cueillette ; orthographe à confirmer"
+7962;Panier Coumba;Paniers légumes frais;arbitrer;Paniers;Paniers composés;Panier de légumes « Coumba »;;non;Composition inconnue
+7963;Panier Linguère;Paniers légumes frais;arbitrer;Paniers;Paniers composés;Panier de légumes « Linguère »;;non;Composition inconnue
+7964;Semoir de légumineuses;Matériel agricole;exclu;Matériel, semences, intrants;;;;;
+7965;Pulvérisateur électrique 16 L;Matériel agricole;exclu;Matériel, semences, intrants;;;;;
+7966;Agrafeuse de plante;Matériel agricole;exclu;Plants et pépinières;;;;;
+7967;Semoirs de céréales;Matériel agricole;exclu;Matériel, semences, intrants;;;;;
+7968;Panneaux solaires 275 watts;Matériel agricole;exclu;Matériel, semences, intrants;;;;;
+7969;Tarière;Matériel agricole;exclu;Matériel, semences, intrants;;;;;
+7970;Tronçonneuse STIHL LAME 1 METRE;Matériel agricole;exclu;Matériel, semences, intrants;;;;;
+7971;Paniers fruits mixtes;Paniers de fruits mixtes;arbitrer;Paniers;Paniers composés;Panier de fruits mixtes;;non;Doublon probable
+7972;Paniers de fruits mixtes;Paniers de fruits mixtes;arbitrer;Paniers;Paniers composés;Panier de fruits mixtes;;oui;Doublon probable de l’entrée précédente
+7973;Semence piment goana pot de 100g;Semences;exclu;Matériel, semences, intrants;;;;;
+7975;1/2 kg MANIOC;Légumes frais;retenu;Légumes;Racines et tubercules;Manioc;1/2 kg;oui;
+7976;1/2 kg POIVRON ROUGE;Légumes frais;retenu;Légumes;Légumes-fruits;Poivron rouge;1/2 kg;oui;
+7977;Engrais Foliaire D.I. Grow démarrage 1 litre;Engrais & Produits phyto bio;exclu;Matériel, semences, intrants;;;;;
+7978;1 litre d’engrais Foliaire bio D.I. Grow rouge;Engrais & Produits phyto bio;exclu;Matériel, semences, intrants;;;;;
+7979;Viande de veau très tendre;Charcuterie;exclu;Viandes et volailles;;;;;
+7980;POULET DE CHAIR;Charcuterie;exclu;Viandes et volailles;;;;;
+7981;PACK REVEILLON DE 3 POULETS DE CHAIR;Paniers événementiels;exclu;Viandes et volailles;;;;;
+7982;PANIER DE FRUITS MIXTES;Paniers événementiels;arbitrer;Paniers;Paniers composés;Panier de fruits mixtes;;oui;Composition inconnue
+8003;AGNEAU ENTIER DE 14 A 16 KG;Paniers événementiels;exclu;Viandes et volailles;;;;;
+8004;AGNEAU DE LAIT ENTIER DE 10 A 12 KG;Charcuterie | Paniers événementiels;exclu;Viandes et volailles;;;;;
+8005;PANIER CRUDITE POUR REPAS FIN D’ANNEE;Paniers événementiels;arbitrer;Paniers;Paniers composés;Panier de crudités (fêtes);;non;"Saisonnier ; composition inconnue"
+8006;Kong fumé frais;Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8007;HARICOT VERT;Faire le marché à Dakar;retenu;Légumes;Légumineuses fraîches;Haricot vert;;non;
+8008;HARICOT BLANC;Épicerie / Denrées alimentaires;arbitrer;Légumes;Légumineuses sèches et hibiscus;Haricot blanc;;non;Légumineuse sèche : à classer avec les céréales ?
+8009;GUEDJ BEURRE;Céréales & Produits locaux | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8010;AIL FRAIS NON DECORTIQUE;Épicerie / Denrées alimentaires | Légumes frais;retenu;Légumes;Oignons et ail;Ail frais non décortiqué;;non;
+8011;POMME ROUGE;Fruits de saison;retenu;Fruits;Autres fruits;Pomme rouge;;non;
+8012;MANGUIERS GREFFES;Pépinières & Plants;exclu;Plants et pépinières;;;;;
+8013;Motopompe Essence 80 mm 55 m³/h;Matériel agricole;exclu;Matériel, semences, intrants;;;;;
+8014;AGNEAU DE LAIT ENTIER DE 12 A 14 KG;Paniers événementiels;exclu;Viandes et volailles;;;;;
+8087;AVOCAT BEURRE (au kg);(aucune);retenu;Fruits;Fruits tropicaux;Avocat beurre;au kg;oui;
+8088;BANANE (au kg);(aucune);retenu;Fruits;Fruits tropicaux;Banane;au kg;oui;
+8089;CLEMENTINE DU MAROC (au kg);(aucune);retenu;Fruits;Agrumes;Clémentine;au kg;oui;
+8090;COROSSOL (au kg);(aucune);retenu;Fruits;Fruits tropicaux;Corossol;au kg;oui;
+8091;FRAISES (au kg);(aucune);retenu;Fruits;Autres fruits;Fraise;au kg;oui;
+8092;FRUIT DE LA PASSION (au kg);(aucune);retenu;Fruits;Fruits tropicaux;Fruit de la passion;au kg;non;
+8093;KIWI (au kg);(aucune);retenu;Fruits;Autres fruits;Kiwi;au kg;oui;
+8094;MADDE (au kg);(aucune);retenu;Fruits;Fruits tropicaux;Madd (Saba senegalensis);au kg;oui;"Fruit de cueillette ; orthographe à confirmer"
+8095;MANDARINE (au kg);(aucune);retenu;Fruits;Agrumes;Mandarine;au kg;oui;
+8096;MANGUE KEINT (au kg);(aucune);retenu;Fruits;Fruits tropicaux;Mangue Kent;au kg;oui;
+8097;MELON (au kg);(aucune);retenu;Fruits;Pastèques et melons;Melon;au kg;oui;
+8098;ORANGE DU MAROC (au kg);(aucune);retenu;Fruits;Agrumes;Orange;au kg;oui;
+8099;PAMPLEMOUSSE (au kg);(aucune);retenu;Fruits;Agrumes;Pamplemousse;au kg;oui;
+8100;PAPAYE (au kg);(aucune);retenu;Fruits;Fruits tropicaux;Papaye;au kg;oui;
+8101;PASTEQUE (au kg);(aucune);retenu;Fruits;Pastèques et melons;Pastèque;au kg;oui;
+8102;POIRE (au kg);(aucune);retenu;Fruits;Autres fruits;Poire;au kg;oui;
+8103;POMME ROUGE (au kg);(aucune);retenu;Fruits;Autres fruits;Pomme rouge;au kg;oui;
+8104;RAISIN (au kg);(aucune);retenu;Fruits;Autres fruits;Raisin;au kg;oui;
+8106;1/2 kg MANIOC;(aucune);retenu;Légumes;Racines et tubercules;Manioc;1/2 kg;oui;
+8107;1/2 kg POIVRON ROUGE;(aucune);retenu;Légumes;Légumes-fruits;Poivron rouge;1/2 kg;oui;
+8108;AIL FRAIS NON DECORTIQUE (au kg);(aucune);retenu;Légumes;Oignons et ail;Ail frais non décortiqué;au kg;oui;
+8109;AUBERGINE (au kg);(aucune);retenu;Légumes;Légumes-fruits;Aubergine;au kg;oui;
+8110;BETTERAVE (au kg);(aucune);retenu;Légumes;Racines et tubercules;Betterave;au kg;oui;
+8111;BISSAP BEUGEUTH (au kg);(aucune);arbitrer;Légumes;Légumineuses sèches et hibiscus;Bissap rouge (Beugeuth);au kg;oui;Calices d’hibiscus
+8112;BISSAP BOU WEKH (au kg);(aucune);arbitrer;Légumes;Légumineuses sèches et hibiscus;Bissap blanc (Bou wekh);au kg;oui;Calices d’hibiscus
+8113;CAROTTE (au kg);(aucune);retenu;Légumes;Racines et tubercules;Carotte;au kg;oui;
+8114;CELERI (au kg);(aucune);retenu;Légumes;Feuilles et choux;Céleri;au kg;oui;
+8115;CHOU (au kg);(aucune);retenu;Légumes;Feuilles et choux;Chou;au kg;oui;
+8116;CHOU FLEUR (au kg);(aucune);retenu;Légumes;Feuilles et choux;Chou-fleur;au kg;oui;
+8117;CITRON VERT (au kg);(aucune);retenu;Fruits;Agrumes;Citron vert;au kg;oui;Classé « Légumes frais » à la source
+8118;CONCOMBRE FRAIS (au kg);(aucune);retenu;Légumes;Légumes-fruits;Concombre;au kg;oui;
+8119;COURGETTE (au kg);(aucune);retenu;Légumes;Légumes-fruits;Courgette;au kg;oui;
+8120;DIAKHATO (au kg);(aucune);retenu;Légumes;Légumes-fruits;Diakhatou (aubergine amère);au kg;oui;Désignation à confirmer
+8121;Feuilles de laurier (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Feuilles de laurier;au kg;oui;Séchées ?
+8122;GINGEMBRE FRAIS (au kg);(aucune);retenu;Aromates;Herbes et aromates frais;Gingembre frais;au kg;oui;
+8123;GOMBO EN POUDRE (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Gombo en poudre;au kg;oui;
+8124;GOMBO FRAIS (au kg);(aucune);retenu;Légumes;Légumes-fruits;Gombo frais;au kg;oui;
+8125;GUERTE NOFLAY (ARACHIDE EN POUDRE) (au kg);(aucune);exclu;Épicerie transformée;;;au kg;;
+8126;MANIOC (au kg);(aucune);retenu;Légumes;Racines et tubercules;Manioc;au kg;oui;
+8127;NADIO (COURGE) (au kg);(aucune);retenu;Légumes;Légumes-fruits;Courge (Nadio);au kg;oui;
+8128;NANA ORDINAIRE (au kg);(aucune);retenu;Aromates;Herbes et aromates frais;Menthe (Nana ordinaire);au kg;oui;
+8129;NANA PASTILLE (au kg);(aucune);retenu;Aromates;Herbes et aromates frais;Menthe (Nana pastille);au kg;oui;Variété de menthe, à fusionner ou garder en variété ?
+8130;NAVET (au kg);(aucune);retenu;Légumes;Racines et tubercules;Navet;au kg;oui;
+8131;NETETOU (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Netetou;au kg;oui;Condiment fermenté, pas un légume frais
+8132;NETETOU BARRE (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Netetou en barre;au kg;oui;Condiment fermenté
+8133;OIGNON IMPORTE (au kg);(aucune);retenu;Légumes;Oignons et ail;Oignon importé;au kg;oui;
+8134;OIGNON VERT (au kg);(aucune);retenu;Légumes;Oignons et ail;Oignon vert;au kg;oui;
+8135;PATATE DOUCE (au kg);(aucune);retenu;Légumes;Racines et tubercules;Patate douce;au kg;oui;
+8136;PATE D’ARACHIDE (au kg);(aucune);exclu;Épicerie transformée;;;au kg;;
+8137;PERSIL CHINOIS (au kg);(aucune);retenu;Aromates;Herbes et aromates frais;Persil chinois (coriandre);au kg;oui;Désignation à confirmer
+8138;PIMENT FRAIS (au kg);(aucune);retenu;Légumes;Piments;Piment frais;au kg;oui;
+8139;POIVRON JAUNE (au kg);(aucune);retenu;Légumes;Légumes-fruits;Poivron jaune;au kg;oui;
+8140;POIVRON ROUGE (au kg);(aucune);retenu;Légumes;Légumes-fruits;Poivron rouge;au kg;oui;
+8141;POIVRON VERT (au kg);(aucune);retenu;Légumes;Légumes-fruits;Poivron vert;au kg;oui;
+8142;POMME DE TERRE (au kg);(aucune);retenu;Légumes;Racines et tubercules;Pomme de terre;au kg;oui;
+8143;SALADE (au kg);(aucune);retenu;Légumes;Feuilles et choux;Salade;au kg;oui;
+8144;THYM (au kg);(aucune);retenu;Aromates;Herbes et aromates frais;Thym;au kg;oui;
+8145;TOMATE DIAMB (au kg);(aucune);retenu;Légumes;Légumes-fruits;Tomate Diamb;au kg;oui;
+8146;TOMATE FRAICHE (au kg);(aucune);retenu;Légumes;Légumes-fruits;Tomate fraîche;au kg;oui;
+8147;TOMATE KIARA & MONGAL (au kg);(aucune);retenu;Légumes;Légumes-fruits;Tomate Kiara et Mongal;au kg;non;
+8148;YOMB (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Yomb;au kg;oui;Nature du produit non identifiée : à vérifier avec le terrain
+8150;CALAMAR (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8151;CREVETTES SECHES (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8152;DORADE (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8153;GAMBAS (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8154;GUEDJ BEURRE (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8155;KETHIAKH (poisson braisé-salé-séché) (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8156;Kong fumé frais (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8157;MOULES (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8158;PAAGN (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8159;SEUDD (BARRACUDA) (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8160;THIOF AU FOUR (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8161;TOUFFEU (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8162;YETT (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8163;YOKHOSS (au kg);(aucune);exclu;Poissons et produits de la mer;;;au kg;;
+8165;AGNEAU DE LAIT ENTIER DE 10 A 12 KG;(aucune);exclu;Viandes et volailles;;;;;
+8166;COTES DE MOUTON (AGNEAU DE LAIT) (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8167;COTES DE VEAU (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8168;CUISSES DE POULET (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8169;EPAULE DE VEAU (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8170;PACK DE 25 LAKHASS;(aucune);exclu;Viandes et volailles;;;;;
+8171;PILONS DE POULETS (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8172;POULET DE CHAIR (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8173;VAINDE SANS OS (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8174;VIANDE HACHEE (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8175;Viande de veau très tendre (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8176;YELLOU NAK (PATTE DE BOEUF) (au kg);(aucune);exclu;Viandes et volailles;;;au kg;;
+8178;BISSAP VIMTO (OSEILLE de GUINEE ) (au kg);(aucune);arbitrer;Légumes;Légumineuses sèches et hibiscus;Bissap Vimto (oseille de Guinée);au kg;oui;Calices d’hibiscus
+8179;DIW NIOR (BEURRE DE VACHE) (au kg);(aucune);exclu;Épicerie transformée;;;au kg;;
+8180;DIWTIR (HUILE DE PALM) (au litre);(aucune);exclu;Épicerie transformée;;;au litre;;
+8181;JUS DE CITRON PUR (au litre);(aucune);exclu;Épicerie transformée;;;au litre;;
+8183;BOUYE (PAIN DE SINGE) (au kg);(aucune);arbitrer;Fruits;Fruits séchés ou transformés;Bouye (pain de singe);au kg;oui;Fruit du baobab, produit séché
+8184;GINGEMBRE EN POUDRE (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Gingembre en poudre;au kg;oui;
+8185;HARICOT BLANC (au kg);(aucune);arbitrer;Légumes;Légumineuses sèches et hibiscus;Haricot blanc;au kg;oui;Légumineuse sèche : à classer avec les céréales ?
+8186;LALO (au kg);(aucune);exclu;Épicerie transformée;;;au kg;;
+8187;PIMENT EN POUDRE (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Piment en poudre;au kg;oui;
+8188;PIMENT SEC (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Piment sec;au kg;oui;
+8189;POIVRE DOME (NON MOULU) (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Poivre (grains);au kg;oui;
+8190;POIVRE EN POUDRE (au kg);(aucune);arbitrer;Aromates;Épices et condiments;Poivre en poudre;au kg;oui;
+8191;RAISIN SEC (au kg);(aucune);arbitrer;Fruits;Fruits séchés ou transformés;Raisin sec;au kg;oui;Fruit sec : dans le périmètre ?
+8192;TAMARIN (au kg);(aucune);arbitrer;Fruits;Fruits séchés ou transformés;Tamarin;au kg;oui;Existe déjà au catalogue MASSASSI (agro-tamarin)
+8194;CITRONNIERS GREFFES LIME DE TAHITI (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8195;COCOTIER NAIN (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8196;COROSSOLIER (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8197;FRAISIERS (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8198;MANGUIERS GREFFES (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8199;ORANGERS GREFFES (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8200;PAPAYER NAIN (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8201;PEPINIERE FRUIT DE LA PASSION (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8202;PLANTS DE POMME CANNELLE (à la pièce);(aucune);exclu;Plants et pépinières;;;à la pièce;;
+8560;Cameron (crevettes);Poissonnerie & produits de la mer | Faire le marché à Dakar;exclu;Poissons et produits de la mer;;;;;
+8562;capitaine poisson;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8564;Crabe;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8566;Crevettes roses;(aucune);exclu;Poissons et produits de la mer;;;;;
+8568;Diay Bou Wékh;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8570;Dorade royale;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8572;Huîtres;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8574;Kassaw;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8576;Langouste;(aucune);exclu;Poissons et produits de la mer;;;;;
+8578;Mérou;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8580;Seiche;Faire le marché à Dakar | Poissonnerie & produits de la mer;exclu;Poissons et produits de la mer;;;;;
+8582;Foie de veau;Faire le marché à Dakar | Viandes;exclu;Viandes et volailles;;;;;
+8585;Trippes de mouton nettoyées;Faire le marché à Dakar | Viandes;exclu;Viandes et volailles;;;;;
+8587;Viande de lapin;Faire le marché à Dakar | Viandes;exclu;Viandes et volailles;;;;;
+8590;Poulets fermiers;Faire le marché à Dakar | Volailles;exclu;Viandes et volailles;;;;;
+8592;Citron jaune;Faire le marché à Dakar | Fruits de saison;retenu;Fruits;Agrumes;Citron jaune;;non;
+8594;Fruit de la passion;Faire le marché à Dakar | Fruits de saison;retenu;Fruits;Fruits tropicaux;Fruit de la passion;;oui;
+8596;Grenade;Faire le marché à Dakar | Fruits de saison;retenu;Fruits;Autres fruits;Grenade;;non;
+8598;Sapoti;Faire le marché à Dakar | Fruits de saison;retenu;Fruits;Fruits tropicaux;Sapoti;;non;
+8602;Poussins Goliath;Intrants & Matériel Agricole | Élevage & Aviculture;exclu;Viandes et volailles;;;;;
+8603;Poussins de canards;Intrants & Matériel Agricole | Élevage & Aviculture;exclu;Viandes et volailles;;;;;
+8605;Poussins de cailles;Intrants & Matériel Agricole | Élevage & Aviculture;exclu;Viandes et volailles;;;;;
+8607;Pipettes abreuvoirs automatiques (rouge);Intrants & Matériel Agricole | Élevage & Aviculture;exclu;Matériel, semences, intrants;;;;;
+8610;Oignon local;Faire le marché à Dakar | Légumes frais;retenu;Légumes;Oignons et ail;Oignon local;;non;
+8612;Petits pois;Faire le marché à Dakar | Légumes frais;retenu;Légumes;Légumineuses fraîches;Petits pois;;non;
+8614;Vermicelle;Faire le marché à Dakar | Épicerie / Denrées alimentaires;exclu;Épicerie transformée;;;;;
+8616;Baobab (plant);Intrants & Matériel Agricole | Pépinières & Plants;exclu;Plants et pépinières;;;;;
+8618;Plant de fruit de la passion;Intrants & Matériel Agricole | Pépinières & Plants;exclu;Plants et pépinières;;;;;
+8620;Papayer nain Red Lady;Intrants & Matériel Agricole | Pépinières & Plants;exclu;Plants et pépinières;;;;;
+8622;Terreau universel (sac);Intrants & Matériel Agricole | Engrais & Produits phyto bio;exclu;Matériel, semences, intrants;;;;;
+8624;100 Sachets de culture (pépinière);Intrants & Matériel Agricole | Matériel agricole;exclu;Plants et pépinières;;;;;
+8626;Semences de piment Big Sun;Semences | Intrants & Matériel Agricole;exclu;Matériel, semences, intrants;;;;;
+8628;Papayer nain Vega;Intrants & Matériel Agricole | Pépinières & Plants;exclu;Plants et pépinières;;;;;
+8631;Citronnier Eureka 4 saisons;Intrants & Matériel Agricole | Pépinières & Plants;exclu;Plants et pépinières;;;;;
+8633;Melifera (plant);Intrants & Matériel Agricole | Pépinières & Plants;exclu;Plants et pépinières;;;;;
+8710;Ailes de poulets;Faire le marché à Dakar | Charcuterie;exclu;Viandes et volailles;;;;;
