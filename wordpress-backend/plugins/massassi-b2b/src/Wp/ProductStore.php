@@ -41,6 +41,13 @@ final class ProductStore implements ProductRepository, CatalogueLookup
             if ($raw === '' || $raw === null || $raw === []) {
                 continue;
             }
+            if ($field === 'commercial_status') {
+                // Lu tel quel : la cohérence avec les autres champs est contrôlée plus bas (apply() isolé la ramènerait toujours à « sur demande »).
+                if (is_string($raw) && isset(ProductSpec::STATUSES[$raw])) {
+                    $values[$field] = $raw;
+                }
+                continue;
+            }
             $r = ProductSpec::apply([], [$field => $raw]);
             if (!$r['errors']) {
                 $values[$field] = $r['values'][$field];

@@ -21,6 +21,10 @@ final class ProductAdmin
         add_filter('query_vars', [self::class, 'queryVars']);
         add_action('pre_get_posts', [self::class, 'adjustQuery']);
         add_filter('posts_search', [self::class, 'search'], 10, 2);
+        // WooCommerce remplace la recherche native par une liste d'identifiants (post__in) : on capture le terme avant
+        // lui (priorité 1) puis on y ajoute les produits trouvés par code ou noms d'origine (priorité 20).
+        add_filter('request', [self::class, 'captureSearch'], 1);
+        add_filter('request', [self::class, 'mergeSearch'], 20);
         add_filter('manage_edit-product_columns', [self::class, 'columns'], 20);
         add_action('manage_product_posts_custom_column', [self::class, 'cell'], 10, 2);
         add_filter('manage_edit-product_sortable_columns', [self::class, 'sortable']);
@@ -77,6 +81,44 @@ final class ProductAdmin
             $q->set('meta_key', ProductStore::PREFIX . 'commercial_status');
             $q->set('orderby', 'meta_value');
         }
+    }
+
+    private static string $capturedSearch = '';
+
+    /** @param array<string,mixed> $vars @return array<string,mixed> */
+    public static function captureSearch(array $vars): array
+    {
+        self::$capturedSearch = '';
+        if (is_admin() && ($vars['post_type'] ?? '') === 'product' && !empty($vars['s']) && is_string($vars['s'])
+            && current_user_can(Capabilities::MANAGE_CATALOGUE)) {
+            self::$capturedSearch = trim($vars['s']);
+        }
+        return $vars;
+    }
+
+    /** @param array<string,mixed> $vars @return array<string,mixed> */
+    public static function mergeSearch(array $vars): array
+    {
+        global $wpdb;
+        $term = self::$capturedSearch;
+        self::$capturedSearch = '';
+        if ($term === '' || empty($vars['product_search'])) {
+            return $vars;
+        }
+        $like = '%' . $wpdb->esc_like(mb_strtolower($term)) . '%';
+        $ids = $wpdb->get_col($wpdb->prepare(
+            "SELECT DISTINCT p.ID FROM {$wpdb->posts} p
+             LEFT JOIN {$wpdb->postmeta} sm ON sm.post_id = p.ID AND sm.meta_key IN (%s, %s)
+             WHERE p.post_type = 'product' AND (p.post_title LIKE %s OR sm.meta_value LIKE %s) LIMIT 500",
+            ProductStore::CODE,
+            ProductStore::PREFIX . 'source_names',
+            $like,
+            $like
+        ));
+        $existing = is_array($vars['post__in'] ?? null) ? $vars['post__in'] : [];
+        $merged = array_values(array_unique(array_map('intval', array_merge($existing, is_array($ids) ? $ids : []))));
+        $vars['post__in'] = $merged ?: [0];
+        return $vars;
     }
 
     /** Recherche : nom, code MASSASSI, noms d'origine. Tous les termes doivent correspondre. */
