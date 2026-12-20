@@ -4,7 +4,11 @@ import { notFound } from 'next/navigation';
 import { catalogueState, loadCatalogue, quoteHref } from '@/lib/massassi/catalogue/source';
 import type { PublicCatalogueItem } from '@/lib/massassi/catalogue/types';
 import { formatFcfa } from '@/lib/massassi/format';
+import legacyMap from '@/data/catalogue-legacy-map.json';
 import './catalogue.css';
+
+/* Produits déjà vendus avec prix dans la boutique historique (products.json) : non répétés ici, pour éviter les doublons. */
+const LEGACY_CODES = new Set<string>(Object.values(legacyMap));
 
 /* Catalogue lu depuis WordPress. Invisible (404) tant que CATALOGUE_SOURCE n'est pas « wordpress » : activation après validation. */
 export const dynamic = 'force-dynamic';
@@ -31,7 +35,7 @@ export default async function CataloguePage() {
 
   let items: PublicCatalogueItem[] = [];
   try {
-    items = (await loadCatalogue()).items;
+    items = (await loadCatalogue()).items.filter((i) => !LEGACY_CODES.has(i.code));
   } catch {
     return <main className="cat"><div className="cat-state" role="alert">Le catalogue ne peut pas être chargé pour le moment. Réessayez dans quelques instants ou <Link href="/commande">demandez un devis</Link>.</div></main>;
   }
@@ -45,7 +49,7 @@ export default async function CataloguePage() {
   return (
     <main className="cat">
       <h1>Catalogue fruits et légumes</h1>
-      <p className="cat-lead">Prix affichés uniquement lorsqu'ils sont validés. Pour les autres produits, demandez un devis : nous vous répondons avec un prix adapté à votre volume.</p>
+      <p className="cat-lead">Prix affichés uniquement lorsqu'ils sont validés. Pour les autres produits, demandez un devis : nous vous répondons avec un prix adapté à votre volume. Les produits déjà proposés avec prix en ligne sont dans la <Link href="/shop">boutique</Link>.</p>
       {[...groups.entries()].map(([family, list]) => (
         <section className="cat-group" key={family} aria-labelledby={`g-${family}`}>
           <h2 id={`g-${family}`}>{family}</h2>

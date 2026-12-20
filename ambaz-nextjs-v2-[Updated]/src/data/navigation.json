@@ -53,6 +53,11 @@
         "id": "nav-oils",
         "label": "Miel et huiles",
         "href": "/shop?category=Miel%20et%20huiles"
+      },
+      {
+        "id": "nav-catalogue",
+        "label": "Catalogue complet (devis)",
+        "href": "/catalogue"
       }
     ]
   },
