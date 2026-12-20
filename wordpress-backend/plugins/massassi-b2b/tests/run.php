@@ -222,7 +222,7 @@ t('REST : chaque route déclare un permission_callback par capacité, aucune rou
     $src = file_get_contents(__DIR__ . '/../src/Wp/RestController.php');
     $routes = substr_count($src, 'register_rest_route(');
     $perms = substr_count($src, "'permission_callback' => fn () => current_user_can(");
-    eq($routes, 3, 'appels register_rest_route (health, création et lecture dans la boucle)'); eq($perms, 3, 'un permission_callback par appel');
+    eq($routes, 5, 'appels register_rest_route (health, catalogue x2, création et lecture dans la boucle)'); eq($perms, 5, 'un permission_callback par appel');
     ok(!str_contains($src, '__return_true') && !str_contains($src, "'permission_callback' => null"), 'aucune route ouverte');
     foreach ([Capabilities::CREATE_ORDER, Capabilities::CREATE_QUOTE, Capabilities::READ_RECORD] as $c) { ok(str_contains($src, 'Capabilities::' . strtoupper(array_search($c, (new ReflectionClass(Capabilities::class))->getConstants(), true))), $c); }
 });
@@ -316,6 +316,7 @@ t('publication d\'événement : isolée (un abonné qui échoue ne casse pas la 
 });
 
 require __DIR__ . '/catalogue.php';
+require __DIR__ . '/commandes_catalogue.php';
 
 echo "\nRésultat : $pass réussis, $fail échecs\n";
 exit($fail === 0 ? 0 : 1);

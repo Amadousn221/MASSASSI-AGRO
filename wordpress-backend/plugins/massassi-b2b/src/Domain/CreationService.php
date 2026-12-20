@@ -24,6 +24,7 @@ final class CreationService
         private AuditLog $audit,
         private Notifier $notifier,
         private ?\Closure $refFactory = null,
+        private ?CatalogueGuard $guard = null,
     ) {
     }
 
@@ -59,6 +60,16 @@ final class CreationService
             }
             if ($r['outcome'] === 'existing') {
                 return $this->replay($r, $kind, $requestHash, $keyHash, $status, $actor);
+            }
+
+            if ($this->guard) {
+                try {
+                    $this->guard->check($kind, $payload['lines']);
+                } catch (ValidationException $e) {
+                    $this->idem->release($keyHash); // aucune trace : la demande est refusée
+                    $this->audit->record('create_rejected', $kind, '-', $actor, 'catalogue');
+                    throw $e;
+                }
             }
 
             try {

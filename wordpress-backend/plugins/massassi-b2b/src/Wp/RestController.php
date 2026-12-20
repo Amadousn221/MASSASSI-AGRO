@@ -4,6 +4,8 @@ declare(strict_types=1);
 namespace Massassi\B2B\Wp;
 
 use Massassi\B2B\Domain\Capabilities;
+use Massassi\B2B\Domain\CatalogueGuard;
+use Massassi\B2B\Domain\ProductSpec;
 use Massassi\B2B\Domain\CreationService;
 use Massassi\B2B\Domain\IdempotencyConflict;
 use Massassi\B2B\Domain\Kind;
@@ -34,6 +36,20 @@ final class RestController
             'callback' => [self::class, 'health'],
             'permission_callback' => fn () => current_user_can(Capabilities::READ_RECORD),
         ]);
+        register_rest_route(self::NS, '/catalogue', [
+            'methods' => 'GET',
+            'callback' => [self::class, 'catalogue'],
+            'permission_callback' => fn () => current_user_can(Capabilities::READ_CATALOGUE),
+            'args' => [
+                'page' => ['default' => 1, 'sanitize_callback' => 'absint'],
+                'per_page' => ['default' => 100, 'sanitize_callback' => 'absint'],
+            ],
+        ]);
+        register_rest_route(self::NS, '/catalogue/(?P<code>MA-C-\\d{3})', [
+            'methods' => 'GET',
+            'callback' => fn (\WP_REST_Request $r) => self::catalogueItem((string) $r['code']),
+            'permission_callback' => fn () => current_user_can(Capabilities::READ_CATALOGUE),
+        ]);
         foreach ([['orders', Kind::ORDER, Capabilities::CREATE_ORDER], ['quotes', Kind::QUOTE, Capabilities::CREATE_QUOTE]] as [$path, $kind, $cap]) {
             register_rest_route(self::NS, "/{$path}", [
                 'methods' => 'POST',
@@ -55,7 +71,8 @@ final class RestController
             'plugin' => MASSASSI_B2B_VERSION,
             'woocommerce' => defined('WC_VERSION') ? WC_VERSION : null,
             'rules' => ['configured' => false],           // W5 : aucune règle commerciale tant que le PO n'a rien validé
-            'tiers' => ['enabled' => false],              // paliers dégressifs désactivés
+            'tiers' => ['enabled' => self::tiersEnabled()],   // paliers : enregistrés, appliqués seulement si activés (W5.2)
+            'catalogue' => ['requireCode' => self::requireCode()],
             'time' => gmdate('c'),
         ], 200);
     }
@@ -70,7 +87,7 @@ final class RestController
         if (!is_array($input)) {
             return new \WP_Error('massassi_bad_json', 'Corps JSON attendu.', ['status' => 400]);
         }
-        $service = new CreationService(new WpdbIdempotencyRepository(), new RecordRepository(), new WpdbAuditLog(), new EventPublisher(new EmailNotifier()));
+        $service = new CreationService(new WpdbIdempotencyRepository(), new RecordRepository(), new WpdbAuditLog(), new EventPublisher(new EmailNotifier()), null, new CatalogueGuard(new ProductStore(), self::requireCode()));
         try {
             $r = $service->create($kind, (string) $request->get_header('idempotency-key'), $input, get_current_user_id());
         } catch (ValidationException $e) {
@@ -87,6 +104,66 @@ final class RestController
             ['ref' => $r['ref'], 'status' => $r['status'], 'replayed' => $r['replayed'], 'notified' => $r['notified']],
             $r['replayed'] ? 200 : 201
         );
+    }
+
+    private static function tiersEnabled(): bool
+    {
+        return get_option('massassi_tiers_enabled', '0') === '1';
+    }
+
+    /** Option « code catalogue obligatoire sur les lignes de commande » : désactivée tant que la bascule du catalogue n'est pas validée. */
+    private static function requireCode(): bool
+    {
+        return get_option('massassi_require_catalogue_code', '0') === '1';
+    }
+
+    /** Catalogue public : produits PUBLIÉS uniquement, liste blanche de champs (voir ProductSpec::publicView). */
+    public static function catalogue(\WP_REST_Request $request): \WP_REST_Response
+    {
+        $perPage = max(1, min(100, (int) $request['per_page']));
+        $page = max(1, (int) $request['page']);
+        $q = new \WP_Query([
+            'post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => $perPage, 'paged' => $page,
+            'orderby' => 'title', 'order' => 'ASC', 'no_found_rows' => false, 'fields' => 'ids',
+            'meta_query' => [['key' => ProductStore::CODE, 'compare' => 'EXISTS']],
+        ]);
+        $items = [];
+        foreach ($q->posts as $id) {
+            $items[] = self::publicItem((int) $id);
+        }
+        $cats = [];
+        $terms = get_terms(['taxonomy' => 'product_cat', 'hide_empty' => true]);
+        if (is_array($terms)) {
+            foreach ($terms as $t) {
+                $cats[] = ['id' => (int) $t->term_id, 'name' => $t->name, 'slug' => $t->slug, 'parent' => (int) $t->parent, 'count' => (int) $t->count];
+            }
+        }
+        return new \WP_REST_Response(['items' => $items, 'total' => (int) $q->found_posts, 'page' => $page, 'perPage' => $perPage, 'categories' => $cats, 'tiersEnabled' => self::tiersEnabled()], 200);
+    }
+
+    private static function catalogueItem(string $code)
+    {
+        $id = ProductStore::idForCode($code);
+        if (!$id || get_post_status($id) !== 'publish') {
+            return new \WP_Error('massassi_not_found', 'Introuvable.', ['status' => 404]);
+        }
+        return new \WP_REST_Response(self::publicItem($id), 200);
+    }
+
+    /** @return array<string,mixed> */
+    private static function publicItem(int $id): array
+    {
+        $view = ProductSpec::publicView((string) get_post_meta($id, ProductStore::CODE, true), (string) get_the_title($id), ProductStore::read($id), get_post_status($id) === 'publish', self::tiersEnabled());
+        $cats = [];
+        $terms = get_the_terms($id, 'product_cat');
+        if (is_array($terms)) {
+            foreach ($terms as $t) {
+                $parent = $t->parent ? get_term($t->parent, 'product_cat') : null;
+                $cats[] = ['slug' => $t->slug, 'name' => $t->name, 'family' => $parent && !is_wp_error($parent) ? $parent->name : $t->name];
+            }
+        }
+        $view['categories'] = $cats;
+        return $view;
     }
 
     private static function read(string $kind, string $ref)

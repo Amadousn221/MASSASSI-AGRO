@@ -134,7 +134,11 @@ final class Validator
                 $seen[$variant] = true;
             }
             $sum += $total ?? 0;
-            $out[] = [
+            $catalogCode = self::str($l['catalogCode'] ?? '', 20, "$p.catalogCode", $e);
+            if ($catalogCode !== '' && preg_match('/^MA-C-\d{3}$/', $catalogCode) !== 1) {
+                $e["$p.catalogCode"] = 'invalid_catalog_code';
+            }
+            $row = [
                 'variantId' => $variant,
                 'sku'       => self::str($l['sku'] ?? '', 80, "$p.sku", $e),
                 'name'      => self::str($l['name'] ?? '', 200, "$p.name", $e, true),
@@ -143,6 +147,10 @@ final class Validator
                 'qty'       => $qty ?? 0,
                 'lineTotal' => $total ?? 0,
             ];
+            if ($catalogCode !== '') {
+                $row['catalogCode'] = $catalogCode; // champ optionnel : absent des lignes historiques (empreinte d'idempotence inchangée)
+            }
+            $out[] = $row;
         }
         $declared = self::int($declaredTotal ?? ($lines ? null : 0), 0, self::MAX_MONEY * 100, $totalField, $e);
         if ($lines && $declared !== null && $declared !== $sum) {
