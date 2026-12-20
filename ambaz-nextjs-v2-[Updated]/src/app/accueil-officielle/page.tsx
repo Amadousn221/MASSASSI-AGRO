@@ -35,8 +35,9 @@ const assurances = [
 
 /* Rôle de fournisseur : reprend les formulations déjà validées sur /pages/about et /engagements. */
 const partnerPoints = [
-  ['Une commande, plusieurs références', 'Réunissez dans une même commande les produits dont votre activité a besoin.'],
-  ['Des achats coordonnés', 'Nous coordonnons les commandes avec nos fournisseurs pour limiter les achats inutiles.'],
+  ['Fruits et légumes en gros', 'Un approvisionnement en fruits et légumes, complété par des céréales, du miel et des huiles, réuni dans une même commande.'],
+  ['Conditionnements et prix clairs', 'Vous commandez par sac, carton ou caisse entiers, avec des prix affichés par conditionnement en FCFA.'],
+  ['Disponibilités vérifiées', 'Nous vérifions les disponibilités avant de confirmer chaque commande.'],
 ] as const;
 
 /* Seul emplacement des minimums, du paiement et du transport. */
@@ -140,7 +141,6 @@ export default function HomeOfficielle() {
                   <span className="ho-cat-img"><Image src={c.image} alt={c.alt} fill sizes="(max-width: 550px) 72vw, (max-width: 1000px) 42vw, 270px" /></span>
                   <span className="ho-cat-text">
                     <strong>{c.name}</strong>
-                    <small>{c.count} {c.count > 1 ? 'références' : 'référence'}</small>
                                       </span>
                   </Link>
               </li>
@@ -179,8 +179,8 @@ export default function HomeOfficielle() {
             <Image src="/massassi/editorial/supplier-at-work.webp" alt="Un collaborateur MASSASSI-AGRO contrôle des tomates sur un marché de gros" fill sizes="(max-width: 850px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
           </div>
           <div className="ho-partner-text">
-            <h2 id="ho-partner-title">Votre partenaire d’approvisionnement.</h2>
-            <p>MASSASSI-AGRO vend des fruits et légumes en gros au Sénégal, exclusivement à des professionnels : grossistes, détaillants, restaurants, hôtels et établissements professionnels.</p>
+            <h2 id="ho-partner-title">Votre fournisseur en gros de fruits et légumes.</h2>
+            <p>MASSASSI-AGRO fournit en gros les professionnels du Sénégal : grossistes, détaillants, restaurants, hôtels et établissements professionnels. Notre objectif : un approvisionnement régulier, des conditionnements adaptés à votre activité et des disponibilités confirmées avant chaque commande.</p>
             <dl>
               {partnerPoints.map(([title, text]) => (
                 <div key={title}>
