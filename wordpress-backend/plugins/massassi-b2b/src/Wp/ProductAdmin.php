@@ -26,6 +26,7 @@ final class ProductAdmin
         add_filter('request', [self::class, 'captureSearch'], 1);
         add_filter('request', [self::class, 'mergeSearch'], 20);
         add_filter('manage_edit-product_columns', [self::class, 'columns'], 20);
+        add_filter('default_hidden_columns', [self::class, 'hiddenColumns'], 20, 2);
         add_action('manage_product_posts_custom_column', [self::class, 'cell'], 10, 2);
         add_filter('manage_edit-product_sortable_columns', [self::class, 'sortable']);
         add_action('restrict_manage_posts', [self::class, 'filterBar'], 10, 2);
@@ -158,17 +159,31 @@ final class ProductAdmin
             $out[$k] = $label;
             if ($k === 'name') {
                 $out['massassi_code'] = 'Code';
-                $out['massassi_cstatus'] = 'Statut commercial';
+                $out['massassi_cstatus'] = 'Statut';
                 $out['massassi_price'] = 'Prix de vente';
                 $out['massassi_pack'] = 'Conditionnement';
                 $out['massassi_min'] = 'Minimum';
                 if (current_user_can(Capabilities::VIEW_COSTS)) {
                     $out['massassi_margin'] = 'Marge';
                 }
-                $out['massassi_check'] = 'Nom';
+                $out['massassi_check'] = 'À vérifier';
             }
         }
         return $out;
+    }
+
+    /**
+     * Colonnes WooCommerce inutiles pour une activité B2B de gros : masquées PAR DÉFAUT (réaffichables dans « Options de l'écran »).
+     * N'agit que pour les utilisateurs qui n'ont pas enregistré leur propre choix.
+     *
+     * @param list<string> $hidden @return list<string>
+     */
+    public static function hiddenColumns(array $hidden, $screen): array
+    {
+        if (is_object($screen) && ($screen->id ?? '') === 'edit-product' && current_user_can(Capabilities::MANAGE_CATALOGUE)) {
+            return array_values(array_unique(array_merge($hidden, ['sku', 'global_unique_id', 'is_in_stock', 'product_tag', 'taxonomy-product_brand', 'date', 'product_type'])));
+        }
+        return $hidden;
     }
 
     public static function cell(string $column, int $postId): void
@@ -224,9 +239,9 @@ final class ProductAdmin
             }
             echo '</select>';
         };
-        $sel('massassi_cstatus', 'Tous les statuts commerciaux', ProductSpec::STATUSES);
-        $sel('massassi_priced', 'Avec ou sans prix', ['yes' => 'Avec prix de vente', 'no' => 'Sans prix de vente']);
-        $sel('massassi_check', 'Tous les noms', ['1' => 'Nom à vérifier']);
+        $sel('massassi_cstatus', 'Tous les statuts', ProductSpec::STATUSES);
+        $sel('massassi_priced', 'Prix : tous', ['yes' => 'Avec prix de vente', 'no' => 'Sans prix de vente']);
+        $sel('massassi_check', 'Noms : tous', ['1' => 'Nom à vérifier']);
     }
 
     /** @param array<string,string> $actions @return array<string,string> */
@@ -501,7 +516,27 @@ final class ProductAdmin
 .massassi-cs{display:inline-block;padding:2px 8px;border:1px solid #c3c4c7;border-radius:3px;background:#f6f7f7;font-weight:600;font-size:12px;line-height:1.5;white-space:nowrap}
 .massassi-cs-commande_directe{border-color:#00a32a;color:#007017;background:#edfaef}.massassi-cs-prix_sur_demande{border-color:#2271b1;color:#135e96;background:#f0f6fc}.massassi-cs-indisponible{border-color:#a7aaad;color:#50575e}
 .massassi-check{display:inline-block;padding:1px 6px;border:1px solid #dba617;border-radius:3px;background:#fcf9e8;color:#614a00;font-size:12px}
-.column-massassi_code{width:90px}.column-massassi_cstatus{width:135px}.column-massassi_price,.column-massassi_margin{width:130px;white-space:nowrap}.column-massassi_min{width:70px}
+/* Liste des produits : tableau compact, largeurs fixes pour les colonnes MASSASSI, lignes basses. */
+.post-type-product .wp-list-table th.column-thumb,.post-type-product .wp-list-table td.column-thumb{width:52px;padding-left:4px;padding-right:4px}
+.post-type-product .wp-list-table td.column-thumb img{width:34px;height:34px;object-fit:cover;border-radius:3px}
+.post-type-product .wp-list-table td,.post-type-product .wp-list-table tbody th.column-name,.post-type-product .wp-list-table tbody th.check-column{padding-top:7px;padding-bottom:7px;vertical-align:middle;line-height:1.3}
+.post-type-product .wp-list-table tbody th.check-column{padding-left:3px}
+.post-type-product .wp-list-table .column-name{position:relative;height:1px;vertical-align:top!important}
+.post-type-product .wp-list-table .column-name .row-actions{position:absolute;left:-9999em;bottom:1px;padding:0;margin:0}
+.post-type-product .wp-list-table tr:hover .column-name .row-actions,.post-type-product .wp-list-table .column-name .row-actions.visible{left:10px}
+.post-type-product .wp-list-table .column-name strong{display:block}
+.post-type-product .wp-list-table{table-layout:auto}
+.post-type-product .wp-list-table th.column-name{min-width:200px}
+.post-type-product .wp-list-table .column-name .row-title{font-weight:600}
+.column-massassi_code,.column-massassi_cstatus,.column-massassi_pack,.column-massassi_check{white-space:nowrap}
+.column-massassi_price,.column-massassi_margin,.column-massassi_min{white-space:nowrap;text-align:right}
+.post-type-product .wp-list-table th.column-product_cat,.post-type-product .wp-list-table td.column-product_cat{min-width:120px}
+.post-type-product .wp-list-table td.column-date,.post-type-product .wp-list-table td.column-product_tag{white-space:nowrap}
+/* Filtres sur une seule ligne, sans les filtres WooCommerce inutiles en B2B de gros (type, stock, visibilité, marque). */
+.post-type-product .tablenav.top .actions{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;padding:0}
+.post-type-product .tablenav.top .actions select{max-width:170px;margin:0}
+.post-type-product .tablenav.top select[name=product_type],.post-type-product .tablenav.top select[name=stock_status],.post-type-product .tablenav.top select[name=catalog_visibility],.post-type-product .tablenav.top select[name=product_brand]{display:none}
+@media (max-width:1180px){#posts-filter{overflow-x:auto}.post-type-product .wp-list-table th,.post-type-product .wp-list-table td{padding-left:6px;padding-right:6px}.post-type-product .wp-list-table th.column-product_cat,.post-type-product .wp-list-table td.column-product_cat,.post-type-product .wp-list-table th.column-massassi_check,.post-type-product .wp-list-table td.column-massassi_check{display:none}}
 #woocommerce-product-data .options_group.pricing,#woocommerce-product-data ._regular_price_field,#woocommerce-product-data ._sale_price_field{display:none}
 </style>';
     }
