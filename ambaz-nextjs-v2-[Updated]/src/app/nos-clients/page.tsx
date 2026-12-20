@@ -42,7 +42,7 @@ const faq = [
   ['Qui peut commander chez MASSASSI-AGRO ?', 'Les professionnels : grossistes et revendeurs, commerces et détaillants, restaurants, hôtels, traiteurs et établissements professionnels.'],
   ['Puis-je commander en tant que particulier ?', 'Non. MASSASSI-AGRO fournit uniquement des professionnels, en gros, par sac, carton, caisse ou bouteille entiers.'],
   ['Comment devenir client ?', 'Présentez votre activité depuis la page Devenir client, ou passez directement une commande depuis le catalogue. Nous revenons vers vous.'],
-  ['Y a-t-il un minimum de commande ?', 'Oui, il est propre à chaque produit et à son conditionnement. Il vous est communiqué avec la confirmation de commande.'],
+  ['Y a-t-il un minimum de commande ?', 'Oui. Chaque produit se commande en conditionnement entier. Un montant minimum d’achat s’applique au panier pour passer commande.'],
   ['Puis-je commander régulièrement ?', 'Oui. Indiquez les produits, les quantités et la fréquence souhaitée dans votre demande. Nous revenons vers vous pour en convenir.'],
   ['Comment fonctionne le transport ?', 'Vous enlevez avec votre transporteur, ou nous organisons la livraison. Les frais sont à votre charge et précisés avant l’expédition.'],
   ['Puis-je demander un devis pour un gros volume ?', 'Oui. Décrivez produits, quantités et fréquence depuis le formulaire de commande : nous étudions les conditions avec vous.'],
@@ -65,7 +65,7 @@ export default function NosClientsPage() {
           <Reveal className="a2-who-text">
             <h2 id="nc-who-title">Des clients professionnels, des besoins en volume</h2>
             <p>MASSASSI-AGRO fournit en fruits et légumes les professionnels qui achètent en volume : grossistes et revendeurs, commerces et détaillants, restaurateurs et hôteliers.</p>
-            <p>Chaque profil a son rythme d’approvisionnement. Nous vous aidons à composer une commande adaptée à votre activité, avec des conditionnements entiers et un minimum de commande propre à chaque produit.</p>
+            <p>Chaque profil a son rythme d’approvisionnement. Nous vous aidons à composer une commande adaptée à votre activité, avec des conditionnements entiers et un montant minimum d’achat pour passer commande.</p>
             <ul className="a2-bullets">
               <li><ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />Grossistes et revendeurs : un approvisionnement en volume pour vos circuits de revente</li>
               <li><ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />Commerces et détaillants : un réassort pour vos étals et vos rayons</li>

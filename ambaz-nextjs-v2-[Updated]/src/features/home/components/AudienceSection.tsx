@@ -24,7 +24,7 @@ export function AudienceSection() {
             {targets.map(([who, what]) => (
               <li key={who}><strong>{who}</strong> : {what}</li>
             ))}
-            <li><strong>Minimum de commande</strong> exigé pour chaque produit, selon le conditionnement.</li>
+            <li><strong>Montant minimum d’achat</strong> pour passer commande, par conditionnement entier.</li>
           </ul>
 
           <div className="aud-actions">

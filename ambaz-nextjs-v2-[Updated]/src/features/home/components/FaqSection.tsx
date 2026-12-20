@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     q: 'Y a-t-il un minimum de commande ?',
-    a: 'Oui. Nous vendons uniquement en gros, par volume : pas de vente au détail ni à l’unité. Le minimum dépend du produit et du conditionnement, il vous est communiqué avec la confirmation de commande.',
+    a: 'Oui. Nous vendons uniquement en gros, par volume : pas de vente au détail ni à l’unité. Un montant minimum d’achat s’applique au panier pour passer commande.',
   },
   {
     q: 'Livrez-vous ?',
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: 'Comment régler ma commande ?',
-    a: 'Les modalités de règlement vous sont communiquées lors de la validation de votre commande. Le site ne prélève pas de paiement en ligne.',
+    a: 'Vous payez à la livraison ou par Wave. Les modalités vous sont confirmées lors de la validation de votre commande.',
   },
   {
     q: 'Puis-je passer des commandes régulières ?',

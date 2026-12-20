@@ -34,7 +34,7 @@ export default function RefundPage() {
       </section>
       <section>
         <h2>Règlement et transport</h2>
-        <p>Le site ne prélève pas de paiement en ligne. Les modalités de règlement sont précisées lors de la validation de la commande. Le transport est organisé et payé par l’acheteur, sauf accord différent confirmé pour sa commande. Une demande concernant les frais de transport est examinée au regard de cet accord et de la cause du problème.</p>
+        <p>Le paiement se fait à la livraison ou par Wave. Les modalités sont précisées lors de la validation de la commande. Le transport est organisé et payé par l’acheteur, sauf accord différent confirmé pour sa commande. Une demande concernant les frais de transport est examinée au regard de cet accord et de la cause du problème.</p>
       </section>
     </LegalPage>
   );

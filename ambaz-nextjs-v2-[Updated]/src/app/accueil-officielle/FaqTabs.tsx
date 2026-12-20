@@ -10,7 +10,7 @@ const groups: Group[] = [
     label: 'Professionnels',
     items: [
       ['Comment passer une commande ?', 'Choisissez vos produits et vos quantités, puis envoyez votre panier avec vos coordonnées. Nous vérifions les disponibilités et vous confirmons les conditions.'],
-      ['Quel est le minimum de commande ?', 'Nous vendons en gros, avec un minimum propre à chaque produit et à son conditionnement. Il vous est communiqué avec la confirmation de commande.'],
+      ['Quel est le minimum de commande ?', 'Nous vendons en gros : chaque produit se commande en conditionnement entier. Un montant minimum d’achat s’applique au panier pour passer commande.'],
       ['Les prix peuvent-ils changer ?', 'Oui. Les prix affichés sont mis à jour régulièrement et peuvent varier d’une semaine à l’autre. Vous les consultez avant de commander.'],
       ['Les prix diminuent-ils selon les volumes ?', 'Les prix du catalogue sont affichés par conditionnement et ne varient pas automatiquement selon la quantité. Pour un gros volume, indiquez vos quantités dans une demande de devis : nous étudions les conditions avec vous.'],
       ['Comment demander un devis ?', 'Depuis le formulaire de commande, avec les produits de votre panier ou en décrivant produits, quantités et fréquence. Nous revenons vers vous avec notre réponse.'],

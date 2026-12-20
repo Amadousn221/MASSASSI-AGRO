@@ -30,7 +30,7 @@ export type OrderRecord = {
   mention: string;
 };
 
-export const ORDER_MENTION = 'Commande à confirmer : disponibilités et conditions vérifiées par MASSASSI-AGRO avant tout règlement. Aucun paiement en ligne.';
+export const ORDER_MENTION = 'Commande à confirmer : disponibilités et conditions vérifiées par MASSASSI-AGRO avant tout règlement. Paiement à la livraison ou par Wave.';
 
 export function newOrderRef(now = new Date()): string {
   return `C-${now.toISOString().slice(2, 10).replace(/-/g, '')}-${randomBytes(3).toString('hex').toUpperCase()}`;

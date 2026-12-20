@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 /* Seuls des faits validés : vente en gros aux professionnels, minimum par produit, prix affichés,
    disponibilités vérifiées, transport à la charge du client. Aucun chiffre non calculé. */
 const commitments = [
-  [Boxes, 'Vente en gros', 'Par sac, carton, caisse ou bouteille entiers, jamais à l’unité. Chaque produit a son minimum de commande.'],
+  [Boxes, 'Vente en gros', 'Par sac, carton, caisse ou bouteille entiers, jamais à l’unité. Un montant minimum d’achat s’applique au panier.'],
   [Tag, 'Prix affichés', 'Vous consultez les prix par conditionnement avant de commander. Ils sont mis à jour régulièrement.'],
   [ClipboardCheck, 'Disponibilités vérifiées', 'Nous contrôlons les disponibilités avant de confirmer votre commande.'],
   [Truck, 'Enlèvement ou livraison', 'Vous enlevez avec votre transporteur, ou nous organisons le transport. Les frais sont à votre charge.'],
@@ -53,7 +53,7 @@ export default function AboutVersionTwo() {
       <section className="a2-who a2-wrap" aria-labelledby="a2-who-title">
         <Reveal className="a2-who-text">
           <h2 id="a2-who-title">Un fournisseur de gros, basé à Dakar</h2>
-          <p>MASSASSI-AGRO fournit en fruits et légumes les professionnels de la distribution et de la restauration : grossistes, détaillants, restaurateurs et hôteliers. Chaque produit se commande en conditionnement entier (sac, carton, caisse ou bouteille), avec un minimum de commande propre à chacun.</p>
+          <p>MASSASSI-AGRO fournit en fruits et légumes les professionnels de la distribution et de la restauration : grossistes, détaillants, restaurateurs et hôteliers. Chaque produit se commande en conditionnement entier (sac, carton, caisse ou bouteille), avec un montant minimum d’achat pour passer commande.</p>
           <p>Notre objectif : simplifier l’approvisionnement en volume, pour que vous planifiez vos achats sans mauvaise surprise.</p>
           <ul className="a2-bullets">
             <li><ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />Une gamme complète : fruits, légumes, céréales, miel et huiles</li>

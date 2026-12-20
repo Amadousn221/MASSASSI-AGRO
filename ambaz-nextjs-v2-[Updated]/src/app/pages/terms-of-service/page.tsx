@@ -15,7 +15,7 @@ export default function TermsPage() {
     <LegalPage eyebrow="Informations du site" title="Conditions d’utilisation" intro="Le site MASSASSI-AGRO présente des produits agricoles destinés aux achats en gros des professionnels au Sénégal." numbered>
       <section>
         <h2>À qui s’adresse le site ?</h2>
-        <p>Le catalogue s’adresse notamment aux fournisseurs, grossistes, commerces, restaurants et hôtels. La vente se fait par conditionnement et selon un minimum de commande propre à chaque produit. Le site ne propose pas de vente au détail.</p>
+        <p>Le catalogue s’adresse notamment aux fournisseurs, grossistes, commerces, restaurants et hôtels. La vente se fait par conditionnement et avec un montant minimum d’achat pour passer commande. Le site ne propose pas de vente au détail.</p>
       </section>
       <section>
         <h2>Produits et prix</h2>

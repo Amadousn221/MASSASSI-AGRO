@@ -35,15 +35,15 @@ const assurances = [
 
 /* Rôle de fournisseur : reprend les formulations déjà validées sur /pages/about et /engagements. */
 const partnerPoints = [
-  ['Fruits et légumes en gros', 'Un approvisionnement en fruits et légumes, complété par des céréales, du miel et des huiles, réuni dans une même commande.'],
-  ['Conditionnements et prix clairs', 'Vous commandez par sac, carton ou caisse entiers, avec des prix affichés par conditionnement en FCFA.'],
-  ['Disponibilités vérifiées', 'Nous vérifions les disponibilités avant de confirmer chaque commande.'],
+  ['Un approvisionnement régulier', 'Fruits et légumes en gros, à des prix alignés sur le marché et actualisés chaque semaine.'],
+  ['Fraîcheur et qualité', 'Des produits frais et de qualité, conditionnés en sacs, cartons ou caisses entiers.'],
+  ['Livraison après validation', 'Livraison sous 48 heures après validation de la commande, ou enlèvement avec votre transporteur. Les frais de transport sont précisés avant l’expédition.'],
 ] as const;
 
 /* Seul emplacement des minimums, du paiement et du transport. */
 const conditions = [
-  [Boxes, 'Conditionnements et minimums', 'Vente par sac, carton, caisse ou bouteille entiers, jamais à l’unité. Le minimum dépend du produit et vous est communiqué avec la confirmation.'],
-  [Wallet, 'Paiement', 'Les modalités de règlement sont communiquées à la validation de la commande. Aucun paiement n’est prélevé en ligne.'],
+  [Boxes, 'Conditionnements et minimum d’achat', 'Vente par sac, carton, caisse ou bouteille entiers, jamais à l’unité. Un montant minimum d’achat s’applique au panier pour passer commande.'],
+  [Wallet, 'Paiement', 'Vous payez à la livraison ou par Wave. Les modalités sont confirmées à la validation de la commande.'],
   [Truck, 'Transport', 'À la charge du client : enlèvement avec votre transporteur, ou transport organisé par MASSASSI-AGRO à vos frais, précisés avant l’expédition.'],
 ] as const;
 

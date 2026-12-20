@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const faq = [
   ['Comment les disponibilités sont-elles vérifiées ?', 'Après réception de votre commande, nous vérifions les disponibilités de chaque produit avant de vous confirmer les conditions.'],
   ['Les prix peuvent-ils changer ?', 'Oui. Les prix affichés sont mis à jour régulièrement et peuvent varier d’une semaine à l’autre. Vous les consultez avant de commander.'],
-  ['Quel est le minimum de commande ?', 'Il est propre à chaque produit et à son conditionnement. Il vous est communiqué avec la confirmation de commande.'],
+  ['Quel est le minimum de commande ?', 'Chaque produit se commande en conditionnement entier. Un montant minimum d’achat s’applique au panier pour passer commande.'],
   ['Qui s’occupe du transport ?', 'Vous enlevez avec votre transporteur, ou nous organisons le transport. Les frais sont à votre charge et précisés avant l’expédition.'],
   ['Puis-je demander un devis ?', 'Oui, pour un gros volume ou un besoin particulier. Décrivez produits, quantités et fréquence depuis le formulaire de commande : nous revenons vers vous.'],
   ['Fournissez-vous les particuliers ?', 'Non. Nous fournissons uniquement des professionnels : grossistes, détaillants, restaurants, hôtels et établissements professionnels.'],

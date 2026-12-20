@@ -16,9 +16,9 @@ export const metadata: Metadata = {
 
 /* Éléments de réassurance : mêmes faits validés que la page À propos. */
 const reassurance = [
-  [Boxes, 'Vente en gros', 'Par sac, carton, caisse ou bouteille entiers, avec un minimum propre à chaque produit.'],
+  [Boxes, 'Vente en gros', 'Par sac, carton, caisse ou bouteille entiers, avec un montant minimum d’achat pour passer commande.'],
   [Tag, 'Prix affichés', 'Les prix sont consultables par conditionnement avant de commander.'],
-  [ClipboardCheck, 'Disponibilités vérifiées', 'Nous contrôlons les disponibilités avant de confirmer votre commande. Aucun paiement en ligne.'],
+  [ClipboardCheck, 'Disponibilités vérifiées', 'Nous contrôlons les disponibilités avant de confirmer votre commande.'],
   [Truck, 'Enlèvement ou livraison', 'Vous enlevez avec votre transporteur, ou nous organisons le transport à vos frais.'],
 ] as const;
 
@@ -54,7 +54,7 @@ const themes: Theme[] = [
     items: [
       { q: 'Comment passer une commande ?', a: 'Choisissez vos produits et vos quantités dans le catalogue, puis envoyez votre commande avec vos coordonnées. Nous vérifions les disponibilités et vous confirmons les conditions.', links: [['Voir les produits', '/shop']] },
       { q: 'Ma commande est-elle ferme dès que je l’envoie ?', a: 'Non. La liste préparée dans votre navigateur n’est pas une commande confirmée. La commande est validée une fois les disponibilités vérifiées et les conditions confirmées par notre équipe.' },
-      { q: 'Quel est le minimum de commande ?', a: 'Il est propre à chaque produit et à son conditionnement. Il vous est communiqué avec la confirmation de commande.' },
+      { q: 'Quel est le minimum de commande ?', a: 'Chaque produit se commande en conditionnement entier. Un montant minimum d’achat s’applique au panier pour passer commande.' },
       { q: 'Que signifie « conditionnement entier » ?', a: 'Chaque produit se commande par sac, carton, caisse ou bouteille entiers, jamais à l’unité. Le conditionnement figure sur la fiche produit, à côté du prix.' },
       { q: 'Puis-je regrouper plusieurs produits dans une même commande ?', a: 'Oui. Une même commande professionnelle peut réunir plusieurs références. Chaque produit garde son conditionnement et son minimum.' },
       { q: 'Puis-je modifier ou annuler ma commande ?', a: 'Contactez-nous dès que possible. Nous vérifions l’état de préparation de la commande et les conditions déjà convenues avec vous.', links: [['Nous contacter', '/pages/contact']] },
@@ -109,12 +109,12 @@ const themes: Theme[] = [
     id: 'paiement',
     label: 'Paiement',
     title: 'Modalités de paiement',
-    intro: 'Aucun paiement n’est demandé sur le site.',
+    intro: 'Vous payez à la livraison ou par Wave.',
     image: '/massassi/editorial/supplier-portrait.webp',
     alt: 'Responsable de MASSASSI-AGRO',
     items: [
-      { q: 'Puis-je payer en ligne ?', a: 'Non. Le site ne prélève aucun paiement en ligne.' },
-      { q: 'Comment régler ma commande ?', a: 'Les modalités de règlement vous sont communiquées lors de la validation de votre commande.' },
+      { q: 'Puis-je payer en ligne ?', a: 'Oui, par Wave sur le site. Vous pouvez aussi payer à la livraison.' },
+      { q: 'Comment régler ma commande ?', a: 'À la livraison ou par Wave. Les modalités vous sont confirmées lors de la validation de votre commande.' },
       { q: 'À quel moment connais-je les conditions définitives ?', a: 'À la confirmation. Elle précise les quantités retenues, le lieu de remise et les modalités de règlement.' },
     ],
   },

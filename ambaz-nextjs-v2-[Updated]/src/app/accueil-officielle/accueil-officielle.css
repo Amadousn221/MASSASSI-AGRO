@@ -187,7 +187,7 @@
   .ho-hero{min-height:485px}.ho-hero-inner{padding:45px 0}.ho-hero h1{font-size:clamp(20px,6.2vw,26px);letter-spacing:-.03em}
   .ho-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:24px}
   .ho-offers{padding:40px 0 48px}
-  .ho-product-grid{gap:12px;grid-auto-columns:calc((100% - 12px)/2)}
+  .ho-product-grid{gap:20px 12px;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;padding-bottom:0}.ho-product:nth-child(n+5){display:none}
   .ho-cats{padding:44px 0}.ho-cats-slider{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;gap:12px;padding-bottom:0}.ho-cats-slider a{padding:24px 10px 20px}.ho-cat-img{width:96px;height:96px;margin-bottom:12px}.ho-cat-text strong{font-size:15px}
   .ho-process{padding:48px 0 40px}
   .ho-tabs{gap:20px}

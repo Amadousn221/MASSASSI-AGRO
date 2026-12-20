@@ -671,10 +671,10 @@ function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
             content: (
               <ul style={{ margin: 0, paddingLeft: '22px', display: 'grid', gap: '8px', listStyle: 'disc' }} className="agro-bul">
                 <li>Vente en gros uniquement, par volume.</li>
-                <li>Minimum de commande par produit.</li>
+                <li>Montant minimum d’achat pour passer commande.</li>
                 <li>Prix affichés sur le site, mis à jour régulièrement.</li>
                 <li>Commande validée après vérification des disponibilités.</li>
-                <li>Modalités de paiement précisées lors de la validation de la commande.</li>
+                <li>Paiement à la livraison ou par Wave.</li>
                 <li>Transport organisé et payé par l’acheteur.</li>
               </ul>
             ),

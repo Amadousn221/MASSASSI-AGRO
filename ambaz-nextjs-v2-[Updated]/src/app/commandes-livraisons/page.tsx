@@ -59,7 +59,7 @@ export default function CommandesLivraisonsPage() {
           <div className="cl-heading"><span className="cl-eyebrow">À savoir</span><h2 id="cl-practical-title">Conditions pratiques</h2></div>
           <div className="cl-practical-grid">
             <article><Truck size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Deux options de transport</h3><p>Vous pouvez enlever la commande avec votre propre transport ou demander une livraison organisée par MASSASSI-AGRO. Dans les deux cas, les frais de transport sont à votre charge et confirmés avant l’expédition.</p></div></article>
-            <article><CreditCard size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Conditions de règlement</h3><p>Les modalités de paiement sont communiquées lors de la confirmation de commande. Aucun paiement en ligne n’est présumé.</p></div></article>
+            <article><CreditCard size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Conditions de règlement</h3><p>Paiement à la livraison ou par Wave. Les modalités sont confirmées lors de la validation de la commande.</p></div></article>
             <article><Info size={29} strokeWidth={1.5} aria-hidden="true"/><div><h3>Disponibilité des produits</h3><p>Les disponibilités et les conditions commerciales sont vérifiées avant validation définitive de votre commande.</p></div></article>
           </div>
         </div>

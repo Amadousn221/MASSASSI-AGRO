@@ -40,7 +40,7 @@ const supplierGains = [
 const buyerFaq = [
   { q: 'Que faites-vous pour les acheteurs ?', a: 'Vous choisissez vos produits et passez commande sur le site. Nous recevons la commande, vérifions les disponibilités et la validons.' },
   { q: 'Puis-je regrouper plusieurs besoins dans une même demande ?', a: 'Oui. Vous pouvez transmettre plusieurs produits en une seule demande, afin de simplifier vos démarches.' },
-  { q: 'Y a-t-il un minimum de commande ?', a: 'Oui. Nous vendons uniquement en gros, par volume, avec un minimum de commande par produit. Il vous est communiqué avec la confirmation de la commande.' },
+  { q: 'Y a-t-il un minimum de commande ?', a: 'Oui. Nous vendons uniquement en gros, par volume, avec un montant minimum d’achat pour passer commande.' },
   { q: 'Puis-je mettre en place des approvisionnements réguliers ?', a: 'Oui. Communiquez-nous vos besoins réguliers : nous étudions avec nos fournisseurs les possibilités adaptées à votre activité.' },
   { q: 'Qui organise le transport ?', a: 'Le client peut venir avec son propre moyen de transport ou demander à MASSASSI-AGRO d’organiser la livraison. Dans les deux cas, les frais de transport sont à la charge du client et précisés avant l’expédition.' },
 ];

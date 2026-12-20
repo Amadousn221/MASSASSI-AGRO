@@ -322,7 +322,7 @@ export function CheckoutPageContent() {
             </fieldset>
 
             <div className="co-paynote">
-              <strong>Aucun paiement en ligne.</strong> Nous vérifions les disponibilités et vous confirmons les conditions{hasDefinedMinimums() ? '' : ', dont le minimum propre à chaque produit,'} avant tout règlement.
+              <strong>Paiement à la livraison ou par Wave.</strong> Nous vérifions les disponibilités et vous confirmons les conditions{hasDefinedMinimums() ? '' : ', dont le minimum propre à chaque produit,'} avant tout règlement.
             </div>
 
             <p className="co-privacy">

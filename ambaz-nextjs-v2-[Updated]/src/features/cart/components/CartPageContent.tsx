@@ -68,7 +68,7 @@ function TrustBadges() {
   const badges = [
     { Icon: Boxes, title: 'Vente en gros', desc: 'Conditionnements entiers, jamais à l’unité' },
     { Icon: ClipboardCheck, title: 'Disponibilités vérifiées', desc: 'Confirmées avant tout règlement' },
-    { Icon: Banknote, title: 'Aucun paiement en ligne', desc: 'Vous réglez après confirmation' },
+    { Icon: Banknote, title: 'Paiement à la livraison ou par Wave', desc: 'Vous réglez après confirmation' },
   ];
   return (
     <div className="cp-trust">
@@ -91,7 +91,7 @@ function PurchaseTerms() {
         <li>Les prix affichés sont par conditionnement. Le transport n’est pas compris.</li>
         <li>{hasDefinedMinimums()
           ? 'Un minimum de commande s’applique : il est vérifié dans votre panier.'
-          : 'Chaque produit a un minimum de commande propre à son conditionnement. Il vous est communiqué avec la confirmation.'}</li>
+          : 'Chaque produit se commande en conditionnement entier. Un montant minimum d’achat s’applique au panier pour passer commande.'}</li>
         <li>Nous vérifions les disponibilités et vous confirmons les conditions avant tout règlement.</li>
         <li>Transport à la charge de l’acheteur : retrait par vos soins ou transport organisé par MASSASSI-AGRO.</li>
       </ul>
@@ -243,7 +243,7 @@ export function CartPageContent() {
                 <div className="cp-total-row cp-total-bold"><span>Total produits</span><span>{formatFcfa(total)}</span></div>
               </div>
 
-              <p className="cp-tax-note">Disponibilités et conditions confirmées avant tout règlement. Aucun paiement en ligne.</p>
+              <p className="cp-tax-note">Disponibilités et conditions confirmées avant tout règlement. Paiement à la livraison ou par Wave.</p>
 
               {blocked ? (
                 <button type="button" className="cp-checkout-btn" disabled aria-disabled="true">

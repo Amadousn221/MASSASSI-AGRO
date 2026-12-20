@@ -11,7 +11,7 @@ export default function ShopPage() {
       <ShopPageContent
         cardVariant="agro"
         title="Nos produits"
-        heroText="Fruits, légumes, céréales, miel et huiles en gros, avec un minimum de commande par produit."
+        heroText="Fruits, légumes, céréales, miel et huiles en gros, avec un montant minimum d’achat pour passer commande."
         heroImage="/massassi/editorial/wholesale-produce-display.webp"
       />
     </Suspense>
