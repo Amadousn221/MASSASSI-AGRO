@@ -1,78 +1,78 @@
-﻿code_proposé;nom_normalisé;famille;sous_catégorie;statut_proposition;statut_commercial_initial;unité_observée_source (indicatif);unité_de_vente_MASSASSI;conditionnement;poids_net_kg;calibre_qualité;origine;disponibilité_saisonnalité;quantité_minimale;prix_achat_FCFA (CONFIDENTIEL);prix_vente_FCFA;fournisseur (CONFIDENTIEL);date_du_relevé;source_du_relevé;déjà_au_catalogue_MASSASSI;références_source;observations
+﻿code_proposé;nom_normalisé;famille;sous_catégorie;statut_proposition;statut_commercial_initial;unité_observée_source (indicatif);unité_de_vente_MASSASSI;conditionnement;poids_net_kg;calibre_qualité;origine;disponibilité_saisonnalité;quantité_minimale;prix_achat_FCFA (CONFIDENTIEL);prix_vente_FCFA;fournisseur (CONFIDENTIEL);date_du_relevé;source_du_relevé;déjà_au_catalogue_MASSASSI;références_source;à_vérifier (nom local)
 MA-C-001;Citron jaune;Fruits;Agrumes;retenu;prix_sur_demande;;;;;;;;;;;;;;;8592;
-MA-C-002;Citron vert;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8117 7776;Classé « Légumes frais » à la source
-MA-C-003;Clémentine;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-clementine;8089 7831;
-MA-C-004;Mandarine;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-mandarine;8095 7798;
-MA-C-005;Orange;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-orange;8098 7793;
-MA-C-006;Pamplemousse;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8099 7794;
-MA-C-007;Fraise;Fruits;Autres fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8091 7957;
-MA-C-008;Grenade;Fruits;Autres fruits;retenu;prix_sur_demande;;;;;;;;;;;;;;agro-grenade;8596;
-MA-C-009;Kiwi;Fruits;Autres fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-kiwi;8093 7832;
-MA-C-010;Poire;Fruits;Autres fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8102 7791;
-MA-C-011;Pomme rouge;Fruits;Autres fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-pomme;8103 8011;
-MA-C-012;Raisin;Fruits;Autres fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-raisin-rouge (à rapprocher);8104 7790;
-MA-C-013;Avocat beurre;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8087 7796;
-MA-C-014;Banane;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8088 7830;
-MA-C-015;Corossol;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8090 7851;
-MA-C-016;Fruit de la passion;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8594 8092;
-MA-C-017;Madd (Saba senegalensis);Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8094 7961;"Fruit de cueillette ; orthographe à confirmer"
-MA-C-018;Mangue Kent;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8096 7795;
-MA-C-019;Papaye;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8100 7792;
+MA-C-002;Citron vert;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7776 8117;
+MA-C-003;Clémentine;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-clementine;7831 8089;
+MA-C-004;Mandarine;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-mandarine;7798 8095;
+MA-C-005;Orange;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-orange;7793 8098;
+MA-C-006;Pamplemousse;Fruits;Agrumes;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7794 8099;
+MA-C-007;Fraise;Fruits;Fruits de table;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7957 8091;
+MA-C-008;Grenade;Fruits;Fruits de table;retenu;prix_sur_demande;;;;;;;;;;;;;;agro-grenade;8596;
+MA-C-009;Kiwi;Fruits;Fruits de table;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-kiwi;7832 8093;
+MA-C-010;Poire;Fruits;Fruits de table;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7791 8102;
+MA-C-011;Pomme rouge;Fruits;Fruits de table;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-pomme;8011 8103;
+MA-C-012;Raisin;Fruits;Fruits de table;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-raisin-rouge + agro-raisin-rouge-vert-sans-pepins;7790 8104;Plusieurs variétés au catalogue existant (rouge, sans pépins) : à préciser
+MA-C-013;Avocat beurre;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7796 8087;
+MA-C-014;Banane;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7830 8088;
+MA-C-015;Corossol;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7851 8090;
+MA-C-016;Fruit de la passion;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8092 8594;
+MA-C-017;Madd;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7961 8094;"Nom local ; espèce et orthographe à confirmer"
+MA-C-018;Mangue Keint;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7795 8096;Orthographe source « Keint » : Kent ou Keitt ? Variété à confirmer
+MA-C-019;Papaye;Fruits;Fruits tropicaux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7792 8100;
 MA-C-020;Sapoti;Fruits;Fruits tropicaux;retenu;prix_sur_demande;;;;;;;;;;;;;;;8598;
-MA-C-021;Melon;Fruits;Pastèques et melons;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8097 7797;
-MA-C-022;Pastèque;Fruits;Pastèques et melons;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8101 7839;
-MA-C-023;Céleri;Légumes;Feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8114 7781;
-MA-C-024;Chou;Légumes;Feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8115 7780;
-MA-C-025;Chou-fleur;Légumes;Feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8116 7779;
-MA-C-026;Salade;Légumes;Feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8143 7954;
-MA-C-027;Aubergine;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8109 7785;
-MA-C-028;Concombre;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8118 7778;
-MA-C-029;Courge (Nadio);Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8127 7859;
-MA-C-030;Courgette;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8119 7777;
-MA-C-031;Diakhatou (aubergine amère);Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8120 7773;Désignation à confirmer
-MA-C-032;Gombo frais;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8124 7853;
-MA-C-033;Poivron jaune;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-poivron-jaune-rouge;8139 7923;
-MA-C-034;Poivron rouge;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-poivron-jaune-rouge;8140 8107 7976 7953;
-MA-C-035;Poivron vert;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8141 7920;
-MA-C-036;Tomate Diamb;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8145 7905;
-MA-C-037;Tomate fraîche;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8146 7904;
-MA-C-038;Tomate Kiara et Mongal;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8147;
+MA-C-021;Melon;Fruits;Pastèques et melons;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7797 8097;
+MA-C-022;Pastèque;Fruits;Pastèques et melons;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7839 8101;
+MA-C-023;Céleri;Légumes;Légumes-feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7781 8114;
+MA-C-024;Chou;Légumes;Légumes-feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7780 8115;
+MA-C-025;Chou-fleur;Légumes;Légumes-feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7779 8116;
+MA-C-026;Salade;Légumes;Légumes-feuilles et choux;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7954 8143;
+MA-C-027;Aubergine;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7785 8109;
+MA-C-028;Concombre;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7778 8118;
+MA-C-029;Nadio (courge);Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7859 8127;"Nom local ; type de courge à confirmer"
+MA-C-030;Courgette;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7777 8119;
+MA-C-031;Diakhatou;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7773 8120;"Nom local ; identification à confirmer"
+MA-C-032;Gombo frais;Légumes;Légumes-fruits;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7853 8124;
+MA-C-033;Poivron jaune;Légumes;Poivrons et piments;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-poivron-jaune-rouge;7923 8139;
+MA-C-034;Poivron rouge;Légumes;Poivrons et piments;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-poivron-jaune-rouge;7953 7976 8107 8140;
+MA-C-035;Poivron vert;Légumes;Poivrons et piments;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7920 8141;
+MA-C-036;Tomate Diamb;Légumes;Tomates;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7905 8145;Nom de variété local à confirmer
+MA-C-037;Tomate fraîche;Légumes;Tomates;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7904 8146;
+MA-C-038;Tomate Kiara et Mongal;Légumes;Tomates;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8147;Probablement deux variétés regroupées à la source : à confirmer
 MA-C-039;Haricot vert;Légumes;Légumineuses fraîches;retenu;prix_sur_demande;;;;;;;;;;;;;;;8007;
 MA-C-040;Petits pois;Légumes;Légumineuses fraîches;retenu;prix_sur_demande;;;;;;;;;;;;;;;8612;
-MA-C-041;Ail frais non décortiqué;Légumes;Oignons et ail;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8108 8010;
-MA-C-042;Oignon importé;Légumes;Oignons et ail;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-oignons;8133 7900;
+MA-C-041;Ail frais non décortiqué;Légumes;Oignons et ail;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8010 8108;
+MA-C-042;Oignon importé;Légumes;Oignons et ail;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-oignons;7900 8133;
 MA-C-043;Oignon local;Légumes;Oignons et ail;retenu;prix_sur_demande;;;;;;;;;;;;;;agro-oignons;8610;
-MA-C-044;Oignon vert;Légumes;Oignons et ail;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8134 7895;
-MA-C-045;Piment frais;Légumes;Piments;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8138 7906;
-MA-C-046;Betterave;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8110 7787;
-MA-C-047;Carotte;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-carotte;8113 7783;
-MA-C-048;Manioc;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8126 8106 7975 7959;
-MA-C-049;Navet;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8130 7894;
-MA-C-050;Patate douce;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8135 7896;
-MA-C-051;Pomme de terre;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-pomme-de-terre;8142 7922;
-MA-C-052;Gingembre frais;Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-gingembre;8122 7857;
-MA-C-053;Menthe (Nana ordinaire);Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8128 7898;
-MA-C-054;Menthe (Nana pastille);Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8129 7897;Variété de menthe, à fusionner ou garder en variété ?
-MA-C-055;Persil chinois (coriandre);Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8137 7901;Désignation à confirmer
-MA-C-056;Thym;Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;8144 7916;
-MA-C-057;Bouye (pain de singe);Fruits;Fruits séchés ou transformés;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8183 7782;Fruit du baobab, produit séché
-MA-C-058;Raisin sec;Fruits;Fruits séchés ou transformés;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8191 7955;Fruit sec : dans le périmètre ?
-MA-C-059;Tamarin;Fruits;Fruits séchés ou transformés;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;agro-tamarin;8192 7915;Existe déjà au catalogue MASSASSI (agro-tamarin)
-MA-C-060;Bissap blanc (Bou wekh);Légumes;Légumineuses sèches et hibiscus;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8112 7786;Calices d’hibiscus
-MA-C-061;Bissap rouge (Beugeuth);Légumes;Légumineuses sèches et hibiscus;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8111 7784;Calices d’hibiscus
-MA-C-062;Bissap Vimto (oseille de Guinée);Légumes;Légumineuses sèches et hibiscus;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8178 7789;Calices d’hibiscus
-MA-C-063;Haricot blanc;Légumes;Légumineuses sèches et hibiscus;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8185 8008;Légumineuse sèche : à classer avec les céréales ?
-MA-C-064;Feuilles de laurier;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8121 7770;Séchées ?
-MA-C-065;Gingembre en poudre;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8184 7856;
-MA-C-066;Gombo en poudre;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8123 7921;
-MA-C-067;Netetou;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8131 7858;Condiment fermenté, pas un légume frais
-MA-C-068;Netetou en barre;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8132 7902;Condiment fermenté
-MA-C-069;Piment en poudre;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8187 7956;
-MA-C-070;Piment sec;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8188 7903;
-MA-C-071;Poivre (grains);Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8189 7899;
-MA-C-072;Poivre en poudre;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8190 7852;
-MA-C-073;Yomb;Aromates;Épices et condiments;à arbitrer;prix_sur_demande;au kg;;;;;;;;;;;;;;8148 7917;Nature du produit non identifiée : à vérifier avec le terrain
-MA-C-074;Panier de crudités (fêtes);Paniers;Paniers composés;à arbitrer;prix_sur_demande;;;;;;;;;;;;;;;8005;"Saisonnier ; composition inconnue"
-MA-C-075;Panier de fruits mixtes;Paniers;Paniers composés;à arbitrer;prix_sur_demande;;;;;;;;;;;;;;;7982 7972 7971;Composition inconnue
-MA-C-076;Panier de légumes « Coumba »;Paniers;Paniers composés;à arbitrer;prix_sur_demande;;;;;;;;;;;;;;;7962;Composition inconnue
-MA-C-077;Panier de légumes « Linguère »;Paniers;Paniers composés;à arbitrer;prix_sur_demande;;;;;;;;;;;;;;;7963;Composition inconnue
+MA-C-044;Oignon vert;Légumes;Oignons et ail;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7895 8134;
+MA-C-045;Piment frais;Légumes;Poivrons et piments;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7906 8138;
+MA-C-046;Betterave;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7787 8110;
+MA-C-047;Carotte;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-carotte;7783 8113;
+MA-C-048;Manioc;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7959 7975 8106 8126;
+MA-C-049;Navet;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7894 8130;
+MA-C-050;Patate douce;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7896 8135;
+MA-C-051;Pomme de terre;Légumes;Racines et tubercules;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-pomme-de-terre;7922 8142;
+MA-C-052;Gingembre frais;Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;agro-gingembre;7857 8122;
+MA-C-053;Nana ordinaire;Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7898 8128;"Nom local ; probablement une menthe, à confirmer"
+MA-C-054;Nana pastille;Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7897 8129;"Nom local ; probablement une menthe, à confirmer"
+MA-C-055;Persil chinois;Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7901 8137;"Nom local ; correspondance exacte (coriandre ?) à confirmer"
+MA-C-056;Thym;Aromates;Herbes et aromates frais;retenu;prix_sur_demande;au kg;;;;;;;;;;;;;;7916 8144;
+MA-C-057;Bouye (pain de singe);Fruits;Fruits séchés;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7782 8183;"Nom local ; produit (pulpe séchée) à confirmer"
+MA-C-058;Raisin sec;Fruits;Fruits séchés;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7955 8191;
+MA-C-059;Tamarin;Fruits;Fruits séchés;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;agro-tamarin;7915 8192;
+MA-C-060;Bissap blanc (Bou wekh);Aromates;Hibiscus (bissap);complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7786 8112;Appellation locale à confirmer
+MA-C-061;Bissap rouge (Beugeuth);Aromates;Hibiscus (bissap);complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7784 8111;Appellation locale à confirmer
+MA-C-062;Bissap Vimto (oseille de Guinée);Aromates;Hibiscus (bissap);complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7789 8178;Appellation locale à confirmer
+MA-C-063;Haricot blanc;Légumes;Légumineuses sèches;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;8008 8185;
+MA-C-064;Feuilles de laurier;Aromates;Épices et poudres;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7770 8121;
+MA-C-065;Gingembre en poudre;Aromates;Épices et poudres;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7856 8184;
+MA-C-066;Gombo en poudre;Aromates;Épices et poudres;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7921 8123;
+MA-C-067;Netetou;Aromates;Condiments fermentés;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7858 8131;"Nom local ; produit à confirmer"
+MA-C-068;Netetou en barre;Aromates;Condiments fermentés;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7902 8132;"Nom local ; produit à confirmer"
+MA-C-069;Piment en poudre;Aromates;Épices et poudres;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7956 8187;
+MA-C-070;Piment sec;Aromates;Épices et poudres;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7903 8188;
+MA-C-071;Poivre (grains);Aromates;Épices et poudres;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7899 8189;
+MA-C-072;Poivre en poudre;Aromates;Épices et poudres;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7852 8190;
+MA-C-073;Yomb;Aromates;Condiments fermentés;complémentaire validé;prix_sur_demande;au kg;;;;;;;;;;;;;;7917 8148;Nature du produit non identifiée : à vérifier avant toute fiche publique
+MA-C-074;Panier de crudités (fêtes);Paniers;Paniers composés;reporté (phase ultérieure);;;;;;;;;;;;;;;;;
+MA-C-075;Panier de fruits mixtes;Paniers;Paniers composés;reporté (phase ultérieure);;;;;;;;;;;;;;;;;
+MA-C-077;Panier de légumes « Linguère »;Paniers;Paniers composés;reporté (phase ultérieure);;;;;;;;;;;;;;;;;
+MA-C-076;Panier de légumes « Coumba »;Paniers;Paniers composés;reporté (phase ultérieure);;;;;;;;;;;;;;;;;

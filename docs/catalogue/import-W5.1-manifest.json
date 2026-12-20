@@ -1,0 +1,1384 @@
+{
+ "lot": "W5.1",
+ "version": 1,
+ "date": "2026-12-20",
+ "regles": {
+  "statut_defaut": "brouillon",
+  "statut_commercial_defaut": "prix_sur_demande",
+  "prix": "aucun",
+  "visibilite_catalogue": "hidden"
+ },
+ "taxonomie": [
+  {
+   "famille": "Fruits",
+   "sous_categories": [
+    "Agrumes",
+    "Fruits de table",
+    "Fruits tropicaux",
+    "Pastèques et melons",
+    "Fruits séchés"
+   ]
+  },
+  {
+   "famille": "Légumes",
+   "sous_categories": [
+    "Légumes-feuilles et choux",
+    "Légumes-fruits",
+    "Poivrons et piments",
+    "Tomates",
+    "Légumineuses fraîches",
+    "Oignons et ail",
+    "Racines et tubercules",
+    "Légumineuses sèches"
+   ]
+  },
+  {
+   "famille": "Aromates",
+   "sous_categories": [
+    "Herbes et aromates frais",
+    "Hibiscus (bissap)",
+    "Épices et poudres",
+    "Condiments fermentés"
+   ]
+  }
+ ],
+ "fiches": [
+  {
+   "code": "MA-C-001",
+   "nom": "Citron jaune",
+   "famille": "Fruits",
+   "sous_categorie": "Agrumes",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8592
+   ],
+   "noms_source": [
+    "Citron jaune"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-002",
+   "nom": "Citron vert",
+   "famille": "Fruits",
+   "sous_categorie": "Agrumes",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7776,
+    8117
+   ],
+   "noms_source": [
+    "CITRON VERT (au kg)",
+    "CITRON VERT"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-003",
+   "nom": "Clémentine",
+   "famille": "Fruits",
+   "sous_categorie": "Agrumes",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-clementine"
+   ],
+   "ids_source": [
+    7831,
+    8089
+   ],
+   "noms_source": [
+    "CLEMENTINE DU MAROC (au kg)",
+    "CLEMENTINE DU MAROC"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-004",
+   "nom": "Mandarine",
+   "famille": "Fruits",
+   "sous_categorie": "Agrumes",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-mandarine"
+   ],
+   "ids_source": [
+    7798,
+    8095
+   ],
+   "noms_source": [
+    "MANDARINE (au kg)",
+    "MANDARINE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-005",
+   "nom": "Orange",
+   "famille": "Fruits",
+   "sous_categorie": "Agrumes",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-orange"
+   ],
+   "ids_source": [
+    7793,
+    8098
+   ],
+   "noms_source": [
+    "ORANGE DU MAROC (au kg)",
+    "ORANGE DU MAROC"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-006",
+   "nom": "Pamplemousse",
+   "famille": "Fruits",
+   "sous_categorie": "Agrumes",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7794,
+    8099
+   ],
+   "noms_source": [
+    "PAMPLEMOUSSE (au kg)",
+    "PAMPLEMOUSSE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-007",
+   "nom": "Fraise",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits de table",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7957,
+    8091
+   ],
+   "noms_source": [
+    "FRAISES (au kg)",
+    "FRAISES"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-008",
+   "nom": "Grenade",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits de table",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-grenade"
+   ],
+   "ids_source": [
+    8596
+   ],
+   "noms_source": [
+    "Grenade"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-009",
+   "nom": "Kiwi",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits de table",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-kiwi"
+   ],
+   "ids_source": [
+    7832,
+    8093
+   ],
+   "noms_source": [
+    "KIWI (au kg)",
+    "KIWI"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-010",
+   "nom": "Poire",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits de table",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7791,
+    8102
+   ],
+   "noms_source": [
+    "POIRE (au kg)",
+    "POIRE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-011",
+   "nom": "Pomme rouge",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits de table",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-pomme"
+   ],
+   "ids_source": [
+    8011,
+    8103
+   ],
+   "noms_source": [
+    "POMME ROUGE (au kg)",
+    "POMME ROUGE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-012",
+   "nom": "Raisin",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits de table",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-raisin-rouge",
+    "agro-raisin-rouge-vert-sans-pepins"
+   ],
+   "ids_source": [
+    7790,
+    8104
+   ],
+   "noms_source": [
+    "RAISIN (au kg)",
+    "RAISIN"
+   ],
+   "a_verifier": "Plusieurs variétés au catalogue existant (rouge, sans pépins) : à préciser"
+  },
+  {
+   "code": "MA-C-013",
+   "nom": "Avocat beurre",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7796,
+    8087
+   ],
+   "noms_source": [
+    "AVOCAT BEURRE (au kg)",
+    "AVOCAT BEURRE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-014",
+   "nom": "Banane",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7830,
+    8088
+   ],
+   "noms_source": [
+    "BANANE (au kg)",
+    "BANANE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-015",
+   "nom": "Corossol",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7851,
+    8090
+   ],
+   "noms_source": [
+    "COROSSOL (au kg)",
+    "COROSSOL"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-016",
+   "nom": "Fruit de la passion",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8092,
+    8594
+   ],
+   "noms_source": [
+    "Fruit de la passion",
+    "FRUIT DE LA PASSION (au kg)"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-017",
+   "nom": "Madd",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7961,
+    8094
+   ],
+   "noms_source": [
+    "MADDE (au kg)",
+    "MADDE"
+   ],
+   "a_verifier": "Nom local ; espèce et orthographe à confirmer"
+  },
+  {
+   "code": "MA-C-018",
+   "nom": "Mangue Keint",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7795,
+    8096
+   ],
+   "noms_source": [
+    "MANGUE KEINT (au kg)",
+    "MANGUE KEINT"
+   ],
+   "a_verifier": "Orthographe source « Keint » : Kent ou Keitt ? Variété à confirmer"
+  },
+  {
+   "code": "MA-C-019",
+   "nom": "Papaye",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7792,
+    8100
+   ],
+   "noms_source": [
+    "PAPAYE (au kg)",
+    "PAPAYE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-020",
+   "nom": "Sapoti",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits tropicaux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8598
+   ],
+   "noms_source": [
+    "Sapoti"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-021",
+   "nom": "Melon",
+   "famille": "Fruits",
+   "sous_categorie": "Pastèques et melons",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7797,
+    8097
+   ],
+   "noms_source": [
+    "MELON (au kg)",
+    "MELON"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-022",
+   "nom": "Pastèque",
+   "famille": "Fruits",
+   "sous_categorie": "Pastèques et melons",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7839,
+    8101
+   ],
+   "noms_source": [
+    "PASTEQUE (au kg)",
+    "PASTEQUE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-023",
+   "nom": "Céleri",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-feuilles et choux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7781,
+    8114
+   ],
+   "noms_source": [
+    "CELERI (au kg)",
+    "CELERI"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-024",
+   "nom": "Chou",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-feuilles et choux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7780,
+    8115
+   ],
+   "noms_source": [
+    "CHOU (au kg)",
+    "CHOU"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-025",
+   "nom": "Chou-fleur",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-feuilles et choux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7779,
+    8116
+   ],
+   "noms_source": [
+    "CHOU FLEUR (au kg)",
+    "CHOU FLEUR"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-026",
+   "nom": "Salade",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-feuilles et choux",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7954,
+    8143
+   ],
+   "noms_source": [
+    "SALADE (au kg)",
+    "SALADE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-027",
+   "nom": "Aubergine",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-fruits",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7785,
+    8109
+   ],
+   "noms_source": [
+    "AUBERGINE (au kg)",
+    "AUBERGINE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-028",
+   "nom": "Concombre",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-fruits",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7778,
+    8118
+   ],
+   "noms_source": [
+    "CONCOMBRE FRAIS (au kg)",
+    "CONCOMBRE FRAIS"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-029",
+   "nom": "Nadio (courge)",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-fruits",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7859,
+    8127
+   ],
+   "noms_source": [
+    "NADIO (COURGE) (au kg)",
+    "NADIO (COURGE)"
+   ],
+   "a_verifier": "Nom local ; type de courge à confirmer"
+  },
+  {
+   "code": "MA-C-030",
+   "nom": "Courgette",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-fruits",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7777,
+    8119
+   ],
+   "noms_source": [
+    "COURGETTE (au kg)",
+    "COURGETTE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-031",
+   "nom": "Diakhatou",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-fruits",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7773,
+    8120
+   ],
+   "noms_source": [
+    "DIAKHATO (au kg)",
+    "DIAKHATO"
+   ],
+   "a_verifier": "Nom local ; identification à confirmer"
+  },
+  {
+   "code": "MA-C-032",
+   "nom": "Gombo frais",
+   "famille": "Légumes",
+   "sous_categorie": "Légumes-fruits",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7853,
+    8124
+   ],
+   "noms_source": [
+    "GOMBO FRAIS (au kg)",
+    "GOMBO FRAIS"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-033",
+   "nom": "Poivron jaune",
+   "famille": "Légumes",
+   "sous_categorie": "Poivrons et piments",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-poivron-jaune-rouge"
+   ],
+   "ids_source": [
+    7923,
+    8139
+   ],
+   "noms_source": [
+    "POIVRON JAUNE (au kg)",
+    "POIVRON JAUNE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-034",
+   "nom": "Poivron rouge",
+   "famille": "Légumes",
+   "sous_categorie": "Poivrons et piments",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-poivron-jaune-rouge"
+   ],
+   "ids_source": [
+    7953,
+    7976,
+    8107,
+    8140
+   ],
+   "noms_source": [
+    "POIVRON ROUGE (au kg)",
+    "1/2 kg POIVRON ROUGE",
+    "POIVRON ROUGE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-035",
+   "nom": "Poivron vert",
+   "famille": "Légumes",
+   "sous_categorie": "Poivrons et piments",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7920,
+    8141
+   ],
+   "noms_source": [
+    "POIVRON VERT (au kg)",
+    "POIVRON VERT"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-036",
+   "nom": "Tomate Diamb",
+   "famille": "Légumes",
+   "sous_categorie": "Tomates",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7905,
+    8145
+   ],
+   "noms_source": [
+    "TOMATE DIAMB (au kg)",
+    "TOMATE DIAMB"
+   ],
+   "a_verifier": "Nom de variété local à confirmer"
+  },
+  {
+   "code": "MA-C-037",
+   "nom": "Tomate fraîche",
+   "famille": "Légumes",
+   "sous_categorie": "Tomates",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7904,
+    8146
+   ],
+   "noms_source": [
+    "TOMATE FRAICHE (au kg)",
+    "TOMATE FRAICHE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-038",
+   "nom": "Tomate Kiara et Mongal",
+   "famille": "Légumes",
+   "sous_categorie": "Tomates",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8147
+   ],
+   "noms_source": [
+    "TOMATE KIARA & MONGAL (au kg)"
+   ],
+   "a_verifier": "Probablement deux variétés regroupées à la source : à confirmer"
+  },
+  {
+   "code": "MA-C-039",
+   "nom": "Haricot vert",
+   "famille": "Légumes",
+   "sous_categorie": "Légumineuses fraîches",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8007
+   ],
+   "noms_source": [
+    "HARICOT VERT"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-040",
+   "nom": "Petits pois",
+   "famille": "Légumes",
+   "sous_categorie": "Légumineuses fraîches",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8612
+   ],
+   "noms_source": [
+    "Petits pois"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-041",
+   "nom": "Ail frais non décortiqué",
+   "famille": "Légumes",
+   "sous_categorie": "Oignons et ail",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8010,
+    8108
+   ],
+   "noms_source": [
+    "AIL FRAIS NON DECORTIQUE (au kg)",
+    "AIL FRAIS NON DECORTIQUE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-042",
+   "nom": "Oignon importé",
+   "famille": "Légumes",
+   "sous_categorie": "Oignons et ail",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-oignons"
+   ],
+   "ids_source": [
+    7900,
+    8133
+   ],
+   "noms_source": [
+    "OIGNON IMPORTE (au kg)",
+    "OIGNON IMPORTE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-043",
+   "nom": "Oignon local",
+   "famille": "Légumes",
+   "sous_categorie": "Oignons et ail",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-oignons"
+   ],
+   "ids_source": [
+    8610
+   ],
+   "noms_source": [
+    "Oignon local"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-044",
+   "nom": "Oignon vert",
+   "famille": "Légumes",
+   "sous_categorie": "Oignons et ail",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7895,
+    8134
+   ],
+   "noms_source": [
+    "OIGNON VERT (au kg)",
+    "OIGNON VERT"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-045",
+   "nom": "Piment frais",
+   "famille": "Légumes",
+   "sous_categorie": "Poivrons et piments",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7906,
+    8138
+   ],
+   "noms_source": [
+    "PIMENT FRAIS (au kg)",
+    "PIMENT FRAIS"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-046",
+   "nom": "Betterave",
+   "famille": "Légumes",
+   "sous_categorie": "Racines et tubercules",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7787,
+    8110
+   ],
+   "noms_source": [
+    "BETTERAVE (au kg)",
+    "BETTERAVE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-047",
+   "nom": "Carotte",
+   "famille": "Légumes",
+   "sous_categorie": "Racines et tubercules",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-carotte"
+   ],
+   "ids_source": [
+    7783,
+    8113
+   ],
+   "noms_source": [
+    "CAROTTE (au kg)",
+    "CAROTTE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-048",
+   "nom": "Manioc",
+   "famille": "Légumes",
+   "sous_categorie": "Racines et tubercules",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7959,
+    7975,
+    8106,
+    8126
+   ],
+   "noms_source": [
+    "MANIOC (au kg)",
+    "1/2 kg MANIOC",
+    "MANIOC"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-049",
+   "nom": "Navet",
+   "famille": "Légumes",
+   "sous_categorie": "Racines et tubercules",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7894,
+    8130
+   ],
+   "noms_source": [
+    "NAVET (au kg)",
+    "NAVET"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-050",
+   "nom": "Patate douce",
+   "famille": "Légumes",
+   "sous_categorie": "Racines et tubercules",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7896,
+    8135
+   ],
+   "noms_source": [
+    "PATATE DOUCE (au kg)",
+    "PATATE DOUCE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-051",
+   "nom": "Pomme de terre",
+   "famille": "Légumes",
+   "sous_categorie": "Racines et tubercules",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-pomme-de-terre"
+   ],
+   "ids_source": [
+    7922,
+    8142
+   ],
+   "noms_source": [
+    "POMME DE TERRE (au kg)",
+    "POMME DE TERRE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-052",
+   "nom": "Gingembre frais",
+   "famille": "Aromates",
+   "sous_categorie": "Herbes et aromates frais",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-gingembre"
+   ],
+   "ids_source": [
+    7857,
+    8122
+   ],
+   "noms_source": [
+    "GINGEMBRE FRAIS (au kg)",
+    "GINGEMBRE FRAIS"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-053",
+   "nom": "Nana ordinaire",
+   "famille": "Aromates",
+   "sous_categorie": "Herbes et aromates frais",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7898,
+    8128
+   ],
+   "noms_source": [
+    "NANA ORDINAIRE (au kg)",
+    "NANA ORDINAIRE"
+   ],
+   "a_verifier": "Nom local ; probablement une menthe, à confirmer"
+  },
+  {
+   "code": "MA-C-054",
+   "nom": "Nana pastille",
+   "famille": "Aromates",
+   "sous_categorie": "Herbes et aromates frais",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7897,
+    8129
+   ],
+   "noms_source": [
+    "NANA PASTILLE (au kg)",
+    "NANA PASTILLE"
+   ],
+   "a_verifier": "Nom local ; probablement une menthe, à confirmer"
+  },
+  {
+   "code": "MA-C-055",
+   "nom": "Persil chinois",
+   "famille": "Aromates",
+   "sous_categorie": "Herbes et aromates frais",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7901,
+    8137
+   ],
+   "noms_source": [
+    "PERSIL CHINOIS (au kg)",
+    "PERSIL CHINOIS"
+   ],
+   "a_verifier": "Nom local ; correspondance exacte (coriandre ?) à confirmer"
+  },
+  {
+   "code": "MA-C-056",
+   "nom": "Thym",
+   "famille": "Aromates",
+   "sous_categorie": "Herbes et aromates frais",
+   "origine_validation": "retenu",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7916,
+    8144
+   ],
+   "noms_source": [
+    "THYM (au kg)",
+    "THYM"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-057",
+   "nom": "Bouye (pain de singe)",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits séchés",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7782,
+    8183
+   ],
+   "noms_source": [
+    "BOUYE (PAIN DE SINGE) (au kg)",
+    "BOUYE (PAIN DE SINGE)"
+   ],
+   "a_verifier": "Nom local ; produit (pulpe séchée) à confirmer"
+  },
+  {
+   "code": "MA-C-058",
+   "nom": "Raisin sec",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits séchés",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7955,
+    8191
+   ],
+   "noms_source": [
+    "RAISIN SEC (au kg)",
+    "RAISIN SEC"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-059",
+   "nom": "Tamarin",
+   "famille": "Fruits",
+   "sous_categorie": "Fruits séchés",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [
+    "agro-tamarin"
+   ],
+   "ids_source": [
+    7915,
+    8192
+   ],
+   "noms_source": [
+    "TAMARIN (au kg)",
+    "TAMARIN"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-060",
+   "nom": "Bissap blanc (Bou wekh)",
+   "famille": "Aromates",
+   "sous_categorie": "Hibiscus (bissap)",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7786,
+    8112
+   ],
+   "noms_source": [
+    "BISSAP BOU WEKH (au kg)",
+    "BISSAP BOU WEKH"
+   ],
+   "a_verifier": "Appellation locale à confirmer"
+  },
+  {
+   "code": "MA-C-061",
+   "nom": "Bissap rouge (Beugeuth)",
+   "famille": "Aromates",
+   "sous_categorie": "Hibiscus (bissap)",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7784,
+    8111
+   ],
+   "noms_source": [
+    "BISSAP BEUGEUTH (au kg)",
+    "BISSAP BEUGEUTH"
+   ],
+   "a_verifier": "Appellation locale à confirmer"
+  },
+  {
+   "code": "MA-C-062",
+   "nom": "Bissap Vimto (oseille de Guinée)",
+   "famille": "Aromates",
+   "sous_categorie": "Hibiscus (bissap)",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7789,
+    8178
+   ],
+   "noms_source": [
+    "BISSAP VIMTO (OSEILLE de GUINEE ) (au kg)",
+    "BISSAP VIMTO (OSEILLE de GUINEE )"
+   ],
+   "a_verifier": "Appellation locale à confirmer"
+  },
+  {
+   "code": "MA-C-063",
+   "nom": "Haricot blanc",
+   "famille": "Légumes",
+   "sous_categorie": "Légumineuses sèches",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    8008,
+    8185
+   ],
+   "noms_source": [
+    "HARICOT BLANC (au kg)",
+    "HARICOT BLANC"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-064",
+   "nom": "Feuilles de laurier",
+   "famille": "Aromates",
+   "sous_categorie": "Épices et poudres",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7770,
+    8121
+   ],
+   "noms_source": [
+    "Feuilles de laurier (au kg)",
+    "Feuilles de laurier"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-065",
+   "nom": "Gingembre en poudre",
+   "famille": "Aromates",
+   "sous_categorie": "Épices et poudres",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7856,
+    8184
+   ],
+   "noms_source": [
+    "GINGEMBRE EN POUDRE (au kg)",
+    "GINGEMBRE EN POUDRE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-066",
+   "nom": "Gombo en poudre",
+   "famille": "Aromates",
+   "sous_categorie": "Épices et poudres",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7921,
+    8123
+   ],
+   "noms_source": [
+    "GOMBO EN POUDRE (au kg)",
+    "GOMBO EN POUDRE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-067",
+   "nom": "Netetou",
+   "famille": "Aromates",
+   "sous_categorie": "Condiments fermentés",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7858,
+    8131
+   ],
+   "noms_source": [
+    "NETETOU (au kg)",
+    "NETETOU"
+   ],
+   "a_verifier": "Nom local ; produit à confirmer"
+  },
+  {
+   "code": "MA-C-068",
+   "nom": "Netetou en barre",
+   "famille": "Aromates",
+   "sous_categorie": "Condiments fermentés",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7902,
+    8132
+   ],
+   "noms_source": [
+    "NETETOU BARRE (au kg)",
+    "NETETOU BARRE"
+   ],
+   "a_verifier": "Nom local ; produit à confirmer"
+  },
+  {
+   "code": "MA-C-069",
+   "nom": "Piment en poudre",
+   "famille": "Aromates",
+   "sous_categorie": "Épices et poudres",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7956,
+    8187
+   ],
+   "noms_source": [
+    "PIMENT EN POUDRE (au kg)",
+    "PIMENT EN POUDRE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-070",
+   "nom": "Piment sec",
+   "famille": "Aromates",
+   "sous_categorie": "Épices et poudres",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7903,
+    8188
+   ],
+   "noms_source": [
+    "PIMENT SEC (au kg)",
+    "PIMENT SEC"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-071",
+   "nom": "Poivre (grains)",
+   "famille": "Aromates",
+   "sous_categorie": "Épices et poudres",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7899,
+    8189
+   ],
+   "noms_source": [
+    "POIVRE DOME (NON MOULU) (au kg)",
+    "POIVRE DOME (NON MOULU)"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-072",
+   "nom": "Poivre en poudre",
+   "famille": "Aromates",
+   "sous_categorie": "Épices et poudres",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7852,
+    8190
+   ],
+   "noms_source": [
+    "POIVRE EN POUDRE (au kg)",
+    "POIVRE EN POUDRE"
+   ],
+   "a_verifier": ""
+  },
+  {
+   "code": "MA-C-073",
+   "nom": "Yomb",
+   "famille": "Aromates",
+   "sous_categorie": "Condiments fermentés",
+   "origine_validation": "complémentaire validé",
+   "statut_commercial": "prix_sur_demande",
+   "ids_legacy": [],
+   "ids_source": [
+    7917,
+    8148
+   ],
+   "noms_source": [
+    "YOMB (au kg)",
+    "YOMB"
+   ],
+   "a_verifier": "Nature du produit non identifiée : à vérifier avant toute fiche publique"
+  }
+ ]
+}
