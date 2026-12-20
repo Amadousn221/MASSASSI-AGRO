@@ -9,7 +9,7 @@ import { useCompareStore } from '@/store/compareStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useMassassiFavorites } from '@/store/massassiFavorites';
 import { useHydrated } from '@/features/home/massassi/useHydrated';
-import { packNoun } from '@/lib/massassi/format';
+import { compactPack, packNoun } from '@/lib/massassi/format';
 import { hasVolumeTiers } from '@/lib/massassi/order-rules';
 import type { Product } from '@/types/product';
 
@@ -197,8 +197,8 @@ export function HomeProductCard({
         </div>
         <div className="fc-agro-info">
           <h3><Link href={productHref}>{product.name}</Link></h3>
-          {lowest?.size && <span className="fc-agro-pack">{lowest.size}</span>}
-          <p>{formatPrice(lowest?.price ?? product.price)}{lowest && <small> par {packNoun(lowest.size)}</small>}</p>
+          {lowest?.size && <span className="fc-agro-pack">{compactPack(lowest.size)}</span>}
+          <p>{formatPrice(lowest?.price ?? product.price)}{lowest && !lowest.size && <small> par {packNoun(lowest.size)}</small>}</p>
           {hasVolumeTiers(product.variants.map((v) => v.sku)) && <span className="fc-agro-tier">Tarifs dégressifs selon volume</span>}
         </div>
         <style>{`
@@ -230,7 +230,8 @@ export function HomeProductCard({
             .fc-agro-image { position:relative; aspect-ratio:1; }
             .fc-agro-icons { top:6px; right:6px; gap:5px; }
             .fc-agro-icons button { width:34px; height:34px; }
-            .fc-agro-quick { position:static; width:100%; min-height:44px; border:1px solid #e4e7e2; box-shadow:none; font-size:13px; }
+            .fc-agro-quick { position:static; width:100%; min-height:34px; gap:6px; border:1px solid #e4e7e2; box-shadow:none; font-size:12px; font-weight:500; color:#3d473f; }
+            .fc-agro-quick svg { width:14px; height:14px; }
             .fc-agro-info h3 { font-size:15px; }
           }
           @media (prefers-reduced-motion:reduce) { .fc-agro-icons,.fc-agro-quick { transition:none; } }

@@ -11,6 +11,7 @@ import { OrderJourney } from './OrderJourney';
 import { FaqTabs } from './FaqTabs';
 import { NewsletterForm } from './NewsletterForm';
 import { CatsList } from './CatsList';
+import { OffersSlider } from './OffersSlider';
 import './accueil-officielle.css';
 
 export const metadata: Metadata = {
@@ -116,14 +117,13 @@ export default function HomeOfficielle() {
           </div>
           <Link href="/shop" className="ho-link">Voir tous les produits <ArrowUpRight size={16} /></Link>
         </div>
-        <div className="ho-product-grid">
+        <OffersSlider>
           {offers.map((product, i) => (
             <div key={product.id} className="ho-product">
               <HomeProductCard product={product} index={i} showCountdown={false} showScrollText={false} />
             </div>
           ))}
-        </div>
-        <p className="ho-offers-note">Prix indicatifs de la semaine, sous réserve de disponibilité et de confirmation.</p>
+        </OffersSlider>
       </section>
 
       <section className="ho-cats" id="categories" aria-labelledby="ho-cats-title">

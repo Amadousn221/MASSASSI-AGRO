@@ -50,3 +50,19 @@ export function shortPack(label: string): string {
     .replace(/\s*\((.+)\)\s*$/, ', $1')
     .replace(/^./, (c) => c.toLowerCase());
 }
+
+/* Libellé compact pour les cartes produit, sans répéter l'unité de facturation :
+   « Carton de 10 Kg calibre 5/6 »   -> « Carton 10 kg · Calibre 5/6 »
+   « Sac de 25 Kg (2ème choix) »     -> « Sac 25 kg · 2ème choix »
+   Un libellé qui ne suit pas ce modèle est renvoyé tel quel (la fiche produit et le panier gardent le libellé complet). */
+export function compactPack(label: string): string {
+  const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+  const parens = Array.from(label.matchAll(/\(([^)]+)\)/g)).map((m) => m[1].trim());
+  const base = label.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
+  const m = base.match(/^(\p{L}+)\s+de\s+(\d+(?:[.,]\d+)?)\s*(kg|g|l|cl|ml)\b\.?\s*(.*)$/iu);
+  if (!m) return label.trim();
+  const unit = m[3].toLowerCase() === 'l' ? 'L' : m[3].toLowerCase();
+  const head = `${cap(m[1].toLowerCase())} ${m[2]} ${unit}`;
+  const rest = [m[4].trim(), ...parens].filter(Boolean).map(cap);
+  return [head, ...rest].join(' · ');
+}
