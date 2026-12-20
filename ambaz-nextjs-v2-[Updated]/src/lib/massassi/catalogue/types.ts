@@ -1,0 +1,28 @@
+/*
+  Catalogue public WordPress (plugin massassi-b2b ≥ 0.2.0) — contrat côté site.
+  Aucun champ privé n'existe dans ces types : prix d'achat, fournisseur, marge et notes internes ne sont ni lus ni transmis.
+*/
+export type CatalogueRoute = 'order' | 'quote' | 'none';
+export type CatalogueStatus = 'commande_directe' | 'prix_sur_demande' | 'indisponible';
+
+export type PublicCatalogueItem = {
+  code: string; // MA-C-001
+  name: string;
+  commercialStatus: CatalogueStatus;
+  route: CatalogueRoute; // décidé par le serveur WordPress : le site n'en déduit rien
+  availability: string;
+  availabilityNote: string;
+  origin: string;
+  grade: string;
+  pack: { unit: string; qty: string; contentUnit: string; label: string };
+  minOrderQty: number | null;
+  /** Renseigné uniquement si route === 'order' ET strictement positif ; sinon null (jamais 0). */
+  priceFcfa: number | null;
+  categories: { slug: string; name: string; family: string }[];
+};
+
+export type PublicCatalogue = {
+  items: PublicCatalogueItem[];
+  categories: { slug: string; name: string; family: string }[];
+  total: number;
+};

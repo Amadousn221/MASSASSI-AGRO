@@ -7,10 +7,14 @@
 import type { OrderRecord } from '../order-server';
 import type { QuoteRequestRecord } from '../quote-request';
 
-type WpLine = { variantId: string; sku: string; name: string; pack: string; unitPrice: number; qty: number; lineTotal: number };
+type WpLine = { variantId: string; sku: string; name: string; pack: string; unitPrice: number; qty: number; lineTotal: number; catalogCode?: string };
 
+/* catalogCode (fiche catalogue WordPress) n'est transmis que s'il existe : les lignes historiques gardent exactement la même charge utile. */
 const lines = (l: WpLine[]): WpLine[] =>
-  l.map(({ variantId, sku, name, pack, unitPrice, qty, lineTotal }) => ({ variantId, sku, name, pack, unitPrice, qty, lineTotal }));
+  l.map(({ variantId, sku, name, pack, unitPrice, qty, lineTotal, catalogCode }) => ({
+    variantId, sku, name, pack, unitPrice, qty, lineTotal,
+    ...(typeof catalogCode === 'string' && /^MA-C-\d{3}$/.test(catalogCode) ? { catalogCode } : {}),
+  }));
 
 export function toWpOrder(o: OrderRecord) {
   return {

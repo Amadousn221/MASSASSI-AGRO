@@ -10,6 +10,8 @@
   - aucun identifiant, aucune charge utile, aucune réponse brute dans les journaux ni dans les messages d'erreur.
 */
 import { authHeader, type WordPressConfig } from './config';
+import { parseCatalogueItem, parseCategories } from '../catalogue/parse';
+import type { PublicCatalogue, PublicCatalogueItem } from '../catalogue/types';
 
 export type WordPressErrorKind =
   | 'transient' // réseau, délai dépassé, 429/5xx, « en cours » : réessayer plus tard est sûr
@@ -66,6 +68,35 @@ export class WordPressClient {
     try {
       const json = await this.request('GET', `/${kind === 'quote' ? 'quotes' : 'orders'}/${encodeURIComponent(ref)}`);
       return json as RecordView;
+    } catch (e) {
+      if (e instanceof WordPressError && e.kind === 'not_found') return null;
+      throw e;
+    }
+  }
+
+  /** Catalogue public (produits publiés uniquement, champs publics uniquement). Les entrées hors contrat sont écartées. */
+  async getCatalogue(): Promise<PublicCatalogue> {
+    const items: PublicCatalogueItem[] = [];
+    let categories: PublicCatalogue['categories'] = [];
+    let total = 0;
+    for (let page = 1; page <= 10; page++) {
+      const j = (await this.request('GET', `/catalogue?page=${page}&per_page=100`)) as { items?: unknown; total?: unknown; categories?: unknown };
+      if (!Array.isArray(j.items)) throw new WordPressError('unexpected', null, 'bad_response');
+      for (const raw of j.items) {
+        const it = parseCatalogueItem(raw);
+        if (it) items.push(it);
+      }
+      categories = parseCategories(j.categories);
+      total = typeof j.total === 'number' ? j.total : items.length;
+      if (j.items.length < 100 || items.length >= total) break;
+    }
+    return { items, categories, total };
+  }
+
+  async getCatalogueItem(code: string): Promise<PublicCatalogueItem | null> {
+    if (!/^MA-C-\d{3}$/.test(code)) return null;
+    try {
+      return parseCatalogueItem(await this.request('GET', `/catalogue/${code}`));
     } catch (e) {
       if (e instanceof WordPressError && e.kind === 'not_found') return null;
       throw e;

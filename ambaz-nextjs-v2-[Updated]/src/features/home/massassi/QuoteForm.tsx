@@ -45,6 +45,11 @@ export function QuoteForm() {
     /* Reprise du panier sans ressaisie : modalité et lieu de livraison déjà choisis dans le panier. */
     const { fulfilment, transportNote } = useQuoteStore.getState();
     if (fulfilment || transportNote) setF((prev) => ({ ...prev, fulfilment: fulfilment || prev.fulfilment, deliveryPlace: transportNote || prev.deliveryPlace }));
+    /* Depuis une fiche « Prix sur demande » du catalogue : le produit est repris comme besoin, sans aucun prix. */
+    const q = new URLSearchParams(window.location.search);
+    const code = q.get('produit') ?? '';
+    const nom = (q.get('nom') ?? '').replace(/[\r\n\u0000-\u001f]/g, ' ').trim().slice(0, 80);
+    if (/^MA-C-\d{3}$/.test(code) && nom) setF((prev) => (prev.other ? prev : { ...prev, need: prev.need || 'prix', other: `Demande de prix : ${nom} (${code})` }));
   }, []);
   useEffect(() => { if (status.kind === 'done') doneRef.current?.focus(); }, [status.kind]);
 
