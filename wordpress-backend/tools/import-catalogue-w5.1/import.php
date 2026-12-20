@@ -19,7 +19,9 @@ $mode = $args[0] ?? '';
 $manifestPath = $args[1] ?? '';
 $outDir = rtrim($args[2] ?? '', '/');
 $backupSha = $args[3] ?? '';
-$BATCH = 'W5.1-20261220';
+// Repère du lot : W5.1 par défaut ; un autre lot (ex. W5.2-20261220) se passe par la variable d'environnement MASSASSI_BATCH.
+$BATCH = getenv('MASSASSI_BATCH') ?: 'W5.1-20261220';
+if (!preg_match('/^W5\.\d-\d{8}$/', $BATCH)) { WP_CLI::error('Repère de lot invalide.'); }
 $ALLOWED_STATUS = array('commande_directe', 'prix_sur_demande', 'indisponible');
 
 function mx_fail($msg) { WP_CLI::error($msg); }

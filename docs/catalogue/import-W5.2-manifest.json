@@ -1,0 +1,94 @@
+{
+  "lot": "W5.2-20261220",
+  "version": 1,
+  "date": "2026-12-20",
+  "regles": {
+    "statut_defaut": "brouillon",
+    "statut_commercial_defaut": "prix_sur_demande",
+    "prix": "aucun",
+    "visibilite_catalogue": "hidden"
+  },
+  "note": "Cinq produits du site historique (products.json) sans fiche WordPress. Aucune donnée commerciale reprise : ni prix, ni conditionnement, ni SKU. Familles = catégories historiques du site, hors taxonomie W5.1 : à confirmer.",
+  "fiches": [
+    {
+      "code": "MA-C-074",
+      "nom": "Prune",
+      "famille": "Fruits",
+      "sous_categorie": "Fruits de table",
+      "origine_validation": "décision PO 20/12/2026 (produit historique du site)",
+      "statut_commercial": "prix_sur_demande",
+      "ids_legacy": [
+        "agro-prune"
+      ],
+      "ids_source": [],
+      "noms_source": [
+        "Prune"
+      ],
+      "a_verifier": "Sous-catégorie à confirmer (catégorie historique « Fruits »)"
+    },
+    {
+      "code": "MA-C-075",
+      "nom": "Mil",
+      "famille": "Céréales",
+      "sous_categorie": "Céréales",
+      "origine_validation": "décision PO 20/12/2026 (produit historique du site)",
+      "statut_commercial": "prix_sur_demande",
+      "ids_legacy": [
+        "agro-mil"
+      ],
+      "ids_source": [],
+      "noms_source": [
+        "Mil"
+      ],
+      "a_verifier": "Famille hors taxonomie W5.1 (catégorie historique « Céréales ») : à confirmer"
+    },
+    {
+      "code": "MA-C-076",
+      "nom": "Miel",
+      "famille": "Miel et huiles",
+      "sous_categorie": "Miel",
+      "origine_validation": "décision PO 20/12/2026 (produit historique du site)",
+      "statut_commercial": "prix_sur_demande",
+      "ids_legacy": [
+        "agro-miel"
+      ],
+      "ids_source": [],
+      "noms_source": [
+        "Miel"
+      ],
+      "a_verifier": "Famille hors taxonomie W5.1 (catégorie historique « Miel et huiles ») : à confirmer"
+    },
+    {
+      "code": "MA-C-077",
+      "nom": "Huile d'olive",
+      "famille": "Miel et huiles",
+      "sous_categorie": "Huiles",
+      "origine_validation": "décision PO 20/12/2026 (produit historique du site)",
+      "statut_commercial": "prix_sur_demande",
+      "ids_legacy": [
+        "agro-huile-d-olive"
+      ],
+      "ids_source": [],
+      "noms_source": [
+        "Huile d'olive"
+      ],
+      "a_verifier": "Famille hors taxonomie W5.1 (catégorie historique « Miel et huiles ») : à confirmer"
+    },
+    {
+      "code": "MA-C-078",
+      "nom": "Touloucouna",
+      "famille": "Miel et huiles",
+      "sous_categorie": "Huiles",
+      "origine_validation": "décision PO 20/12/2026 (produit historique du site)",
+      "statut_commercial": "prix_sur_demande",
+      "ids_legacy": [
+        "agro-touloucouna"
+      ],
+      "ids_source": [],
+      "noms_source": [
+        "Touloucouna"
+      ],
+      "a_verifier": "Famille hors taxonomie W5.1 (catégorie historique « Miel et huiles ») : à confirmer"
+    }
+  ]
+}

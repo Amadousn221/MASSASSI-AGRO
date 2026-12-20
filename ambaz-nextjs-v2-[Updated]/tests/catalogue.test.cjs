@@ -82,11 +82,11 @@ test('mapping commande : catalogCode transmis seulement si valide ; lignes histo
   assert.equal('catalogCode' in order({ ...line, catalogCode: 'oups' }).lines[0], false);
 });
 
-test('compatibilité : les 5 produits historiques sans fiche WordPress sont signalés et bloquent la bascule', () => {
+test('compatibilité : les 19 produits historiques ont une fiche, aucune publiée -> bascule bloquée', () => {
   const r = checkCompatibility(products, legacyMap, []);
   assert.equal(r.legacyCount, 19);
-  assert.deepEqual(r.withoutRecord.sort(), ['agro-huile-d-olive', 'agro-miel', 'agro-mil', 'agro-prune', 'agro-touloucouna']);
-  assert.equal(r.notPublished.length, 14);
+  assert.deepEqual(r.withoutRecord, []);
+  assert.equal(r.notPublished.length, 19);
   assert.equal(r.safeToSwitch, false);
 });
 
