@@ -15,6 +15,11 @@ final class Capabilities
     public const READ_RECORD   = 'massassi_read_record';
     public const MANAGE_QUOTES = 'massassi_manage_quotes';
     public const VIEW_AUDIT    = 'massassi_view_audit';
+    /** Catalogue (0.2.0) : fiches commerciales, lecture des coûts, import CSV, lecture publique du catalogue par l'API. */
+    public const MANAGE_CATALOGUE = 'massassi_manage_catalogue';
+    public const VIEW_COSTS       = 'massassi_view_costs';
+    public const IMPORT_CATALOGUE = 'massassi_import_catalogue';
+    public const READ_CATALOGUE   = 'massassi_read_catalogue';
 
     public const ROLE_API = 'massassi_api';
 
@@ -31,9 +36,9 @@ final class Capabilities
     public static function roleMap(): array
     {
         return [
-            self::ROLE_API => ['read', self::CREATE_ORDER, self::CREATE_QUOTE, self::READ_RECORD],
+            self::ROLE_API => ['read', self::CREATE_ORDER, self::CREATE_QUOTE, self::READ_RECORD, self::READ_CATALOGUE],
             'administrator' => array_merge(
-                [self::CREATE_ORDER, self::CREATE_QUOTE, self::READ_RECORD, self::MANAGE_QUOTES, self::VIEW_AUDIT],
+                [self::CREATE_ORDER, self::CREATE_QUOTE, self::READ_RECORD, self::MANAGE_QUOTES, self::VIEW_AUDIT, self::MANAGE_CATALOGUE, self::VIEW_COSTS, self::IMPORT_CATALOGUE, self::READ_CATALOGUE],
                 self::QUOTE_CPT_CAPS
             ),
         ];
@@ -50,7 +55,7 @@ final class Capabilities
     public static function all(): array
     {
         return array_merge(
-            [self::CREATE_ORDER, self::CREATE_QUOTE, self::READ_RECORD, self::MANAGE_QUOTES, self::VIEW_AUDIT],
+            [self::CREATE_ORDER, self::CREATE_QUOTE, self::READ_RECORD, self::MANAGE_QUOTES, self::VIEW_AUDIT, self::MANAGE_CATALOGUE, self::VIEW_COSTS, self::IMPORT_CATALOGUE, self::READ_CATALOGUE],
             self::QUOTE_CPT_CAPS
         );
     }

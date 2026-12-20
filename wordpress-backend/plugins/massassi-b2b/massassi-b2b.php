@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Massassi B2B
- * Description: Backend headless MASSASSI-AGRO : commandes « À confirmer », demandes de devis, API privée massassi/v1, journal d'audit. Aucune règle commerciale (W5).
- * Version: 0.1.2
+ * Description: Backend headless MASSASSI-AGRO : commandes « À confirmer », demandes de devis, API privée massassi/v1, journal d'audit. Administration du catalogue, contrôle serveur des commandes, catalogue en lecture seule pour le site (0.2.0).
+ * Version: 0.2.0
  * Requires at least: 7.0
  * Requires PHP: 8.1
  * Requires Plugins: woocommerce
@@ -14,11 +14,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('MASSASSI_B2B_VERSION', '0.1.2');
+define('MASSASSI_B2B_VERSION', '0.2.0');
 define('MASSASSI_B2B_FILE', __FILE__);
 
 require_once __DIR__ . '/src/autoload.php';
-foreach (['Installer', 'WpdbIdempotencyRepository', 'WpdbAuditLog', 'OrderStatus', 'QuotePostType', 'QuoteAdmin', 'OrderAdmin', 'RecordRepository', 'EmailNotifier', 'EventPublisher', 'RestController'] as $massassi_c) {
+foreach (['Installer', 'WpdbIdempotencyRepository', 'WpdbAuditLog', 'OrderStatus', 'QuotePostType', 'QuoteAdmin', 'OrderAdmin', 'RecordRepository', 'EmailNotifier', 'EventPublisher', 'AdminInput', 'ProductStore', 'ProductAdmin', 'CatalogueImportPage', 'RestController'] as $massassi_c) {
     require_once __DIR__ . '/src/Wp/' . $massassi_c . '.php';
 }
 unset($massassi_c);
@@ -42,6 +42,8 @@ add_action('plugins_loaded', function () {
     if (is_admin()) {
         Massassi\B2B\Wp\QuoteAdmin::hooks();
         Massassi\B2B\Wp\OrderAdmin::hooks();
+        Massassi\B2B\Wp\ProductAdmin::hooks();
+        Massassi\B2B\Wp\CatalogueImportPage::hooks();
     }
     Massassi\B2B\Wp\RestController::hooks();
 }, 20);

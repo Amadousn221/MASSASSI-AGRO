@@ -208,7 +208,7 @@ t('vue publique : liste blanche, aucun contact, note, motif de revue, coût ou m
 });
 t('le code du plugin ne définit aucune règle commerciale ni colonne de coût', function () {
     $src = ''; foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__ . '/../src')) as $f) { if ($f->isFile() && $f->getExtension() === 'php') { foreach (token_get_all(file_get_contents($f->getPathname())) as $tk) { if (is_array($tk) && in_array($tk[0], [T_COMMENT, T_DOC_COMMENT], true)) { continue; } $src .= is_array($tk) ? $tk[1] : $tk; } } }
-    foreach (['minimum_order', 'tier_price', 'palier', 'discount_rate', 'cost_price', 'margin_rate'] as $needle) { ok(!str_contains($src, $needle), $needle); }
+    foreach (['minimum_order', 'tier_price', 'discount_rate', 'cost_price', 'margin_rate'] /* « palier » retiré en 0.2.0 : les paliers sont désormais administrables ; les valeurs, elles, ne sont jamais codées (voir tests ProductSpec) */ as $needle) { ok(!str_contains($src, $needle), $needle); }
 });
 
 echo "Contrôles statiques de la couche WordPress\n";
@@ -229,6 +229,7 @@ t('REST : chaque route déclare un permission_callback par capacité, aucune rou
 t('aucune lecture directe des superglobales ni exécution dynamique', function () {
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator(__DIR__ . '/../src')) as $f) {
         if (!$f->isFile() || $f->getExtension() !== 'php') { continue; }
+        if ($f->getFilename() === 'AdminInput.php') { continue; } // seul point d'entrée autorisé des formulaires d'administration (nonce + capacité vérifiés par les appelants)
         $code = file_get_contents($f->getPathname());
         foreach (['$_GET', '$_POST', '$_REQUEST', '$_COOKIE', '$_SERVER', 'eval(', 'unserialize(', 'shell_exec', 'exec(', 'file_get_contents(\'http', 'curl_'] as $bad) { ok(!str_contains($code, $bad), $f->getFilename() . " : $bad"); }
     }
@@ -313,6 +314,8 @@ t('publication d\'événement : isolée (un abonné qui échoue ne casse pas la 
     ok(str_contains($c, 'do_action(Events::HOOK'), 'action WordPress publiée');
     ok(str_contains(file_get_contents(__DIR__ . '/../src/Wp/RestController.php'), 'new EventPublisher(new EmailNotifier())'), 'branché sur la création');
 });
+
+require __DIR__ . '/catalogue.php';
 
 echo "\nRésultat : $pass réussis, $fail échecs\n";
 exit($fail === 0 ? 0 : 1);
