@@ -57,3 +57,7 @@ t('titre avec entité typographique décodé pour l\'API', function () {
     eq(PublicText::plain('Huile d&#8217;olive', 200), 'Huile d’olive');
     eq(PublicText::plain('Huile d&rsquo;olive', 200), 'Huile d’olive');
 });
+t('image publique : légende en texte brut', function () {
+    eq(PublicText::image('https://x.test/a.webp', 'a', 1, 1, '<b>Illustration</b> non contractuelle')['caption'], 'Illustration non contractuelle');
+    eq(PublicText::image('https://x.test/a.webp', 'a', 1, 1)['caption'], '');
+});

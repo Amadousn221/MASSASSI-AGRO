@@ -110,7 +110,7 @@ test('la carte des identifiants historiques ne contient que des codes valides et
 test('W5.3 parse : résumé, description et image publics, sans HTML exécutable ni schéma non https', () => {
   const ok = parseCatalogueItem({ ...base, summary: 'Résumé', description: 'Texte', image: { url: 'https://cdn.example.test/a.webp', alt: 'Orange', width: 800, height: 600 } });
   assert.equal(ok.summary, 'Résumé');
-  assert.deepEqual(ok.image, { url: 'https://cdn.example.test/a.webp', alt: 'Orange', width: 800, height: 600 });
+  assert.deepEqual(ok.image, { url: 'https://cdn.example.test/a.webp', alt: 'Orange', caption: '', width: 800, height: 600 });
   for (const url of ['http://x.test/a.webp', 'javascript:alert(1)', 'data:image/png;base64,AA', '//x.test/a.webp', 'https://x.test/a b']) {
     assert.equal(parseCatalogueItem({ ...base, image: { url } }).image, null, url);
   }

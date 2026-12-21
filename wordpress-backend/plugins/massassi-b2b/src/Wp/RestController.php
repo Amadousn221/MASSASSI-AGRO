@@ -172,7 +172,7 @@ final class RestController
         if ($thumb) {
             $src = wp_get_attachment_image_src($thumb, 'large');
             if (is_array($src)) {
-                $view['image'] = PublicText::image((string) $src[0], (string) get_post_meta($thumb, '_wp_attachment_image_alt', true), (int) $src[1], (int) $src[2]);
+                $view['image'] = PublicText::image((string) $src[0], (string) get_post_meta($thumb, '_wp_attachment_image_alt', true), (int) $src[1], (int) $src[2], (string) wp_get_attachment_caption($thumb));
             }
         }
         return $view;

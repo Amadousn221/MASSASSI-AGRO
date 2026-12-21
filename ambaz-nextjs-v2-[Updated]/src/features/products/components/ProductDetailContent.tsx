@@ -10,8 +10,8 @@ import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import { useCartStore } from '@/store/cartStore';
-import { useQuoteStore } from '@/store/quoteStore';
-import { agroDescriptions } from '@/data/agro-descriptions';
+import { AgroInfo, AgroReassurance, AgroComplements, AgroProductStyles } from './AgroProduct';
+import type { ComplementItem } from '@/lib/massassi/complements';
 import { useUIStore } from '@/store/uiStore';
 import { useWishlistStore } from '@/store/wishlistStore';
 import { useCompareStore } from '@/store/compareStore';
@@ -47,7 +47,7 @@ function IconArrowRight({ size = 16 }: { size?: number }) {
    IMAGE GALLERY (with thumbnail slider)
    ══════════════════════════════════ */
 
-function ProductGallery({ images, onActiveChange }: { images: { id: string; src: string; alt: string }[]; onActiveChange?: (index: number) => void }) {
+function ProductGallery({ images, onActiveChange, agro = false }: { images: { id: string; src: string; alt: string }[]; onActiveChange?: (index: number) => void; agro?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [zooming, setZooming] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
@@ -134,7 +134,7 @@ function ProductGallery({ images, onActiveChange }: { images: { id: string; src:
   });
 
   return (
-    <div className="pdp-gallery-flex">
+    <div className={`pdp-gallery-flex${agro ? ' pdp-gallery-agro' : ''}`}>
       {/* Thumbnails — vertical desktop, horizontal mobile (≤749) */}
       {images.length > 1 && (
         <div className="pdp-thumb-wrap">
@@ -184,10 +184,10 @@ function ProductGallery({ images, onActiveChange }: { images: { id: string; src:
           onMouseLeave={() => setZooming(false)}
           onMouseMove={handleMouseMove}
           className="pdp-main-image-wrap"
-          style={{ position: 'relative', width: '100%', backgroundColor: '#f5f5f5', overflow: 'hidden', cursor: zooming ? 'crosshair' : 'default' }}
+          style={{ position: 'relative', width: '100%', backgroundColor: agro ? '#fff' : '#f5f5f5', overflow: 'hidden', cursor: zooming ? 'crosshair' : 'default' }}
         >
           {/* Invisible spacer to establish 3:4 aspect ratio (collapses to 0 ≤749) */}
-          <div className="pdp-main-image-spacer" style={{ width: '100%', paddingBottom: '133.33%' }} />
+          <div className="pdp-main-image-spacer" style={{ width: '100%', paddingBottom: agro ? '100%' : '133.33%' }} />
 
           {/* Swiper fills spacer via absolute positioning */}
           <div style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}>
@@ -208,7 +208,7 @@ function ProductGallery({ images, onActiveChange }: { images: { id: string; src:
                   <img
                     src={img.src} alt={img.alt}
                     onClick={() => openLightbox(idx)}
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', cursor: 'pointer' }}
+                    style={{ width: '100%', height: '100%', objectFit: agro ? 'contain' : 'cover', display: 'block', cursor: 'pointer' }}
                   />
                 </SwiperSlide>
               ))}
@@ -216,6 +216,7 @@ function ProductGallery({ images, onActiveChange }: { images: { id: string; src:
           </div>
 
           {/* Navigation Arrows — stop zoom on hover */}
+          {(!agro || images.length > 1) && (<>
           <button className="pdp-swiper-prev pdp-swiper-arrow" aria-label="Previous image"
             onMouseEnter={() => setZooming(false)} onMouseLeave={() => setZooming(true)}>
             <IconArrowLeft size={16} />
@@ -224,6 +225,7 @@ function ProductGallery({ images, onActiveChange }: { images: { id: string; src:
             onMouseEnter={() => setZooming(false)} onMouseLeave={() => setZooming(true)}>
             <IconArrowRight size={16} />
           </button>
+          </>)}
 
           {/* Hover lens indicator (hidden ≤749) */}
           {zooming && (
@@ -549,150 +551,12 @@ interface ProductDetailContentProps {
   productHrefBase?: string;
   /** Which product card design to render for related/recently viewed. Default: "home". */
   cardVariant?: 'home' | 'grocery';
+  /** Produits complémentaires (fiches MASSASSI-AGRO), calculés côté serveur. */
+  complements?: ComplementItem[];
+  /** Fiche WordPress : produit déjà chargé côté serveur (aucune requête), lien de devis et description détaillée. */
+  wp?: { product: Product; quoteHref: string; longDescription: string; imageCaption: string };
 }
 
-
-/* ══════════════════════════════════
-   FICHE PRODUIT MASSASSI-AGRO — conditionnements, quantité, ajout à la commande
-   ══════════════════════════════════ */
-
-const UNIT_PLURAL: Record<string, string> = { sac: 'sacs', carton: 'cartons', caisse: 'caisses', bouteille: 'bouteilles' };
-
-/* « Sac de 25 Kg (1er choix) » -> { unit: 'sac', per: 25, perUnit: 'Kg' } */
-function parsePack(label: string) {
-  const unit = label.trim().split(/\s+/)[0].toLowerCase();
-  const m = label.match(/(\d+(?:[.,]\d+)?)\s*(kg|l)\b/i);
-  return { unit, per: m ? parseFloat(m[1].replace(',', '.')) : null, perUnit: m ? (m[2].toLowerCase() === 'l' ? 'L' : 'Kg') : '' };
-}
-
-/* Si toutes les variantes partagent le même conditionnement (« Sac de 25 Kg (1er choix) », « Sac de 25 Kg (2ème choix) »),
-   le bouton n'affiche que ce qui change : « 1er choix », « 2ème choix ». */
-function shortLabels(labels: string[]): string[] {
-  const parts = labels.map((l) => l.match(/^(.*?)\s*\(([^)]+)\)\s*$/));
-  if (labels.length > 1 && parts.every(Boolean) && new Set(parts.map((m) => m![1])).size === 1) {
-    return parts.map((m) => m![2].charAt(0).toUpperCase() + m![2].slice(1));
-  }
-  return labels;
-}
-
-function AgroInfo({ product, activeSize, onSize, quantity, onQuantity }: {
-  product: Product; activeSize: string; onSize: (s: string) => void; quantity: number; onQuantity: (n: number) => void;
-}) {
-  const addLine = useQuoteStore((state) => state.addLine);
-  const [added, setAdded] = useState(false);
-  const variant = product.variants.find((v) => v.size === activeSize) || product.variants[0];
-  const price = variant?.price ?? product.price;
-  const pack = parsePack(variant?.size || activeSize);
-  const unitWord = quantity > 1 ? (UNIT_PLURAL[pack.unit] ?? pack.unit) : pack.unit;
-  const total = price * quantity;
-  const short = shortLabels(product.variants.map((v) => v.size));
-  const AT: Record<string, string> = { sac: 'au sac', carton: 'au carton', caisse: 'à la caisse', bouteille: 'à la bouteille' };
-  const units = Array.from(new Set(product.variants.map((v) => parsePack(v.size).unit)));
-  const unitsText = units.map((u) => AT[u] ?? `par ${u}`).join(' ou ');
-
-  const add = () => {
-    if (!variant) return;
-    addLine({ variantId: variant.id, productId: product.id, name: product.name, pack: variant.size || activeSize, price, qty: quantity, image: product.images[0]?.src, slug: product.slug });
-    setAdded(true);
-    setTimeout(() => setAdded(false), 2200);
-  };
-
-  const label: React.CSSProperties = { fontSize: '15px', fontWeight: 600, color: '#222', marginBottom: '10px' };
-  return (
-    <div>
-      <p style={{ fontSize: '13px', color: '#2f6b2f', fontWeight: 600, marginBottom: '6px' }}>{product.category}</p>
-      <h1 className="pdp-info-title" style={{ fontSize: '32px', fontWeight: 600, color: '#222', marginBottom: '12px' }}>{product.name}</h1>
-
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', marginBottom: '14px' }}>
-        <span className="pdp-info-price" style={{ fontSize: '26px', fontWeight: 700, color: '#222' }}>{formatPrice(price)}</span>
-        <span style={{ fontSize: '14px', color: '#777' }}>par {pack.unit}{pack.per ? ` de ${pack.per} ${pack.perUnit}` : ''}</span>
-      </div>
-
-      <p style={{ fontSize: '15px', color: '#555', lineHeight: 1.7, marginBottom: '22px' }}>{agroDescriptions[product.slug]?.short ?? `${product.name} en vente en gros, ${unitsText}.`}</p>
-
-      {/* Conditionnement */}
-      <div style={{ marginBottom: '22px' }}>
-        <div role="radiogroup" aria-label="Conditionnement" style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-          {product.variants.map((v, vi) => {
-            const on = v.size === activeSize;
-            return (
-              <button
-                key={v.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => onSize(v.size)}
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px', padding: '0 20px',
-                  borderRadius: '999px', cursor: 'pointer', fontSize: '14px', fontWeight: 600,
-                  border: on ? '2px solid #2f6b2f' : '1px solid #d9d9d9',
-                  backgroundColor: on ? '#eef5ec' : '#fff', color: on ? '#1b4d28' : '#222',
-                  transition: 'background-color 200ms ease, border-color 200ms ease, color 200ms ease',
-                }}
-              >
-                <span aria-hidden="true" style={{ width: '10px', height: '10px', borderRadius: '50%', flex: 'none', border: on ? '3px solid #2f6b2f' : '1.5px solid #b5b5b5', backgroundColor: '#fff', boxSizing: 'border-box' }} />
-                <span>{short[vi]}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Quantité */}
-      <div style={{ marginBottom: '16px' }}>
-        <p style={label}>Quantité <span style={{ fontWeight: 400, color: '#555' }}>({UNIT_PLURAL[pack.unit] ?? pack.unit})</span></p>
-        <div style={{ display: 'flex', gap: '16px', alignItems: 'stretch', flexWrap: 'wrap' }}>
-          <div style={{ display: 'inline-flex', border: '1px solid #e5e5e5' }}>
-            <button type="button" aria-label="Diminuer la quantité" onClick={() => onQuantity(Math.max(1, quantity - 1))} style={{ width: '44px', height: '48px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>−</button>
-            <span style={{ width: '56px', height: '48px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '15px', fontWeight: 500, borderLeft: '1px solid #e5e5e5', borderRight: '1px solid #e5e5e5' }} aria-live="polite">{quantity}</span>
-            <button type="button" aria-label="Augmenter la quantité" onClick={() => onQuantity(Math.min(9999, quantity + 1))} style={{ width: '44px', height: '48px', background: 'none', border: 'none', cursor: 'pointer', fontSize: '18px', color: '#222' }}>+</button>
-          </div>
-          <button
-            type="button"
-            onClick={add}
-            style={{ flex: 1, minWidth: '220px', minHeight: '48px', padding: '0 24px', backgroundColor: added ? '#2f6b2f' : '#222', color: '#fff', fontSize: '16px', fontWeight: 600, border: 'none', cursor: 'pointer', transition: 'background-color 250ms ease' }}
-          >
-            {added ? 'Ajouté au panier' : 'Ajouter au panier'}
-          </button>
-        </div>
-      </div>
-
-      <div style={{ marginTop: '28px' }}>
-        <style>{`.agro-bul li::marker { color: #2f6b2f; }`}</style>
-        <ProductInfoAccordion items={[
-          {
-            title: 'Qualité et disponibilité',
-            content: (
-              <p>{agroDescriptions[product.slug]?.long ?? product.description}</p>
-            ),
-          },
-          {
-            title: 'Conditions de vente',
-            content: (
-              <ul style={{ margin: 0, paddingLeft: '22px', display: 'grid', gap: '8px', listStyle: 'disc' }} className="agro-bul">
-                <li>Vente en gros uniquement, par volume.</li>
-                <li>Montant minimum d’achat pour passer commande.</li>
-                <li>Prix affichés sur le site, mis à jour régulièrement.</li>
-                <li>Commande validée après vérification des disponibilités.</li>
-                <li>Paiement à la livraison ou par Wave.</li>
-                <li>Transport organisé et payé par l’acheteur.</li>
-              </ul>
-            ),
-          },
-          {
-            title: 'Livraison sur place',
-            content: (
-              <ul style={{ margin: 0, paddingLeft: '22px', display: 'grid', gap: '8px', listStyle: 'disc' }} className="agro-bul">
-                <li>Livraison sur place, au lieu indiqué à la confirmation de la commande.</li>
-                <li>Transport organisé et payé par l’acheteur.</li>
-              </ul>
-            ),
-          },
-        ]} />
-      </div>
-    </div>
-  );
-}
 
 export function ProductDetailContent({
   slug,
@@ -700,9 +564,11 @@ export function ProductDetailContent({
   relatedEndpoint,
   productHrefBase = '/products',
   cardVariant = 'home',
+  complements = [],
+  wp,
 }: ProductDetailContentProps) {
-  const { data, isLoading } = useProduct(slug, { endpoint: apiEndpoint });
-  const { data: relatedData } = useProducts({ limit: 10 }, { endpoint: relatedEndpoint ?? apiEndpoint });
+  const { data, isLoading } = useProduct(slug, { endpoint: apiEndpoint, enabled: !wp });
+  const { data: relatedData } = useProducts({ limit: 10 }, { endpoint: relatedEndpoint ?? apiEndpoint, enabled: !wp });
   const { addItem } = useCartStore();
   const { toggleItem: toggleWishlist, isInWishlist } = useWishlistStore();
   const { toggleItem: toggleCompare, isInCompare } = useCompareStore();
@@ -722,7 +588,7 @@ export function ProductDetailContent({
   const observerRef = useRef<IntersectionObserver | null>(null);
   const footerObserverRef = useRef<IntersectionObserver | null>(null);
 
-  const product = data?.product;
+  const product = wp?.product ?? data?.product;
 
   useEffect(() => {
     if (product) {
@@ -762,14 +628,14 @@ export function ProductDetailContent({
     }
   }, []);
 
-  if (isLoading || !product) {
+  if ((isLoading && !wp) || !product) {
     return (<div className="container-main" style={{ padding: '60px 0', textAlign: 'center', fontSize: '16px', color: '#888' }}>Chargement du produit...</div>);
   }
 
   const activeColor = selectedColor || product.colors[0]?.name || '';
   const activeSize = selectedSize || product.sizes[0] || '';
   /* Prix de la variante choisie (conditionnement), à défaut le prix du produit */
-  const isAgro = product.id.startsWith('agro-');
+  const isAgro = product.id.startsWith('agro-') || product.id.startsWith('wp-');
   const currentPrice = product.variants.find(v => v.color === activeColor && v.size === activeSize)?.price ?? product.price;
   const discount = calculateDiscount(product.price, product.compareAtPrice);
   const inWishlist = isInWishlist(product.id);
@@ -812,6 +678,7 @@ export function ProductDetailContent({
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
           <Link href="/" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{isAgro ? 'Accueil' : 'Home'}</Link>
           <span style={{ color: '#bbb', fontSize: '11px' }}>›</span>
+          {isAgro && (<><Link href={wp ? '/catalogue' : `/shop?category=${encodeURIComponent(product.category)}`} style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{product.category}</Link><span style={{ color: '#bbb', fontSize: '11px' }}>›</span></>)}
           <span style={{ color: '#222' }}>{product.name}</span>
         </div>
       </div>
@@ -823,14 +690,15 @@ export function ProductDetailContent({
           {/* ═══ LEFT: Gallery (sticky on desktop, dropped ≤991) ═══ */}
           <div className="pdp-product-gallery-col">
             <div className="pdp-gallery-sticky">
-              <ProductGallery images={product.images} onActiveChange={setActiveGalleryIndex} />
+              <ProductGallery images={product.images} onActiveChange={setActiveGalleryIndex} agro={isAgro} />
+              {wp?.imageCaption ? <p className="ap-credit">{wp.imageCaption}</p> : null}
             </div>
           </div>
 
           {/* ═══ RIGHT: Info (scrolls) ═══ */}
           <div className="pdp-product-info">
             {isAgro ? (
-              <AgroInfo product={product} activeSize={activeSize} onSize={setSelectedSize} quantity={quantity} onQuantity={setQuantity} />
+              <AgroInfo product={product} activeSize={activeSize} onSize={setSelectedSize} quantity={quantity} onQuantity={setQuantity} quoteHref={wp?.quoteHref} longDescription={wp?.longDescription} />
             ) : (
             <div>
               {/* Vendor */}
@@ -1132,6 +1000,14 @@ export function ProductDetailContent({
       </div>
       )}
 
+      {isAgro ? (
+        <>
+          <AgroProductStyles />
+          <AgroReassurance />
+          <AgroComplements products={complements} />
+        </>
+      ) : (
+        <>
       {/* ── You May Also Like ── */}
       <div className="pdp-related-section">
         {cardVariant === 'grocery' ? (
@@ -1197,6 +1073,9 @@ export function ProductDetailContent({
           </div>
         )}
       </div>
+
+        </>
+      )}
 
       {/* ── Ask About This Product Modal ── */}
       {askModalOpen && (

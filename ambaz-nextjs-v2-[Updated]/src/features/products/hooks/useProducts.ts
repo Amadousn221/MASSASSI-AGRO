@@ -21,12 +21,14 @@ interface UseProductsParams {
 
 interface UseProductsOptions {
   endpoint?: string;
+  enabled?: boolean;
 }
 
 export function useProducts(params: UseProductsParams = {}, options: UseProductsOptions = {}) {
   const endpoint = options.endpoint ?? '/api/products';
   return useQuery({
     queryKey: [endpoint, params],
+    enabled: options.enabled ?? true,
     queryFn: () =>
       apiFetch<ProductsApiResponse>(endpoint, { params: params as Record<string, string | number | undefined> }),
   });

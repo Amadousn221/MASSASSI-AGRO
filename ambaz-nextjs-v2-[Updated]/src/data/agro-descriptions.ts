@@ -9,12 +9,12 @@ const QUALITY =
 
 const items: Record<string, string> = {
   oignons:
-    'Oignons proposés en 1er choix et en 2ème choix, pour répondre à différents niveaux d’exigence. Ils peuvent aussi provenir de Hollande.',
+    'Oignons proposés en 1er et 2ème choix, pour l’approvisionnement des commerçants, distributeurs et professionnels de la restauration. Conditionnement en sacs de 25 kg, selon les arrivages.',
   'pomme-de-terre':
-    'Pommes de terre de table proposées en sacs de 25 Kg. Elles peuvent aussi provenir de Hollande.',
+    'Pommes de terre de table, adaptées à la restauration et à la distribution en gros. Conditionnement en sacs de 25 kg.',
   clementine:
-    'Clémentines proposées en plusieurs calibres (1/2/3/4 et 5/6) et en plusieurs conditionnements : cartons et caisses.',
-  mandarine: 'Mandarines de table, présentées en cartons de 11 Kg.',
+    'Clémentines proposées en plusieurs calibres (1/2/3/4 et 5/6) et en plusieurs conditionnements, en cartons et en caisses.',
+  mandarine: 'Mandarines destinées aux commerçants, distributeurs et professionnels de la restauration, proposées en cartons de 11 kg.',
   orange: 'Oranges de table, présentées en cartons de 15 Kg.',
   pomme: 'Pommes de table, présentées en cartons de 19 Kg.',
   'raisin-rouge-vert-sans-pepins': 'Raisin rouge et vert sans pépins, présenté en cartons de 11 boîtes.',
@@ -35,3 +35,9 @@ const items: Record<string, string> = {
 export const agroDescriptions: Record<string, { short: string; long: string }> = Object.fromEntries(
   Object.entries(items).map(([slug, text]) => [slug, { short: text, long: QUALITY }]),
 );
+
+/* Origines indiquées par le responsable ; n'afficher une origine que si elle est confirmée. */
+export const agroOrigins: Record<string, string> = {
+  oignons: 'Hollande possible, selon les arrivages',
+  'pomme-de-terre': 'Hollande possible, selon les arrivages',
+};

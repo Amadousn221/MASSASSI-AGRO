@@ -17,12 +17,12 @@ final class PublicText
         return mb_strlen($out) > $max ? rtrim(mb_substr($out, 0, $max - 1)) . '…' : $out;
     }
 
-    /** Image publique : https obligatoire, sinon aucune. @return null|array{url:string,alt:string,width:int,height:int} */
-    public static function image(string $url, string $alt, int $w, int $h): ?array
+    /** Image publique : https obligatoire, sinon aucune. @return null|array{url:string,alt:string,caption:string,width:int,height:int} */
+    public static function image(string $url, string $alt, int $w, int $h, string $caption = ''): ?array
     {
         if (preg_match('#^https://[^\s"<>]+$#i', $url) !== 1 || strlen($url) > 400) {
             return null;
         }
-        return ['url' => $url, 'alt' => mb_substr(trim($alt), 0, 160), 'width' => max(0, $w), 'height' => max(0, $h)];
+        return ['url' => $url, 'alt' => mb_substr(trim($alt), 0, 160), 'caption' => self::plain($caption, 160), 'width' => max(0, $w), 'height' => max(0, $h)];
     }
 }

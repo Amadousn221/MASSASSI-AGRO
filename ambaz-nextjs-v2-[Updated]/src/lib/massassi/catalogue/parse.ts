@@ -28,7 +28,7 @@ export function parseImage(raw: unknown): PublicCatalogueItem['image'] {
   const o = obj(raw);
   const url = str(o.url, 400);
   if (!/^https:\/\/[^\s"<>]+$/i.test(url)) return null;
-  return { url, alt: str(o.alt, 160), width: intOr0(o.width), height: intOr0(o.height) };
+  return { url, alt: str(o.alt, 160), caption: str(o.caption, 160), width: intOr0(o.width), height: intOr0(o.height) };
 }
 
 export function parseCatalogueItem(raw: unknown): PublicCatalogueItem | null {

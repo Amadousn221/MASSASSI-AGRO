@@ -6,6 +6,8 @@ import type { SingleProductApiResponse } from '@/types/common';
 
 interface UseProductOptions {
   endpoint?: string;
+  /** false : aucune requête (fiche déjà fournie par le serveur). */
+  enabled?: boolean;
 }
 
 export function useProduct(idOrSlug: string, options: UseProductOptions = {}) {
@@ -13,6 +15,6 @@ export function useProduct(idOrSlug: string, options: UseProductOptions = {}) {
   return useQuery({
     queryKey: [base, idOrSlug],
     queryFn: () => apiFetch<SingleProductApiResponse>(`${base}/${idOrSlug}`),
-    enabled: !!idOrSlug,
+    enabled: (options.enabled ?? true) && !!idOrSlug,
   });
 }

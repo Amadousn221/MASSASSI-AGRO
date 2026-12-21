@@ -5,6 +5,8 @@ import { electronicsStoreProducts } from '@/data/electronics-store-products';
 import { footwearProducts } from '@/data/footwear-products';
 import type { Product } from '@/types/product';
 import { getAgroCatalog } from '@/lib/massassi/catalog';
+import { legacyToComplement, pickComplements, type ComplementItem } from '@/lib/massassi/complements';
+import { formatPrice } from '@/utils/formatPrice';
 import { productBreadcrumbSchema, productMeta, productSchema } from '@/lib/massassi/seo';
 
 
@@ -71,6 +73,15 @@ function getApiEndpoint(slug: string): string {
   return '/api/products';
 }
 
+/* Produits complémentaires : même catégorie d'abord, puis les autres ; le produit courant est exclu.
+   Catalogue historique uniquement ici : la fiche reste statique et indépendante de WordPress. Les fiches WordPress du catalogue
+   déjà vendues avec prix ici ne sont jamais proposées deux fois (voir /catalogue/[code]). */
+function getComplements(slug: string, count = 4): ComplementItem[] {
+  const current = agroProducts.find((p) => p.slug === slug);
+  if (!current) return [];
+  return pickComplements(current.id, current.category, agroProducts.map((p) => legacyToComplement(p, formatPrice)), count);
+}
+
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   const apiEndpoint = getApiEndpoint(slug);
@@ -85,7 +96,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           __html: JSON.stringify(agroProduct ? [productSchema(agroProduct), productBreadcrumbSchema(agroProduct)] : getStructuredData(slug)),
         }}
       />
-      <ProductDetailContent slug={slug} apiEndpoint={apiEndpoint} />
+      <ProductDetailContent slug={slug} apiEndpoint={apiEndpoint} complements={agroProduct ? getComplements(slug) : []} />
     </>
   );
 }

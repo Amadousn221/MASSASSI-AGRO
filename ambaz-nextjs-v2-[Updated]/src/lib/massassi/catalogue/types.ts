@@ -22,7 +22,7 @@ export type PublicCatalogueItem = {
   /** Texte brut rédigé par MASSASSI (jamais de HTML). */
   summary: string;
   description: string;
-  image: { url: string; alt: string; width: number; height: number } | null;
+  image: { url: string; alt: string; caption: string; width: number; height: number } | null;
 };
 
 export type PublicCatalogue = {
