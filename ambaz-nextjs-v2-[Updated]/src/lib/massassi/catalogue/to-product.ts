@@ -30,6 +30,13 @@ export function indicativeLabel(p: Indicative): string {
   return spaced(r.amount) + ' FCFA / ' + r.unit;
 }
 
+/* Cartes boutique : montant « 9 000 FCFA » et ligne d'unité « Au kg » affichée sous le nom, comme le catalogue historique. */
+export function indicativeParts(p: Indicative): { price: string; unit: string } {
+  const r = indicativePerUnit(p);
+  const unit = r.unit === 'kg' ? 'Au kg' : 'Par ' + r.unit;
+  return { price: spaced(r.amount) + ' FCFA', unit };
+}
+
 /* Précise la conversion éventuelle : « relevé : 750 FCFA, vendu par sachet de 500 grammes ». */
 export function indicativeNote(p: Indicative): string {
   return indicativePerUnit(p).converted ? 'Converti au kg depuis le relevé : ' + spaced(p.fcfa) + ' FCFA, ' + p.unit.charAt(0).toLowerCase() + p.unit.slice(1) + '. ' : '';

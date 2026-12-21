@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { HomeProductCard } from '@/features/home/components/HomeProductCard';
 import type { Product } from '@/types/product';
-import { indicativeLabel } from '@/lib/massassi/catalogue/to-product';
+import { indicativeParts } from '@/lib/massassi/catalogue/to-product';
 
 /* Produit du catalogue WordPress : pas de prix ni d'ajout rapide, le prix indicatif et le devis sont sur la fiche. */
 function CatalogueShopCard({ product }: { product: Product }) {
   const href = `/catalogue/${product.slug}`;
   const photo = product.images[0];
-  const ind = (product as unknown as { indicative?: Parameters<typeof indicativeLabel>[0] | null }).indicative ?? null;
+  const ind = (product as unknown as { indicative?: Parameters<typeof indicativeParts>[0] | null }).indicative ?? null;
   const hasPhoto = photo && !photo.src.endsWith('/placeholder.svg');
   return (
     <div className="wpc-card">
@@ -23,12 +23,14 @@ function CatalogueShopCard({ product }: { product: Product }) {
       </Link>
       <div className="wpc-info">
         <h3><Link href={href}>{product.name}</Link></h3>
-        {ind && <p className="wpc-ind">{indicativeLabel(ind)}</p>}
+        {ind && <span className="wpc-pack">{indicativeParts(ind).unit}</span>}
+        {ind && <p className="wpc-ind">{indicativeParts(ind).price}</p>}
       </div>
       <style>{`
         .wpc-card { min-width:0; width:100%; }
         .wpc-image { display:grid; place-items:center; aspect-ratio:1; background:#fff; border-radius:6px; overflow:hidden; border:1px solid #eef0ec; }
         .wpc-image img { width:100%; height:100%; object-fit:contain; }
+        .wpc-pack { display:block; margin:0 0 6px; font-size:12px; line-height:1.4; color:#687268; }
         .wpc-ph { font-size:13px; color:#687268; }
         .wpc-info { text-align:center; padding:12px 0 0; }
         .wpc-info h3 { margin:0 0 3px; font-size:16px; font-weight:500; line-height:1.3; }
