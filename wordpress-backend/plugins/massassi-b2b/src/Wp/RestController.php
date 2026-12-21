@@ -167,6 +167,7 @@ final class RestController
         // Contenu éditorial (texte brut) et image principale : champs publics, jamais de HTML.
         $view['summary'] = PublicText::plain((string) get_post_field('post_excerpt', $id), 300);
         $view['description'] = PublicText::plain((string) get_post_field('post_content', $id), 3000);
+        $view['indicativePrice'] = PublicText::indicative(ReferencePriceAdmin::read($id));
         $view['image'] = null;
         $thumb = (int) get_post_thumbnail_id($id);
         if ($thumb) {

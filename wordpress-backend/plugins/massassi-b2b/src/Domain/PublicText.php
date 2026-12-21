@@ -25,4 +25,27 @@ final class PublicText
         }
         return ['url' => $url, 'alt' => mb_substr(trim($alt), 0, 160), 'caption' => self::plain($caption, 160), 'width' => max(0, $w), 'height' => max(0, $h)];
     }
+
+    /**
+     * Prix indicatif du marché (décision du responsable, 21/12/2026) : un relevé tiers à titre d'information, jamais un prix de
+     * vente MASSASSI, jamais achetable. Exige un montant > 0 et une unité lisible ; la source (URL) n'est pas exposée.
+     * @param list<array<string,mixed>> $entries
+     * @return null|array{fcfa:int,unit:string,date:string}
+     */
+    public static function indicative(array $entries): ?array
+    {
+        $best = null;
+        foreach ($entries as $e) {
+            $amount = (int) ($e['amount'] ?? 0);
+            $unit = self::plain((string) ($e['unit'] ?? ''), 80);
+            $date = (string) ($e['date'] ?? '');
+            if ($amount <= 0 || $unit === '' || stripos($unit, 'variante') === 0 || preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) !== 1) {
+                continue;
+            }
+            if ($best === null || $date > $best['date']) {
+                $best = ['fcfa' => $amount, 'unit' => $unit, 'date' => $date];
+            }
+        }
+        return $best;
+    }
 }

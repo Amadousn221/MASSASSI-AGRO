@@ -6,6 +6,20 @@
 */
 import type { PublicCatalogueItem } from './types';
 
+type Indicative = NonNullable<PublicCatalogueItem['indicativePrice']>;
+
+/* « ≈ 1 800 FCFA · vendu au kg » : relevé indicatif du marché, jamais un prix de vente MASSASSI. */
+export function indicativeLabel(p: Indicative): string {
+  const n = p.fcfa.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+  const unit = p.unit.charAt(0).toLowerCase() + p.unit.slice(1);
+  return '≈ ' + n + ' FCFA · ' + unit;
+}
+
+export function indicativeDate(p: Indicative): string {
+  const [y, m, d] = p.date.split('-');
+  return d + '/' + m + '/' + y;
+}
+
 /* Le type de retour est structurellement celui de Product (types/product.ts) : vérifié à l'usage dans la fiche. */
 export function catalogueItemToProduct(item: PublicCatalogueItem) {
   const category = item.categories[0]?.family || item.categories[0]?.name || 'Catalogue';
@@ -35,6 +49,7 @@ export function catalogueItemToProduct(item: PublicCatalogueItem) {
     pairsWellWith: [] as string[],
     createdAt: '',
     sku: item.code,
+    indicative: item.indicativePrice,
     countdownEnd: null as string | null,
   };
 }

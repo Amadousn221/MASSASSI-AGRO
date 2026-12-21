@@ -22,6 +22,8 @@ export type PublicCatalogueItem = {
   /** Texte brut rédigé par MASSASSI (jamais de HTML). */
   summary: string;
   description: string;
+  /** Relevé indicatif du marché (information, jamais un prix de vente ni un prix achetable) ; null si absent. */
+  indicativePrice: { fcfa: number; unit: string; date: string } | null;
   image: { url: string; alt: string; caption: string; width: number; height: number } | null;
 };
 

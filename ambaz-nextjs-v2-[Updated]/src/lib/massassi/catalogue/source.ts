@@ -11,7 +11,15 @@ import type { PublicCatalogue, PublicCatalogueItem } from './types';
 type Env = Record<string, string | undefined>;
 export type CatalogueState = 'disabled' | 'unconfigured' | 'ready';
 
+/* Développement local uniquement : lit le catalogue public déjà publié (/api/catalogue d'un déploiement) au lieu de WordPress,
+   sans aucun identifiant. Ignoré en production (NODE_ENV !== 'development'). */
+function devFeed(env: Env): string | null {
+  const u = env.CATALOGUE_DEV_FEED;
+  return env.NODE_ENV === 'development' && u && /^https:\/\//.test(u) ? u : null;
+}
+
 export function catalogueState(env: Env = process.env): CatalogueState {
+  if (devFeed(env)) return 'ready';
   if (env.CATALOGUE_SOURCE !== 'wordpress') return 'disabled';
   return readWordPressConfig(env).ok ? 'ready' : 'unconfigured';
 }
@@ -23,10 +31,18 @@ function client(env: Env = process.env): WordPressClient {
 }
 
 export async function loadCatalogue(env: Env = process.env): Promise<PublicCatalogue> {
+  const feed = devFeed(env);
+  if (feed) {
+    const r = await fetch(feed, { cache: 'no-store' });
+    if (!r.ok) throw new WordPressError('transient', r.status, 'dev_feed');
+    const j = (await r.json()) as PublicCatalogue;
+    return { items: j.items, categories: j.categories, total: j.items.length };
+  }
   return client(env).getCatalogue();
 }
 
 export async function loadCatalogueItem(code: string, env: Env = process.env): Promise<PublicCatalogueItem | null> {
+  if (devFeed(env)) return (await loadCatalogue(env)).items.find((i) => i.code === code) ?? null;
   return client(env).getCatalogueItem(code);
 }
 

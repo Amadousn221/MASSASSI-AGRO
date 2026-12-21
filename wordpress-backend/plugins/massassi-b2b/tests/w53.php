@@ -61,3 +61,15 @@ t('image publique : légende en texte brut', function () {
     eq(PublicText::image('https://x.test/a.webp', 'a', 1, 1, '<b>Illustration</b> non contractuelle')['caption'], 'Illustration non contractuelle');
     eq(PublicText::image('https://x.test/a.webp', 'a', 1, 1)['caption'], '');
 });
+t('prix indicatif : montant > 0 et unité lisible, plus récent retenu, source non exposée', function () {
+    $r = PublicText::indicative([
+        ['amount' => 600, 'unit' => 'Vendu au kg', 'date' => '2026-12-20', 'url' => 'https://tiers.test/a'],
+        ['amount' => 0, 'unit' => 'Vendu au kg', 'date' => '2026-12-21'],
+        ['amount' => 900, 'unit' => 'variante « au kg » (unité non précisée)', 'date' => '2026-12-21'],
+        ['amount' => 700, 'unit' => '', 'date' => '2026-12-21'],
+        ['amount' => 650, 'unit' => 'Vendu au kg', 'date' => '2026-12-21'],
+    ]);
+    eq($r, ['fcfa' => 650, 'unit' => 'Vendu au kg', 'date' => '2026-12-21']);
+    eq(PublicText::indicative([['amount' => 500, 'unit' => '', 'date' => '2026-12-21']]), null);
+    eq(PublicText::indicative([]), null);
+});

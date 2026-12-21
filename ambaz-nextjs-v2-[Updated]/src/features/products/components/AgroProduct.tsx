@@ -10,6 +10,7 @@ import { compactPack, packNoun } from '@/lib/massassi/format';
 import { PLACEHOLDER_IMAGE, type ComplementItem } from '@/lib/massassi/complements';
 import { hasVolumeTiers } from '@/lib/massassi/order-rules';
 import { formatPrice } from '@/utils/formatPrice';
+import { indicativeDate, indicativeLabel } from '@/lib/massassi/catalogue/to-product';
 import type { Product } from '@/types/product';
 
 /* Fiche produit MASSASSI-AGRO (vente en gros B2B).
@@ -41,6 +42,7 @@ export function AgroInfo({ product, activeSize, onSize, quantity, onQuantity, qu
   const soldOut = !variant || !variant.available || product.availability === 'out-of-stock';
   const canBuy = !onRequest && !soldOut;
   const total = price * quantity;
+  const indicative = (product as unknown as { indicative?: Parameters<typeof indicativeLabel>[0] | null }).indicative ?? null;
 
   const all = variants.map((v) => ({ v, ...parts(v.size) }));
   const bases = new Set(all.map((x) => x.base));
@@ -73,6 +75,12 @@ export function AgroInfo({ product, activeSize, onSize, quantity, onQuantity, qu
       <h1 className="ap-title">{product.name}</h1>
       {packLine && <p className="ap-pack">{packLine}</p>}
       <p className="ap-price">{onRequest ? 'Prix sur demande' : formatPrice(price)}</p>
+      {onRequest && indicative && (
+        <p className="ap-indicative">
+          <strong>Prix indicatif du marché : {indicativeLabel(indicative)}</strong>
+          <span>Relevé du {indicativeDate(indicative)} sur un site tiers, à titre d’information. Ce n’est pas un tarif MASSASSI-AGRO : le prix, le conditionnement et la disponibilité sont confirmés dans le devis.</span>
+        </p>
+      )}
       <p className="ap-summary">{summary}</p>
 
       {all.length > 1 && (
@@ -223,6 +231,7 @@ export function AgroProductStyles() {
       .ap-info{color:#1c1c1c}
       .ap-title{margin:0 0 6px;font-size:clamp(26px,3vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.02em}
       .ap-pack{margin:0 0 14px;font-size:15px;color:#4a554c}
+      .ap-indicative{margin:-6px 0 16px;display:grid;gap:4px;font-size:14px;line-height:1.5;color:#3d473f}.ap-indicative strong{font-weight:600;color:#17432b}.ap-indicative span{font-size:13px;color:#687268}
       .ap-price{margin:0 0 16px;font-size:clamp(24px,2.6vw,28px);font-weight:600;color:#17432b;font-variant-numeric:tabular-nums}
       .ap-summary{margin:0 0 22px;font-size:15px;line-height:1.7;color:#1c1c1c;max-width:56ch}
       .ap-field{margin:0 0 18px}
