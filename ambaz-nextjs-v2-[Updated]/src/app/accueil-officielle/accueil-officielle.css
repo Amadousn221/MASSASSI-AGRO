@@ -198,3 +198,9 @@
   .ho-news{padding:16px 0 72px}.ho-news-row{flex-direction:column}.ho-news-row button{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.ho *,.ho *::after{transition:none!important;animation:none!important}}
+
+.ho-cat-img.is-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+/* Catégories : grille qui passe à la ligne (le catalogue compte une vingtaine de catégories) */
+.ho-cats-slider{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
+@media (max-width:1000px){.ho-cats-slider{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:550px){.ho-cats-slider{grid-template-columns:repeat(2,minmax(0,1fr))}}

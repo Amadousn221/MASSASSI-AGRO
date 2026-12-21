@@ -4,6 +4,8 @@ import HomeOfficielle from './accueil-officielle/page';
 
 export const metadata: Metadata = pageMeta('Fruits et légumes en gros à Dakar', 'Fournisseur de fruits et légumes en gros au Sénégal pour grossistes, commerces, restaurants et hôtels. Oignons, pommes de terre, agrumes et autres produits par conditionnement.', '/', '/en');
 
+export const revalidate = 300;
+
 export default function HomePage() {
   return (
     <>

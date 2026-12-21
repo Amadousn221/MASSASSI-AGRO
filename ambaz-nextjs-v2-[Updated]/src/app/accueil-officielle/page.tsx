@@ -7,6 +7,9 @@ import { getAgroCatalog } from '@/lib/massassi/catalog';
 import { formatFcfa } from '@/lib/massassi/format';
 import { HomeProductCard } from '@/features/home/components/HomeProductCard';
 import type { Product } from '@/types/product';
+import legacyMap from '@/data/catalogue-legacy-map.json';
+import { catalogueState, loadCatalogue } from '@/lib/massassi/catalogue/source';
+import { catalogueItemToProduct } from '@/lib/massassi/catalogue/to-product';
 import { OrderJourney } from './OrderJourney';
 import { FaqTabs } from './FaqTabs';
 import { NewsletterForm } from './NewsletterForm';
@@ -41,7 +44,31 @@ const conditions = [
   [Truck, 'Transport', 'À la charge du client : enlèvement avec votre transporteur, ou transport organisé par MASSASSI-AGRO à vos frais, précisés avant l’expédition.'],
 ] as const;
 
-export default function HomeOfficielle() {
+/* Catégories du catalogue WordPress (même regroupement que la boutique). Indisponible : la grille reste celle du catalogue historique. */
+async function wordpressCategories(legacyIds: string[]): Promise<{ name: string; count: number; image: string | null }[]> {
+  if (catalogueState() !== 'ready') return [];
+  try {
+    const inShop = new Set(legacyIds.map((id) => (legacyMap as Record<string, string>)[id]).filter(Boolean));
+    const c = await loadCatalogue();
+    const map = new Map<string, { name: string; count: number; image: string | null }>();
+    for (const i of c.items) {
+      if (inShop.has(i.code)) continue;
+      const p = catalogueItemToProduct(i);
+      const cur = map.get(p.category) ?? { name: p.category, count: 0, image: null };
+      cur.count += 1;
+      if (!cur.image && i.image) cur.image = i.image.url;
+      map.set(p.category, cur);
+    }
+    return Array.from(map.values());
+  } catch (e) {
+    console.error("[accueil] categories WordPress indisponibles", e);
+    return [];
+  }
+}
+
+export const revalidate = 300;
+
+export default async function HomeOfficielle() {
   const catalog = getAgroCatalog();
 
   /* Même sélection et même carte produit que la V3 (HomeProductCard : aperçu rapide avec conditionnement et quantité). */
@@ -62,7 +89,7 @@ export default function HomeOfficielle() {
     'Céréales': '/massassi/categories/cereales.png',
     'Miel et huiles': '/massassi/categories/miel-huiles.png',
   };
-  const categories = Array.from(
+  const historic = Array.from(
     catalog.reduce((map, p) => {
       const cur = map.get(p.category) ?? { name: p.category, image: categoryPng[p.category] ?? p.image, alt: p.alt, count: 0, from: Infinity };
       cur.count += 1;
@@ -71,6 +98,16 @@ export default function HomeOfficielle() {
       return map;
     }, new Map<string, { name: string; image: string; alt: string; count: number; from: number }>()).values(),
   );
+
+  const wp = await wordpressCategories(catalog.map((c) => c.id));
+  const merged = new Map<string, { name: string; image: string; alt: string; count: number; photo: boolean }>();
+  for (const h of historic) merged.set(h.name, { name: h.name, image: h.image, alt: h.alt, count: h.count, photo: false });
+  for (const w of wp) {
+    const cur = merged.get(w.name);
+    if (cur) cur.count += w.count;
+    else if (w.count > 0) merged.set(w.name, { name: w.name, image: w.image ?? '/massassi/products/placeholder.svg', alt: w.name, count: w.count, photo: Boolean(w.image) });
+  }
+  const categories = Array.from(merged.values());
 
   return (
     <div className="ho">
@@ -131,10 +168,11 @@ export default function HomeOfficielle() {
             {categories.map((c, i) => (
               <li key={c.name} style={{ ['--i' as string]: i }}>
                 <Link href={`/shop?category=${encodeURIComponent(c.name)}`}>
-                  <span className="ho-cat-img"><Image src={c.image} alt={c.alt} fill sizes="(max-width: 550px) 72vw, (max-width: 1000px) 42vw, 270px" /></span>
+                  <span className={`ho-cat-img${c.photo ? ' is-photo' : ''}`}>{c.photo ? <img src={c.image} alt={c.alt} loading="lazy" /> : <Image src={c.image} alt={c.alt} fill sizes="(max-width: 550px) 72vw, (max-width: 1000px) 42vw, 270px" />}</span>
                   <span className="ho-cat-text">
                     <strong>{c.name}</strong>
-                                      </span>
+                    <small>{c.count} produit{c.count > 1 ? 's' : ''}</small>
+                  </span>
                   </Link>
               </li>
             ))}
