@@ -10,7 +10,7 @@ import { compactPack, packNoun } from '@/lib/massassi/format';
 import { PLACEHOLDER_IMAGE, type ComplementItem } from '@/lib/massassi/complements';
 import { hasVolumeTiers } from '@/lib/massassi/order-rules';
 import { formatPrice } from '@/utils/formatPrice';
-import { indicativeDate, indicativeLabel } from '@/lib/massassi/catalogue/to-product';
+import { indicativeDate, indicativeLabel, indicativeNote } from '@/lib/massassi/catalogue/to-product';
 import type { Product } from '@/types/product';
 
 /* Fiche produit MASSASSI-AGRO (vente en gros B2B).
@@ -78,7 +78,7 @@ export function AgroInfo({ product, activeSize, onSize, quantity, onQuantity, qu
       {onRequest && indicative && (
         <p className="ap-indicative">
           <strong>Prix indicatif du marché : {indicativeLabel(indicative)}</strong>
-          <span>Relevé du {indicativeDate(indicative)} sur un site tiers, à titre d’information. Ce n’est pas un tarif MASSASSI-AGRO : le prix, le conditionnement et la disponibilité sont confirmés dans le devis.</span>
+          <span>{indicativeNote(indicative)}Relevé du {indicativeDate(indicative)} sur un site tiers, à titre d’information. Ce n’est pas un tarif MASSASSI-AGRO : le prix, le conditionnement et la disponibilité sont confirmés dans le devis.</span>
         </p>
       )}
       <p className="ap-summary">{summary}</p>

@@ -8,11 +8,31 @@ import type { PublicCatalogueItem } from './types';
 
 type Indicative = NonNullable<PublicCatalogueItem['indicativePrice']>;
 
-/* « ≈ 1 800 FCFA · vendu au kg » : relevé indicatif du marché, jamais un prix de vente MASSASSI. */
+const spaced = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+
+/* Ramène le relevé à un prix au kg quand l'unité le permet (au kg, sachet ou botte de N g/kg) ; sinon garde l'unité relevée. */
+export function indicativePerUnit(p: Indicative): { amount: number; unit: string; converted: boolean } {
+  const u = p.unit.toLowerCase();
+  const m = u.match(/(?:sachet|botte|pot)\s+de\s+(\d+(?:[.,]\d+)?)\s*(kg|kilo|g|gramme)/);
+  if (m) {
+    const n = parseFloat(m[1].replace(',', '.'));
+    const kg = m[2].startsWith('k') ? n : n / 1000;
+    if (kg > 0) return { amount: p.fcfa / kg, unit: 'kg', converted: kg !== 1 };
+  }
+  if (/\bkg\b|kilo/.test(u)) return { amount: p.fcfa, unit: 'kg', converted: false };
+  const other = u.match(/par\s+(botte|bouquet|pot|sachet|pièce|piece)/);
+  return { amount: p.fcfa, unit: other ? other[1].replace('piece', 'pièce') : p.unit.charAt(0).toLowerCase() + p.unit.slice(1), converted: false };
+}
+
+/* « 9 000 FCFA / kg » : relevé indicatif du marché, jamais un prix de vente MASSASSI. */
 export function indicativeLabel(p: Indicative): string {
-  const n = p.fcfa.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
-  const unit = p.unit.charAt(0).toLowerCase() + p.unit.slice(1);
-  return '≈ ' + n + ' FCFA · ' + unit;
+  const r = indicativePerUnit(p);
+  return spaced(r.amount) + ' FCFA / ' + r.unit;
+}
+
+/* Précise la conversion éventuelle : « relevé : 750 FCFA, vendu par sachet de 500 grammes ». */
+export function indicativeNote(p: Indicative): string {
+  return indicativePerUnit(p).converted ? 'Converti au kg depuis le relevé : ' + spaced(p.fcfa) + ' FCFA, ' + p.unit.charAt(0).toLowerCase() + p.unit.slice(1) + '. ' : '';
 }
 
 export function indicativeDate(p: Indicative): string {
