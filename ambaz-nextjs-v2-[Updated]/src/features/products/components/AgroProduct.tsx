@@ -77,8 +77,12 @@ export function AgroInfo({ product, activeSize, onSize, quantity, onQuantity, qu
       {!onRequest && <p className="ap-price">{formatPrice(price)}</p>}
       {onRequest && indicative && (
         <p className="ap-indicative">
-          <strong>Prix indicatif du marché : {indicativeLabel(indicative)}</strong>
-          <span>{indicativeNote(indicative)}Relevé du {indicativeDate(indicative)} sur un site tiers, à titre d’information. Ce n’est pas un tarif MASSASSI-AGRO : le prix, le conditionnement et la disponibilité sont confirmés dans le devis.</span>
+          <strong>{indicative.provisional ? 'Prix provisoire' : 'Prix indicatif du marché'} : {indicativeLabel(indicative)}</strong>
+          {indicative.provisional ? (
+            <span>Prix provisoire : le prix, le conditionnement et la disponibilité sont confirmés dans le devis.</span>
+          ) : (
+            <span>{indicativeNote(indicative)}Relevé du {indicativeDate(indicative)} sur un site tiers, à titre d’information. Ce n’est pas un tarif MASSASSI-AGRO : le prix, le conditionnement et la disponibilité sont confirmés dans le devis.</span>
+          )}
         </p>
       )}
       <p className="ap-summary">{summary}</p>

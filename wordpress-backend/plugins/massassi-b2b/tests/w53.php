@@ -73,3 +73,10 @@ t('prix indicatif : montant > 0 et unité lisible, plus récent retenu, source n
     eq(PublicText::indicative([['amount' => 500, 'unit' => '', 'date' => '2026-12-21']]), null);
     eq(PublicText::indicative([]), null);
 });
+t('prix provisoire : exposé hors vente directe, jamais pour une fiche directe ou sans prix', function () {
+    eq(PublicText::listPrice(['sale_price_fcfa' => 8000, 'pack_unit' => 'kg', 'commercial_status' => 'prix_sur_demande'], 'quote'), ['fcfa' => 8000, 'unit' => 'kg']);
+    eq(PublicText::listPrice(['sale_price_fcfa' => 800, 'pack_unit' => '', 'commercial_status' => 'prix_sur_demande'], 'quote'), ['fcfa' => 800, 'unit' => '']);
+    eq(PublicText::listPrice(['sale_price_fcfa' => 800, 'pack_unit' => 'sac'], 'order'), null);
+    eq(PublicText::listPrice(['sale_price_fcfa' => '', 'pack_unit' => 'kg'], 'quote'), null);
+    eq(PublicText::listPrice(['sale_price_fcfa' => 800, 'commercial_status' => 'indisponible'], 'none'), null);
+});

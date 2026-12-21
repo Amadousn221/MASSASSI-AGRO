@@ -37,3 +37,18 @@ test('compléments : prix WordPress affiché seulement si route « order » et p
   assert.equal(catalogueToComplement({ ...wp, route: 'quote', priceFcfa: 1000 }, fmt).price, '');
   assert.equal(legacyToComplement({ id: 'agro-x', slug: 'x', name: 'X', category: 'Fruits', image: '/i.webp', alt: 'X', order: 0, variants: [{ id: 'v', label: 'Sac de 25 Kg', price: 0, sku: 's' }] }, fmt).price, '');
 });
+
+test('prix provisoire WordPress : affiché sans jamais rendre le produit achetable', () => {
+  const { indicativeLabel, indicativeParts } = require('../.test-build/catalogue/to-product.js');
+  const kg = catalogueItemToProduct({ ...wp, listPrice: { fcfa: 8000, unit: 'kg' }, indicativePrice: { fcfa: 1500, unit: 'Vendu au kg', date: '2026-12-21' } });
+  assert.equal(kg.price, 0);
+  assert.deepEqual(kg.variants, []);
+  assert.equal(kg.indicative.provisional, true);
+  assert.equal(indicativeLabel(kg.indicative), '8\u202f000 FCFA / kg');
+  assert.deepEqual(indicativeParts(kg.indicative), { price: '8\u202f000 FCFA', unit: 'Au kg' });
+  const piece = catalogueItemToProduct({ ...wp, listPrice: { fcfa: 800, unit: '' }, indicativePrice: null });
+  assert.equal(indicativeLabel(piece.indicative), '800 FCFA');
+  assert.equal(indicativeParts(piece.indicative).unit, '');
+  const botte = catalogueItemToProduct({ ...wp, listPrice: { fcfa: 4500, unit: 'botte' }, indicativePrice: null });
+  assert.equal(indicativeParts(botte.indicative).unit, 'Par botte');
+});

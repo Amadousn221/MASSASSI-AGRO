@@ -30,7 +30,18 @@ function client(env: Env = process.env): WordPressClient {
   return new WordPressClient(r.config);
 }
 
+/* Mémoire courte (60 s) : le catalogue compte plusieurs pages WordPress, la boutique ne doit pas les relire à chaque requête. */
+let memo: { at: number; key: string; value: PublicCatalogue } | null = null;
+
 export async function loadCatalogue(env: Env = process.env): Promise<PublicCatalogue> {
+  const key = String(env.CATALOGUE_DEV_FEED ?? env.WP_API_BASE_URL ?? '');
+  if (memo && memo.key === key && Date.now() - memo.at < 60_000) return memo.value;
+  const value = await loadCatalogueUncached(env);
+  memo = { at: Date.now(), key, value };
+  return value;
+}
+
+async function loadCatalogueUncached(env: Env): Promise<PublicCatalogue> {
   const feed = devFeed(env);
   if (feed) {
     const r = await fetch(feed, { cache: 'no-store' });

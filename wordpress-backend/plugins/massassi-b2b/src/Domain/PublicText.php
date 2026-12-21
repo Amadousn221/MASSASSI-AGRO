@@ -48,4 +48,20 @@ final class PublicText
         }
         return $best;
     }
+
+    /**
+     * Prix provisoire d'une fiche non vendable en direct (prix saisi, minimum ou conditionnement encore à valider) : affiché à
+     * titre indicatif, jamais achetable. Renvoie null si la fiche est vendable en direct (priceFcfa s'applique) ou sans prix.
+     * @param array<string,mixed> $v valeurs de la fiche (ProductSpec)
+     * @return null|array{fcfa:int,unit:string}
+     */
+    public static function listPrice(array $v, string $route): ?array
+    {
+        $price = $v['sale_price_fcfa'] ?? '';
+        if ($route === 'order' || !is_int($price) || $price <= 0 || ($v['commercial_status'] ?? '') === 'indisponible') {
+            return null;
+        }
+        $unit = (string) ($v['pack_unit'] ?? '');
+        return ['fcfa' => $price, 'unit' => in_array($unit, ['kg', 'botte'], true) ? $unit : ''];
+    }
 }

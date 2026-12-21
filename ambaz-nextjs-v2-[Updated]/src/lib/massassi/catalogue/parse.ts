@@ -23,6 +23,15 @@ export function parseCategories(raw: unknown): { slug: string; name: string; fam
 
 const intOr0 = (v: unknown): number => (typeof v === 'number' && Number.isInteger(v) && v > 0 && v < 20000 ? v : 0);
 
+/* Prix provisoire : montant entier > 0, unité kg/botte ou vide ; sinon aucun. */
+export function parseListPrice(raw: unknown): PublicCatalogueItem['listPrice'] {
+  if (!raw || typeof raw !== 'object') return null;
+  const o = raw as Record<string, unknown>;
+  const fcfa = typeof o.fcfa === 'number' && Number.isFinite(o.fcfa) ? Math.round(o.fcfa) : 0;
+  const unit = o.unit === 'kg' || o.unit === 'botte' ? o.unit : '';
+  return fcfa > 0 ? { fcfa, unit } : null;
+}
+
 /* Prix indicatif : montant entier > 0, unité lisible, date AAAA-MM-JJ ; sinon aucun. */
 export function parseIndicativePrice(raw: unknown): PublicCatalogueItem['indicativePrice'] {
   if (!raw || typeof raw !== 'object') return null;
@@ -73,6 +82,7 @@ export function parseCatalogueItem(raw: unknown): PublicCatalogueItem | null {
     categories: parseCategories(o.categories),
     summary: str(o.summary, 300),
     description: str(o.description, 3000),
+    listPrice: parseListPrice(o.listPrice),
     indicativePrice: parseIndicativePrice(o.indicativePrice),
     image: parseImage(o.image),
   };

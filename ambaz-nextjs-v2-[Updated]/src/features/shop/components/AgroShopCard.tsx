@@ -23,7 +23,7 @@ function CatalogueShopCard({ product }: { product: Product }) {
       </Link>
       <div className="wpc-info">
         <h3><Link href={href}>{product.name}</Link></h3>
-        {ind && <span className="wpc-pack">{indicativeParts(ind).unit}</span>}
+        {ind && indicativeParts(ind).unit && <span className="wpc-pack">{indicativeParts(ind).unit}</span>}
         {ind && <p className="wpc-ind">{indicativeParts(ind).price}</p>}
       </div>
       <style>{`

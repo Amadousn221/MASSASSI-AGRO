@@ -23,6 +23,8 @@ export type PublicCatalogueItem = {
   summary: string;
   description: string;
   /** Relevé indicatif du marché (information, jamais un prix de vente ni un prix achetable) ; null si absent. */
+  /** Prix provisoire saisi dans WordPress (fiche non vendable en direct) : affiché à titre indicatif, jamais achetable. */
+  listPrice: { fcfa: number; unit: string } | null;
   indicativePrice: { fcfa: number; unit: string; date: string } | null;
   image: { url: string; alt: string; caption: string; width: number; height: number } | null;
 };

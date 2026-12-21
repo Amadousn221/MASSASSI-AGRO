@@ -6,7 +6,8 @@
 */
 import type { PublicCatalogueItem } from './types';
 
-type Indicative = NonNullable<PublicCatalogueItem['indicativePrice']>;
+/* provisional : prix saisi dans WordPress (à confirmer) ; sinon relevé indicatif d'un site tiers (date renseignée). */
+export type Indicative = { fcfa: number; unit: string; date?: string; provisional?: boolean };
 
 const spaced = (n: number) => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
 
@@ -19,6 +20,7 @@ export function indicativePerUnit(p: Indicative): { amount: number; unit: string
     const kg = m[2].startsWith('k') ? n : n / 1000;
     if (kg > 0) return { amount: p.fcfa / kg, unit: 'kg', converted: kg !== 1 };
   }
+  if (u === '') return { amount: p.fcfa, unit: '', converted: false };
   if (/\bkg\b|kilo/.test(u)) return { amount: p.fcfa, unit: 'kg', converted: false };
   const other = u.match(/par\s+(botte|bouquet|pot|sachet|pièce|piece)/);
   return { amount: p.fcfa, unit: other ? other[1].replace('piece', 'pièce') : p.unit.charAt(0).toLowerCase() + p.unit.slice(1), converted: false };
@@ -27,13 +29,13 @@ export function indicativePerUnit(p: Indicative): { amount: number; unit: string
 /* « 9 000 FCFA / kg » : relevé indicatif du marché, jamais un prix de vente MASSASSI. */
 export function indicativeLabel(p: Indicative): string {
   const r = indicativePerUnit(p);
-  return spaced(r.amount) + ' FCFA / ' + r.unit;
+  return spaced(r.amount) + ' FCFA' + (r.unit ? ' / ' + r.unit : '');
 }
 
 /* Cartes boutique : montant « 9 000 FCFA » et ligne d'unité « Au kg » affichée sous le nom, comme le catalogue historique. */
 export function indicativeParts(p: Indicative): { price: string; unit: string } {
   const r = indicativePerUnit(p);
-  const unit = r.unit === 'kg' ? 'Au kg' : 'Par ' + r.unit;
+  const unit = r.unit === '' ? '' : r.unit === 'kg' ? 'Au kg' : 'Par ' + r.unit;
   return { price: spaced(r.amount) + ' FCFA', unit };
 }
 
@@ -43,7 +45,7 @@ export function indicativeNote(p: Indicative): string {
 }
 
 export function indicativeDate(p: Indicative): string {
-  const [y, m, d] = p.date.split('-');
+  const [y, m, d] = (p.date ?? '').split('-');
   return d + '/' + m + '/' + y;
 }
 
@@ -76,7 +78,7 @@ export function catalogueItemToProduct(item: PublicCatalogueItem) {
     pairsWellWith: [] as string[],
     createdAt: '',
     sku: item.code,
-    indicative: item.indicativePrice,
+    indicative: (item.listPrice ? { fcfa: item.listPrice.fcfa, unit: item.listPrice.unit, provisional: true } : item.indicativePrice) as Indicative | null,
     countdownEnd: null as string | null,
   };
 }

@@ -154,7 +154,9 @@ final class RestController
     /** @return array<string,mixed> */
     private static function publicItem(int $id): array
     {
-        $view = ProductSpec::publicView((string) get_post_meta($id, ProductStore::CODE, true), PublicText::plain((string) get_the_title($id), 200), ProductStore::read($id), get_post_status($id) === 'publish', self::tiersEnabled());
+        $values = ProductStore::read($id);
+        $view = ProductSpec::publicView((string) get_post_meta($id, ProductStore::CODE, true), PublicText::plain((string) get_the_title($id), 200), $values, get_post_status($id) === 'publish', self::tiersEnabled());
+        $view['listPrice'] = PublicText::listPrice($values, (string) $view['route']);
         $cats = [];
         $terms = get_the_terms($id, 'product_cat');
         if (is_array($terms)) {
