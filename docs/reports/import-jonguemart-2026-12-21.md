@@ -16,8 +16,8 @@ Source : `import/jonguemart-catalogue-complet.csv` (le fichier `-corrige` cité 
 
 Sauvegardes : `backups-massassi/avant-import-jonguemart/` (db.sql, produits-avant.csv, plugin avant ajout du prix provisoire).
 
-## Images : aucune importée
-Les mentions légales de Jongué Mart (raison sociale Initiatives, Sangalkam) protègent le nom, le logo, les textes et les photographies et interdisent toute reproduction sans autorisation écrite. Aucune image n'a donc été téléchargée dans la médiathèque. 319 références ont une URL d'image source (conservée en métadonnée privée `_massassi_source_image`), 84 n'en ont pas. Les 43 visuels MASSASSI déjà importés sont conservés. Il faut soit une autorisation écrite de Jongué Mart, soit des visuels propres, pour les 360 fiches restantes. Les images de catégories ne sont pas créées pour la même raison.
+## Images
+Mise à jour : le responsable a indiqué disposer de l'autorisation de Jongué Mart (déclaration orale, à conserver par écrit). 302 images ont été téléchargées dans la médiathèque WordPress (version 800 px quand elle existe), rattachées comme image à la une, avec texte alternatif = nom du produit. 17 fiches avaient déjà une image MASSASSI et l'ont conservée ; 0 échec. 84 références n'ont aucune image dans la source : elles restent en « Photo à venir ». Script :  (relançable sans doublon). Pas d'image de catégorie créée.
 
 ## Métadonnées privées par fiche
 `_massassi_source_ref`, `_massassi_source_url`, `_massassi_source_image`, `_massassi_source_category`, `_massassi_import_batch` (JM-20261221), `survey_source`, `survey_date`, `to_verify` (« prix provisoire à valider »). Aucune n'est exposée par l'API publique.
