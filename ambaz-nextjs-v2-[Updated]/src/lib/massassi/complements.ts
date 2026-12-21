@@ -6,6 +6,7 @@
 */
 import { compactPack, type CatalogProduct } from './format';
 import type { PublicCatalogueItem } from './catalogue/types';
+import { indicativeLabel } from './catalogue/to-product';
 
 export type ComplementItem = {
   key: string;
@@ -25,7 +26,7 @@ export function legacyToComplement(p: CatalogProduct, fmt: (n: number) => string
   const first = p.variants.reduce((best, v) => (v.price < best.price ? v : best), p.variants[0]);
   return {
     key: p.id, href: `/products/${p.slug}`, name: p.name, image: p.image, alt: p.alt,
-    pack: compactPack(first.label), price: first.price > 0 ? fmt(first.price) : 'Prix sur demande', family: p.category,
+    pack: compactPack(first.label), price: first.price > 0 ? fmt(first.price) : '', family: p.category,
   };
 }
 
@@ -33,7 +34,7 @@ export function catalogueToComplement(i: PublicCatalogueItem, fmt: (n: number) =
   const pack = i.pack.label || [i.pack.unit, i.pack.qty && i.pack.contentUnit ? `${i.pack.qty} ${i.pack.contentUnit}` : ''].filter(Boolean).join(' · ');
   return {
     key: i.code, href: `/catalogue/${i.code}`, name: i.name, image: i.image?.url ?? null, alt: i.image?.alt || i.name,
-    pack, price: i.route === 'order' && i.priceFcfa !== null ? fmt(i.priceFcfa) : 'Prix sur demande', family: i.categories[0]?.family ?? '',
+    pack, price: i.route === 'order' && i.priceFcfa !== null ? fmt(i.priceFcfa) : i.indicativePrice ? indicativeLabel(i.indicativePrice) : '', family: i.categories[0]?.family ?? '',
   };
 }
 

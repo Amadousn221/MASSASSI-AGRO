@@ -74,7 +74,7 @@ export function AgroInfo({ product, activeSize, onSize, quantity, onQuantity, qu
     <div className="ap-info">
       <h1 className="ap-title">{product.name}</h1>
       {packLine && <p className="ap-pack">{packLine}</p>}
-      <p className="ap-price">{onRequest ? 'Prix sur demande' : formatPrice(price)}</p>
+      {!onRequest && <p className="ap-price">{formatPrice(price)}</p>}
       {onRequest && indicative && (
         <p className="ap-indicative">
           <strong>Prix indicatif du marché : {indicativeLabel(indicative)}</strong>
@@ -215,7 +215,7 @@ export function AgroComplements({ products }: { products: ComplementItem[] }) {
                 </span>
                 <strong>{p.name}</strong>
                 {p.pack && <small>{p.pack}</small>}
-                <span className="ap-comp-price">{p.price}</span>
+                {p.price && <span className="ap-comp-price">{p.price}</span>}
               </Link>
             </li>
           );

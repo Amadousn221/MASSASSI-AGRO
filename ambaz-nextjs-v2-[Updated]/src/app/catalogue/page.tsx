@@ -24,7 +24,6 @@ function ItemAction({ item }: { item: PublicCatalogueItem }) {
 
 function ItemPrice({ item }: { item: PublicCatalogueItem }) {
   if (item.route === 'order' && item.priceFcfa !== null) return <p className="cat-price">{formatFcfa(item.priceFcfa)}{packText(item) ? <span className="cat-tag"> / {packText(item)}</span> : null}</p>;
-  if (item.route === 'quote') return <p className="cat-tag">Prix sur demande</p>;
   return null;
 }
 

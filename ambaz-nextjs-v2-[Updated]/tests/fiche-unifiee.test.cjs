@@ -21,7 +21,7 @@ test('adaptateur : une image publique remplace le visuel « Photo à venir »', 
 });
 
 test('compléments : courant exclu, même famille d\'abord, pas de doublon, 4 au plus', () => {
-  const mk = (key, family) => ({ key, href: '/x/' + key, name: key, image: null, alt: key, pack: '', price: 'Prix sur demande', family });
+  const mk = (key, family) => ({ key, href: '/x/' + key, name: key, image: null, alt: key, pack: '', price: '', family });
   const list = [mk('a', 'Fruits'), mk('b', 'Légumes'), mk('c', 'Fruits'), mk('d', 'Légumes'), mk('b', 'Légumes'), mk('e', 'Légumes'), mk('f', 'Fruits')];
   const out = pickComplements('b', 'Légumes', list);
   assert.equal(out.length, 4);
@@ -32,8 +32,8 @@ test('compléments : courant exclu, même famille d\'abord, pas de doublon, 4 au
 
 test('compléments : prix WordPress affiché seulement si route « order » et prix valide', () => {
   const fmt = (n) => `${n} F`;
-  assert.equal(catalogueToComplement(wp, fmt).price, 'Prix sur demande');
+  assert.equal(catalogueToComplement(wp, fmt).price, '');
   assert.equal(catalogueToComplement({ ...wp, route: 'order', priceFcfa: 1000 }, fmt).price, '1000 F');
-  assert.equal(catalogueToComplement({ ...wp, route: 'quote', priceFcfa: 1000 }, fmt).price, 'Prix sur demande');
-  assert.equal(legacyToComplement({ id: 'agro-x', slug: 'x', name: 'X', category: 'Fruits', image: '/i.webp', alt: 'X', order: 0, variants: [{ id: 'v', label: 'Sac de 25 Kg', price: 0, sku: 's' }] }, fmt).price, 'Prix sur demande');
+  assert.equal(catalogueToComplement({ ...wp, route: 'quote', priceFcfa: 1000 }, fmt).price, '');
+  assert.equal(legacyToComplement({ id: 'agro-x', slug: 'x', name: 'X', category: 'Fruits', image: '/i.webp', alt: 'X', order: 0, variants: [{ id: 'v', label: 'Sac de 25 Kg', price: 0, sku: 's' }] }, fmt).price, '');
 });
