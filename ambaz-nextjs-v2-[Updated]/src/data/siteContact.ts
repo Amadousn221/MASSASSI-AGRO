@@ -8,6 +8,7 @@ export const siteContact = {
   address: 'G 49, rond-point Scat Urbam, Dakar, Sénégal',
   facebook: '',
   instagram: '',
+  tiktok: '',
   linkedin: '',
   twitter: '',
 };

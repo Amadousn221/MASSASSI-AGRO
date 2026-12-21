@@ -30,7 +30,7 @@
   },
   {
     "id": "nav-products",
-    "label": "Nos produits",
+    "label": "Boutique",
     "href": "/shop",
     "type": "dropdown",
     "children": [
@@ -53,11 +53,6 @@
         "id": "nav-oils",
         "label": "Miel et huiles",
         "href": "/shop?category=Miel%20et%20huiles"
-      },
-      {
-        "id": "nav-catalogue",
-        "label": "Catalogue complet (devis)",
-        "href": "/catalogue"
       }
     ]
   },
