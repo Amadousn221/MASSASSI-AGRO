@@ -1,16 +1,35 @@
 import { NextRequest, NextResponse } from 'next/server';
 import productsData from '@/data/products.json';
 import type { Product } from '@/types/product';
+import legacyMap from '@/data/catalogue-legacy-map.json';
+import { catalogueState, loadCatalogue } from '@/lib/massassi/catalogue/source';
+import { catalogueItemToProduct } from '@/lib/massassi/catalogue/to-product';
+
+export const dynamic = 'force-dynamic';
 
 /* La boutique ne propose que les produits MASSASSI-AGRO (les autres entrées du modèle sont ignorées) */
-const allProducts: Product[] = (productsData as Product[]).filter(
+const legacyProducts: Product[] = (productsData as Product[]).filter(
   (p) => p.id.startsWith('agro-') && p.images[0]?.src !== '/massassi/products/placeholder.svg',
 );
 
 /* Conditionnement = premier mot de la variante : Sac, Carton, Caisse, Bouteille */
 const packType = (s: string) => s.trim().split(/\s+/)[0];
 
+/* Produits du catalogue WordPress absents de la boutique historique (sans doublon). Aucun prix : « Prix sur demande ».
+   Si WordPress est désactivé ou indisponible, la boutique reste celle du catalogue historique. */
+async function wordpressProducts(): Promise<Product[]> {
+  if (catalogueState() !== 'ready') return [];
+  try {
+    const inShop = new Set(legacyProducts.map((p) => (legacyMap as Record<string, string>)[p.id]).filter(Boolean));
+    const c = await loadCatalogue();
+    return c.items.filter((i) => !inShop.has(i.code)).map((i) => catalogueItemToProduct(i) as unknown as Product);
+  } catch {
+    return [];
+  }
+}
+
 export async function GET(request: NextRequest) {
+  const allProducts: Product[] = [...legacyProducts, ...(await wordpressProducts())];
   const searchParams = request.nextUrl.searchParams;
 
   const page = parseInt(searchParams.get('page') || '1');
@@ -71,10 +90,10 @@ export async function GET(request: NextRequest) {
 
   // Filter by price range
   if (minPrice !== undefined) {
-    filtered = filtered.filter((p) => p.price >= minPrice);
+    filtered = filtered.filter((p) => p.price > 0 && p.price >= minPrice);
   }
   if (maxPrice !== undefined) {
-    filtered = filtered.filter((p) => p.price <= maxPrice);
+    filtered = filtered.filter((p) => p.price > 0 && p.price <= maxPrice);
   }
 
   // Filter by availability
@@ -87,13 +106,13 @@ export async function GET(request: NextRequest) {
   const brands = buildFilterCounts(allProducts, 'brand');
   const colors = buildColorCounts(allProducts);
   const sizes = buildSizeCounts(allProducts);
-  const prices = allProducts.map((p) => p.price);
+  const prices = legacyProducts.map((p) => p.price);
   const priceRange = { min: Math.min(...prices), max: Math.max(...prices) };
 
   // Sort
   switch (sort) {
     case 'price-asc':
-      filtered.sort((a, b) => a.price - b.price);
+      filtered.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
       break;
     case 'price-desc':
       filtered.sort((a, b) => b.price - a.price);
