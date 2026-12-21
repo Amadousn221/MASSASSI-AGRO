@@ -17,3 +17,6 @@ backups-*/
 *.zip
 *.pem
 id_*
+
+# Données privées (prix de référence marché, W5.3)
+docs/catalogue/prive/

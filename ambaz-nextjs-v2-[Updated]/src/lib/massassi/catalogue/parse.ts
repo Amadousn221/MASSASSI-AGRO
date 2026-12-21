@@ -21,6 +21,16 @@ export function parseCategories(raw: unknown): { slug: string; name: string; fam
     .filter((c) => c.slug !== '' && c.name !== '');
 }
 
+const intOr0 = (v: unknown): number => (typeof v === 'number' && Number.isInteger(v) && v > 0 && v < 20000 ? v : 0);
+
+/* Image : https uniquement (aucun schéma javascript:, data: ou http:), sinon aucune image. */
+export function parseImage(raw: unknown): PublicCatalogueItem['image'] {
+  const o = obj(raw);
+  const url = str(o.url, 400);
+  if (!/^https:\/\/[^\s"<>]+$/i.test(url)) return null;
+  return { url, alt: str(o.alt, 160), width: intOr0(o.width), height: intOr0(o.height) };
+}
+
 export function parseCatalogueItem(raw: unknown): PublicCatalogueItem | null {
   const o = obj(raw);
   const code = str(o.code, 20);
@@ -50,5 +60,8 @@ export function parseCatalogueItem(raw: unknown): PublicCatalogueItem | null {
     minOrderQty: minQty,
     priceFcfa: orderable ? price : null,
     categories: parseCategories(o.categories),
+    summary: str(o.summary, 300),
+    description: str(o.description, 3000),
+    image: parseImage(o.image),
   };
 }

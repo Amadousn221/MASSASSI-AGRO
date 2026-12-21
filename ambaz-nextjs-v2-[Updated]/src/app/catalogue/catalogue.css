@@ -16,3 +16,6 @@
 .cat-btn:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 .cat-state { padding: 24px; border: 1px solid #e3e6e3; border-radius: 10px; background: #fafbfa; }
 .cat-back { display: inline-block; margin-bottom: 16px; }
+.cat-photo { display: block; width: 100%; max-width: 560px; height: auto; border-radius: 10px; margin: 0 0 20px; background: #f3f5f3; }
+.cat-desc { max-width: 65ch; margin: 20px 0; line-height: 1.6; }
+.cat-desc p { margin: 0 0 12px; }

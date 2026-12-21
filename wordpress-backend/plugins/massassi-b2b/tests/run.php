@@ -317,6 +317,7 @@ t('publication d\'événement : isolée (un abonné qui échoue ne casse pas la 
 
 require __DIR__ . '/catalogue.php';
 require __DIR__ . '/commandes_catalogue.php';
+require __DIR__ . '/w53.php';
 
 echo "\nRésultat : $pass réussis, $fail échecs\n";
 exit($fail === 0 ? 0 : 1);

@@ -6,6 +6,7 @@ namespace Massassi\B2B\Wp;
 use Massassi\B2B\Domain\Capabilities;
 use Massassi\B2B\Domain\CatalogueGuard;
 use Massassi\B2B\Domain\ProductSpec;
+use Massassi\B2B\Domain\PublicText;
 use Massassi\B2B\Domain\CreationService;
 use Massassi\B2B\Domain\IdempotencyConflict;
 use Massassi\B2B\Domain\Kind;
@@ -153,7 +154,7 @@ final class RestController
     /** @return array<string,mixed> */
     private static function publicItem(int $id): array
     {
-        $view = ProductSpec::publicView((string) get_post_meta($id, ProductStore::CODE, true), (string) get_the_title($id), ProductStore::read($id), get_post_status($id) === 'publish', self::tiersEnabled());
+        $view = ProductSpec::publicView((string) get_post_meta($id, ProductStore::CODE, true), PublicText::plain((string) get_the_title($id), 200), ProductStore::read($id), get_post_status($id) === 'publish', self::tiersEnabled());
         $cats = [];
         $terms = get_the_terms($id, 'product_cat');
         if (is_array($terms)) {
@@ -163,6 +164,17 @@ final class RestController
             }
         }
         $view['categories'] = $cats;
+        // Contenu éditorial (texte brut) et image principale : champs publics, jamais de HTML.
+        $view['summary'] = PublicText::plain((string) get_post_field('post_excerpt', $id), 300);
+        $view['description'] = PublicText::plain((string) get_post_field('post_content', $id), 3000);
+        $view['image'] = null;
+        $thumb = (int) get_post_thumbnail_id($id);
+        if ($thumb) {
+            $src = wp_get_attachment_image_src($thumb, 'large');
+            if (is_array($src)) {
+                $view['image'] = PublicText::image((string) $src[0], (string) get_post_meta($thumb, '_wp_attachment_image_alt', true), (int) $src[1], (int) $src[2]);
+            }
+        }
         return $view;
     }
 

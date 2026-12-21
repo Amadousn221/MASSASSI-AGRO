@@ -19,6 +19,10 @@ export type PublicCatalogueItem = {
   /** Renseigné uniquement si route === 'order' ET strictement positif ; sinon null (jamais 0). */
   priceFcfa: number | null;
   categories: { slug: string; name: string; family: string }[];
+  /** Texte brut rédigé par MASSASSI (jamais de HTML). */
+  summary: string;
+  description: string;
+  image: { url: string; alt: string; width: number; height: number } | null;
 };
 
 export type PublicCatalogue = {

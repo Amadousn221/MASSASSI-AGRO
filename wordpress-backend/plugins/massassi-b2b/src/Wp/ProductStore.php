@@ -95,7 +95,7 @@ final class ProductStore implements ProductRepository, CatalogueLookup
     public function name(string $code): string
     {
         $id = self::idForCode($code);
-        return $id ? (string) get_the_title($id) : '';
+        return $id ? html_entity_decode(wp_strip_all_tags((string) get_the_title($id)), ENT_QUOTES | ENT_HTML5, 'UTF-8') : '';
     }
 
     public function save(string $code, array $fields): void
