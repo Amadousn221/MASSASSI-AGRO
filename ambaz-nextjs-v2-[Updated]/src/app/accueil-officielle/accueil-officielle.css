@@ -50,14 +50,14 @@
 .ho-heading>.ho-link{white-space:nowrap;margin-bottom:8px}
 
 /* Prix de la semaine : grille de cartes produits de la V3 */
-.ho-offers{padding:56px 0 72px}
+.ho-offers{padding:72px 0 96px}
 .ho-product-grid{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}.ho-product-grid::-webkit-scrollbar{display:none}
 .ho-product{min-width:0;scroll-snap-align:start}
 .ho-offers-note{margin:14px 0 0;font-size:12px;line-height:1.6;color:#687268}
 .ho-dots{display:flex;justify-content:center;gap:2px;margin-top:10px}.ho-dot{position:relative;width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer}.ho-dot::before{content:'';position:absolute;top:50%;left:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:999px;background:#cbd8cc;transition:background-color .15s,width .15s,margin .15s}.ho-dot:hover::before{background:#8fa793}.ho-dot[aria-current='true']::before{width:22px;margin-left:-11px;background:#17432b}.ho-dot:focus-visible{outline:2px solid #17432b;outline-offset:1px}
 
 /* Catégories : grille slider (colonnes défilantes avec accroche au scroll) */
-.ho-cats{background:#fff;padding:56px 0}
+.ho-cats{background:#fff;padding:96px 0}
 .ho-cats-slider{list-style:none;margin:0;padding:0 0 12px;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 60px)/4);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#cbd8cc transparent}
 .ho-cats-slider li{scroll-snap-align:start;min-width:0}
 .ho-cats-slider a{display:flex;flex-direction:column;align-items:center;height:100%;background:#f6f8f5;border-radius:16px;padding:28px 16px 24px;color:#1c3024;text-align:center;transition:background-color .15s}
@@ -75,7 +75,7 @@
 .ho-cat-text small{font-size:13px;color:#1c1c1c;font-variant-numeric:tabular-nums}
 
 /* Commander : onglets commande directe / devis */
-.ho-process{background:#f8f8f6;padding:72px 0 64px}
+.ho-process{background:#f8f8f6;padding:96px 0}
 .ho-tabs{position:relative;display:inline-grid;grid-template-columns:auto auto;gap:4px;max-width:100%}
 .ho-tabs-pill{position:absolute;top:0;bottom:0;left:0;width:var(--w,50%);background:#eef4ed;border-radius:999px;transition:transform .28s cubic-bezier(.3,.7,.2,1),width .28s}
 .ho-tabs button{position:relative;z-index:1;background:none;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-size:14px;font-weight:600;color:#68776b;cursor:pointer;white-space:nowrap;transition:color .2s}
@@ -96,18 +96,9 @@
 @keyframes ho-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 /* Partenaire d'approvisionnement : bloc texte-image institutionnel */
-.ho-partner{padding:24px 0 72px}
-.ho-partner-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,64px);align-items:stretch}
-.ho-partner-photo{position:relative;min-height:320px;overflow:hidden}
-.ho-partner-text h2{margin-bottom:16px;white-space:nowrap;font-size:clamp(24px,2.6vw,32px)}
-.ho-partner-text>p{font-size:15px;line-height:1.85;color:#1c1c1c;margin-bottom:24px}
-.ho-partner-text dl{margin:0 0 28px}
-.ho-partner-text dl>div{border-top:1px solid #dce5da;padding:14px 0}
-.ho-partner-text dt{font-size:14px;font-weight:600;margin-bottom:4px}
-.ho-partner-text dd{margin:0;font-size:13px;line-height:1.7;color:#1c1c1c}
 
 /* Conditions : 3 blocs, seul emplacement minimums / paiement / transport */
-.ho-conditions{background:#f6f8f5;border-block:1px solid #e5ebe3;padding:64px 0 32px}
+.ho-conditions{background:#f6f8f5;border-block:1px solid #e5ebe3;padding:96px 0 64px}
 .ho-cond{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
 .ho-cond li{border-top:1px solid #c6d6c7;padding:24px 0 32px}
 .ho-cond-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#e4eee3;color:#17432b;transition:background-color .2s,color .2s}
@@ -116,7 +107,7 @@
 .ho-cond p{margin:0;font-size:13px;line-height:1.8;color:#1c1c1c;max-width:320px}
 
 /* FAQ : deux colonnes, questions dépliables sans script */
-.ho-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,96px);padding:72px 0;align-items:start}
+.ho-faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,96px);padding:96px 0;align-items:start}
 .ho-faq-intro p{font-size:14px;line-height:1.7;color:#1c1c1c;margin-bottom:24px}
 .ho-faq-tabs{display:flex;gap:4px;margin-bottom:20px}
 .ho-faq-tabs button{background:none;border:0;border-radius:999px;padding:10px 20px;font:inherit;font-size:14px;font-weight:600;color:#68776b;cursor:pointer;transition:background-color .2s,color .2s}
@@ -134,7 +125,7 @@
 
 /* CTA final : fond vert institutionnel de la V3 */
 /* Bandeau d'appel à l'action : photo d'entrepôt, voile vert, deux actions */
-.ho-cta{position:relative;overflow:hidden;background:#17432b;color:#fff;padding:72px 0}
+.ho-cta{position:relative;overflow:hidden;background:#17432b;color:#fff;padding:96px 0}
 .ho-cta::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,45,29,.9) 0%,rgba(15,45,29,.72) 55%,rgba(15,45,29,.5) 100%)}
 .ho-cta-inner{position:relative;z-index:1}
 .ho-cta h2{color:#fff;max-width:560px;margin:0 0 14px}
@@ -145,7 +136,7 @@
 .ho-cta .ho-secondary{padding:9px 15px}
 
 /* Newsletter : fond blanc, texte à gauche, champ e-mail à droite */
-.ho-news{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:center;padding:64px 0 72px}
+.ho-news{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:center;padding:24px 0 104px}
 .ho-news h2{margin:0 0 12px;max-width:520px}
 .ho-news-copy p{margin:0;font-size:14px;line-height:1.7;color:#1c1c1c;max-width:440px}
 .ho-news-form label{display:block;font-size:13px;font-weight:600;color:#1c3024;margin-bottom:8px}
@@ -176,21 +167,21 @@
 @media(max-width:850px){
   .ho-hero-photo{inset:0}.ho-hero-photo:after{background:rgba(23,67,43,.8)}
   .ho-assure{grid-template-columns:repeat(2,1fr);gap:16px 20px;padding:16px 0}
-  .ho-partner-grid,.ho-faq{grid-template-columns:1fr}
-  .ho-partner-photo{min-height:0;aspect-ratio:16/10}.ho-partner-text h2{white-space:normal}
+  .ho-faq{grid-template-columns:1fr}
+
   .ho-cond{grid-template-columns:1fr}
   .ho-news{grid-template-columns:1fr;gap:24px}
-  .ho-faq{padding:56px 0}
+  .ho-faq{padding:64px 0}
   .ho-faq-tabs{display:grid;grid-template-columns:1fr 1fr}.ho-faq-tabs button{padding:10px 8px}
 }
 @media(max-width:550px){
   .ho-wrap{width:calc(100% - 36px)}
   .ho-hero{min-height:485px}.ho-hero-inner{padding:45px 0}.ho-hero h1{font-size:clamp(20px,6.2vw,26px);letter-spacing:-.03em}
   .ho-heading{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:24px}
-  .ho-offers{padding:40px 0 48px}
+  .ho-offers{padding:48px 0 64px}
   .ho-product-grid{gap:20px 12px;grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;padding-bottom:0}.ho-product:nth-child(n+5){display:none}.ho-dots{display:none}
-  .ho-cats{padding:44px 0}.ho-cats-slider{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;gap:12px;padding-bottom:0}.ho-cats-slider a{padding:24px 10px 20px}.ho-cat-img{width:96px;height:96px;margin-bottom:12px}.ho-cat-text strong{font-size:15px}
-  .ho-process{padding:48px 0 40px}
+  .ho-cats{padding:64px 0}.ho-cats-slider{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;scroll-snap-type:none;gap:12px;padding-bottom:0}.ho-cats-slider a{padding:24px 10px 20px}.ho-cat-img{width:96px;height:96px;margin-bottom:12px}.ho-cat-text strong{font-size:15px}
+  .ho-process{padding:64px 0}
   .ho-tabs{gap:20px}
   .ho-tabs{display:grid;grid-template-columns:1fr 1fr;width:100%}.ho-tabs button{padding:11px 8px}
   .ho-road{grid-template-columns:1fr;gap:0;margin-top:28px}
@@ -202,9 +193,8 @@
   .ho-road li:not(:last-child)::after{top:52px;left:21px;width:1px;height:calc(100% - 52px - 8px);transform-origin:top;animation-name:ho-drawy}
   .ho-road li:not(:first-child)::before{display:none}
   .ho-step-n{margin-top:0}
-  .ho-partner{padding:16px 0 48px}
-  .ho-conditions{padding:48px 0 24px}
-  .ho-cta{padding:52px 0}.ho-cta::after{background:rgba(15,45,29,.82)}
-  .ho-news{padding:48px 0 56px}.ho-news-row{flex-direction:column}.ho-news-row button{justify-content:center}
+  .ho-conditions{padding:64px 0 40px}
+  .ho-cta{padding:64px 0}.ho-cta::after{background:rgba(15,45,29,.82)}
+  .ho-news{padding:16px 0 72px}.ho-news-row{flex-direction:column}.ho-news-row button{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){.ho *,.ho *::after{transition:none!important;animation:none!important}}

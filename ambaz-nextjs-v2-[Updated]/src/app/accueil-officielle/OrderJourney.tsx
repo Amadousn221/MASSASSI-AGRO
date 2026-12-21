@@ -1,19 +1,16 @@
 'use client';
 
 import { useLayoutEffect, useRef, useState } from 'react';
-import Link from 'next/link';
-import { ArrowRight, ClipboardList, MessageSquareText, PackageCheck, Send, ShoppingBasket, ShieldCheck } from 'lucide-react';
+import { ClipboardList, MessageSquareText, PackageCheck, Send, ShoppingBasket, ShieldCheck } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 type Step = [LucideIcon, string, string];
-type Path = { id: 'direct' | 'devis'; label: string; cta: string; href: string; steps: Step[] };
+type Path = { id: 'direct' | 'devis'; label: string; steps: Step[] };
 
 const paths: Path[] = [
   {
     id: 'direct',
     label: 'Commande directe',
-    cta: 'Commandez directement',
-    href: '/shop',
     steps: [
       [ShoppingBasket, 'Choisissez vos produits', 'Sélectionnez conditionnements et quantités dans le catalogue.'],
       [Send, 'Envoyez votre commande', 'Renseignez vos coordonnées et transmettez votre panier.'],
@@ -24,8 +21,6 @@ const paths: Path[] = [
   {
     id: 'devis',
     label: 'Demande de devis',
-    cta: 'Demandez un devis',
-    href: '/commande',
     steps: [
       [ClipboardList, 'Décrivez votre besoin', 'Produits, volumes, fréquence : depuis votre panier ou en texte libre.'],
       [Send, 'Envoyez la demande', 'Renseignez vos coordonnées. Un devis est une offre, pas une commande ferme.'],
@@ -89,9 +84,6 @@ export function OrderJourney() {
             </li>
           ))}
         </ol>
-      </div>
-      <div className="ho-journey-cta" key={active}>
-        <Link href={path.href} className="ho-button">{path.cta} <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
   );

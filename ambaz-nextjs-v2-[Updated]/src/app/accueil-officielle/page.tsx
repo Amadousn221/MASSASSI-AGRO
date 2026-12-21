@@ -34,16 +34,9 @@ const assurances = [
   [BadgePercent, 'Prix compétitifs', 'Conditions étudiées selon vos volumes, sur devis.'],
 ] as const;
 
-/* Rôle de fournisseur : reprend les formulations déjà validées sur /pages/about et /engagements. */
-const partnerPoints = [
-  ['Un approvisionnement régulier', 'Fruits et légumes en gros, à des prix alignés sur le marché et actualisés chaque semaine.'],
-  ['Fraîcheur et qualité', 'Des produits frais et de qualité, conditionnés en sacs, cartons ou caisses entiers.'],
-  ['Livraison après validation', 'Livraison sous 48 heures après validation de la commande, ou enlèvement avec votre transporteur. Les frais de transport sont précisés avant l’expédition.'],
-] as const;
-
 /* Seul emplacement des minimums, du paiement et du transport. */
 const conditions = [
-  [Boxes, 'Conditionnements et minimum d’achat', 'Vente par sac, carton, caisse ou bouteille entiers, jamais à l’unité. Un montant minimum d’achat s’applique au panier pour passer commande.'],
+  [Boxes, 'Minimum d’achat', 'Un montant minimum d’achat s’applique au panier pour passer commande.'],
   [Wallet, 'Paiement', 'Vous payez à la livraison ou par Wave. Les modalités sont confirmées à la validation de la commande.'],
   [Truck, 'Transport', 'À la charge du client : enlèvement avec votre transporteur, ou transport organisé par MASSASSI-AGRO à vos frais, précisés avant l’expédition.'],
 ] as const;
@@ -169,27 +162,6 @@ export default function HomeOfficielle() {
           <div className="ho-actions">
             <Link href="/shop" className="ho-button">Voir les produits <ArrowUpRight size={14} /></Link>
             <Link href="/commande" className="ho-secondary">Demander un devis <ArrowRight size={14} /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="ho-partner" aria-labelledby="ho-partner-title">
-        <div className="ho-wrap ho-partner-grid">
-          <div className="ho-partner-photo">
-            <Image src="/massassi/editorial/supplier-at-work.webp" alt="Un collaborateur MASSASSI-AGRO contrôle des tomates sur un marché de gros" fill sizes="(max-width: 850px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
-          </div>
-          <div className="ho-partner-text">
-            <h2 id="ho-partner-title">Votre fournisseur en gros de fruits et légumes.</h2>
-            <p>MASSASSI-AGRO fournit en gros les professionnels du Sénégal : grossistes, détaillants, restaurants, hôtels et établissements professionnels. Notre objectif : un approvisionnement régulier, des conditionnements adaptés à votre activité et des disponibilités confirmées avant chaque commande.</p>
-            <dl>
-              {partnerPoints.map(([title, text]) => (
-                <div key={title}>
-                  <dt>{title}</dt>
-                  <dd>{text}</dd>
-                </div>
-              ))}
-            </dl>
-            <Link href="/engagements" className="ho-link">Nos engagements <ArrowUpRight size={16} /></Link>
           </div>
         </div>
       </section>
