@@ -204,3 +204,11 @@
 .ho-cats-slider{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
 @media (max-width:1000px){.ho-cats-slider{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:550px){.ho-cats-slider{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ho-cats-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.ho-cats-track::-webkit-scrollbar{display:none}
+.ho-cats-track>.ho-cats-slider{flex:0 0 100%;scroll-snap-align:start;padding-bottom:0}
+.ho-cats-dots{display:flex;justify-content:center;gap:10px;margin-top:24px}
+.ho-cats-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#cbd8cc;cursor:pointer;position:relative;transition:background-color .15s,transform .15s}
+.ho-cats-dots button::after{content:"";position:absolute;inset:-9px}
+.ho-cats-dots button.is-active{background:#1c3024;transform:scale(1.25)}
+.ho-cats-dots button:focus-visible{outline:2px solid #1c3024;outline-offset:3px}
